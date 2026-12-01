@@ -4,7 +4,7 @@ set -eu
 cloud_url="https://docs.hetzner.cloud/cloud.spec.json"
 cloud_sha256="9f98dc27649dd3ebd48d7accf2cd2273924e67344715b78e95596082ac80ac9d"
 hetzner_url="https://docs.hetzner.cloud/hetzner.spec.json"
-hetzner_sha256="3afa18f135b62f4c6703a855fe0c5d5f5769f9bac8451a09819acc6a637cb688"
+hetzner_sha256="17245c025dd9900926436ca92cc693e8da33f38f635fe2f61af56dde9635ecf7"
 
 require_text() {
     file="$1"
@@ -25,10 +25,10 @@ check_local_lock() {
     require_text docs/SPEC_LOCK.md "$cloud_sha256"
     require_text docs/SPEC_LOCK.md "$hetzner_url"
     require_text docs/SPEC_LOCK.md "$hetzner_sha256"
-    require_text docs/SPEC_LOCK.md "Total source-locked operations: 222"
+    require_text docs/SPEC_LOCK.md "Total source-locked operations: 232"
     require_text docs/SPEC_LOCK.md "2026-09-26"
 
-    require_text docs/API_MATRIX.md "Total OpenAPI source-locked operations: 222"
+    require_text docs/API_MATRIX.md "Total OpenAPI source-locked operations: 232"
     require_text docs/API_MATRIX.md "| cloud | Actions | GET | \`/actions\` | \`get_actions\` |"
     require_text docs/API_MATRIX.md "| cloud | Data Centers | GET | \`/datacenters\` | \`list_datacenters\` |"
     require_text docs/API_MATRIX.md "| cloud | Zone RRSet Actions | POST | \`/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_ttl\` |"

@@ -35,8 +35,8 @@ def main() -> None:
         stale = run(path)
         assert stale.returncode == 1, stale
         current_client = (
-            "End-to-end client | Complete named workflows for all 209 active "
-            "Cloud, DNS, Security, and Console Storage Box operations; "
+            "End-to-end client | Complete named workflows for all 219 active "
+            "Cloud, DNS, Security, Console Storage Box, and Console Inference operations; "
             "custom-endpoint execution remains unavailable"
         )
         path.write_text(

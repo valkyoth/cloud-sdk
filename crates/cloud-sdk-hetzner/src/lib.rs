@@ -55,8 +55,8 @@ pub use endpoint::{
 };
 pub use identity::{
     CLOUD_SERVICE_ID, CloudService, DNS_SERVICE_ID, DnsService, HETZNER_PROVIDER_ID, Hetzner,
-    ROBOT_SERVICE_ID, RobotService, SECURITY_SERVICE_ID, STORAGE_SERVICE_ID, SecurityService,
-    StorageService,
+    INFERENCE_SERVICE_ID, InferenceService, ROBOT_SERVICE_ID, RobotService, SECURITY_SERVICE_ID,
+    STORAGE_SERVICE_ID, SecurityService, StorageService,
 };
 pub use request::{CLOUD_API_BASE_URL, CLOUD_API_VERSION};
 

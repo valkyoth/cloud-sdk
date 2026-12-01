@@ -20,7 +20,7 @@ ASSOCIATIONS = ROOT / "docs" / "OPERATION_ASSOCIATIONS.tsv"
 RESPONSE_IDENTITIES = ROOT / "docs" / "RESPONSE_IDENTITY_CLASSES.tsv"
 OUTPUT = ROOT / "crates" / "cloud-sdk-hetzner" / "src" / "association" / "markers.rs"
 PROVIDER_LOCK = ROOT / "provider-drift" / "providers" / "hetzner.lock.json"
-EXPECTED_OPERATIONS = 209
+EXPECTED_OPERATIONS = 219
 RESPONSE_IDENTITY_COLUMNS = ("operation_id", "response_identity")
 
 ASSOCIATION_COLUMNS = (
@@ -59,6 +59,7 @@ SERVICE_TYPES = {
     "dns": ("DnsService", "CloudEndpointPolicy"),
     "security": ("SecurityService", "CloudEndpointPolicy"),
     "storage": ("StorageService", "StorageEndpointPolicy"),
+    "inference": ("InferenceService", "StorageEndpointPolicy"),
 }
 AUTHENTICATION_TYPES = {
     "bearer": "BearerAuthentication",
@@ -177,7 +178,7 @@ def read_bodies(path: Path) -> set[str]:
         for line in path.read_text(encoding="ascii").splitlines()
         if line.strip() and not line.startswith("#")
     }
-    if len(values) != 91:
+    if len(values) != 93:
         raise ValueError("request-body operation count changed")
     return values
 
@@ -249,7 +250,7 @@ def load_operations() -> list[Operation]:
         body_present = operation_id in bodies
         if (association["body_policy"] == "json") != body_present:
             raise ValueError(f"body source mismatch for {operation_id}")
-        if (association["service"] == "storage") != (source["api"] == "hetzner"):
+        if (association["service"] in {"storage", "inference"}) != (source["api"] == "hetzner"):
             raise ValueError(f"service source mismatch for {operation_id}")
         if association["authentication"] != authentication[source["api"]]:
             raise ValueError(f"authentication source mismatch for {operation_id}")
@@ -321,7 +322,7 @@ use super::policy::{{
 }};
 use super::OperationBindingEvidence;
 use super::types::*;
-use crate::identity::{{CloudService, DnsService, SecurityService, StorageService}};
+use crate::identity::{{CloudService, DnsService, InferenceService, SecurityService, StorageService}};
 
 macro_rules! body_headers {{
     (BodyForbidden) => {{ AcceptJson }};

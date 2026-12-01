@@ -11,6 +11,8 @@ pub(crate) enum ExpectedResponseIdentity {
     /// The operation has no currently modeled response-identity contract.
     #[default]
     None,
+    InferenceResource(u64),
+    InferenceTokenModels(u64),
     /// An action must execute this command on this Cloud resource.
     CloudAction {
         id: u64,
@@ -37,6 +39,8 @@ impl ExpectedResponseIdentity {
     pub(crate) const fn class(self) -> super::ResponseIdentityClass {
         match self {
             Self::None => super::ResponseIdentityClass::None,
+            Self::InferenceResource(_) => super::ResponseIdentityClass::ExactResource,
+            Self::InferenceTokenModels(_) => super::ResponseIdentityClass::ParentResource,
             Self::CloudAction { .. } | Self::StorageBox(_) | Self::StorageBoxType(_) => {
                 super::ResponseIdentityClass::ExactResource
             }

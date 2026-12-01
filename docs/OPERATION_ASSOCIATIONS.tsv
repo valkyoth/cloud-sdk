@@ -39,6 +39,7 @@ change_zone_ttl	dns	bearer	forbidden	json	never	mutation
 create_certificate	security	bearer	forbidden	json	never	mutation
 create_firewall	cloud	bearer	forbidden	json	never	mutation
 create_floating_ip	cloud	bearer	forbidden	json	never	cost
+create_inference_token	inference	bearer	forbidden	json	never	cost
 create_load_balancer	cloud	bearer	forbidden	json	never	cost
 create_network	cloud	bearer	forbidden	json	never	mutation
 create_placement_group	cloud	bearer	forbidden	json	never	mutation
@@ -56,6 +57,7 @@ delete_certificate	security	bearer	forbidden	forbidden	never	destructive
 delete_firewall	cloud	bearer	forbidden	forbidden	never	destructive
 delete_floating_ip	cloud	bearer	forbidden	forbidden	never	destructive
 delete_image	cloud	bearer	forbidden	forbidden	never	destructive
+delete_inference_token	inference	bearer	forbidden	forbidden	never	destructive
 delete_load_balancer	cloud	bearer	forbidden	forbidden	never	destructive
 delete_load_balancer_service	cloud	bearer	forbidden	json	never	destructive
 delete_network	cloud	bearer	forbidden	forbidden	never	destructive
@@ -93,6 +95,9 @@ get_floating_ip	cloud	bearer	forbidden	forbidden	explicit	none
 get_floating_ips_action	cloud	bearer	forbidden	forbidden	explicit	none
 get_image	cloud	bearer	forbidden	forbidden	explicit	none
 get_images_action	cloud	bearer	forbidden	forbidden	explicit	none
+get_inference_model	inference	bearer	forbidden	forbidden	explicit	none
+get_inference_token	inference	bearer	forbidden	forbidden	explicit	none
+get_inference_token_type	inference	bearer	forbidden	forbidden	explicit	none
 get_iso	cloud	bearer	forbidden	forbidden	explicit	none
 get_load_balancer	cloud	bearer	forbidden	forbidden	explicit	none
 get_load_balancer_metrics	cloud	bearer	required	forbidden	explicit	none
@@ -134,6 +139,10 @@ list_floating_ips_actions	cloud	bearer	optional	forbidden	explicit	none
 list_image_actions	cloud	bearer	optional	forbidden	explicit	none
 list_images	cloud	bearer	optional	forbidden	explicit	none
 list_images_actions	cloud	bearer	optional	forbidden	explicit	none
+list_inference_models	inference	bearer	optional	forbidden	explicit	none
+list_inference_token_models	inference	bearer	optional	forbidden	explicit	none
+list_inference_token_types	inference	bearer	optional	forbidden	explicit	none
+list_inference_tokens	inference	bearer	optional	forbidden	explicit	none
 list_isos	cloud	bearer	optional	forbidden	explicit	none
 list_load_balancer_actions	cloud	bearer	optional	forbidden	explicit	none
 list_load_balancer_types	cloud	bearer	optional	forbidden	explicit	none
@@ -192,6 +201,7 @@ update_certificate	security	bearer	forbidden	json	explicit	mutation
 update_firewall	cloud	bearer	forbidden	json	explicit	mutation
 update_floating_ip	cloud	bearer	forbidden	json	explicit	mutation
 update_image	cloud	bearer	forbidden	json	explicit	mutation
+update_inference_token	inference	bearer	forbidden	json	never	cost
 update_load_balancer	cloud	bearer	forbidden	json	explicit	mutation
 update_load_balancer_service	cloud	bearer	forbidden	json	never	mutation
 update_network	cloud	bearer	forbidden	json	explicit	mutation

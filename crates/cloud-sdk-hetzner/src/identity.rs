@@ -17,6 +17,17 @@ pub const SECURITY_SERVICE_ID: ServiceId = service_id!("security");
 /// Canonical Hetzner Console Storage service identifier.
 pub const STORAGE_SERVICE_ID: ServiceId = service_id!("storage");
 
+/// Management of Hetzner inference resources on the Console API.
+pub const INFERENCE_SERVICE_ID: ServiceId = service_id!("inference");
+
+/// Console inference management; distinct from storage and model execution.
+pub enum InferenceService {}
+
+impl ServiceMarker for InferenceService {
+    type Provider = Hetzner;
+    const ID: ServiceId = INFERENCE_SERVICE_ID;
+}
+
 /// Canonical Hetzner Robot Webservice identifier.
 pub const ROBOT_SERVICE_ID: ServiceId = service_id!("robot");
 

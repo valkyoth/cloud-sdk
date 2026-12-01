@@ -39,6 +39,7 @@ cloud	dns	change_zone_ttl	201	action	-	action
 cloud	security	create_certificate	201	composite	certificate	certificate
 cloud	cloud	create_firewall	201	composite	firewall	-
 cloud	cloud	create_floating_ip	201	composite	floating_ip	floating_ip
+hetzner	inference	create_inference_token	201	composite	inference_token	inference_token,key
 cloud	cloud	create_load_balancer	201	composite	load_balancer	action,load_balancer
 cloud	cloud	create_network	201	resource	network	-
 cloud	cloud	create_placement_group	201	composite	placement_group	placement_group
@@ -56,6 +57,7 @@ cloud	security	delete_certificate	204	empty	-	-
 cloud	cloud	delete_firewall	204	empty	-	-
 cloud	cloud	delete_floating_ip	204	empty	-	-
 cloud	cloud	delete_image	204	empty	-	-
+hetzner	inference	delete_inference_token	204	empty	-	-
 cloud	cloud	delete_load_balancer	201	action	-	action
 cloud	cloud	delete_load_balancer_service	201	action	-	action
 cloud	cloud	delete_network	204	empty	-	-
@@ -93,6 +95,9 @@ cloud	cloud	get_floating_ip	200	resource	floating_ip	floating_ip
 cloud	cloud	get_floating_ips_action	200	action	-	action
 cloud	cloud	get_image	200	resource	image	-
 cloud	cloud	get_images_action	200	action	-	action
+hetzner	inference	get_inference_model	200	resource	inference_model	inference_model
+hetzner	inference	get_inference_token	200	resource	inference_token	inference_token
+hetzner	inference	get_inference_token_type	200	resource	inference_token_type	inference_token_type
 cloud	cloud	get_iso	200	resource	iso	iso
 cloud	cloud	get_load_balancer	200	resource	load_balancer	load_balancer
 cloud	cloud	get_load_balancer_metrics	200	metrics	-	metrics
@@ -134,6 +139,10 @@ cloud	cloud	list_floating_ips_actions	200	actions-page	-	actions,meta
 cloud	cloud	list_image_actions	200	actions-page	-	actions,meta
 cloud	cloud	list_images	200	resource-page	images	images,meta
 cloud	cloud	list_images_actions	200	actions-page	-	actions,meta
+hetzner	inference	list_inference_models	200	resource-page	inference_models	inference_models,meta
+hetzner	inference	list_inference_token_models	200	resource-page	models	meta,models
+hetzner	inference	list_inference_token_types	200	resource-page	inference_token_types	inference_token_types,meta
+hetzner	inference	list_inference_tokens	200	resource-page	inference_tokens	inference_tokens,meta
 cloud	cloud	list_isos	200	resource-page	isos	isos,meta
 cloud	cloud	list_load_balancer_actions	200	actions-page	-	actions,meta
 cloud	cloud	list_load_balancer_types	200	resource-page	load_balancer_types	load_balancer_types,meta
@@ -192,6 +201,7 @@ cloud	security	update_certificate	200	resource	certificate	certificate
 cloud	cloud	update_firewall	200	resource	firewall	firewall
 cloud	cloud	update_floating_ip	200	resource	floating_ip	floating_ip
 cloud	cloud	update_image	200	resource	image	-
+hetzner	inference	update_inference_token	200	resource	inference_token	inference_token
 cloud	cloud	update_load_balancer	200	resource	load_balancer	load_balancer
 cloud	cloud	update_load_balancer_service	201	action	-	action
 cloud	cloud	update_network	200	resource	network	-

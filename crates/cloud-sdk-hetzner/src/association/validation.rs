@@ -16,7 +16,6 @@ use super::policy::{
     AuthenticationClass, BodyPolicy, HetznerOperation, OperationDescriptor, PermitClass,
     QueryPolicy, ResponseShape, RetryPolicy,
 };
-use crate::endpoint::ApiSurface;
 use crate::prepared::{
     EndpointWire, RequestShape, ResponseProfile, authentication_policy, provider_service,
     raw_response_policy, response_policy,
@@ -59,11 +58,9 @@ where
         authentication_policy(runtime_service, api_base_url).map_err(policy_mismatch)?;
     let runtime_response = response_policy(response_profile).map_err(policy_mismatch)?;
     let runtime_raw = raw_response_policy(response_profile).map_err(policy_mismatch)?;
-    let authentication = match endpoint_group.surface() {
-        ApiSurface::Cloud | ApiSurface::Dns | ApiSurface::Security | ApiSurface::Storage => {
-            AuthenticationClass::Bearer
-        }
-    };
+    // All endpoints admitted by EndpointWire use bearer authentication.
+    // Robot Basic authentication uses a separate execution contract.
+    let authentication = AuthenticationClass::Bearer;
 
     if operation_key != expected.operation_id.as_str()
         || method != expected.method
@@ -173,6 +170,12 @@ fn metadata_for(descriptor: OperationDescriptor) -> Result<OperationMetadata, As
             (cloud_sdk::Method::Post, RetryPolicy::Never, PermitClass::Cost) => (
                 OperationImpact::Mutation,
                 RequestSemantics::NonIdempotent,
+                never,
+                cost,
+            ),
+            (cloud_sdk::Method::Put, RetryPolicy::Never, PermitClass::Cost) => (
+                OperationImpact::Mutation,
+                RequestSemantics::Idempotent,
                 never,
                 cost,
             ),

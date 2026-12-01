@@ -21,8 +21,8 @@ impl crate::prepared::EndpointWire for ActionEndpoint {
         self.api_base_url()
     }
 
-    fn endpoint_group(self) -> EndpointGroup {
-        self.endpoint_group()
+    fn endpoint_group(self) -> crate::prepared::WireGroup {
+        self.endpoint_group().into()
     }
 
     fn write_path(self, output: &mut [u8]) -> Result<usize, HetznerPreparationError> {
@@ -100,7 +100,7 @@ impl crate::prepared::EndpointWire for CatalogListEndpoint {
         ApiBaseUrl::CloudV1
     }
 
-    fn endpoint_group(self) -> EndpointGroup {
+    fn endpoint_group(self) -> crate::prepared::WireGroup {
         match self {
             Self::Locations => EndpointGroup::Locations,
             Self::ServerTypes => EndpointGroup::ServerTypes,
@@ -108,6 +108,7 @@ impl crate::prepared::EndpointWire for CatalogListEndpoint {
             Self::Isos => EndpointGroup::Isos,
             Self::PublicImages(_) => EndpointGroup::Images,
         }
+        .into()
     }
 
     fn write_path(self, output: &mut [u8]) -> Result<usize, HetznerPreparationError> {
@@ -152,7 +153,7 @@ impl crate::prepared::EndpointWire for CatalogGetEndpoint {
         ApiBaseUrl::CloudV1
     }
 
-    fn endpoint_group(self) -> EndpointGroup {
+    fn endpoint_group(self) -> crate::prepared::WireGroup {
         match self {
             Self::Location(_) => EndpointGroup::Locations,
             Self::ServerType(_) => EndpointGroup::ServerTypes,
@@ -160,6 +161,7 @@ impl crate::prepared::EndpointWire for CatalogGetEndpoint {
             Self::Iso(_) => EndpointGroup::Isos,
             Self::PublicImage(_) => EndpointGroup::Images,
         }
+        .into()
     }
 
     fn write_path(self, output: &mut [u8]) -> Result<usize, HetznerPreparationError> {
@@ -204,8 +206,8 @@ impl crate::prepared::EndpointWire for CatalogSingletonEndpoint {
         ApiBaseUrl::CloudV1
     }
 
-    fn endpoint_group(self) -> EndpointGroup {
-        EndpointGroup::Pricing
+    fn endpoint_group(self) -> crate::prepared::WireGroup {
+        EndpointGroup::Pricing.into()
     }
 
     fn write_path(self, output: &mut [u8]) -> Result<usize, HetznerPreparationError> {
@@ -312,8 +314,8 @@ macro_rules! endpoint_wire {
                 <$type>::api_base_url(self)
             }
 
-            fn endpoint_group(self) -> crate::EndpointGroup {
-                <$type>::endpoint_group(self)
+            fn endpoint_group(self) -> crate::prepared::WireGroup {
+                <$type>::endpoint_group(self).into()
             }
 
             fn write_path(
@@ -414,6 +416,7 @@ impl crate::prepared::QueryWire for crate::query::SourceLockedQuery<'_> {
 }
 
 mod compute;
+mod inference;
 mod network;
 mod network_members;
 mod security_dns;

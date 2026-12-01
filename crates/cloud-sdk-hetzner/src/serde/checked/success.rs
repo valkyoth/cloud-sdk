@@ -375,7 +375,7 @@ fn take_composite_secrets(
 ) -> Result<(Vec<NamedSensitiveText>, Vec<&'static str>), ResponseModelError> {
     let mut secrets = Vec::new();
     let mut null_secrets = Vec::new();
-    for key in ["root_password", "password", "wss_url"] {
+    for key in ["root_password", "password", "wss_url", "key"] {
         if let Some(value) = envelope.get_mut(key) {
             let nullable = secret_policy(operation, key)?;
             if value.is_null() {
@@ -405,6 +405,7 @@ fn take_composite_secrets(
 fn secret_policy(operation: &str, key: &str) -> Result<bool, ResponseModelError> {
     match (operation, key) {
         ("create_server" | "rebuild_server", "root_password") => Ok(true),
+        ("create_inference_token", "key") => Ok(false),
         ("enable_server_rescue" | "reset_server_password", "root_password")
         | ("request_server_console", "password" | "wss_url") => Ok(false),
         _ => Err(ResponseModelError::EnvelopeMismatch),

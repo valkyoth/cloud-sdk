@@ -40,6 +40,7 @@ change_zone_ttl
 create_certificate
 create_firewall
 create_floating_ip
+create_inference_token
 create_load_balancer
 create_network
 create_placement_group
@@ -75,6 +76,7 @@ update_certificate
 update_firewall
 update_floating_ip
 update_image
+update_inference_token
 update_load_balancer
 update_load_balancer_service
 update_network

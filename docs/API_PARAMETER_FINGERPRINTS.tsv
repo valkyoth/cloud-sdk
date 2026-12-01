@@ -381,6 +381,20 @@ cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records
 cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records	update_zone_rrset_records	path	rr_name	yes	string			simple	no	[]	{}	26bdb8aba7c15011fa64dec574fb17b250c9d03b05b8752302940d7e2ddd23ed
 cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records	update_zone_rrset_records	path	rr_type	yes	string			simple	no	"[""A"",""AAAA"",""CAA"",""CNAME"",""DS"",""HINFO"",""HTTPS"",""MX"",""NS"",""PTR"",""RP"",""SOA"",""SRV"",""SVCB"",""TLSA"",""TXT""]"	{}	516a64dab938e4b468d9269e6b43f06a34515802f6297fc58a165981bf64c51c
 cloud	GET	/zones/{id_or_name}/zonefile	get_zone_zonefile	path	id_or_name	yes	string			simple	no	[]	{}	d7d9fc8be3f2fa51d45f01d462798d074e8180754e6deda63fa1f67a6905884b
+hetzner	GET	/inference_models	list_inference_models	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
+hetzner	GET	/inference_models	list_inference_models	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
+hetzner	GET	/inference_models	list_inference_models	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286
+hetzner	GET	/inference_token_types	list_inference_token_types	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
+hetzner	GET	/inference_token_types	list_inference_token_types	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
+hetzner	GET	/inference_token_types	list_inference_token_types	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286
+hetzner	GET	/inference_tokens	list_inference_tokens	query	inference_token_type	no	string			form	yes	[]	{}	220e1bfb159f7b77aaa3acc535e96b4aa65855a615716f7da325ed50f4021658
+hetzner	GET	/inference_tokens	list_inference_tokens	query	label_selector	no	string			form	yes	[]	{}	34409838baa32e96bfe5a5351a68ee5e9f443f670093da099bc1c087bea7b0db
+hetzner	GET	/inference_tokens	list_inference_tokens	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
+hetzner	GET	/inference_tokens	list_inference_tokens	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
+hetzner	GET	/inference_tokens	list_inference_tokens	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286
+hetzner	GET	/inference_tokens	list_inference_tokens	query	sort	no	array		string	form	yes	"[""id"",""id:asc"",""id:desc"",""name"",""name:asc"",""name:desc"",""created"",""created:asc"",""created:desc""]"	{}	07bff43e34756fb7d2447e01aee4be72ebaef5e830ff97adfa18ce8843cc18c4
+hetzner	GET	/inference_tokens/{id}/models	list_inference_token_models	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
+hetzner	GET	/inference_tokens/{id}/models	list_inference_token_models	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286
 hetzner	GET	/storage_box_types	list_storage_box_types	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
 hetzner	GET	/storage_box_types	list_storage_box_types	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
 hetzner	GET	/storage_box_types	list_storage_box_types	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286

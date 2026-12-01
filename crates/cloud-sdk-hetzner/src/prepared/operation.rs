@@ -15,7 +15,6 @@ use cloud_sdk::transport::{
 };
 
 use crate::association::validation::ValidatedAssociationPolicy;
-use crate::endpoint::EndpointGroup;
 use crate::request::ApiBaseUrl;
 
 use super::HetznerPreparationError;
@@ -57,6 +56,7 @@ pub(crate) enum ResponseProfile {
 pub(crate) enum OperationClass {
     ReadOnly,
     IdempotentMutation,
+    IdempotentCostUpdate,
     NonIdempotentMutation,
     IdempotentDestructive,
     NonIdempotentDestructive,
@@ -65,7 +65,7 @@ pub(crate) enum OperationClass {
 pub(crate) trait EndpointWire: Copy {
     fn method(self) -> Method;
     fn api_base_url(self) -> ApiBaseUrl;
-    fn endpoint_group(self) -> EndpointGroup;
+    fn endpoint_group(self) -> super::WireGroup;
     fn write_path(self, output: &mut [u8]) -> Result<usize, HetznerPreparationError>;
     fn request_shape(self) -> RequestShape;
     fn response_profile(self) -> ResponseProfile;

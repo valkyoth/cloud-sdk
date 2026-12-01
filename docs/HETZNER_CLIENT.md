@@ -12,7 +12,8 @@ Use the service-specific constructors:
 - `HetznerClient::cloud(transport)`;
 - `HetznerClient::dns(transport)`;
 - `HetznerClient::security(transport)`;
-- `HetznerClient::storage(transport)`.
+- `HetznerClient::storage(transport)`;
+- `HetznerClient::inference(transport)` for Console inference management.
 
 Cloud, DNS, and security require the exact normalized
 `https://api.hetzner.cloud/v1` identity. Console Storage requires
@@ -112,9 +113,9 @@ target, request-body, response-body, and response-header capacities. Use
 `OwnedClientWorkspace::try_for_profile` fallibly allocates the same exact
 bounded layout and wipes all four allocations on drop.
 
-`CLOUD_CLIENT_METHODS`, `DNS_CLIENT_METHODS`, `SECURITY_CLIENT_METHODS`, and
-`STORAGE_CLIENT_METHODS` expose the exhaustive operation descriptors behind
-the named surfaces for auditing and tooling. Their 140, 24, 14, and 31 rows
-cover all 209 active operations and are generated from the source-locked
+`CLOUD_CLIENT_METHODS`, `DNS_CLIENT_METHODS`, `SECURITY_CLIENT_METHODS`,
+`STORAGE_CLIENT_METHODS`, and `INFERENCE_CLIENT_METHODS` expose the operation
+descriptors for auditing and tooling. Their 140, 24, 14, 31, and 10 rows
+cover all 219 active operations and are generated from the source-locked
 operation association manifest with exact permit and pagination
 classifications.

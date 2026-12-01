@@ -391,6 +391,7 @@ fn every_source_locked_operation_decodes_its_minimal_success_envelope() {
             ("cloud", "dns") => crate::DNS_SERVICE_ID,
             ("cloud", "security") => crate::SECURITY_SERVICE_ID,
             ("hetzner", "storage") => STORAGE_SERVICE_ID,
+            ("hetzner", "inference") => crate::identity::INFERENCE_SERVICE_ID,
             _ => unreachable!("invalid response binding service"),
         };
         let status = if status_text == "201" {
@@ -410,5 +411,5 @@ fn every_source_locked_operation_decodes_its_minimal_success_envelope() {
         assert!(decoded.is_ok(), "failed {operation}: {decoded:?}");
         checked = checked.saturating_add(1);
     }
-    assert_eq!(checked, 209);
+    assert_eq!(checked, 219);
 }

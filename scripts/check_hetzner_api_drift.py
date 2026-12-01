@@ -89,7 +89,7 @@ SPECS = {
 
 PINNED_SPEC_SHA256 = {
     "cloud": "9f98dc27649dd3ebd48d7accf2cd2273924e67344715b78e95596082ac80ac9d",
-    "hetzner": "3afa18f135b62f4c6703a855fe0c5d5f5769f9bac8451a09819acc6a637cb688",
+    "hetzner": "17245c025dd9900926436ca92cc693e8da33f38f635fe2f61af56dde9635ecf7",
 }
 
 MAX_SPEC_BYTES = 32 * 1024 * 1024

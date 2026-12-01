@@ -57,7 +57,7 @@ fn insert_required(envelope: &mut serde_json::Map<String, serde_json::Value>, fi
         let value = match field {
             "action" => action_value(),
             "actions" | "next_actions" => serde_json::Value::Array(alloc::vec![action_value()]),
-            "root_password" | "password" | "wss_url" => {
+            "root_password" | "password" | "wss_url" | "key" => {
                 serde_json::Value::String(String::from("sensitive"))
             }
             "meta" => serde_json::from_str(pagination()).unwrap_or(serde_json::Value::Null),
@@ -98,6 +98,10 @@ pub(super) fn resource_value(root: &str) -> serde_json::Value {
 
 fn cloud_model_name(root: &str) -> Option<&'static str> {
     match root {
+        "inference_model" | "inference_models" => Some("inference_model"),
+        "inference_token" | "inference_tokens" => Some("inference_token"),
+        "inference_token_type" | "inference_token_types" => Some("inference_token_type"),
+        "models" => Some("inference_token_model"),
         "firewall" | "firewalls" => Some("firewall"),
         "floating_ip" | "floating_ips" => Some("floating_ip"),
         "image" | "images" => Some("image"),

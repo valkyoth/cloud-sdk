@@ -33,7 +33,7 @@ This crate is part of the cloud-sdk 1.1.3 release.
 
 This is the main documentation surface for stable Hetzner support in
 `cloud-sdk`. It covers the complete claimed non-deprecated Hetzner Cloud, DNS,
-Security, Console Storage Box, Server Metadata, and Robot APIs with validated
+Security, Console Storage Box, Console Inference management, Server Metadata, and Robot APIs with validated
 request models, typed clients, and reviewed response and workflow boundaries.
 
 ## Install
@@ -70,12 +70,13 @@ Hetzner owns its provider and service markers:
 | `DnsService` | `dns` |
 | `SecurityService` | `security` |
 | `StorageService` | `storage` |
+| `InferenceService` | `inference` |
 | `RobotService` | `robot` |
 
-Prepared Cloud and Console Storage operations bind the appropriate marker and
+Prepared Cloud and Console operations bind the appropriate marker and
 official endpoint automatically. Callers comparing metadata can use
 `HETZNER_PROVIDER_ID`, `CLOUD_SERVICE_ID`, `DNS_SERVICE_ID`,
-`SECURITY_SERVICE_ID`, `STORAGE_SERVICE_ID`, and `ROBOT_SERVICE_ID`. These IDs
+`SECURITY_SERVICE_ID`, `STORAGE_SERVICE_ID`, `INFERENCE_SERVICE_ID`, and `ROBOT_SERVICE_ID`. These IDs
 are routing
 metadata; exact endpoint verification remains a separate mandatory credential
 boundary.
@@ -658,7 +659,7 @@ See the
 [operation association guide](https://github.com/valkyoth/cloud-sdk/blob/main/docs/OPERATION_ASSOCIATIONS.md).
 The generated
 [complete binding manifest](https://github.com/valkyoth/cloud-sdk/blob/main/docs/TYPED_OPERATION_BINDINGS.tsv)
-makes all 209 active operation contracts reviewable without reading generated
+makes all 219 active operation contracts reviewable without reading generated
 Rust source.
 
 With `serde`, `HetznerClient::cloud` exposes named blocking, `Send` async, and
@@ -745,8 +746,8 @@ execution.
 
 ## Request Operation Coverage
 
-The current release has complete prepared-request coverage for all 209
-source-locked non-deprecated Cloud, DNS, and Storage Box operations. Each
+The current release has complete prepared-request coverage for all 219
+source-locked non-deprecated Cloud and Console operations. Each
 prepared operation binds its method, target, bounded body, response policy,
 safety and retry classification, cost intent, exact provider service,
 authentication scope, raw response policy, and official endpoint.
@@ -760,21 +761,25 @@ authentication scope, raw response policy, and official endpoint.
 | DNS zones and RRSets | Complete |
 | Certificates and SSH keys | Complete |
 | Storage Boxes, snapshots, and subaccounts | Complete |
+| Inference models, token types, tokens, and token-scoped models | Complete |
 | Locations, server types, load balancer types, and pricing | Complete |
 
 ### Capability Coverage
 
-This table describes the reviewed API snapshot. The ten Inference operations
-announced December 1 are not included.
+Inference support covers the Console management API, not submitting prompts.
+Use `InferenceClient::inference` with a Console management credential. Creating
+a token or changing its spending cap requires a cost permit; revoking one
+requires a destructive permit. On creation, access the one-time key through
+`CompositeResult::secret("key")` and the protected value's scoped callback.
 
 | Capability | Current coverage | Release status |
 | --- | --- | --- |
-| Request models | Complete for all 209 non-deprecated operations | 1.1.3 |
-| Path/query encoding | Complete for all 209 non-deprecated operations | 1.1.3 |
-| Body serialization | Complete for all 91 non-deprecated operations with request bodies | 1.1.3 |
-| Success response models | Complete checked envelopes for all 209 operations; source-complete ordinary Cloud resources, DNS zones and RRSets, zonefiles, actions, metrics, composites, pricing, locations, certificates, SSH keys, and Console Storage Boxes, types, snapshots, subaccounts, and folders; operation-branded typed execution guards decode through `decode_associated_checked_response` | 1.1.3 |
+| Request models | Complete for all 219 non-deprecated operations | 1.1.3 |
+| Path/query encoding | Complete for all 219 non-deprecated operations | 1.1.3 |
+| Body serialization | Complete for all 93 non-deprecated operations with request bodies | 1.1.3 |
+| Success response models | Complete checked envelopes for all 219 operations; source-complete ordinary Cloud resources, DNS zones and RRSets, zonefiles, actions, metrics, composites, pricing, locations, certificates, SSH keys, Console Inference resources, and Console Storage Boxes, types, snapshots, subaccounts, and folders; operation-branded typed execution guards decode through `decode_associated_checked_response` | 1.1.3 |
 | Error response models | Complete checked typed API error decoding for all active operations | 1.1.3 |
-| End-to-end client | Complete named workflows for all 209 active Cloud, DNS, Security, and Console Storage Box operations; custom-endpoint execution remains unavailable | 1.1.3 |
+| End-to-end client | Complete named workflows for all 219 active Cloud, DNS, Security, Console Storage Box, and Console Inference operations; custom-endpoint execution remains unavailable | 1.1.3 |
 | Robot client | Complete typed contracts for all 89 supported Robot operations; 45 read-only routes execute directly and every state change remains permit-gated | 1.1.3 |
 | Server Metadata | Complete strict contracts for all seven canonical credential-free link-local reads | 1.1.3 |
 

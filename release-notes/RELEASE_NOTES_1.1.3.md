@@ -10,8 +10,10 @@ The optional reqwest adapter no longer warns about its intentional core dependen
 ## Upstream review, December 1
 
 - Hetzner published ten Console operations for inference models, token types,
-  token management and available models. The SDK's existing 209 active
-  operation baseline does not include them. These are control-plane APIs
+  token management and available models. The SDK now models 219 active
+  operations. Creation and cost-cap updates require a cost permit; revocation
+  requires a destructive permit. The key returned on creation is exposed only
+  through protected storage. These are control-plane APIs
   for tokens and models, not the separate inference execution service.
   See the [provider announcement](https://docs.hetzner.cloud/changelog#2026-12-01-inference-api).
 - Cloud's route list did not change. `GET /isos` and `GET /server_types`

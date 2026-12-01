@@ -398,7 +398,9 @@ def test_committed_evidence_is_structurally_complete() -> None:
         )
     )
     fixtures = json.loads(generator.DEFAULT_FIXTURES.read_text(encoding="ascii"))
-    assert len(rows) == 738
+    assert len(rows) == 877
+    assert fixtures["inference_token"]["inference_token_type"]["id"] > 0
+    assert fixtures["inference_token_model"]["inference_token"] > 0
     assert {row["model"] for row in rows} == generator.ALL_EXPECTED_MODELS
     assert set(fixtures) == generator.ALL_EXPECTED_MODELS
     identities = [(row["model"], row["path"]) for row in rows]
@@ -426,6 +428,7 @@ def test_committed_evidence_is_structurally_complete() -> None:
     }
     assert {row["pattern"] for row in rows} == {
         "-",
+        r"^[a-z0-9._-]+$",
         r"^[a-zA-Z0-9 ./_-]+$",
         r"^[a-z0-9]+(-?[a-z0-9]*)*$",
         r"[a-zA-Z0-9-_,:<>+#!\(\)\[\]\{\} ]*",

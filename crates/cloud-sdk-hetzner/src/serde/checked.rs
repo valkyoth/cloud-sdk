@@ -295,6 +295,21 @@ fn validate_expected_identity(
 ) -> Result<(), HetznerDecodeError> {
     let matches = match (expected, success) {
         (ExpectedResponseIdentity::None, _) => true,
+        (ExpectedResponseIdentity::InferenceResource(id), HetznerSuccess::CloudResource(value)) => {
+            matches!(
+                value.kind(),
+                super::CloudResourceKind::InferenceToken
+                    | super::CloudResourceKind::InferenceTokenType
+                    | super::CloudResourceKind::InferenceModel
+            ) && value.id() == id
+        }
+        (
+            ExpectedResponseIdentity::InferenceTokenModels(id),
+            HetznerSuccess::CloudResources { resources, .. },
+        ) => resources.iter().all(|value| {
+            value.kind() == super::CloudResourceKind::InferenceTokenModel
+                && value.fields().u64("inference_token") == Some(id)
+        }),
         (
             ExpectedResponseIdentity::CloudAction {
                 id,

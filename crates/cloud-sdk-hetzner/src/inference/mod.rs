@@ -1,10 +1,27 @@
 //! Console API for managing inference models, token types, and inference tokens.
 //! These operations do not submit prompts or execute models.
+//!
+//! Prepare a model lookup by name without credentials or network access:
+//! ```rust
+//! use cloud_sdk_hetzner::association::{AssociatedOperation, operations::ListInferenceModels};
+//! use cloud_sdk_hetzner::inference::{InferenceEndpoint, InferenceListQuery};
+//! use cloud_sdk_hetzner::query::SourceQueryText;
+//!
+//! let endpoint = InferenceEndpoint::ListModels;
+//! let filters = InferenceListQuery {
+//!     name: Some(SourceQueryText::new("Qwen/Qwen3.8-27B")?),
+//!     ..Default::default()
+//! };
+//! let operation = AssociatedOperation::<ListInferenceModels, _, _>::query(
+//!     endpoint, filters.bind(endpoint)?,
+//! )?;
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
 
 mod body;
 mod query;
 pub use body::{CostCap, CreateToken, TokenName, UpdateToken};
-pub use query::InferenceListQuery;
+pub use query::{BoundInferenceQuery, InferenceListQuery};
 
 use crate::cloud::shared::{CloudRequestError, CloudResourceId, write_id_path, write_static_path};
 use crate::request::ApiBaseUrl;

@@ -36,10 +36,10 @@ def main() -> int:
     generator = load_generator()
     operations = generator.load_operations()
     associations = generator.read_associations()
-    require(len(operations) == 209, "operation count changed")
-    require(len(associations) == 209, "association count changed")
+    require(len(operations) == 219, "operation count changed")
+    require(len(associations) == 219, "association count changed")
     require(
-        len({operation.operation_id for operation in operations}) == 209,
+        len({operation.operation_id for operation in operations}) == 219,
         "operation IDs are not unique",
     )
     require(
@@ -90,7 +90,7 @@ def main() -> int:
             by_id["delete_load_balancer"].response_identity == "exact-resource",
             "deletion action identity changed",
         ),
-        (len(generator.read_response_identities()) == 12, "identity count changed"),
+        (len(generator.read_response_identities()) == 17, "identity count changed"),
     )
     for condition, message in expectations:
         require(condition, message)
@@ -161,7 +161,7 @@ def main() -> int:
         generated.count("Association for Hetzner operation") == 1,
         "generated operation documentation changed",
     )
-    require(generated.count("        (") == 209, "generated row count changed")
+    require(generated.count("        (") == 219, "generated row count changed")
     fixed_associations = (
         "type AuthenticationScope = RequiredServiceScope;",
         "type RequestHeaders = body_headers!($body);",
@@ -192,7 +192,7 @@ def main() -> int:
         "must not run with Python optimization" in optimized.stderr,
         "optimized execution did not fail for the expected reason",
     )
-    print("209 exhaustive association rows and strict manifest failures checked.")
+    print("219 exhaustive association rows and strict manifest failures checked.")
     return 0
 
 

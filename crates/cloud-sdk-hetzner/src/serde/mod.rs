@@ -34,14 +34,15 @@ pub use models::{
     CertificateKind, CertificateRenewalState, CertificateStatus, CertificateUse, CloudNumber,
     CloudObject, CloudResource, CloudResourceKind, CloudValue, CompositeResult, Deprecation,
     DnsRecord, DnsResource, DnsResourceKind, DnsRrset, DnsRrsetProtection, DnsRrsetType,
-    DnsTsigAlgorithm, ExactDecimal, Firewall, FloatingIp, FolderList, HetznerSuccess, Image, Iso,
-    Labels, LoadBalancer, LoadBalancerType, Location, LocationPage, MAX_ZONE_RECORD_COUNT,
-    MetricPoint, MetricSeries, Metrics, Money, NamedSensitiveText, Network, NetworkMember,
-    PlacementGroup, Price, Pricing, PrimaryIp, PrimaryNameserver, Protection, Resource,
-    ResourceIdentifier, ResourceKind, ResponseModelError, SecurityResource, SecurityResourceKind,
-    SensitiveText, Server, ServerType, SnapshotPlan, SshKey, StorageBox, StorageBoxPage,
-    StorageBoxResource, StorageBoxSnapshot, StorageBoxSnapshotReference, StorageBoxSnapshotStats,
-    StorageBoxStats, StorageBoxStatus, StorageBoxSubaccount, StorageBoxSubaccountAccessSettings,
+    DnsTsigAlgorithm, ExactDecimal, Firewall, FloatingIp, FolderList, HetznerSuccess, Image,
+    InferenceModel, InferenceToken, InferenceTokenModel, InferenceTokenType, Iso, Labels,
+    LoadBalancer, LoadBalancerType, Location, LocationPage, MAX_ZONE_RECORD_COUNT, MetricPoint,
+    MetricSeries, Metrics, Money, NamedSensitiveText, Network, NetworkMember, PlacementGroup,
+    Price, Pricing, PrimaryIp, PrimaryNameserver, Protection, Resource, ResourceIdentifier,
+    ResourceKind, ResponseModelError, SecurityResource, SecurityResourceKind, SensitiveText,
+    Server, ServerType, SnapshotPlan, SshKey, StorageBox, StorageBoxPage, StorageBoxResource,
+    StorageBoxSnapshot, StorageBoxSnapshotReference, StorageBoxSnapshotStats, StorageBoxStats,
+    StorageBoxStatus, StorageBoxSubaccount, StorageBoxSubaccountAccessSettings,
     StorageBoxSubaccountReference, StorageBoxType, StorageBoxTypePage, UtcTimestamp, Volume, Zone,
     ZoneDelegationStatus, ZoneFile, ZoneMode, ZoneProtection, ZoneRegistrar, ZoneStatus,
 };
@@ -61,6 +62,8 @@ mod checked_dns_tests;
 mod checked_dns_zone_security_tests;
 #[cfg(test)]
 mod checked_fixtures;
+#[cfg(test)]
+mod checked_inference_tests;
 #[cfg(test)]
 mod checked_load_balancer_tests;
 #[cfg(test)]

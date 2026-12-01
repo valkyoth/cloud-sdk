@@ -13,7 +13,7 @@ MATRIX = ROOT / "docs" / "API_MATRIX.md"
 LOCK = (
     ROOT / "crates" / "cloud-sdk-hetzner" / "src" / "serde" / "response_operations.tsv"
 )
-EXPECTED_ACTIVE = 209
+EXPECTED_ACTIVE = 219
 SHAPES = {
     "empty",
     "action",
@@ -94,7 +94,7 @@ def response_operations(path: Path) -> set[str]:
             raise ValueError(f"resource response has no root for {operation}")
         if status not in {"200", "201", "204"}:
             raise ValueError(f"unexpected success status for {operation}")
-        if service not in {"cloud", "dns", "security", "storage"}:
+        if service not in {"cloud", "dns", "security", "storage", "inference"}:
             raise ValueError(f"unexpected service for {operation}")
         operations.add(operation)
     return operations

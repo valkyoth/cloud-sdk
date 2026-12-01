@@ -30,6 +30,14 @@ impl SourceQueryOperation {
     pub const LIST_IMAGES: Self = Self("list_images");
     /// Source-locked `list_images_actions` query operation.
     pub const LIST_IMAGES_ACTIONS: Self = Self("list_images_actions");
+    /// Source-locked `list_inference_models` query operation.
+    pub const LIST_INFERENCE_MODELS: Self = Self("list_inference_models");
+    /// Source-locked `list_inference_token_models` query operation.
+    pub const LIST_INFERENCE_TOKEN_MODELS: Self = Self("list_inference_token_models");
+    /// Source-locked `list_inference_token_types` query operation.
+    pub const LIST_INFERENCE_TOKEN_TYPES: Self = Self("list_inference_token_types");
+    /// Source-locked `list_inference_tokens` query operation.
+    pub const LIST_INFERENCE_TOKENS: Self = Self("list_inference_tokens");
     /// Source-locked `list_isos` query operation.
     pub const LIST_ISOS: Self = Self("list_isos");
     /// Source-locked `list_load_balancer_actions` query operation.

@@ -56,7 +56,7 @@ def binding_row(operation: associations.Operation) -> dict[str, str]:
         "method": operation.method,
         "path": operation.path,
         "endpoint_policy": (
-            "console-v1" if operation.service == "storage" else "cloud-v1"
+            "console-v1" if operation.service in {"storage", "inference"} else "cloud-v1"
         ),
         "authentication": operation.authentication,
         "authentication_scope": "required-service",

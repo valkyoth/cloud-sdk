@@ -11,19 +11,19 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_README = ROOT / "crates" / "cloud-sdk-hetzner" / "README.md"
 HEADER = "| Capability | Current coverage | Release status |"
 EXPECTED = (
-    ("Request models", "Complete for all 209 non-deprecated operations", "1.1.3"),
-    ("Path/query encoding", "Complete for all 209 non-deprecated operations", "1.1.3"),
+    ("Request models", "Complete for all 219 non-deprecated operations", "1.1.3"),
+    ("Path/query encoding", "Complete for all 219 non-deprecated operations", "1.1.3"),
     (
         "Body serialization",
-        "Complete for all 91 non-deprecated operations with request bodies",
+        "Complete for all 93 non-deprecated operations with request bodies",
         "1.1.3",
     ),
     (
         "Success response models",
-        "Complete checked envelopes for all 209 operations; source-complete "
+        "Complete checked envelopes for all 219 operations; source-complete "
         "ordinary Cloud resources, DNS zones and RRSets, zonefiles, actions, "
         "metrics, composites, pricing, locations, certificates, SSH keys, "
-        "and Console Storage Boxes, types, snapshots, subaccounts, and "
+        "Console Inference resources, and Console Storage Boxes, types, snapshots, subaccounts, and "
         "folders; operation-branded typed execution guards decode through "
         "`decode_associated_checked_response`",
         "1.1.3",
@@ -35,8 +35,8 @@ EXPECTED = (
     ),
     (
         "End-to-end client",
-        "Complete named workflows for all 209 active Cloud, DNS, Security, "
-        "and Console Storage Box operations; custom-endpoint execution remains unavailable",
+        "Complete named workflows for all 219 active Cloud, DNS, Security, "
+        "Console Storage Box, and Console Inference operations; custom-endpoint execution remains unavailable",
         "1.1.3",
     ),
     (

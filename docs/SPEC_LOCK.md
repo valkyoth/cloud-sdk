@@ -1,10 +1,12 @@
 # Hetzner API Source Lock
 
-The Cloud source lock was refreshed on December 1 for ISO and server-type
-sorting (446 combined parameter declarations). Console remains pinned to the
-1.1.2 snapshot pending separate review of its Inference management operations.
+The December 1 snapshot adds Cloud ISO and server-type sorting and ten Console
+Inference management operations (460 combined parameter declarations). Console
+lists the resource ID and the token-scoped model's parent ID as required but
+omits their property schemas. Its response examples use integer IDs; the SDK
+enforces its bounded positive resource ID policy for these fields.
 
-Retrieved: 2026-11-20
+Retrieved: 2026-12-01
 Reference page: <https://docs.hetzner.cloud/reference/cloud>
 Changelog page: <https://docs.hetzner.cloud/changelog>
 
@@ -88,13 +90,13 @@ Commit 8's pentest range; it is not publication authorization.
 | API | URL | OpenAPI | Title | Spec Version | Paths | Operations | SHA-256 | Last-Modified | ETag | Content-Length |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- | ---: |
 | `cloud` | <https://docs.hetzner.cloud/cloud.spec.json> | `3.1.2` | `Hetzner Cloud API` | `1.0.0` | 152 | 190 | `9f98dc27649dd3ebd48d7accf2cd2273924e67344715b78e95596082ac80ac9d` | not recorded | not recorded | 3534668 |
-| `hetzner` | <https://docs.hetzner.cloud/hetzner.spec.json> | `3.1.2` | `Hetzner API` | `1.0.0` | 23 | 32 | `3afa18f135b62f4c6703a855fe0c5d5f5769f9bac8451a09819acc6a637cb688` | `Tue, 08 Sep 2026 10:31:03 GMT` | `W/"7ed90-1a080923f95"` | 519568 |
+| `hetzner` | <https://docs.hetzner.cloud/hetzner.spec.json> | `3.1.2` | `Hetzner API` | `1.0.0` | 30 | 42 | `17245c025dd9900926436ca92cc693e8da33f38f635fe2f61af56dde9635ecf7` | not recorded | not recorded | 756344 |
 
-Total source-locked operations: 222 (`cloud`: 190, `hetzner`: 32).
+Total source-locked operations: 232 (`cloud`: 190, `hetzner`: 42).
 
 The rendered documentation page configures these machine-readable specs for the
 client-side API reference. `cloud.spec.json` covers the Cloud and DNS API
-surface. `hetzner.spec.json` currently covers Storage Box operations.
+surface. `hetzner.spec.json` covers Storage Box and Inference management operations.
 
 ## Drift Detection
 

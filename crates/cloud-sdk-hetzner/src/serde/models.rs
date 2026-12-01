@@ -39,9 +39,9 @@ pub use certificate::{
     CertificateRenewalState, CertificateStatus, CertificateUse,
 };
 pub use cloud_resources::{
-    CloudResource, CloudResourceKind, Firewall, FloatingIp, Image, Iso, LoadBalancer,
-    LoadBalancerType, Network, NetworkMember, PlacementGroup, PrimaryIp, Server, ServerType,
-    Volume,
+    CloudResource, CloudResourceKind, Firewall, FloatingIp, Image, InferenceModel, InferenceToken,
+    InferenceTokenModel, InferenceTokenType, Iso, LoadBalancer, LoadBalancerType, Network,
+    NetworkMember, PlacementGroup, PrimaryIp, Server, ServerType, Volume,
 };
 pub use cloud_value::{CloudNumber, CloudObject, CloudValue};
 pub use dns::{

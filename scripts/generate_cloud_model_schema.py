@@ -19,6 +19,7 @@ from cloud_schema_policy import (
     merge_all_of,
 )
 from cloud_model_fixtures import render as render_model_fixtures
+from hetzner_console_models import CONSOLE_MODEL_OPERATIONS, complete_inference_ids
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,28 +79,6 @@ MODEL_ROOTS = {
     "ssh_keys": "ssh_key",
 }
 EXPECTED_MODELS = frozenset(MODEL_ROOTS.values())
-CONSOLE_MODEL_OPERATIONS = {
-    "list_storage_boxes": ("storage_boxes", "storage_box"),
-    "create_storage_box": ("storage_box", "storage_box"),
-    "get_storage_box": ("storage_box", "storage_box"),
-    "update_storage_box": ("storage_box", "storage_box"),
-    "list_storage_box_types": ("storage_box_types", "storage_box_type"),
-    "get_storage_box_type": ("storage_box_type", "storage_box_type"),
-    "list_storage_box_snapshots": ("snapshots", "storage_box_snapshot"),
-    "get_storage_box_snapshot": ("snapshot", "storage_box_snapshot"),
-    "update_storage_box_snapshot": ("snapshot", "storage_box_snapshot"),
-    "create_storage_box_snapshot": (
-        "snapshot",
-        "storage_box_snapshot_reference",
-    ),
-    "list_storage_box_subaccounts": ("subaccounts", "storage_box_subaccount"),
-    "get_storage_box_subaccount": ("subaccount", "storage_box_subaccount"),
-    "update_storage_box_subaccount": ("subaccount", "storage_box_subaccount"),
-    "create_storage_box_subaccount": (
-        "subaccount",
-        "storage_box_subaccount_reference",
-    ),
-}
 CONSOLE_EXPECTED_MODELS = frozenset(
     model for _, model in CONSOLE_MODEL_OPERATIONS.values()
 )
@@ -217,7 +196,10 @@ def collect_models(
                     schema = schema.get("items", {})
                 if not isinstance(schema, dict):
                     raise ValueError(f"{operation_id} has an invalid {root} response schema")
-                candidates.setdefault(model, []).append(clean_schema(schema))
+                cleaned = clean_schema(schema)
+                if model.startswith("inference_"):
+                    complete_inference_ids(cleaned)
+                candidates.setdefault(model, []).append(cleaned)
                 found_operations.add(operation_id)
         missing_operations = sorted(set(CONSOLE_MODEL_OPERATIONS).difference(found_operations))
         if missing_operations:

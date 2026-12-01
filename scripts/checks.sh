@@ -183,6 +183,7 @@ scripts/generate_cloud_client_methods.py --check
 scripts/generate_dns_client_methods.py --check
 scripts/generate_security_client_methods.py --check
 scripts/generate_storage_client_methods.py --check
+scripts/generate_storage_client_methods.py --inference --check
 scripts/test-cloud-client-methods.py
 scripts/test-dns-client-methods.py
 scripts/test-security-client-methods.py

@@ -22,13 +22,52 @@ pub struct InferenceListQuery<'a> {
     pub per_page: Option<PerPage>,
 }
 
-impl InferenceListQuery<'_> {
+/// A checked filter set paired with its source operation for typed preparation.
+#[derive(Clone, Copy)]
+pub struct BoundInferenceQuery<'a> {
+    endpoint: InferenceEndpoint,
+    query: InferenceListQuery<'a>,
+}
+
+impl crate::prepared::QueryWire for BoundInferenceQuery<'_> {
+    fn write_query(
+        self,
+        output: &mut [u8],
+    ) -> Result<usize, crate::prepared::HetznerPreparationError> {
+        self.query
+            .write_query(self.endpoint, output)
+            .map_err(|_| crate::prepared::HetznerPreparationError::Query)
+    }
+
+    fn operation_key(self) -> &'static str {
+        crate::prepared::EndpointWire::operation_key(self.endpoint)
+    }
+}
+
+impl<'a> InferenceListQuery<'a> {
+    /// Validate filters for a list endpoint and bind them for an associated operation.
+    pub fn bind(
+        self,
+        endpoint: InferenceEndpoint,
+    ) -> Result<BoundInferenceQuery<'a>, CloudRequestError> {
+        self.validate(endpoint)?;
+        Ok(BoundInferenceQuery {
+            endpoint,
+            query: self,
+        })
+    }
+
     /// Encode a bounded query without the leading question mark.
     pub fn write_query(
         self,
         endpoint: InferenceEndpoint,
         out: &mut [u8],
     ) -> Result<usize, CloudRequestError> {
+        self.validate(endpoint)?;
+        self.encode(out)
+    }
+
+    fn validate(self, endpoint: InferenceEndpoint) -> Result<(), CloudRequestError> {
         use InferenceEndpoint as E;
         if !matches!(
             endpoint,
@@ -55,6 +94,10 @@ impl InferenceListQuery<'_> {
         {
             return Err(CloudRequestError::InvalidType);
         }
+        Ok(())
+    }
+
+    fn encode(self, out: &mut [u8]) -> Result<usize, CloudRequestError> {
         encode_query(out, |encoder, first| {
             if let Some(name) = self.name {
                 encoder.query_pair(first, "name", name.as_str())?;
