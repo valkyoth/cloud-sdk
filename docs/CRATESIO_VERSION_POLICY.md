@@ -56,6 +56,13 @@ closures with redacted Debug. Crate names use canonical case/hyphen comparison;
 exact SemVer identity includes build metadata. Checksums require 64 hex digits;
 they are metadata, not evidence that an artifact was downloaded and verified.
 
+Each returned release track requires `highest`, `yanked`, `count` (1 through
+the signed 64-bit maximum), and RFC 3339 `first_published` and
+`last_published` timestamps. The registry counts prerelease and yanked
+versions; it prefers a non-yanked highest version and marks the track yanked
+only when every version in it is yanked. A track count is not the filtered
+page total. Consumers can inspect these fields through `DiscoveryValue`.
+
 Dependency IDs must be positive and unique; all records in a response must
 agree on their version ID. There is no numeric version ID in the route to
 independently prove that ID against without a second request, which is not

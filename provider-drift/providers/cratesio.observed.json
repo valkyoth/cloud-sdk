@@ -2785,7 +2785,7 @@
       {
         "id": "component/bd77b00d46d1e7b8c4d8ca0c11fc1646",
         "values": {
-          "fingerprint": "0e3f1bfe7b049fbe70145420204263e52c970867541ac8cfeb4a73197c0e713d",
+          "fingerprint": "c75ae27c6d10637d520075f4f77608360e982bd8d493f62c410a3242104a4e3e",
           "name": "ReleaseTrackDetails"
         }
       },
@@ -2870,7 +2870,7 @@
     {
       "id": "openapi",
       "max_bytes": 1048576,
-      "sha256": "52530470354c80f92fcbf941717d8ffbd9e118e5f8c6e8105c95cdb9277f8b59",
+      "sha256": "735a2fde19b3cbcf885439cc7128ec44ba454e0008ee09128352938452b381b6",
       "url": "https://crates.io/api/openapi.json"
     },
     {
@@ -2882,7 +2882,7 @@
     {
       "id": "policy",
       "max_bytes": 131072,
-      "sha256": "564d69b8536219b36406eab040934bc6b0e01ee13e055e876d3bc1d8e0ffdff2",
+      "sha256": "bda609bb0e9a10af6586464741aa0101faccb324222441e75f6187e64270f474",
       "url": "https://crates.io/data-access"
     },
     {

@@ -3,7 +3,7 @@
 import copy
 import json
 
-from generate_cratesio_catalog import OUTPUT, PATHS, expanded_example, render
+from generate_cratesio_catalog import OUTPUT, PATHS, expanded_example, projection, render
 
 
 def rejected(call):
@@ -33,6 +33,11 @@ def document():
 
 
 def main():
+    positive = {"type": "integer", "format": "int64", "minimum": 1}
+    assert "Node::PositiveInt64" in projection(document(), {"COUNT": positive})
+    for change in ({"minimum": True}, {"minimum": 1.0}, {"minimum": 2}, {"type": "string"},
+                   {"format": "int32"}, {"maximum": 10}, {"oneOf": []}, {"enum": [1]}):
+        rejected(lambda: projection(document(), {"COUNT": positive | change}))
     one_of_constraints()
     enum_examples()
     source = document()

@@ -46,6 +46,15 @@ def projection(document, roots):
         if depth > 24:
             raise ValueError("catalog schema depth/cycle")
         allowed = {"type", "$ref", "description", "deprecated", "example", "format", "properties", "required", "additionalProperties", "propertyNames", "items", "oneOf", "enum"}
+        # ReleaseTrackDetails.count is a positive int64. Do not ignore a
+        # minimum on another kind, on a union, or outside this reviewed shape.
+        if "minimum" in schema:
+            if (schema.get("type") != "integer" or schema.get("format") != "int64"
+                    or type(schema["minimum"]) is not int or schema["minimum"] != 1
+                    or set(schema) - {"type", "format", "minimum", "description", "example", "deprecated"}):
+                raise ValueError("unreviewed integer minimum")
+            nodes.append("Node::PositiveInt64")
+            return len(nodes) - 1
         if set(schema) - allowed:
             raise ValueError("unreviewed catalog schema keyword")
         if schema.get("propertyNames", {"type": "string"}) != {"type": "string"}:

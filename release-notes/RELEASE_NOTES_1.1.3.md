@@ -1,11 +1,12 @@
 # cloud-sdk 1.1.3
 
-Security-Review: PASS
-Pentest: PASS
+Security-Review: PENDING
+Pentest: PENDING
 Publication: PENDING
 
 Maintenance release against `v1.1.2`. The [pentest and focused retest](../security/pentest/v1.1.3.md)
-closed the dependency-admission documentation finding. No findings remain open.
+closed the dependency-admission documentation finding. The subsequent crates.io
+release-track decoder change is pending independent retest.
 
 All six packages target 1.1.3. Rust 1.100.1 is the development compiler;
 1.100.0 remains in CI and the MSRV remains 1.92. Cargo Deny is updated to
@@ -27,10 +28,12 @@ The optional reqwest adapter no longer warns about its intentional core dependen
   order, including explicit `:asc` and `:desc`.
   Existing response envelopes and modeled fields still match. The November 30
   changelog also retires Debian 11 for new servers. Robot's route check passed.
-- crates.io's OpenAPI and Cargo reference remain byte-identical. Its access
-  policy page changed presentation; the source diff only reformats three
-  links. The refreshed evidence preserves all 53 operations and seven Cargo
-  overlaps without changing credentials, rate limits or runtime behavior.
+- crates.io's OpenAPI now requires release-track entries to include the highest
+  version, yank status, a positive signed 64-bit count, and first and last
+  publication timestamps. Incomplete or invalid entries are rejected. The
+  Cargo reference is unchanged; the access policy page changed presentation
+  without changing its visible text or link destinations. The refreshed
+  inventory preserves all 53 operations and seven Cargo overlaps.
   The registry changed how it computes release tracks for filtered versions,
   recognizes `dep:` only as a prefix (as the SDK already does), and revised
   malformed-archive diagnostics.

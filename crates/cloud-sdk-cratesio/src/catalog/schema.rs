@@ -6,6 +6,7 @@ pub(crate) enum Node {
     Null,
     Bool,
     Integer(u64),
+    PositiveInt64,
     Text,
     Timestamp,
     Enum(&'static [&'static str]),
@@ -36,6 +37,11 @@ pub(crate) fn validate_table(
         }
         Node::Integer(maximum) => {
             value.count(*maximum)?;
+        }
+        Node::PositiveInt64 => {
+            if value.count(i64::MAX as u64)? == 0 {
+                return Err(Error::Value);
+            }
         }
         Node::Text => {
             value.with_text(|_| ())?;

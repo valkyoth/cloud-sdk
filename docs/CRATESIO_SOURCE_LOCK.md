@@ -238,3 +238,12 @@ inclusive count-window and numbered-page behavior not fully described by OpenAPI
 The subsequent Hetzner check detected a newly added network-members endpoint;
 unlike documentation-only crates.io drift, it remains unaccepted until SDK
 coverage is added. Details are in the [download checkpoint drift record](CRATESIO_DOWNLOAD_POLICY.md#source-and-drift-review).
+
+### 1.1.3 Release-Track Refresh
+
+The December 1 snapshot changed the list-versions response schema, not the
+operation or Cargo overlap inventory. The [version contract](CRATESIO_VERSION_POLICY.md#models-and-bounds)
+records the newly required release-track fields. The pinned registry
+implementation already defines them. The Cargo reference and policy source
+did not change; the deployed policy page changed markup but not visible text
+or link destinations.
