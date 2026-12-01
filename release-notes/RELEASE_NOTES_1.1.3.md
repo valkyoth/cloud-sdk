@@ -1,6 +1,11 @@
-# cloud-sdk 1.1.3 maintenance candidate
+# cloud-sdk 1.1.3
 
-Baseline: v1.1.2. Not approved for tagging or publication.
+Security-Review: PASS
+Pentest: PASS
+Publication: PENDING
+
+Maintenance release against `v1.1.2`. The [pentest and focused retest](../security/pentest/v1.1.3.md)
+closed the dependency-admission documentation finding. No findings remain open.
 
 All six packages target 1.1.3. Rust 1.100.1 is the development compiler;
 1.100.0 remains in CI and the MSRV remains 1.92. Cargo Deny is updated to
