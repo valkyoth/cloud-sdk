@@ -21,11 +21,11 @@ LOCK_DOCUMENT = ROOT / "docs" / "HETZNER_CHANGELOG_LOCK.md"
 SOURCE_URL = "https://docs.hetzner.cloud/changelog/feed.rss"
 SELF_URL = "https://docs.hetzner.cloud/changelog/rss"
 PINNED_SEMANTIC_SHA256 = (
-    "16598af75bd97e263065fad901b4ab085e0257d8483e7a509fa67c1b033fde7d"
+    "8cc5d39d0155bf5f3786fb951fd0def6b850b4bd1557dc1a6b8b0afa03e5e759"
 )
 PINNED_LATEST_GUID = (
     "https://docs.hetzner.cloud/changelog#"
-    "2026-11-12-fedora-43-image-is-deprecated"
+    "2026-12-01-inference-api"
 )
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 CONNECT_TIMEOUT_SECONDS = 10

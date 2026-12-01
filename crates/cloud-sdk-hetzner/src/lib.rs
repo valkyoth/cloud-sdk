@@ -33,6 +33,7 @@ mod display;
 pub mod dns;
 pub mod endpoint;
 pub mod identity;
+pub mod inference;
 pub mod labels;
 pub mod metadata;
 pub mod pagination;

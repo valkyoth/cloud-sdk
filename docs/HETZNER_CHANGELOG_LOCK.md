@@ -2,16 +2,22 @@
 
 Status: current operational source reviewed after stable `1.0.0`.
 
-Retrieved: 2026-11-20
+Retrieved: 2026-12-01
 
 Official source:
 <https://docs.hetzner.cloud/changelog/feed.rss>
 
 Normalized semantic SHA-256:
-`16598af75bd97e263065fad901b4ab085e0257d8483e7a509fa67c1b033fde7d`
+`8cc5d39d0155bf5f3786fb951fd0def6b850b4bd1557dc1a6b8b0afa03e5e759`
 
 Latest reviewed entry:
-<https://docs.hetzner.cloud/changelog#2026-11-12-fedora-43-image-is-deprecated>
+<https://docs.hetzner.cloud/changelog#2026-12-01-inference-api>
+
+The December 1 notice introduces Inference. Its ten Console management
+operations are distinct from sending model prompts. Reviewing the notice
+does not qualify the SDK implementation; the separate OpenAPI contract gate
+tracks operation coverage. Debian 11 is no longer available for new servers
+as of November 30. The SDK does not default to that image.
 
 The November review covers the new Volume assignee contract (October 27),
 removal of the legacy deprecated field (November 2), and the Fedora 43
