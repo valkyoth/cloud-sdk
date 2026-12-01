@@ -29,7 +29,7 @@ def main() -> None:
     )
     with tempfile.TemporaryDirectory() as temporary:
         path = Path(temporary) / "README.md"
-        stale_source = source.replace("| 1.1.2 |", "| 1.1.1 |")
+        stale_source = source.replace("| 1.1.3 |", "| 1.1.1 |")
         assert stale_source != source
         path.write_text(stale_source, encoding="utf-8")
         stale = run(path)
@@ -60,7 +60,7 @@ def main() -> None:
 
         metadata = (
             "Server Metadata | Complete strict contracts for all seven canonical "
-            "credential-free link-local reads | 1.1.2"
+            "credential-free link-local reads | 1.1.3"
         )
         path.write_text(
             source.replace(metadata, "Server Metadata | Planned | v0.98"),

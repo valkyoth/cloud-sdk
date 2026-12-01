@@ -11,12 +11,12 @@ from check_cratesio_request_policy import BASE
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "crates/cloud-sdk-cratesio/src/trusted_publishing"
 SOURCES = {
-    "src/controllers/trustpub/github_configs/create.rs": (6565, "85460e50db0c115cc23451e57fd6197cc669ccb664d8322ecaf70772716582e3"),
-    "src/controllers/trustpub/gitlab_configs/create.rs": (5354, "739086dfa16706c2e398e9f9ce6d1aab00e825f69951d4286d7c33bcebcf0afa"),
-    "src/controllers/trustpub/github_configs/list.rs": (9074, "d7a16ed1c0799c69a56a415c48e5489d3768568c49d2b64449de36c8b725e77f"),
-    "src/controllers/trustpub/gitlab_configs/list.rs": (9028, "eccf2abfa2626fd3444cf729363419eca2cf67d3a92558629d5bdea386cd9f55"),
-    "src/controllers/trustpub/github_configs/delete.rs": (4298, "caf8d1269ec7c5609691da8d64f4b0a6c7a3d7e701fb1f99085adac39a96c30d"),
-    "src/controllers/trustpub/gitlab_configs/delete.rs": (4296, "03f411797d93aec45115bf19a687fcea2804a09bab90929fb8bd2ef9920b9495"),
+    "src/controllers/trustpub/github_configs/create.rs": (6597, "dde19e5834a73a66e54459dfdfe5b96b344e2ecae4551e80109f5b5df3a9db3f"),
+    "src/controllers/trustpub/gitlab_configs/create.rs": (5386, "be692aee4a9169df5685d90b4c78d35f467a5de65a05299fb2f6a65938cb56b4"),
+    "src/controllers/trustpub/github_configs/list.rs": (9106, "7d82e068aa2966fdf92e80e8342f83942f6d7fd188b5ea6d4137b0be8d08c40d"),
+    "src/controllers/trustpub/gitlab_configs/list.rs": (9060, "8b8626e1b8eff22cf4d7e11eab2cd0b5fc46f743684fb0a34566bd2e1262e6b3"),
+    "src/controllers/trustpub/github_configs/delete.rs": (4330, "2f2ed99e5245597e3f40294d2bf08d2b6da09845f90ad7ea2f5cce48107e0756"),
+    "src/controllers/trustpub/gitlab_configs/delete.rs": (4328, "9380cbb5b5a25fe2fd6d806dba719cd86d7740053ba08c046d87dc347c48d9bd"),
     "src/controllers/trustpub/tokens/exchange/mod.rs": (16401, "af7c3c6ac826a720d15f7c514426a342628e76bb6e429d92935ab8f5396229ef"),
     "src/controllers/trustpub/tokens/revoke/mod.rs": (1584, "e2d55fd3b8fcb80361e444c437c0fe8c0cc9ee2bebbdf4fa6b799d59540d045f"),
     "crates/crates_io_trustpub/src/github/validation.rs": (8185, "9f3d5d323ec97014f08328f8cdf9bce0561f6e0e23037197eb9f383e3082bed4"),

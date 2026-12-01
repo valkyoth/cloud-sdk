@@ -2,6 +2,71 @@
 This document consolidates release dependency reviews. Earlier complete snapshots remain available from their signed Git tags and repository history.
 Add future release sections here instead of creating another version-named file. Current policies live in the focused documents linked from each release note and in the release roadmap.
 
+## v1.1.3
+
+Updated Rust 1.92-compatible dependencies, including the isolated YAML checker.
+
+| Lockfile | Package | Previous record SHA-256 | Current record SHA-256 |
+| --- | --- | --- | --- |
+| `Cargo.lock` | `base64-ng` | `42abd4af957c0a66e80f4460da967e4e242899929ded2bf975ef97621089409c` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` |
+| `Cargo.lock` | `cc` | `925994a9176092b88003eb2d902ca0aac06006d0c5d1b8735b66216cb36484f6` | `0ef64ebf19b78d8296a572813360d74919dd342990ca82decc76cb23e877fc33` |
+| `Cargo.lock` | `cloud-sdk` | `76379cdbd6a1b33681187d85911c293f7a1d26f757f6ebe213efcca86a69fc43` | `a07ff8ac88fee3393d175ff11f22f6d5bb90921331ca9f9d00c493db99504f45` |
+| `Cargo.lock` | `cloud-sdk-cratesio` | `7e14f2d5be0a58df625a5e078cb22878c50a9ada54d92b7f163d2fe1c5428d9e` | `4ab8118b2740bb4be9a0c7274d56f337ac75d591faf8598780a95a011c3d220d` |
+| `Cargo.lock` | `cloud-sdk-hetzner` | `7c33559d6a8f1734e81fdfbb9278fcdf7754cd00f5dba61f4985177379457e4d` | `c24a81cb32fd9e5d59e88eaaeaf411c0c83f41f25a5321b8672e8c3254686b11` |
+| `Cargo.lock` | `cloud-sdk-reqwest` | `0d604477134909440bd17730d11e635b13a555c9be6f7735015fd18672d08c27` | `bd5059823d11aaad3fc6d79407f626b241aa74b7a973965a205e33ae37a3893b` |
+| `Cargo.lock` | `cloud-sdk-sanitization` | `5d2bb6ac9bdc5f13342de144b7e77d27cc094cdcd9004022e8f974b7f39020b7` | `eb586f74a4c98bd99697167b78c1b7f1f58e251c8cffe7dc7c374277059270f7` |
+| `Cargo.lock` | `cloud-sdk-testkit` | `b2f4cbb770a72c78be61e887f4b6d610ac9b156aa3303428c94c32e51417111e` | `00fe3e971dc1388d7a4bf00d03f7b5fb3540204b1cdcb02adedf8bd245bbce31` |
+| `Cargo.lock` | `find-msvc-tools` | `816b9ab4b7c3bcfba0ec67e5e9abfa489ad45577c532f85e19ad6a719fd3a999` | `2b8108e56a12dc77d6de44d376ad752c9a4fd8ef8f7c456c82cacd2a80162b44` |
+| `Cargo.lock` | `form_urlencoded` | `955860d79f1e6267d9a630cdc2d0177b32f93967ecc2acf90b9402d88760415e` | `de948b6c77efee050698ccb9ce45e93b82ec7d216091e4a78ca68ba70d479a7f` |
+| `Cargo.lock` | `hyper` | `7b1770d8086d75e59c2fc1c14068861a7bc4c74db6b289d92dc82bfda8abcd01` | `e589dc43fe9aeb6296faa3b7f4472e3e1f057e4829c018ef592e126c2c4f1a0b` |
+| `Cargo.lock` | `ipnet` | `10b67f45739882b66e00b3a615ceafff29ddbb3c0df1e33aeb569362da74665b` | `96a2825f9b33dff6d4a291008524a281e897b84c2fabfb4abb900b4f4d1f5c7a` |
+| `Cargo.lock` | `ovhcloud-v2-probe` | `5ff155402d54fd425c55120715725f0c10d652898b367d8c1326a63f2e091648` | `0cfbad978c8931b707ec5981ba49e17ec29adaebb77ec31ed801b6891a50da53` |
+| `Cargo.lock` | `sanitization` | `e243002e47b30e4ad37b55bcf62e2c1bdfaf7b2caa9370f4c92f5e7049d1954c` | `df22d450b6b014e9a7a2fd78eafa0f13f04530c4f16bf608e2d114f693138b42` |
+| `Cargo.lock` | `sha2` | `14ad59c60d65b59c89a4fa7c06daee2e25f49db04a58203e2aa1dc439b134f83` | `bed59f2ce8fcf4d4fa1827713e1aaa950a51fe3e1547b819dd8c171bc8293df7` |
+| `Cargo.lock` | `url` | `516708a6171dc6c7fe05d07e2b89db9d83a6598dbd06e3d2e893ed8547892847` | `5d022d6ef2c3ad44e80d52887e55bd296306f03e963558d69005a57260c51366` |
+| `Cargo.lock` | `walkdir` | `649c474d81ca347bbe45858ff4839ef0b8e7184bf604c4556a9badac855427dc` | `ae6e21847fe9acdd81a5946fc2f0fafd4a4fb160a538030f91ce9ec02ff4cef9` |
+| `fuzz/Cargo.lock` | `base64-ng` | `42abd4af957c0a66e80f4460da967e4e242899929ded2bf975ef97621089409c` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` |
+| `fuzz/Cargo.lock` | `cc` | `925994a9176092b88003eb2d902ca0aac06006d0c5d1b8735b66216cb36484f6` | `0ef64ebf19b78d8296a572813360d74919dd342990ca82decc76cb23e877fc33` |
+| `fuzz/Cargo.lock` | `cloud-sdk` | `489e25b2d65cf41f0f72c3b6e9c5b54ea4282a69c1e51371853a1a1d517a435e` | `791360fad7dc16b695b09b7ad55285553eb69ae0769eb689b399f6a704c55b33` |
+| `fuzz/Cargo.lock` | `cloud-sdk-cratesio` | `479440edb0e76cf9f7695213769829edad1b0af82b7075404f6a44a14039883f` | `534fdbd9214a91d9e05eb10981996e40016a94ec7be1ea8eef6caf006c038144` |
+| `fuzz/Cargo.lock` | `cloud-sdk-hetzner` | `c27caa7d77331b7de6f0c58ae5ef6d0469e9829887ded8a650ef1ca07c6c8db4` | `c97112492d346d5f8bcedc5594f59639ef3a19adbd597e7a519579ec13ddccf7` |
+| `fuzz/Cargo.lock` | `cloud-sdk-reqwest` | `806f6e36233a70e76218b4200d536f09105de055dc7d024a37f55f890db5c5ae` | `bceaaa7fec9d75e7fb0efeeff2f878d9c68a03b82a724829794fbd9332308c05` |
+| `fuzz/Cargo.lock` | `cloud-sdk-sanitization` | `5d2bb6ac9bdc5f13342de144b7e77d27cc094cdcd9004022e8f974b7f39020b7` | `eb586f74a4c98bd99697167b78c1b7f1f58e251c8cffe7dc7c374277059270f7` |
+| `fuzz/Cargo.lock` | `find-msvc-tools` | `816b9ab4b7c3bcfba0ec67e5e9abfa489ad45577c532f85e19ad6a719fd3a999` | `2b8108e56a12dc77d6de44d376ad752c9a4fd8ef8f7c456c82cacd2a80162b44` |
+| `fuzz/Cargo.lock` | `form_urlencoded` | `955860d79f1e6267d9a630cdc2d0177b32f93967ecc2acf90b9402d88760415e` | `de948b6c77efee050698ccb9ce45e93b82ec7d216091e4a78ca68ba70d479a7f` |
+| `fuzz/Cargo.lock` | `hyper` | `7b1770d8086d75e59c2fc1c14068861a7bc4c74db6b289d92dc82bfda8abcd01` | `e589dc43fe9aeb6296faa3b7f4472e3e1f057e4829c018ef592e126c2c4f1a0b` |
+| `fuzz/Cargo.lock` | `ipnet` | `10b67f45739882b66e00b3a615ceafff29ddbb3c0df1e33aeb569362da74665b` | `96a2825f9b33dff6d4a291008524a281e897b84c2fabfb4abb900b4f4d1f5c7a` |
+| `fuzz/Cargo.lock` | `sanitization` | `e243002e47b30e4ad37b55bcf62e2c1bdfaf7b2caa9370f4c92f5e7049d1954c` | `df22d450b6b014e9a7a2fd78eafa0f13f04530c4f16bf608e2d114f693138b42` |
+| `fuzz/Cargo.lock` | `sha2` | `14ad59c60d65b59c89a4fa7c06daee2e25f49db04a58203e2aa1dc439b134f83` | `bed59f2ce8fcf4d4fa1827713e1aaa950a51fe3e1547b819dd8c171bc8293df7` |
+| `fuzz/Cargo.lock` | `url` | `516708a6171dc6c7fe05d07e2b89db9d83a6598dbd06e3d2e893ed8547892847` | `5d022d6ef2c3ad44e80d52887e55bd296306f03e963558d69005a57260c51366` |
+| `fuzz/Cargo.lock` | `walkdir` | `649c474d81ca347bbe45858ff4839ef0b8e7184bf604c4556a9badac855427dc` | `ae6e21847fe9acdd81a5946fc2f0fafd4a4fb160a538030f91ce9ec02ff4cef9` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `array-const-fn-init` | `-` | `ff132f799c499f3d6441a8ffdf06faf859038795f1047b39b8a2bac4416ad3e4` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `base64-ng` | `42abd4af957c0a66e80f4460da967e4e242899929ded2bf975ef97621089409c` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `cc` | `925994a9176092b88003eb2d902ca0aac06006d0c5d1b8735b66216cb36484f6` | `0ef64ebf19b78d8296a572813360d74919dd342990ca82decc76cb23e877fc33` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk` | `489e25b2d65cf41f0f72c3b6e9c5b54ea4282a69c1e51371853a1a1d517a435e` | `791360fad7dc16b695b09b7ad55285553eb69ae0769eb689b399f6a704c55b33` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk-reqwest` | `92333ae8f3b47e67c92141e0c06a75541c61200a392fee2885cb9b2881a62638` | `59349cdb4839e698e2a79f7f30f63910ee254c4800abfbfd4b60477e18c75b95` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk-sanitization` | `5d2bb6ac9bdc5f13342de144b7e77d27cc094cdcd9004022e8f974b7f39020b7` | `eb586f74a4c98bd99697167b78c1b7f1f58e251c8cffe7dc7c374277059270f7` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `core-foundation` | `9989b46d0be8e1945390567182100fa8126676133e9bfa0aa36bd604d6850f7b` | `fe74b0bff1eb5bf441797208e3c42b94ebc6b650b2265d08fde186005b0e9b9e` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `find-msvc-tools` | `816b9ab4b7c3bcfba0ec67e5e9abfa489ad45577c532f85e19ad6a719fd3a999` | `2b8108e56a12dc77d6de44d376ad752c9a4fd8ef8f7c456c82cacd2a80162b44` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `form_urlencoded` | `955860d79f1e6267d9a630cdc2d0177b32f93967ecc2acf90b9402d88760415e` | `de948b6c77efee050698ccb9ce45e93b82ec7d216091e4a78ca68ba70d479a7f` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `h2` | `8c94ff414dcbdd2693fcc43c2789f2533001eaca0ae22a18927900a239d0375c` | `e3d7e69dd03453e2ffc9529a95a916a27afb71245c73bd25f6b9d20492fa640d` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `hashbrown` | `8ef3711d746041a3f98b36c0926c4c96650cb770e7279c5fefc2d6ea6f263651` | `f90062813f11219342e51675f3b34fdd94ec09fb616af824db99c7a0d1cd3163` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `hickory-net` | `7147b80c6fa9e456dfc0c602b2e3e783c4bae758aeb33d5c778e7a8510fec45a` | `a644fca4c2f178276d347df20f8f5918c670fb34a2983f983a39fb6be3137b13` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `hickory-proto` | `95826adeed1aa5c35edbcb481c3e86bce77ca3b503c16ecec755875d6d5e8195` | `d9bf3c7178b4c651b22e33bd084034b7a9a0d73a365bee194ed45e5be0fbe255` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `hickory-resolver` | `15113674e8c32f66947f319716f475cfcfd70ea199a51a37925bed42dc321845` | `040d4e833692486bb39230c0e2dd838b45a0964e1199ca2beb1e67bc2d3d6ab3` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `hyper` | `9682a247169dcc4dc339972a7255f1678c5836b1b25e3d45e48237b620fd63d6` | `e048c1962465cd10b2a98144d8e4dff49000827ffaf29dd43dcbac9a77067b9b` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `ipnet` | `86d92938655b2d7bf22a11666e191e610a496c947cb7b4a1125c49718c4a5412` | `71de448522fe70dd5f54bfa64aefbd3d1f4774248c37cd91e45ce89b1641b7b2` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `prefix-trie` | `4bad81ce1185132a32cedbdd850d900e973dcaf9c49786eb7905798711a11b5d` | `76576c7dfcb9c2ffed43d9916ec2ffd8bff860d4bf76493d1e1e6b5128d39214` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `rustls-platform-verifier` | `2d16bae586acef58c174334cf3488b51dd2d83b9d3ddf03523f1b97b7fc222d2` | `1bef3bb99591b6dbca5d63bbf9f69ddfda691149f94358c1ffbd793187dc7860` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `sanitization` | `e243002e47b30e4ad37b55bcf62e2c1bdfaf7b2caa9370f4c92f5e7049d1954c` | `df22d450b6b014e9a7a2fd78eafa0f13f04530c4f16bf608e2d114f693138b42` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `security-framework` | `a30b1eaca158647555e4e5859c5be5fcd185229c5ccb973d20371b780cccacfd` | `37763cbbe56c27a84c7e0fd947414849f34c436343d74528262e72e95309144d` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `system-configuration` | `9ec37a281c31e94730cb55266f3f788aa242cb3ba2810962a8febce08eb6d792` | `71ddba3664d13791c41dd3f72ef03a390e55953503fbce67d6507fd039eee1cb` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `url` | `516708a6171dc6c7fe05d07e2b89db9d83a6598dbd06e3d2e893ed8547892847` | `5d022d6ef2c3ad44e80d52887e55bd296306f03e963558d69005a57260c51366` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `walkdir` | `649c474d81ca347bbe45858ff4839ef0b8e7184bf604c4556a9badac855427dc` | `ae6e21847fe9acdd81a5946fc2f0fafd4a4fb160a538030f91ce9ec02ff4cef9` |
+| `tools/prepared-coverage-check/Cargo.lock` | `hashbrown` | `af77576a628b792ce9c4ac57ac6c7b30be0c61e35ec85eee963e4adffe5ccafb` | `de0bc06795eca9d196b16c429779f255a31fad9f0491233af373d3be33a54033` |
+| `tools/prepared-coverage-check/Cargo.lock` | `saphyr` | `ff0371b87ee271604d020b451d909236faa1fef4e59b4ad93814667eb9e78ad7` | `55aee340a820d26b6cf84d0bb538b831e7f804f2642fe12541e1420b27d43a37` |
+| `tools/prepared-coverage-check/Cargo.lock` | `saphyr-parser` | `0ee604416aeef5eecd114ae2418e68d182abe523cf5f049fd93a391569c9d02a` | `0d7bb0be09e63f75e1c236db239e7d12d8416f8ca5f9980f0e8df6219bbc427b` |
+
 ## v1.1.2
 
 Complete package-record changes across the four Cargo lockfiles against v1.1.1.

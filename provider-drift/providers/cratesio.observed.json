@@ -2877,25 +2877,25 @@
       "id": "openapi-source",
       "max_bytes": 131072,
       "sha256": "05319ccd6c1fa9e0e3ac9acd86fca932ccd1100358c5e395427b6322ce4d7810",
-      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/e37aa705b096b0f64b8ad5c0312d8e8fc8637315/src/openapi.rs"
+      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/bf089f8151c1a6b8a1702918a309175bfe5169fe/src/openapi.rs"
     },
     {
       "id": "policy",
       "max_bytes": 131072,
-      "sha256": "c481c8f6e0428984a6fa468cf728e01be75c11304a6d3897efc019c8a4c38c36",
+      "sha256": "564d69b8536219b36406eab040934bc6b0e01ee13e055e876d3bc1d8e0ffdff2",
       "url": "https://crates.io/data-access"
     },
     {
       "id": "policy-current",
       "max_bytes": 131072,
-      "sha256": "ca1ca051c6da4e9e2f9657fb2b82116f82729631f9a5b84332175f4efe76b145",
+      "sha256": "598be11828a8662dee539787d24407e940b0e40bcc2d329b840c07c0e7e21dc8",
       "url": "https://raw.githubusercontent.com/rust-lang/crates.io/main/svelte/src/routes/data-access/%2Bpage.svelte"
     },
     {
       "id": "policy-source",
       "max_bytes": 131072,
-      "sha256": "ca1ca051c6da4e9e2f9657fb2b82116f82729631f9a5b84332175f4efe76b145",
-      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/e37aa705b096b0f64b8ad5c0312d8e8fc8637315/svelte/src/routes/data-access/%2Bpage.svelte"
+      "sha256": "598be11828a8662dee539787d24407e940b0e40bcc2d329b840c07c0e7e21dc8",
+      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/bf089f8151c1a6b8a1702918a309175bfe5169fe/svelte/src/routes/data-access/%2Bpage.svelte"
     }
   ]
 }

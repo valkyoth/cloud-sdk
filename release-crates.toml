@@ -1,52 +1,52 @@
 [release]
-version = "1.1.2"
-milestone = "1.1.2"
-baseline = "1.1.1"
-review_baseline = "1.1.1"
-cumulative_milestones = ["1.1.2"]
+version = "1.1.3"
+milestone = "1.1.3"
+baseline = "1.1.2"
+review_baseline = "1.1.2"
+cumulative_milestones = ["1.1.3"]
 policy = "independent"
-stage = "public"
+stage = "candidate"
 exceptional = false
 exception_reason = ""
 
 [crates."cloud-sdk"]
-previous_version = "1.1.1"
-version = "1.1.2"
+previous_version = "1.1.2"
+version = "1.1.3"
 change = "metadata"
-publish = true
+publish = false
 reason = "Synchronize maintenance documentation and reviewed dependency pins."
 
 [crates."cloud-sdk-cratesio"]
-previous_version = "1.1.1"
-version = "1.1.2"
-change = "code"
-publish = true
-reason = "Implement scoped invitation reads and updates and decode their token scope."
+previous_version = "1.1.2"
+version = "1.1.3"
+change = "metadata"
+publish = false
+reason = "Refresh provider dependencies and review the unchanged registry contracts."
 
 [crates."cloud-sdk-hetzner"]
-previous_version = "1.1.1"
-version = "1.1.2"
-change = "code"
-publish = true
-reason = "Update Volume preparation and Cloud resource response validation."
+previous_version = "1.1.2"
+version = "1.1.3"
+change = "metadata"
+publish = false
+reason = "Synchronize dependencies; upstream Inference API coverage is pending review."
 
 [crates."cloud-sdk-reqwest"]
-previous_version = "1.1.1"
-version = "1.1.2"
-change = "metadata"
-publish = true
-reason = "Refresh TLS roots, certificate verification and transport dependencies."
+previous_version = "1.1.2"
+version = "1.1.3"
+change = "code"
+publish = false
+reason = "Retain the intentional core dependency in transport-free builds and refresh Hyper."
 
 [crates."cloud-sdk-sanitization"]
-previous_version = "1.1.1"
-version = "1.1.2"
+previous_version = "1.1.2"
+version = "1.1.3"
 change = "metadata"
-publish = true
+publish = false
 reason = "Refresh sanitization and synchronized workspace dependency metadata."
 
 [crates."cloud-sdk-testkit"]
-previous_version = "1.1.1"
-version = "1.1.2"
+previous_version = "1.1.2"
+version = "1.1.3"
 change = "metadata"
-publish = true
-reason = "Publish synchronized 1.1.2 documentation and workspace dependencies; no first-party runtime change."
+publish = false
+reason = "Publish synchronized 1.1.3 documentation and workspace dependencies; no first-party runtime change."

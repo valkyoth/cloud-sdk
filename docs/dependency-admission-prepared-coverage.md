@@ -3,7 +3,7 @@
 Status: admitted only in the excluded, non-published
 `tools/prepared-coverage-check` package.
 
-Checked: 2026-11-20.
+Checked: 2026-12-01.
 
 The 0.2.2 YAML refresh rejects raw NUL input and duplicate mapping keys by
 default. Existing bounded event preflight and workflow rejection regressions
@@ -14,8 +14,8 @@ remain enabled; duplicate-key permissive loading is not selected.
 | Component | Version | Role | License | Rust |
 | --- | --- | --- | --- | --- |
 | `syn` | `3.0.10` | Rust source and macro-input parser | MIT OR Apache-2.0 | 1.71 |
-| `saphyr` | `0.3.4` | bounded YAML document parser | MIT OR Apache-2.0 | 1.85.0 |
-| `saphyr-parser` | `0.3.4` | pre-DOM YAML event validation | MIT OR Apache-2.0 | 1.85.0 |
+| `saphyr` | `0.4.1` | bounded YAML document parser | MIT OR Apache-2.0 | 1.85.0 |
+| `saphyr-parser` | `0.4.1` | pre-DOM YAML event validation | MIT OR Apache-2.0 | 1.85.0 |
 | `proc-macro2` | `1.0.107` | transitive token representation | MIT OR Apache-2.0 | 1.68 |
 | `unicode-ident` | `1.0.27` | transitive identifier tables | Unicode-3.0 | 1.71 |
 
@@ -29,8 +29,8 @@ capability is intentionally provided by this tool.
 | Direct package | Version | Registry checksum |
 | --- | --- | --- |
 | `syn` | `3.0.10` | `4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79` |
-| `saphyr` | `0.3.4` | `239ada9508355b353044d043e5806c6d84030234503b62ccb8785f549cd9359b` |
-| `saphyr-parser` | `0.3.4` | `c98d2738e44a25e6ba2e6d83d91805648df204768abc96f4f1278cb3d5c90bbe` |
+| `saphyr` | `0.4.1` | `0f11167c67bce89a26f450f8621bcc6faff72d463a717db7c4f30d9c94a23b55` |
+| `saphyr-parser` | `0.4.1` | `8af5472a0fd13242ab1e30a2ae6290d5b875a095dd17b21c26d01d556cf766bd` |
 
 `python3 scripts/check_admission_evidence.py` verifies these exact direct
 pins, feature selections and checksums against the manifest and isolated lock.

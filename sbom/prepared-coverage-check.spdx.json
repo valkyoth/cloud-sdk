@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-11-20T16:17:09Z",
+    "created": "2026-12-01T09:30:54Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-28efcb0f-46c4-4344-afe2-6f9739d5b80e",
+  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-06347fb6-9df8-4706-b66b-913fc09621c3",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud-sdk-prepared-coverage-check",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "585124c763319a825eaf6579e281a42d31108c40"
+          "checksumValue": "ab66ad43731e784c9ddf0c34fe6cb62fa4686325"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "585124c763319a825eaf6579e281a42d31108c40"
+          "checksumValue": "ab66ad43731e784c9ddf0c34fe6cb62fa4686325"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "585124c763319a825eaf6579e281a42d31108c40"
+          "checksumValue": "ab66ad43731e784c9ddf0c34fe6cb62fa4686325"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,20 +113,20 @@
       "versionInfo": "0.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-hashbrown-0.17.1",
+      "SPDXID": "SPDXRef-Package-hashbrown-0.17.2",
       "description": "A Rust port of Google's SwissTable hash map",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/hashbrown@0.17.1",
+          "referenceLocator": "pkg:cargo/hashbrown@0.17.2",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "hashbrown",
-      "versionInfo": "0.17.1"
+      "versionInfo": "0.17.2"
     },
     {
       "SPDXID": "SPDXRef-Package-hashlink-0.12.2",
@@ -210,36 +210,36 @@
       "versionInfo": "1.0.47"
     },
     {
-      "SPDXID": "SPDXRef-Package-saphyr-0.3.4",
+      "SPDXID": "SPDXRef-Package-saphyr-0.4.1",
       "description": "A fully YAML 1.2 compliant YAML library",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/saphyr@0.3.4",
+          "referenceLocator": "pkg:cargo/saphyr@0.4.1",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "saphyr",
-      "versionInfo": "0.3.4"
+      "versionInfo": "0.4.1"
     },
     {
-      "SPDXID": "SPDXRef-Package-saphyr-parser-0.3.4",
+      "SPDXID": "SPDXRef-Package-saphyr-parser-0.4.1",
       "description": "A fully YAML 1.2 compliant YAML library",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/saphyr-parser@0.3.4",
+          "referenceLocator": "pkg:cargo/saphyr-parser@0.4.1",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "saphyr-parser",
-      "versionInfo": "0.3.4"
+      "versionInfo": "0.4.1"
     },
     {
       "SPDXID": "SPDXRef-Package-syn-3.0.10",
@@ -345,12 +345,12 @@
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-saphyr-0.3.4"
+      "relatedSpdxElement": "SPDXRef-Package-saphyr-0.4.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.3.4"
+      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.4.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
@@ -358,14 +358,14 @@
       "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hashbrown-0.17.1",
+      "spdxElementId": "SPDXRef-Package-hashbrown-0.17.2",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-foldhash-0.2.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-hashlink-0.12.2",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-hashbrown-0.17.1"
+      "relatedSpdxElement": "SPDXRef-Package-hashbrown-0.17.2"
     },
     {
       "spdxElementId": "SPDXRef-Package-num-traits-0.2.19",
@@ -388,32 +388,32 @@
       "relatedSpdxElement": "SPDXRef-Package-proc-macro2-1.0.107"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.3.4",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hashlink-0.12.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.3.4",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-ordered-float-5.5.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.3.4",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.3.4"
+      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.4.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.3.4",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.21"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.3.4",
+      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.4.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-arraydeque-0.5.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.3.4",
+      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.4.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.21"
     },

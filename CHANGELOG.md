@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.1.2 - Candidate
+## 1.1.3 - Candidate
+
+- Update Rust to 1.100.1, Cargo Deny to 0.22.2, and refresh compatible dependencies.
+- See the [maintenance and upstream drift notes](release-notes/RELEASE_NOTES_1.1.3.md).
+
+## 1.1.2
 
 - Develop and test on Rust 1.100.0 with an MSRV of 1.92.
 - Refresh dependency pins, TLS roots, fuzz tooling and CI security tools.

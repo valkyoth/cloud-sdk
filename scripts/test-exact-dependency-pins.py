@@ -49,6 +49,22 @@ def main() -> None:
         }
     ).encode("ascii")
     assert pins.parse_registry_payload(payload, "rustls") == "0.23.43"
+    spdx = {"crate": {"name": "spdx", "max_stable_version": "0.13.7"},
+            "versions": [{"num": "0.13.7", "rust_version": "1.95.0"},
+                         {"num": "0.13.6", "yanked": False}]}
+    assert pins.parse_registry_payload(json.dumps(spdx).encode(), "spdx") == "0.13.6"
+    spdx["versions"][1]["yanked"] = True
+    assert pins.parse_registry_payload(json.dumps(spdx).encode(), "spdx") == "0.13.7"
+    spdx["crate"]["max_stable_version"] = "0.13.8"
+    assert pins.parse_registry_payload(json.dumps(spdx).encode(), "spdx") == "0.13.8"
+    spdx["crate"]["max_stable_version"] = "0.13.7"
+    spdx["versions"] = [None]
+    try:
+        pins.parse_registry_payload(json.dumps(spdx).encode(), "spdx")
+    except ValueError as error:
+        assert "malformed spdx version metadata" in str(error)
+    else:
+        raise AssertionError("malformed MSRV evidence was accepted")
     try:
         pins.parse_registry_payload(payload, "hyper")
     except ValueError as error:

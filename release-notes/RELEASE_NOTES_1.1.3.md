@@ -1,0 +1,34 @@
+# cloud-sdk 1.1.3 maintenance candidate
+
+Baseline: v1.1.2. Not approved for tagging or publication.
+
+All six packages target 1.1.3. Rust 1.100.1 is the development compiler;
+1.100.0 remains in CI and the MSRV remains 1.92. Cargo Deny is updated to
+0.22.2. The pinned checkout action still matches upstream v7.0.1.
+The optional reqwest adapter no longer warns about its intentional core dependency.
+
+## Upstream review, December 1
+
+- Hetzner published ten Console operations for inference models, token types,
+  token management and available models. The SDK's existing 209 active
+  operation baseline does not include them. These are control-plane APIs
+  for tokens and models, not the separate inference execution service.
+  See the [provider announcement](https://docs.hetzner.cloud/changelog#2026-12-01-inference-api).
+- Cloud's route list did not change. `GET /isos` and `GET /server_types`
+  gained a repeatable `sort` query parameter (ID/name, ascending/descending).
+  Existing response envelopes and modeled fields still match. The November 30
+  changelog also retires Debian 11 for new servers. Robot's route check passed.
+- crates.io's OpenAPI and Cargo reference remain byte-identical. Its access
+  policy page changed presentation; the source diff only reformats three
+  links. The refreshed evidence preserves all 53 operations and seven Cargo
+  overlaps without changing credentials, rate limits or runtime behavior.
+  The registry changed how it computes release tracks for filtered versions,
+  recognizes `dep:` only as a prefix (as the SDK already does), and revised
+  malformed-archive diagnostics.
+  GitHub and GitLab trusted-publishing configuration routes now explicitly
+  reject legacy API tokens. Use a scoped API token for these operations.
+- Live qualification must pass before this candidate can be released. The
+  source locks are not updated merely to acknowledge new upstream bytes.
+
+The four lockfiles are refreshed. SPDX 0.13.6 is retained because 0.13.7
+requires Rust 1.95.0; a patch release must not drop supported compilers.

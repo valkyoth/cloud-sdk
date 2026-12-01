@@ -1,6 +1,7 @@
 # Hetzner API Source Lock
 
-Status: current source lock reviewed for the unreleased `1.1.2` candidate.
+Status: this is the reviewed 1.1.2 source lock. December 1 Inference API drift
+is pending for 1.1.3; see the [maintenance notes](../release-notes/RELEASE_NOTES_1.1.3.md).
 
 Retrieved: 2026-11-20
 Reference page: <https://docs.hetzner.cloud/reference/cloud>

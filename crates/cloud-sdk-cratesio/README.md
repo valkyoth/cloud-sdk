@@ -23,7 +23,7 @@ provider identities, API models, request preparation, checked response
 decoding, authentication rules, and high-level workflows while reusing the
 provider-neutral execution contracts from `cloud-sdk`.
 
-Version `1.1.2` supports all 53 selected public crates.io API operations.
+Version `1.1.3` supports all 53 selected public crates.io API operations.
 
 Use `accounts::personal::invitations::InvitationPermit` for filtered invitation
 lists or a single accept, decline, or revoke by **invitation ID**. Invitees need
