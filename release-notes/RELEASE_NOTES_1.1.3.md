@@ -15,7 +15,9 @@ The optional reqwest adapter no longer warns about its intentional core dependen
   for tokens and models, not the separate inference execution service.
   See the [provider announcement](https://docs.hetzner.cloud/changelog#2026-12-01-inference-api).
 - Cloud's route list did not change. `GET /isos` and `GET /server_types`
-  gained a repeatable `sort` query parameter (ID/name, ascending/descending).
+  now support sorting through the catalog builder. The operation-bound query
+  also supports bare `id` or `name` and repeated `sort` parameters in caller
+  order, including explicit `:asc` and `:desc`.
   Existing response envelopes and modeled fields still match. The November 30
   changelog also retires Debian 11 for new servers. Robot's route check passed.
 - crates.io's OpenAPI and Cargo reference remain byte-identical. Its access

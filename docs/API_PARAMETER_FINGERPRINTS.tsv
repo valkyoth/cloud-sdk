@@ -110,6 +110,7 @@ cloud	GET	/isos	list_isos	query	include_architecture_wildcard	no	boolean			form	
 cloud	GET	/isos	list_isos	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
 cloud	GET	/isos	list_isos	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
 cloud	GET	/isos	list_isos	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286
+cloud	GET	/isos	list_isos	query	sort	no	array		string	form	yes	"[""id"",""id:asc"",""id:desc"",""name"",""name:asc"",""name:desc""]"	{}	0f28e79b305db9e8fbceaa511b4fc26d146218ec85d770b45d282040d366c2e7
 cloud	GET	/isos/{id}	get_iso	path	id	yes	integer	int64		simple	no	[]	"{""maximum"":9007199254740991,""minimum"":1}"	d6b4c07803afd497b5fa524b50712cd69b5b7b0bce4e48238d2412211630ab1c
 cloud	GET	/load_balancer_types	list_load_balancer_types	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
 cloud	GET	/load_balancer_types	list_load_balancer_types	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
@@ -231,6 +232,7 @@ cloud	GET	/primary_ips/{id}/actions/{action_id}	get_primary_ip_action	path	id	ye
 cloud	GET	/server_types	list_server_types	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
 cloud	GET	/server_types	list_server_types	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
 cloud	GET	/server_types	list_server_types	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286
+cloud	GET	/server_types	list_server_types	query	sort	no	array		string	form	yes	"[""id"",""id:asc"",""id:desc"",""name"",""name:asc"",""name:desc""]"	{}	0f28e79b305db9e8fbceaa511b4fc26d146218ec85d770b45d282040d366c2e7
 cloud	GET	/server_types/{id}	get_server_type	path	id	yes	integer	int64		simple	no	[]	"{""maximum"":9007199254740991,""minimum"":1}"	d6b4c07803afd497b5fa524b50712cd69b5b7b0bce4e48238d2412211630ab1c
 cloud	GET	/servers	list_servers	query	label_selector	no	string			form	yes	[]	{}	34409838baa32e96bfe5a5351a68ee5e9f443f670093da099bc1c087bea7b0db
 cloud	GET	/servers	list_servers	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394

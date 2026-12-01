@@ -141,6 +141,8 @@ fn catalog_all_list_endpoints_accept_pagination_from_api_matrix() {
 fn catalog_sortable_list_endpoints_write_sort_query_from_api_matrix() {
     let endpoints = [
         CatalogListEndpoint::Locations,
+        CatalogListEndpoint::ServerTypes,
+        CatalogListEndpoint::Isos,
         CatalogListEndpoint::PublicImages(PublicImageKind::System),
     ];
     let sort_key = SortKey::new("name");
@@ -173,12 +175,58 @@ fn catalog_public_image_query_is_restricted_to_public_types() {
 }
 
 #[test]
+fn sorted_catalog_pages_prepare_the_expected_get_targets() {
+    use cloud_sdk::operation::{PreparationStorage, PrepareOperation};
+    for (endpoint, key, direction, expected) in [
+        (
+            CatalogListEndpoint::Isos,
+            "name",
+            SortDirection::Asc,
+            "/isos?page=2&sort=name%3Aasc",
+        ),
+        (
+            CatalogListEndpoint::ServerTypes,
+            "id",
+            SortDirection::Desc,
+            "/server_types?page=2&sort=id%3Adesc",
+        ),
+    ] {
+        let page = Page::new(2).unwrap_or_else(|_| unreachable!());
+        let key = SortKey::new(key).unwrap_or_else(|_| unreachable!());
+        let request = CatalogListRequest::new(endpoint)
+            .with_page(page)
+            .and_then(|r| r.with_sort(Sort::new(key, direction)))
+            .unwrap_or_else(|_| unreachable!("valid sorted catalog page"));
+        let mut target = [0; 64];
+        let prepared = request
+            .prepare(PreparationStorage::new(&mut target, &mut []))
+            .unwrap_or_else(|_| unreachable!("catalog preparation failed"));
+        assert_eq!(
+            prepared.transport_request().method(),
+            cloud_sdk::Method::Get
+        );
+        assert_eq!(prepared.transport_request().target().as_str(), expected);
+    }
+}
+
+#[test]
+fn iso_and_server_type_catalog_sort_rejects_non_catalog_keys() {
+    let key = SortKey::new("created").unwrap_or_else(|_| unreachable!("valid key syntax"));
+    for endpoint in [CatalogListEndpoint::Isos, CatalogListEndpoint::ServerTypes] {
+        assert_eq!(
+            CatalogListRequest::new(endpoint).with_sort(Sort::new(key, SortDirection::Asc)),
+            Err(CatalogRequestError::UnsupportedSorting)
+        );
+    }
+}
+
+#[test]
 fn catalog_rejects_sorting_where_api_matrix_does_not_allow_it() {
     let sort_key = SortKey::new("name");
     let Ok(sort_key) = sort_key else {
         unreachable!("security fixture construction failed");
     };
-    let request = CatalogListRequest::new(CatalogListEndpoint::Isos)
+    let request = CatalogListRequest::new(CatalogListEndpoint::LoadBalancerTypes)
         .with_sort(Sort::new(sort_key, SortDirection::Asc));
     assert_eq!(request, Err(CatalogRequestError::UnsupportedSorting));
 }
@@ -196,10 +244,10 @@ fn catalog_list_requests_are_cloud_get_requests() {
 
 fn sort_query_len(endpoint: CatalogListEndpoint) -> usize {
     match endpoint {
-        CatalogListEndpoint::Locations => 16,
+        CatalogListEndpoint::Locations
+        | CatalogListEndpoint::Isos
+        | CatalogListEndpoint::ServerTypes => 16,
         CatalogListEndpoint::PublicImages(_) => 28,
-        CatalogListEndpoint::ServerTypes
-        | CatalogListEndpoint::LoadBalancerTypes
-        | CatalogListEndpoint::Isos => 0,
+        CatalogListEndpoint::LoadBalancerTypes => 0,
     }
 }

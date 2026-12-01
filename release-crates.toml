@@ -26,9 +26,9 @@ reason = "Refresh provider dependencies and review the unchanged registry contra
 [crates."cloud-sdk-hetzner"]
 previous_version = "1.1.2"
 version = "1.1.3"
-change = "metadata"
+change = "code"
 publish = false
-reason = "Synchronize dependencies; upstream Inference API coverage is pending review."
+reason = "Support reviewed sorting on Cloud ISO and server-type lists; Console Inference coverage is pending."
 
 [crates."cloud-sdk-reqwest"]
 previous_version = "1.1.2"

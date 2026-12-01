@@ -110,6 +110,7 @@ cloud	GET	/isos	list_isos	query	include_architecture_wildcard	no	boolean	scalar	
 cloud	GET	/isos	list_isos	query	name	no	string	scalar	form	yes		{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394	source-locked-query
 cloud	GET	/isos	list_isos	query	page	no	integer	scalar	form	yes		"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c	source-locked-query
 cloud	GET	/isos	list_isos	query	per_page	no	integer	scalar	form	yes		"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286	source-locked-query
+cloud	GET	/isos	list_isos	query	sort	no	string[]	repeat	form	yes	id|id:asc|id:desc|name|name:asc|name:desc	{}	0f28e79b305db9e8fbceaa511b4fc26d146218ec85d770b45d282040d366c2e7	source-locked-query
 cloud	GET	/isos/{id}	get_iso	path	id	yes	integer	scalar	simple	no		"{""maximum"":9007199254740991,""minimum"":1}"	d6b4c07803afd497b5fa524b50712cd69b5b7b0bce4e48238d2412211630ab1c	typed-endpoint
 cloud	GET	/load_balancer_types	list_load_balancer_types	query	name	no	string	scalar	form	yes		{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394	source-locked-query
 cloud	GET	/load_balancer_types	list_load_balancer_types	query	page	no	integer	scalar	form	yes		"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c	source-locked-query
@@ -231,6 +232,7 @@ cloud	GET	/primary_ips/{id}/actions/{action_id}	get_primary_ip_action	path	id	ye
 cloud	GET	/server_types	list_server_types	query	name	no	string	scalar	form	yes		{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394	source-locked-query
 cloud	GET	/server_types	list_server_types	query	page	no	integer	scalar	form	yes		"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c	source-locked-query
 cloud	GET	/server_types	list_server_types	query	per_page	no	integer	scalar	form	yes		"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286	source-locked-query
+cloud	GET	/server_types	list_server_types	query	sort	no	string[]	repeat	form	yes	id|id:asc|id:desc|name|name:asc|name:desc	{}	0f28e79b305db9e8fbceaa511b4fc26d146218ec85d770b45d282040d366c2e7	source-locked-query
 cloud	GET	/server_types/{id}	get_server_type	path	id	yes	integer	scalar	simple	no		"{""maximum"":9007199254740991,""minimum"":1}"	d6b4c07803afd497b5fa524b50712cd69b5b7b0bce4e48238d2412211630ab1c	typed-endpoint
 cloud	GET	/servers	list_servers	query	label_selector	no	string	scalar	form	yes		{}	34409838baa32e96bfe5a5351a68ee5e9f443f670093da099bc1c087bea7b0db	source-locked-query
 cloud	GET	/servers	list_servers	query	name	no	string	scalar	form	yes		{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394	source-locked-query

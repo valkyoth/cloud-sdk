@@ -1,7 +1,8 @@
 # Hetzner API Source Lock
 
-Status: this is the reviewed 1.1.2 source lock. December 1 Inference API drift
-is pending for 1.1.3; see the [maintenance notes](../release-notes/RELEASE_NOTES_1.1.3.md).
+The Cloud source lock was refreshed on December 1 for ISO and server-type
+sorting (446 combined parameter declarations). Console remains pinned to the
+1.1.2 snapshot pending separate review of its Inference management operations.
 
 Retrieved: 2026-11-20
 Reference page: <https://docs.hetzner.cloud/reference/cloud>
@@ -86,7 +87,7 @@ Commit 8's pentest range; it is not publication authorization.
 
 | API | URL | OpenAPI | Title | Spec Version | Paths | Operations | SHA-256 | Last-Modified | ETag | Content-Length |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- | ---: |
-| `cloud` | <https://docs.hetzner.cloud/cloud.spec.json> | `3.1.2` | `Hetzner Cloud API` | `1.0.0` | 152 | 190 | `3f90e2a03d37da90cde0b14744419bde101bb20829d0d870c0c3b95c5b3d1225` | not recorded | not recorded | 3532416 |
+| `cloud` | <https://docs.hetzner.cloud/cloud.spec.json> | `3.1.2` | `Hetzner Cloud API` | `1.0.0` | 152 | 190 | `9f98dc27649dd3ebd48d7accf2cd2273924e67344715b78e95596082ac80ac9d` | not recorded | not recorded | 3534668 |
 | `hetzner` | <https://docs.hetzner.cloud/hetzner.spec.json> | `3.1.2` | `Hetzner API` | `1.0.0` | 23 | 32 | `3afa18f135b62f4c6703a855fe0c5d5f5769f9bac8451a09819acc6a637cb688` | `Tue, 08 Sep 2026 10:31:03 GMT` | `W/"7ed90-1a080923f95"` | 519568 |
 
 Total source-locked operations: 222 (`cloud`: 190, `hetzner`: 32).
@@ -101,7 +102,7 @@ Locked operation fingerprints live in `docs/API_FINGERPRINTS.tsv`. Locked
 component schema fingerprints live in `docs/API_SCHEMA_FINGERPRINTS.tsv`.
 The prose-only canonical Server Metadata routes and response fields live in
 `docs/METADATA_FINGERPRINTS.tsv`.
-The 444 effective path, query, header, and cookie parameter contracts live in
+The 446 effective path, query, header, and cookie parameter contracts live in
 `docs/API_PARAMETER_FINGERPRINTS.tsv`. Each row preserves operation ownership,
 requiredness, scalar/array and item types, format, effective OpenAPI
 style/explode encoding, enum values, bounds, and a semantic parameter digest.
