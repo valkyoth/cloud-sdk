@@ -6,7 +6,7 @@ and `cloud-sdk-reqwest/async-rustls`,
 with reqwest default features disabled. The internal `fuzzing` feature aliases
 `blocking-rustls` only for the isolated fuzz workspace.
 
-Checked: 2026-11-20 for maintenance pins; prior admissions below retain their review dates.
+Checked: 2026-12-01 for maintenance pins; prior admissions below retain their review dates.
 
 ## Decision
 
@@ -21,13 +21,13 @@ Checked: 2026-11-20 for maintenance pins; prior admissions below retain their re
 | `hyper-rustls` | `0.27.10` | raw rustls HTTPS connector | disabled |
 | `hyper-util` | `0.1.21` | raw client, connector, and Tokio adapters | disabled |
 | `tokio` | `1.54.1` | opt-in reqwest and raw executor runtime | disabled |
-| `url` | `2.5.8` | authority-preserving endpoint parsing | transitive |
+| `url` | `2.5.9` | authority-preserving endpoint parsing | transitive |
 | `rustls` | `0.23.46` | TLS implementation | transitive |
 | `rustls-platform-verifier` | `0.7.1` | platform trust-store verification | transitive |
 | `webpki-roots` | `1.0.12` | deterministic Mozilla trust-root snapshot | disabled |
 | `aws-lc-rs` | `1.19.0` | rustls cryptographic provider | transitive |
 | `aws-lc-sys` | `0.47.0` | bundled native AWS-LC implementation | disabled |
-| `cloud-sdk-sanitization` | `1.1.2` | mandatory core and adapter-owned secret-buffer cleanup | disabled |
+| `cloud-sdk-sanitization` | `1.1.3` | mandatory core and adapter-owned secret-buffer cleanup | disabled |
 | `sanitization` | `2.2.1` | reviewed volatile cleanup primitive | disabled |
 
 The exact repository graph is pinned by `Cargo.lock`, checked by `cargo deny`,

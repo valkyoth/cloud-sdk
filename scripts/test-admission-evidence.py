@@ -8,6 +8,7 @@ FILES = (
     "Cargo.toml", "Cargo.lock", "tools/prepared-coverage-check/Cargo.toml",
     "tools/prepared-coverage-check/Cargo.lock", "docs/dependency-admission-rustix.md",
     "docs/dependency-admission-prepared-coverage.md",
+    "docs/dependency-admission-reqwest.md", "docs/dependency-admission-serde.md",
 )
 
 
@@ -26,6 +27,15 @@ def main():
         (FILES[2], 'default-features = false', 'default-features = true'),
         (FILES[2], '"parsing", "visit"', '"parsing"'),
         (FILES[3], 'checksum = "4ae9ccbe', 'checksum = "00000000'),
+        (FILES[6], "| `url` | `2.5.9`", "| `url` | `2.5.8`"),
+        (FILES[6], "| `cloud-sdk-sanitization` | `1.1.3`", "| `cloud-sdk-sanitization` | `1.1.2`"),
+        (FILES[7], "| `cloud-sdk-sanitization` | `1.1.3`", "| `cloud-sdk-sanitization` | `1.1.2`"),
+        (FILES[7], "| `serde_json`", "| `serde` | `1.0.229` | duplicate | MIT | disabled |\n| `serde_json`"),
+        (FILES[7], "| `serde` | `1.0.229` | optional normal dependency | MIT OR Apache-2.0 | disabled |\n", ""),
+        (FILES[6], "| Crate | Version | Role | Default features |", "| Crate | Role |"),
+        (FILES[1], 'name = "url"\nversion = "2.5.9"', 'name = "url"\nversion = "2.5.10"'),
+        (FILES[1], 'name = "url"\nversion = "2.5.9"',
+         'name = "url"\nversion = "2.5.8"\n\n[[package]]\nname = "url"\nversion = "2.5.9"'),
     ]
     for filename, before, after in cases:
         with tempfile.TemporaryDirectory() as directory:
@@ -51,7 +61,7 @@ def main():
             pass
         else:
             raise AssertionError("missing evidence accepted")
-    print("13 admission-evidence rejection cases passed.")
+    print(f"{len(cases) + 1} admission-evidence rejection cases passed.")
 
 
 if __name__ == "__main__":

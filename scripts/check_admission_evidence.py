@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
-"""Bind rustix and policy-checker admissions to exact manifest/lock artifacts."""
+"""Bind dependency admission records to the reviewed Cargo artifacts."""
 from pathlib import Path
 import re
 import sys
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
+
+VERSION_TABLES = (
+    ("reqwest", "## Decision", "| Crate | Version | Role | Default features |",
+     "reqwest base64-ng bytes http http-body-util hyper hyper-rustls hyper-util tokio "
+     "url rustls rustls-platform-verifier webpki-roots aws-lc-rs aws-lc-sys "
+     "cloud-sdk-sanitization sanitization"),
+    ("serde", "## Packages", "| Package | Version | Scope | License | Default features |",
+     "serde serde_json cloud-sdk-sanitization sanitization"),
+)
 
 
 def read_toml(path):
@@ -29,11 +38,41 @@ def features(dependency, expected):
         raise ValueError("unreviewed direct feature selection")
 
 
+def validate_version_tables(root, lock):
+    for label, heading, header, names in VERSION_TABLES:
+        path = root / f"docs/dependency-admission-{label}.md"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        if lines.count(heading) != 1:
+            raise ValueError(f"{path.name}: missing or duplicate admission section")
+        section = "\n".join(lines[lines.index(heading) + 1:]).split("\n## ", 1)[0].strip()
+        table = section.split("\n\n", 1)[0].splitlines()
+        columns = header.count("|") - 1
+        if table[:2] != [header, "|" + " --- |" * columns]:
+            raise ValueError(f"{path.name}: malformed admission table")
+        seen = set()
+        for line in table[2:]:
+            cells = line.split("|")
+            if len(cells) != columns + 2 or cells[0] or cells[-1]:
+                raise ValueError(f"{path.name}: malformed admission row")
+            name, version = (cell.strip() for cell in cells[1:3])
+            if not re.fullmatch(r"`[a-z0-9_-]+`", name):
+                raise ValueError(f"{path.name}: malformed package name")
+            name = name[1:-1]
+            versions = [p["version"] for p in lock["package"] if p["name"] == name]
+            if name in seen or len(versions) != 1 or version != f"`{versions[0]}`":
+                raise ValueError(f"{path.name}: duplicate, ambiguous or stale version for {name}")
+            seen.add(name)
+        if seen != set(names.split()):
+            raise ValueError(f"{path.name}: admitted package inventory changed")
+
+
 def validate(root):
     manifest = read_toml(root / "Cargo.toml")
     dependency = manifest["workspace"]["dependencies"]["rustix"]
     features(dependency, ["fs", "process", "std"])
-    version, checksum = artifact(read_toml(root / "Cargo.lock"), "rustix", dependency["version"])
+    workspace_lock = read_toml(root / "Cargo.lock")
+    validate_version_tables(root, workspace_lock)
+    version, checksum = artifact(workspace_lock, "rustix", dependency["version"])
     document = (root / "docs/dependency-admission-rustix.md").read_text(encoding="ascii")
     if (f"Admit exact `rustix {version}`" not in document
             or f"- Version: `{version}`" not in document
@@ -61,7 +100,7 @@ def main():
     except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:
         print(f"admission evidence: {error}", file=sys.stderr)
         return 1
-    print("Rustix and checker admission artifacts match exact pins, features and checksums.")
+    print("Reqwest and Serde admission versions match Cargo.lock; rustix and checker pins, features and checksums match.")
     return 0
 
 
