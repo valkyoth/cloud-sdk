@@ -196,19 +196,11 @@ def test_nested_package_is_rejected_at_release_boundaries() -> None:
         plan,
     )
 
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        assert_fails(
-            "publish request contains nested cloud-sdk packages",
-            release_crates.publish,
-            nested,
-            argparse.Namespace(dry_run=False),
-        )
-    finally:
-        release_crates.run = original
-    assert commands == []
+    assert_fails(
+        "publish request contains nested cloud-sdk packages",
+        release_crates.publish_command,
+        nested,
+    )
 
 
 def test_facade_code_changes_must_use_milestone_version() -> None:
@@ -380,49 +372,24 @@ def test_required_release_tag_rejects_unsigned_tag() -> None:
 
 
 def test_publish_command_has_no_bypass_flags() -> None:
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        release_crates.publish(
-            "cloud-sdk", argparse.Namespace(dry_run=False)
-        )
-    finally:
-        release_crates.run = original
-    assert commands == [["cargo", "publish", "--locked", "-p", "cloud-sdk"]]
+    assert release_crates.publish_command("cloud-sdk") == [
+        "cargo", "publish", "--locked", "--registry", "crates-io", "-p", "cloud-sdk"
+    ]
 
 
 def test_publish_command_rejects_retired_package() -> None:
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        for retired in release_crates.RETIRED_PACKAGES:
-            assert_fails(
-                "publish request contains retired packages",
-                release_crates.publish,
-                retired,
-                argparse.Namespace(dry_run=False),
-            )
-    finally:
-        release_crates.run = original
-    assert commands == []
+    for retired in release_crates.RETIRED_PACKAGES:
+        assert_fails(
+            "publish request contains retired packages",
+            release_crates.publish_command,
+            retired,
+        )
 
 
 def test_publish_command_rejects_unlisted_package() -> None:
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        assert_fails(
-            "outside the package allowlist",
-            release_crates.publish,
-            "serde",
-            argparse.Namespace(dry_run=False),
-        )
-    finally:
-        release_crates.run = original
-    assert commands == []
+    assert_fails(
+        "outside the package allowlist", release_crates.publish_command, "serde"
+    )
 
 
 def test_post_tag_preflight_refreshes_audit_without_rerunning_gate() -> None:

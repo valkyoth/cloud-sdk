@@ -4,14 +4,16 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import subprocess
 import sys
-import time
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+import crates_io_transport as transport
 from release_state import verify_release_state, worktree_status
 from release_versions import CHANGE_KINDS, is_initial, validate_plan_entry
 from release_train import (
@@ -264,25 +266,46 @@ def selected_steps(start_at: str, steps: tuple[str, ...]) -> tuple[str, ...]:
     return steps[index:]
 
 
-def wait_for_index(package: str, version: str, *, dry_run: bool) -> None:
-    print()
-    print(f"Published {package} {version}.")
-    print(f"Wait until crates.io shows: https://crates.io/crates/{package}/{version}")
-    print("Then press Enter to continue with dependent crates.")
-    if dry_run:
-        print("[dry-run] skipping wait")
-        return
-    input()
-    time.sleep(5)
-
-
-def publish(package: str, args: argparse.Namespace) -> None:
+def publish_command(package: str) -> list[str]:
     reject_retired_packages((package,), source="publish request")
     reject_nested_cloud_sdk_packages((package,), source="publish request")
     if package not in PUBLISH_ORDER:
         raise RuntimeError(f"publish request is outside the package allowlist: {package}")
-    command = ["cargo", "publish", "--locked", "-p", package]
-    run(command, dry_run=args.dry_run)
+    return ["cargo", "publish", "--locked", "--registry", "crates-io", "-p", package]
+
+
+def package_checksum(package: str, version: str) -> str:
+    # This isolated archive is only for hashing. Both publish commands verify.
+    with tempfile.TemporaryDirectory(prefix="cloud-sdk-package-") as target:
+        run(["cargo", "package", "--locked", "--registry", "crates-io",
+             "--target-dir", target, "--no-verify", "-p", package], dry_run=False)
+        path = Path(target) / "package" / f"{package}-{version}.crate"
+        with path.open("rb") as archive:
+            return hashlib.file_digest(archive, "sha256").hexdigest()
+
+
+def publish_sequence(args, steps, plan, expected_head, *, prior=()) -> None:
+    def verify_state():
+        verify_release_state(ROOT, args.version, expected_head, dry_run=args.dry_run)
+
+    for package in (*prior, *steps):
+        command = publish_command(package)
+        version = plan["crates"][package]["version"]
+        verify_state()
+        if args.dry_run:
+            if package not in prior:
+                run(command + ["--dry-run"], dry_run=True)
+                run(command, dry_run=True)
+            print(f"[dry-run] would verify the indexed checksum for {package} {version}")
+            continue
+        if package not in prior:
+            run(command + ["--dry-run"], dry_run=False)
+        checksum = package_checksum(package, version)
+        if package not in prior:
+            print(f"+ {' '.join(command)}", flush=True)
+            transport.upload(command, ROOT, package, version, checksum, verify_state=verify_state)
+        transport.wait_index(package, version, checksum)
+        print(f"Verified {package} {version} in the crates.io index.", flush=True)
 
 
 def main() -> int:
@@ -367,14 +390,8 @@ def main() -> int:
             print("Version confirmation did not match; aborting.", file=sys.stderr)
             return 1
 
-    for index, package in enumerate(steps):
-        verify_release_state(
-            ROOT, args.version, expected_head, dry_run=args.dry_run
-        )
-        publish(package, args)
-        version = plan["crates"][package]["version"]
-        if index != len(steps) - 1:
-            wait_for_index(package, version, dry_run=args.dry_run)
+    prior = planned_publish[:len(planned_publish) - len(steps)]
+    publish_sequence(args, steps, plan, expected_head, prior=prior)
 
     print()
     print("Release publish sequence completed.")
@@ -385,6 +402,9 @@ def main() -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
+    except (RuntimeError, ValueError, OSError) as error:
+        print(f"Release stopped: {error}", file=sys.stderr)
+        raise SystemExit(1) from None
     except subprocess.CalledProcessError as error:
         command = " ".join(str(part) for part in error.cmd)
         print(

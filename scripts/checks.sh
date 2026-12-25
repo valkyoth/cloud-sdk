@@ -203,6 +203,7 @@ scripts/test-hetzner-wire-migration.py
 scripts/release_crates.py --check
 scripts/validate-release-train.py
 scripts/test-release-crates.py
+python3 scripts/test-crates-io-transport.py
 scripts/test-release-train.py
 scripts/test-release-state.py
 cargo package -p cloud-sdk --allow-dirty \
