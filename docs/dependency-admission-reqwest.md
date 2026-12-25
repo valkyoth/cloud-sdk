@@ -13,7 +13,7 @@ Checked: 2026-12-01 for maintenance pins; prior admissions below retain their re
 | Crate | Version | Role | Default features |
 | --- | --- | --- | --- |
 | `reqwest` | `0.13.5` | blocking/async HTTP client and URL/header types | disabled |
-| `base64-ng` | `2.1.3` | bounded RFC 4648 Basic authorization encoding | disabled |
+| `base64-ng` | `2.1.4` | bounded RFC 4648 Basic authorization encoding | disabled |
 | `bytes` | `1.12.2` | sanitized owned async request-body handoff | disabled |
 | `http` | `1.6.0` | raw request and response-head representation | disabled |
 | `http-body-util` | `0.1.5` | raw body ownership and response-frame access | disabled |

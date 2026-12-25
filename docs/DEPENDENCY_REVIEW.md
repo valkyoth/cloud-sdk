@@ -11,7 +11,7 @@ The four graphs refresh TLS, HTTP, runtime, serialization and build dependencies
 | `Cargo.lock` | `android_system_properties` | `-` | `7f46741b7763edffd5bffe73777504e988fee41ad812f6a2045ce3e1ecd9d78a` |
 | `Cargo.lock` | `aws-lc-rs` | `98afc6f2adc77afe214193908c46eb80092ccd7b876750f8362d3444498a043a` | `0b7247b8065d5bc0c1cf365134281b1f895bba39ad7ef847f9455575e36d0219` |
 | `Cargo.lock` | `aws-lc-sys` | `a28225d127bc54c03e66c384a431c50ccb9dac7f370560a165c958181c089971` | `3360aee524fc828579cc6ac01e4152bf71a5c4c79714baf92a6062e5b5b5acaa` |
-| `Cargo.lock` | `base64-ng` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` | `e6053905a56fdeffa7c97594cb9ade18d375597c55b9d3674c971aab500d5a2a` |
+| `Cargo.lock` | `base64-ng` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` | `b71a1185ea21b7f86f31a6d7c53a20daa8b6724f60d2aedef23567e2a95cfa1a` |
 | `Cargo.lock` | `block-buffer` | `098f19690ebcdfafedd1f7008cbf3d22af408f77f74965091b12ecc9062d52cf` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` |
 | `Cargo.lock` | `cc` | `0ef64ebf19b78d8296a572813360d74919dd342990ca82decc76cb23e877fc33` | `203d42c00da50722b9bc37fdf7b1d2877039ea917a28d74d432e4f2576c7f5e2` |
 | `Cargo.lock` | `cloud-sdk` | `a07ff8ac88fee3393d175ff11f22f6d5bb90921331ca9f9d00c493db99504f45` | `b38bf9fd1de1776f04a64fbf7a2d5e20373009ae88171a3545006a367e47ff44` |
@@ -75,7 +75,7 @@ The four graphs refresh TLS, HTTP, runtime, serialization and build dependencies
 | `fuzz/Cargo.lock` | `android_system_properties` | `-` | `7f46741b7763edffd5bffe73777504e988fee41ad812f6a2045ce3e1ecd9d78a` |
 | `fuzz/Cargo.lock` | `aws-lc-rs` | `98afc6f2adc77afe214193908c46eb80092ccd7b876750f8362d3444498a043a` | `0b7247b8065d5bc0c1cf365134281b1f895bba39ad7ef847f9455575e36d0219` |
 | `fuzz/Cargo.lock` | `aws-lc-sys` | `a28225d127bc54c03e66c384a431c50ccb9dac7f370560a165c958181c089971` | `3360aee524fc828579cc6ac01e4152bf71a5c4c79714baf92a6062e5b5b5acaa` |
-| `fuzz/Cargo.lock` | `base64-ng` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` | `e6053905a56fdeffa7c97594cb9ade18d375597c55b9d3674c971aab500d5a2a` |
+| `fuzz/Cargo.lock` | `base64-ng` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` | `b71a1185ea21b7f86f31a6d7c53a20daa8b6724f60d2aedef23567e2a95cfa1a` |
 | `fuzz/Cargo.lock` | `block-buffer` | `098f19690ebcdfafedd1f7008cbf3d22af408f77f74965091b12ecc9062d52cf` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` |
 | `fuzz/Cargo.lock` | `cc` | `0ef64ebf19b78d8296a572813360d74919dd342990ca82decc76cb23e877fc33` | `203d42c00da50722b9bc37fdf7b1d2877039ea917a28d74d432e4f2576c7f5e2` |
 | `fuzz/Cargo.lock` | `cloud-sdk` | `791360fad7dc16b695b09b7ad55285553eb69ae0769eb689b399f6a704c55b33` | `c3ffc01965d32acb6f0b97d3b3dfdb283a9f9030ec3d7b8727e4c5d51c188380` |
@@ -137,7 +137,7 @@ The four graphs refresh TLS, HTTP, runtime, serialization and build dependencies
 | `tests/reqwest-feature-unification/Cargo.lock` | `autocfg` | `d19f4ac3f1b6be2dfbb59e8ceb8c320e2f3814c97d604aa96a0c56fa81807633` | `bb5a6795f032c13a2cd9093f9c60736287ae6386b27814fd6ff331f3f0a2bd68` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `aws-lc-rs` | `98afc6f2adc77afe214193908c46eb80092ccd7b876750f8362d3444498a043a` | `0b7247b8065d5bc0c1cf365134281b1f895bba39ad7ef847f9455575e36d0219` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `aws-lc-sys` | `a28225d127bc54c03e66c384a431c50ccb9dac7f370560a165c958181c089971` | `3360aee524fc828579cc6ac01e4152bf71a5c4c79714baf92a6062e5b5b5acaa` |
-| `tests/reqwest-feature-unification/Cargo.lock` | `base64-ng` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` | `e6053905a56fdeffa7c97594cb9ade18d375597c55b9d3674c971aab500d5a2a` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `base64-ng` | `2d732e918c11d366869aa315daecc267c7a8109d3e633169a2bb9062ef3d39e3` | `b71a1185ea21b7f86f31a6d7c53a20daa8b6724f60d2aedef23567e2a95cfa1a` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `cc` | `0ef64ebf19b78d8296a572813360d74919dd342990ca82decc76cb23e877fc33` | `203d42c00da50722b9bc37fdf7b1d2877039ea917a28d74d432e4f2576c7f5e2` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk` | `791360fad7dc16b695b09b7ad55285553eb69ae0769eb689b399f6a704c55b33` | `c3ffc01965d32acb6f0b97d3b3dfdb283a9f9030ec3d7b8727e4c5d51c188380` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk-reqwest` | `59349cdb4839e698e2a79f7f30f63910ee254c4800abfbfd4b60477e18c75b95` | `eeb74dbbe23c61a353f351b80ea23e6db8b4b2bca8a97bc23a63a21f245ede6a` |

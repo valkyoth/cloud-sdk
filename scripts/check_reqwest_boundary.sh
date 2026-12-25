@@ -43,7 +43,7 @@ blocking_tree=$(cargo tree -p cloud-sdk-reqwest --no-default-features \
     --features blocking-rustls --edges normal)
 for dependency in \
     'http v1.6.0' \
-    'base64-ng v2.1.3' \
+    'base64-ng v2.1.4' \
     'http-body-util v0.1.5' \
     'hyper v1.13.1' \
     'hyper-rustls v0.27.11' \
@@ -68,7 +68,7 @@ async_tree=$(cargo tree -p cloud-sdk-reqwest --no-default-features \
     --features async-rustls --edges normal)
 for dependency in \
     'bytes v1.12.2' \
-    'base64-ng v2.1.3' \
+    'base64-ng v2.1.4' \
     'http-body-util v0.1.5' \
     'hyper v1.13.1' \
     'hyper-rustls v0.27.11' \

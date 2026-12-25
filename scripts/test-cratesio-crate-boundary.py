@@ -45,7 +45,7 @@ def fixture() -> Path:
         "serde_json = { version = \"=1.0.157\", default-features = false, features = [\"alloc\"] }\n"
         "semver = { version = \"=1.0.28\", default-features = false }\n"
         "spdx = { version = \"=0.13.8\", default-features = false }\n"
-        "base64-ng = { version = \"=2.1.3\", default-features = false }\n",
+        "base64-ng = { version = \"=2.1.4\", default-features = false }\n",
         encoding="ascii",
     )
     source = ROOT / checker.CRATE

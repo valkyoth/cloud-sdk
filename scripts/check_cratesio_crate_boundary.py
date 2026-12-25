@@ -62,7 +62,7 @@ CREDENTIAL_SOURCES = {
     for name in ("mod", "context", "context_tests", "kind", "material", "policy", "secret", "tests")
 }
 EXPECTED_WORKSPACE_DEPENDENCIES = {
-    "base64-ng": {"version": "=2.1.3", "default-features": False},
+    "base64-ng": {"version": "=2.1.4", "default-features": False},
     "spdx": {"version": "=0.13.8", "default-features": False},
     "cloud-sdk-sanitization": {
         "path": "crates/cloud-sdk-sanitization",

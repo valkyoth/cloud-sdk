@@ -1,18 +1,18 @@
 # Crate Version Matrix
 
-Status: `1.1.4` is a maintenance candidate based on published `1.1.3`.
-All six packages are synchronized to `1.1.4`; publishing is disabled pending
-pentest, GitHub CI/CodeQL and explicit release approval. Scaleway remains on its
+Status: `1.1.4` is a maintenance release based on published `1.1.3`.
+All six packages are selected for publication at `1.1.4` after the release
+gate, GitHub CI/CodeQL and explicit release approval. Scaleway remains on its
 separate development branch.
 
-| Package | Published baseline | Candidate | Publish now |
+| Package | Published baseline | Release | Selected |
 | --- | --- | --- | --- |
-| `cloud-sdk` | `1.1.3` | `1.1.4` | No |
-| `cloud-sdk-hetzner` | `1.1.3` | `1.1.4` | No |
-| `cloud-sdk-cratesio` | `1.1.3` | `1.1.4` | No |
-| `cloud-sdk-reqwest` | `1.1.3` | `1.1.4` | No |
-| `cloud-sdk-sanitization` | `1.1.3` | `1.1.4` | No |
-| `cloud-sdk-testkit` | `1.1.3` | `1.1.4` | No |
+| `cloud-sdk` | `1.1.3` | `1.1.4` | Yes |
+| `cloud-sdk-hetzner` | `1.1.3` | `1.1.4` | Yes |
+| `cloud-sdk-cratesio` | `1.1.3` | `1.1.4` | Yes |
+| `cloud-sdk-reqwest` | `1.1.3` | `1.1.4` | Yes |
+| `cloud-sdk-sanitization` | `1.1.3` | `1.1.4` | Yes |
+| `cloud-sdk-testkit` | `1.1.3` | `1.1.4` | Yes |
 
 `cloud-sdk` is the provider-neutral entry point. Provider crates such as
 `cloud-sdk-hetzner` own their endpoint models in internal modules. Shared

@@ -1,7 +1,7 @@
 # cloud-sdk 1.1.4
 
-Security-Review: PENDING
-Pentest: PENDING
+Security-Review: PASS
+Pentest: PASS
 Publication: PENDING
 
 All six crates target 1.1.4, based on v1.1.3. Development now uses Rust
@@ -9,6 +9,10 @@ All six crates target 1.1.4, based on v1.1.3. Development now uses Rust
 Cargo Deny moves to 0.22.3 and the fuzz harness uses nightly-2026-12-25.
 The four lockfiles and SBOMs include updated TLS, HTTP, runtime, Serde,
 sanitization and build dependencies. SPDX 0.13.8 supports the MSRV again.
+
+The [independent review](../security/pentest/v1.1.4.md) found no issues through
+`6e305b28`. The subsequent base64-ng 2.1.4 patch was tested separately with
+default features still disabled. No SDK runtime source changed after review.
 
 ## crates.io
 
