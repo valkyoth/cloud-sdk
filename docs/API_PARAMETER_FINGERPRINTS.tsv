@@ -53,6 +53,7 @@ cloud	POST	/firewalls/{id}/actions/remove_from_resources	remove_firewall_from_re
 cloud	POST	/firewalls/{id}/actions/set_rules	set_firewall_rules	path	id	yes	integer	int64		simple	no	[]	"{""maximum"":9007199254740991,""minimum"":1}"	d6b4c07803afd497b5fa524b50712cd69b5b7b0bce4e48238d2412211630ab1c
 cloud	GET	/firewalls/{id}/actions/{action_id}	get_firewall_action	path	action_id	yes	integer	int64		simple	no	[]	"{""maximum"":9007199254740991,""minimum"":1}"	293372cabd5bfe7cbac6682fa699c26b1ef93d7bbbde99b04737977e5d12e702
 cloud	GET	/firewalls/{id}/actions/{action_id}	get_firewall_action	path	id	yes	integer	int64		simple	no	[]	"{""maximum"":9007199254740991,""minimum"":1}"	d6b4c07803afd497b5fa524b50712cd69b5b7b0bce4e48238d2412211630ab1c
+cloud	GET	/floating_ips	list_floating_ips	query	ip	no	string			form	yes	[]	{}	7a5fb42b2579076837e1c31bdeaf3e4f937f250e001b45f5571caaa561d76a51
 cloud	GET	/floating_ips	list_floating_ips	query	label_selector	no	string			form	yes	[]	{}	34409838baa32e96bfe5a5351a68ee5e9f443f670093da099bc1c087bea7b0db
 cloud	GET	/floating_ips	list_floating_ips	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
 cloud	GET	/floating_ips	list_floating_ips	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
@@ -115,6 +116,7 @@ cloud	GET	/isos/{id}	get_iso	path	id	yes	integer	int64		simple	no	[]	"{""maximum
 cloud	GET	/load_balancer_types	list_load_balancer_types	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394
 cloud	GET	/load_balancer_types	list_load_balancer_types	query	page	no	integer	int64		form	yes	[]	"{""minimum"":1}"	15d3bdf70ed7c16d7bdc17a78265d5bd92016297287839648eb60a480fa9b18c
 cloud	GET	/load_balancer_types	list_load_balancer_types	query	per_page	no	integer	int64		form	yes	[]	"{""maximum"":50,""minimum"":1}"	102ec3f1f4ed9cc4184f86144231e9534673f17db1472da844d114ce95526286
+cloud	GET	/load_balancer_types	list_load_balancer_types	query	sort	no	array		string	form	yes	"[""id"",""id:asc"",""id:desc"",""name"",""name:asc"",""name:desc"",""max_connections"",""max_connections:asc"",""max_connections:desc"",""max_services"",""max_services:asc"",""max_services:desc"",""max_targets"",""max_targets:asc"",""max_targets:desc"",""max_assigned_certificates"",""max_assigned_certificates:asc"",""max_assigned_certificates:desc""]"	{}	af0730a94707ba75bf38516cbf87e3fe0e68f0844b9574d72914baf6b678b926
 cloud	GET	/load_balancer_types/{id}	get_load_balancer_type	path	id	yes	integer	int64		simple	no	[]	"{""maximum"":9007199254740991,""minimum"":1}"	d6b4c07803afd497b5fa524b50712cd69b5b7b0bce4e48238d2412211630ab1c
 cloud	GET	/load_balancers	list_load_balancers	query	label_selector	no	string			form	yes	[]	{}	34409838baa32e96bfe5a5351a68ee5e9f443f670093da099bc1c087bea7b0db
 cloud	GET	/load_balancers	list_load_balancers	query	name	no	string			form	yes	[]	{}	c0ad0671fb2f469fef6db68ad58a6937602a936a3df5e599296a62fded257394

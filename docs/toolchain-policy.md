@@ -1,6 +1,6 @@
 # Toolchain Policy
 
-The workspace develops on stable Rust `1.100.1` and declares MSRV `1.92`.
+The workspace develops on stable Rust `1.101.0` and declares MSRV `1.92`.
 
 Compatibility must be maintained for:
 
@@ -21,7 +21,8 @@ Compatibility must be maintained for:
 | `1.99.0` | compatibility |
 | `1.99.1` | compatibility |
 | `1.100.0` | compatibility |
-| `1.100.1` | full release gate |
+| `1.100.1` | compatibility |
+| `1.101.0` | full release gate |
 
 Every compatibility command also uses `--locked --all-targets`. The shorter
 commands in the table identify the compiler contract without repeating those
@@ -40,13 +41,13 @@ The local host uses distro-managed rustup 1.29.3.
 
 | Tool | Version |
 | --- | --- |
-| `cargo-deny` | `0.22.2` |
+| `cargo-deny` | `0.22.3` |
 | `cargo-audit` | `0.23.0` |
 | `cargo-sbom` | `0.10.0` |
 | `cargo-fuzz` | `0.13.2` |
 
 The non-published fuzz harness separately pins
-`nightly-2026-12-01` and `libfuzzer-sys 0.4.13`. Nightly is never used to
+`nightly-2026-12-25` and `libfuzzer-sys 0.4.13`. Nightly is never used to
 compile or test the supported published-crate matrix.
 
 SBOM freshness checks also require `jq` `1.6` or newer. CI uses the runner's

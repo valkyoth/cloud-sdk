@@ -2825,6 +2825,41 @@
         }
       },
       {
+        "id": "component/f4ec5f2926eda7dc4ef89aff604ec81e",
+        "values": {
+          "fingerprint": "d8098172cca98c550b4dacb35059d93339a011b105af9f4bfb155efb3ffbee0f",
+          "name": "NotableBinaryFile"
+        }
+      },
+      {
+        "id": "component/01246f740082c01f3b4a80b254712f9f",
+        "values": {
+          "fingerprint": "b3b1d7645510630f9aed01b3972522a341ac06871670adfac87e88ff9528c6f2",
+          "name": "NotableFile"
+        }
+      },
+      {
+        "id": "component/273c4e6fa85c28cba2d467cc9e0f29a0",
+        "values": {
+          "fingerprint": "f68ca8850c33738ce1aac87b7dd00f5933835a7fad7b248b62450df7f60274a4",
+          "name": "NotableFiles"
+        }
+      },
+      {
+        "id": "component/bc52131b5b1d333afdf49e79aec724e5",
+        "values": {
+          "fingerprint": "67976af285e009690607f171cb26a6973e6cc82b348a578a8dde0d72f226c443",
+          "name": "NotableFilesAnalysis"
+        }
+      },
+      {
+        "id": "component/0df3ef6cb2576ee17d45eb5b865cf387",
+        "values": {
+          "fingerprint": "0961f4b8791a56e58569d40f18f06a5bb1198012c3508af9bc5b4b01e264f9f4",
+          "name": "NotableLibraryFile"
+        }
+      },
+      {
         "id": "component/4b1b8aa3608a26da451ae0630d75b60a",
         "values": {
           "fingerprint": "0e28a891d512fa976950f4828ffebfd6704f8f956862da7bee6b4373bb80f1c3",
@@ -2883,7 +2918,7 @@
       {
         "id": "component/dd167905de0defcaf72de673ee44c074",
         "values": {
-          "fingerprint": "b38f9fbf8c6dac2ccb75ab107068288fddf005b3cc7376efa9ff2cc3eeb74c60",
+          "fingerprint": "c0a23c525d7cd7800d3c4676f173fa56400017bf38925a9562a9541cf459b509",
           "name": "Version"
         }
       },
@@ -2925,38 +2960,38 @@
     {
       "id": "cargo",
       "max_bytes": 524288,
-      "sha256": "07e24024c88da15dc2b2adca6438e9cc7660bcdfde385112c9d2f543f31d8d03",
+      "sha256": "2faee9eaa818e362e7c4bd04e2ff5723db6ead8653ce939f6d4dd03a29c29e86",
       "url": "https://doc.rust-lang.org/cargo/reference/registry-web-api.html"
     },
     {
       "id": "openapi",
       "max_bytes": 1048576,
-      "sha256": "735a2fde19b3cbcf885439cc7128ec44ba454e0008ee09128352938452b381b6",
+      "sha256": "48433dd3a4d353cacd3d5a5a40dad873e80373288d90f9a80f172579fd8cfa89",
       "url": "https://crates.io/api/openapi.json"
     },
     {
       "id": "openapi-source",
       "max_bytes": 131072,
       "sha256": "05319ccd6c1fa9e0e3ac9acd86fca932ccd1100358c5e395427b6322ce4d7810",
-      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/bf089f8151c1a6b8a1702918a309175bfe5169fe/src/openapi.rs"
+      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/3965bae7eec33dd062565b90869f30498bb57602/src/openapi.rs"
     },
     {
       "id": "policy",
       "max_bytes": 131072,
-      "sha256": "bda609bb0e9a10af6586464741aa0101faccb324222441e75f6187e64270f474",
+      "sha256": "d38d9076b203869a9ac3ebfdc83ef04773000e284d9cbc7eb09bf52a82fbb6bb",
       "url": "https://crates.io/data-access"
     },
     {
       "id": "policy-current",
       "max_bytes": 131072,
-      "sha256": "598be11828a8662dee539787d24407e940b0e40bcc2d329b840c07c0e7e21dc8",
+      "sha256": "8fe0e0bec36f14e4d9b6eec885380615329d4a82dcd9e3edd083ba1f96b34689",
       "url": "https://raw.githubusercontent.com/rust-lang/crates.io/main/svelte/src/routes/data-access/%2Bpage.svelte"
     },
     {
       "id": "policy-source",
       "max_bytes": 131072,
-      "sha256": "598be11828a8662dee539787d24407e940b0e40bcc2d329b840c07c0e7e21dc8",
-      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/bf089f8151c1a6b8a1702918a309175bfe5169fe/svelte/src/routes/data-access/%2Bpage.svelte"
+      "sha256": "8fe0e0bec36f14e4d9b6eec885380615329d4a82dcd9e3edd083ba1f96b34689",
+      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/3965bae7eec33dd062565b90869f30498bb57602/svelte/src/routes/data-access/%2Bpage.svelte"
     }
   ]
 }

@@ -190,6 +190,12 @@ fn sorted_catalog_pages_prepare_the_expected_get_targets() {
             SortDirection::Desc,
             "/server_types?page=2&sort=id%3Adesc",
         ),
+        (
+            CatalogListEndpoint::LoadBalancerTypes,
+            "max_assigned_certificates",
+            SortDirection::Asc,
+            "/load_balancer_types?page=2&sort=max_assigned_certificates%3Aasc",
+        ),
     ] {
         let page = Page::new(2).unwrap_or_else(|_| unreachable!());
         let key = SortKey::new(key).unwrap_or_else(|_| unreachable!());
@@ -221,8 +227,8 @@ fn iso_and_server_type_catalog_sort_rejects_non_catalog_keys() {
 }
 
 #[test]
-fn catalog_rejects_sorting_where_api_matrix_does_not_allow_it() {
-    let sort_key = SortKey::new("name");
+fn load_balancer_types_reject_unlisted_sort_fields() {
+    let sort_key = SortKey::new("created");
     let Ok(sort_key) = sort_key else {
         unreachable!("security fixture construction failed");
     };
@@ -248,6 +254,6 @@ fn sort_query_len(endpoint: CatalogListEndpoint) -> usize {
         | CatalogListEndpoint::Isos
         | CatalogListEndpoint::ServerTypes => 16,
         CatalogListEndpoint::PublicImages(_) => 28,
-        CatalogListEndpoint::LoadBalancerTypes => 0,
+        CatalogListEndpoint::LoadBalancerTypes => 16,
     }
 }

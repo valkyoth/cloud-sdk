@@ -23,7 +23,7 @@ provider identities, API models, request preparation, checked response
 decoding, authentication rules, and high-level workflows while reusing the
 provider-neutral execution contracts from `cloud-sdk`.
 
-Version `1.1.3` supports all 53 selected public crates.io API operations.
+Version `1.1.4` supports all 53 selected public crates.io API operations.
 
 Use `accounts::personal::invitations::InvitationPermit` for filtered invitation
 lists or a single accept, decline, or revoke by **invitation ID**. Invitees need
@@ -95,6 +95,16 @@ for tested guarantees and deployment boundaries.
 Public ownership reads do not grant mutation authority.
 The complete 51-operation scope is maintained in the
 [crates.io source lock](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md).
+
+## Crate Metadata and Pagination
+
+Starting [February 1, 2027](https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/),
+crate details default to null versions, keywords and categories. Request
+keywords, categories or the default version explicitly. Avoid `Include::Full`
+and `Include::Versions` on crate details: the registry will reject them.
+For versions, use the sparse index or `VersionRequest::list` with an explicit
+page size (1 to 100). Follow `VersionContinuation::Next` until complete;
+the first page alone may omit versions.
 
 ## Official Blocking Client
 

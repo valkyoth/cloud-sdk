@@ -149,7 +149,7 @@ explicit exclusions. All 93 active request-body operations remain typed.
 | cloud | Load Balancer Actions | POST | `/load_balancers/{id}/actions/remove_target` | `remove_load_balancer_target` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | starts-action | no | implemented-v0.11 |
 | cloud | Load Balancer Actions | POST | `/load_balancers/{id}/actions/update_service` | `update_load_balancer_service` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | starts-action | no | implemented-v0.11 |
 | cloud | Load Balancer Actions | GET | `/load_balancers/{id}/actions/{action_id}` | `get_load_balancer_action` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | resource-action-get | yes | deferred-deprecated |
-| cloud | Load Balancer Types | GET | `/load_balancer_types` | `list_load_balancer_types` | `cloud_sdk_hetzner::cloud::load_balancers` | yes | no | none | no | implemented-v0.4 |
+| cloud | Load Balancer Types | GET | `/load_balancer_types` | `list_load_balancer_types` | `cloud_sdk_hetzner::cloud::load_balancers` | yes | yes | none | no | implemented-v0.4 |
 | cloud | Load Balancer Types | GET | `/load_balancer_types/{id}` | `get_load_balancer_type` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | none | no | implemented-v0.4 |
 | cloud | Load Balancers | GET | `/load_balancers` | `list_load_balancers` | `cloud_sdk_hetzner::cloud::load_balancers` | yes | yes | none | no | implemented-v0.11 |
 | cloud | Load Balancers | POST | `/load_balancers` | `create_load_balancer` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | none | no | implemented-v0.11 |

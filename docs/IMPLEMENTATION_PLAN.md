@@ -6,8 +6,8 @@ Workspace name: `cloud-sdk`
 
 Primary crates: `cloud-sdk` and `cloud-sdk-hetzner`
 
-Current candidate: `1.1.0`, implementing the complete source-locked public
-crates.io API through the numbered checkpoints in
+Current candidate: `1.1.4`, maintaining the Hetzner and public
+crates.io APIs. For the original implementation checkpoints see
 [`cratesio-commit-plan.md`](cratesio-commit-plan.md).
 
 1.0 target: a serious production-ready provider-neutral `cloud-sdk` foundation
@@ -28,8 +28,8 @@ explicit trust and dependency review.
 
 ## Non-Negotiable Engineering Rules
 
-- Rust stable `1.100.1`, edition 2024, workspace resolver `3`.
-- MSRV is Rust `1.92.0`; compatibility must be checked through `1.100.1`.
+- Rust stable `1.101.0`, edition 2024, workspace resolver `3`.
+- MSRV is Rust `1.92.0`; compatibility must be checked through `1.101.0`.
 - Latest crate and tool versions are checked before dependency or tooling edits.
 - Hetzner API behavior is implemented from current official documentation or a
   pinned official OpenAPI/spec source, never from memory.

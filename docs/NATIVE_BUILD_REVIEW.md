@@ -19,9 +19,13 @@ architectures, and FreeBSD. It follows effective normal Cargo edges from the
 reqwest crate and requires the exact `cloud-sdk-reqwest -> aws-lc-rs ->
 aws-lc-sys` chain while rejecting active `ring` or FIPS backends.
 
+The 1.1.4 build inventory adds `cpufeatures 0.3.2`. Its build script invokes
+the configured Rust compiler with `--print target-features` for selected
+architectures and writes generated feature checks to Cargo's output directory.
+
 ## Cryptographic Native Code
 
-- `aws-lc-rs 1.19.0` selects bundled `aws-lc-sys 0.47.0` for admitted native
+- `aws-lc-rs 1.20.0` selects bundled `aws-lc-sys 0.48.0` for admitted native
   transport builds. The repository forces `AWS_LC_SYS_USE_SYSTEM=0`, rejects
   target-specific override variables, and tests every native Cargo entry point
   for this policy. The exact bundled source archive is authenticated by Cargo's

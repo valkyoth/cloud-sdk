@@ -1,6 +1,6 @@
 # crates.io Source Lock
 
-Status: the full provider was published in `1.1.0`. The current `1.1.3`
+Status: the full provider was published in `1.1.0`. The current `1.1.4`
 maintenance candidate refreshes reviewed upstream evidence and requires pentest
 and GitHub acceptance before publication. Earlier checkpoint records below
 describe their historical scope, not outstanding implementation work.
@@ -29,7 +29,7 @@ The observation, refreshed on 2026-12-01, binds six official HTTPS representatio
 | Public API | `https://crates.io/api/openapi.json` | 1 MiB |
 | Stable Cargo contract | `https://doc.rust-lang.org/cargo/reference/registry-web-api.html` | 512 KiB |
 | Deployed access policy | `https://crates.io/data-access` | 128 KiB |
-| OpenAPI implementation | `rust-lang/crates.io` `src/openapi.rs` at `bf089f8151c1a6b8a1702918a309175bfe5169fe` | 128 KiB |
+| OpenAPI implementation | `rust-lang/crates.io` `src/openapi.rs` at `3965bae7eec33dd062565b90869f30498bb57602` | 128 KiB |
 | Policy implementation | `rust-lang/crates.io` `svelte/src/routes/data-access/+page.svelte` at the same commit | 128 KiB |
 | Current policy observation | the same file on the official `rust-lang/crates.io` `main` branch | 128 KiB |
 

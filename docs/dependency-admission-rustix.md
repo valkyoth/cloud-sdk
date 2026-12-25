@@ -2,7 +2,7 @@
 
 ## Decision
 
-Admit exact `rustix 1.1.6` only as a Unix-target development dependency of
+Admit exact `rustix 1.1.7` only as a Unix-target development dependency of
 `cloud-sdk-hetzner`, with default features disabled and only `fs`, `process`,
 and `std` enabled.
 
@@ -25,9 +25,9 @@ policy. `rustix` provides the required operations through a maintained safe API.
 
 ## Reviewed Boundary
 
-- Version: `1.1.6`
+- Version: `1.1.7`
 - Registry checksum:
-  `e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa`
+  `78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51`
 - License: `Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT`
 - Declared MSRV: Rust `1.65`
 - Direct features: `fs`, `process`, `std`

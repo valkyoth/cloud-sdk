@@ -1,12 +1,13 @@
 # Hetzner API Source Lock
 
-The December 1 snapshot adds Cloud ISO and server-type sorting and ten Console
-Inference management operations (460 combined parameter declarations). Console
+The December 25 snapshot adds Cloud floating IP filtering and load balancer
+type sorting (462 combined parameter declarations). Network member response
+fields and RRSet comment update constraints remain covered. Console
 lists the resource ID and the token-scoped model's parent ID as required but
 omits their property schemas. Its response examples use integer IDs; the SDK
 enforces its bounded positive resource ID policy for these fields.
 
-Retrieved: 2026-12-01
+Retrieved: 2026-12-25
 Reference page: <https://docs.hetzner.cloud/reference/cloud>
 Changelog page: <https://docs.hetzner.cloud/changelog>
 
@@ -89,8 +90,8 @@ Commit 8's pentest range; it is not publication authorization.
 
 | API | URL | OpenAPI | Title | Spec Version | Paths | Operations | SHA-256 | Last-Modified | ETag | Content-Length |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- | ---: |
-| `cloud` | <https://docs.hetzner.cloud/cloud.spec.json> | `3.1.2` | `Hetzner Cloud API` | `1.0.0` | 152 | 190 | `9f98dc27649dd3ebd48d7accf2cd2273924e67344715b78e95596082ac80ac9d` | not recorded | not recorded | 3534668 |
-| `hetzner` | <https://docs.hetzner.cloud/hetzner.spec.json> | `3.1.2` | `Hetzner API` | `1.0.0` | 30 | 42 | `17245c025dd9900926436ca92cc693e8da33f38f635fe2f61af56dde9635ecf7` | not recorded | not recorded | 756344 |
+| `cloud` | <https://docs.hetzner.cloud/cloud.spec.json> | `3.1.2` | `Hetzner Cloud API` | `1.0.0` | 152 | 190 | `e0d3fd939e2594d3f68a599f9f8776eea873a9b16e591e19e58ed07c132a83e4` | not recorded | not recorded | 3539881 |
+| `hetzner` | <https://docs.hetzner.cloud/hetzner.spec.json> | `3.1.2` | `Hetzner API` | `1.0.0` | 30 | 42 | `09b79a37d048c8fd95b7c9f5c2ecf1ea6a34861d446e34f45f13027c78dacf8f` | not recorded | not recorded | 758083 |
 
 Total source-locked operations: 232 (`cloud`: 190, `hetzner`: 42).
 

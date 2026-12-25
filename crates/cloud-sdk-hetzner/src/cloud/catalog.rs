@@ -133,7 +133,11 @@ impl CatalogListEndpoint {
     pub const fn supports_sorting(self) -> bool {
         matches!(
             self,
-            Self::Locations | Self::PublicImages(_) | Self::Isos | Self::ServerTypes
+            Self::Locations
+                | Self::PublicImages(_)
+                | Self::Isos
+                | Self::ServerTypes
+                | Self::LoadBalancerTypes
         )
     }
 }
@@ -294,7 +298,16 @@ impl<'a> CatalogListRequest<'a> {
 
     /// Sets the sort value.
     pub fn with_sort(mut self, sort: Sort<'a>) -> Result<Self, CatalogRequestError> {
-        if !self.endpoint.supports_sorting()
+        if (self.endpoint == CatalogListEndpoint::LoadBalancerTypes
+            && !matches!(
+                sort.key().as_str(),
+                "id" | "name"
+                    | "max_connections"
+                    | "max_services"
+                    | "max_targets"
+                    | "max_assigned_certificates"
+            ))
+            || !self.endpoint.supports_sorting()
             || (matches!(
                 self.endpoint,
                 CatalogListEndpoint::Isos | CatalogListEndpoint::ServerTypes

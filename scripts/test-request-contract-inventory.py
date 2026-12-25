@@ -29,7 +29,9 @@ def main() -> None:
     query = MODULE.render_query(rows)
     inventory = MODULE.render_inventory(rows)
     operations = MODULE.render_operations(rows)
-    assert query.count("\n") == 241
+    assert query.count("\n") == 243
+    assert "list_floating_ips\tip\tno\tstring\tscalar\t" in query
+    assert "list_load_balancer_types\tsort\tno\tstring[]\trepeat\t" in query
     assert "list_inference_tokens\tinference_token_type\tno\tstring\tscalar\t" in query
     assert "get_server_metrics\ttype\tyes\tstring[]\tcomma\tcpu|disk|network\t" in query
     assert "list_servers\tsort\tno\tstring[]\trepeat\t" in query

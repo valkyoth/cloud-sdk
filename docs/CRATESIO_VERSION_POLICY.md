@@ -30,7 +30,8 @@ are additionally pinned by `scripts/check_cratesio_request_policy.py --fetch`.
 ## Pagination
 
 The pinned [version-list controller](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/krate/versions.rs)
-only paginates when `per_page` is present and rejects numeric pages. Therefore
+originally paginated only when `per_page` was present. From February 1, 2027,
+crates.io will paginate even without it (default ten). In both cases,
 `VersionRequest::list` requires an explicit `Parameter::PerPage` (1 through
 100) and rejects `Parameter::Page`, even though OpenAPI lists it as a shared
 parameter. `PerPage::DEFAULT` supplies ten entries. No unpaginated high-level
@@ -45,6 +46,12 @@ links are inert and need explicit use with the existing pagination limits and
 cycle tracking. The SDK never bulk-enumerates the registry automatically.
 
 ## Models And Bounds
+
+Optional `notable_files` uses the registry's analysis result: `status: "error"`
+or a files object, never both. This distinction matters because the success
+schema has no required fields. Binary and library targets require both path
+and name. Paths can be absolute or contain parent components; never use
+them directly for filesystem access.
 
 The source-generated validator checks complete version/dependency schemas,
 including nested publication/audit data, feature mappings, nullable historical

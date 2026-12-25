@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-01T09:30:54Z",
+    "created": "2026-12-25T16:05:44Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-06347fb6-9df8-4706-b66b-913fc09621c3",
+  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-1bcd1057-1854-463c-8d0d-1ca6af954ff8",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud-sdk-prepared-coverage-check",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ab66ad43731e784c9ddf0c34fe6cb62fa4686325"
+          "checksumValue": "c5af567619bf37b7b5faad681589d6d50658be9a"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ab66ad43731e784c9ddf0c34fe6cb62fa4686325"
+          "checksumValue": "c5af567619bf37b7b5faad681589d6d50658be9a"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "ab66ad43731e784c9ddf0c34fe6cb62fa4686325"
+          "checksumValue": "c5af567619bf37b7b5faad681589d6d50658be9a"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -73,17 +73,17 @@
       "versionInfo": "0.5.1"
     },
     {
-      "SPDXID": "SPDXRef-Package-autocfg-1.5.1",
+      "SPDXID": "SPDXRef-Package-autocfg-1.5.2",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "licenseConcluded": "Apache-2.0 OR MIT",
       "name": "autocfg",
-      "versionInfo": "1.5.1",
+      "versionInfo": "1.5.2",
       "licenseDeclared": "Apache-2.0 OR MIT",
       "description": "Automatic cfg for Rust compiler features",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/autocfg@1.5.1",
+          "referenceLocator": "pkg:cargo/autocfg@1.5.2",
           "referenceType": "purl"
         }
       ]
@@ -129,20 +129,20 @@
       "versionInfo": "0.17.2"
     },
     {
-      "SPDXID": "SPDXRef-Package-hashlink-0.12.2",
+      "SPDXID": "SPDXRef-Package-hashlink-0.12.3",
       "description": "HashMap-like containers that hold their key-value pairs in a user controllable order",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/hashlink@0.12.2",
+          "referenceLocator": "pkg:cargo/hashlink@0.12.3",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "hashlink",
-      "versionInfo": "0.12.2"
+      "versionInfo": "0.12.3"
     },
     {
       "SPDXID": "SPDXRef-Package-num-traits-0.2.19",
@@ -258,36 +258,36 @@
       "versionInfo": "3.0.10"
     },
     {
-      "SPDXID": "SPDXRef-Package-thiserror-2.0.21",
+      "SPDXID": "SPDXRef-Package-thiserror-2.0.24",
       "description": "derive(Error)",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/thiserror@2.0.21",
+          "referenceLocator": "pkg:cargo/thiserror@2.0.24",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "thiserror",
-      "versionInfo": "2.0.21"
+      "versionInfo": "2.0.24"
     },
     {
-      "SPDXID": "SPDXRef-Package-thiserror-impl-2.0.21",
+      "SPDXID": "SPDXRef-Package-thiserror-impl-2.0.24",
       "description": "Implementation detail of the `thiserror` crate",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/thiserror-impl@2.0.21",
+          "referenceLocator": "pkg:cargo/thiserror-impl@2.0.24",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "thiserror-impl",
-      "versionInfo": "2.0.21"
+      "versionInfo": "2.0.24"
     },
     {
       "SPDXID": "SPDXRef-Package-unicode-ident-1.0.27",
@@ -338,7 +338,7 @@
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-autocfg-1.5.1",
+      "spdxElementId": "SPDXRef-Package-autocfg-1.5.2",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "relatedSpdxElement": "SPDXRef-Package-num-traits-0.2.19"
     },
@@ -363,14 +363,14 @@
       "relatedSpdxElement": "SPDXRef-Package-foldhash-0.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hashlink-0.12.2",
+      "spdxElementId": "SPDXRef-Package-hashlink-0.12.3",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hashbrown-0.17.2"
     },
     {
       "spdxElementId": "SPDXRef-Package-num-traits-0.2.19",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-autocfg-1.5.1"
+      "relatedSpdxElement": "SPDXRef-Package-autocfg-1.5.2"
     },
     {
       "spdxElementId": "SPDXRef-Package-ordered-float-5.5.1",
@@ -390,7 +390,7 @@
     {
       "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-hashlink-0.12.2"
+      "relatedSpdxElement": "SPDXRef-Package-hashlink-0.12.3"
     },
     {
       "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
@@ -405,7 +405,7 @@
     {
       "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.21"
+      "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.24"
     },
     {
       "spdxElementId": "SPDXRef-Package-saphyr-parser-0.4.1",
@@ -415,7 +415,7 @@
     {
       "spdxElementId": "SPDXRef-Package-saphyr-parser-0.4.1",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.21"
+      "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.24"
     },
     {
       "spdxElementId": "SPDXRef-Package-syn-3.0.10",
@@ -433,22 +433,22 @@
       "relatedSpdxElement": "SPDXRef-Package-unicode-ident-1.0.27"
     },
     {
-      "spdxElementId": "SPDXRef-Package-thiserror-2.0.21",
+      "spdxElementId": "SPDXRef-Package-thiserror-2.0.24",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-thiserror-impl-2.0.21"
+      "relatedSpdxElement": "SPDXRef-Package-thiserror-impl-2.0.24"
     },
     {
-      "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.21",
+      "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.24",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-proc-macro2-1.0.107"
     },
     {
-      "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.21",
+      "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.24",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-quote-1.0.47"
     },
     {
-      "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.21",
+      "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.24",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
     }

@@ -25,7 +25,7 @@ cloud	POST	/firewalls/{id}/actions/apply_to_resources	Firewall Actions	apply_fir
 cloud	POST	/firewalls/{id}/actions/remove_from_resources	Firewall Actions	remove_firewall_from_resources	no	no	no	starts-action	b4ec8c3a2b477daafe350a165fd938a2611164b92cc5cd2c48b5f838a34f1dbe
 cloud	POST	/firewalls/{id}/actions/set_rules	Firewall Actions	set_firewall_rules	no	no	no	starts-action	29b9dd62fb63dcbaf322cdb914c0e0755057b38ce8cc5c679eca97721f727038
 cloud	GET	/firewalls/{id}/actions/{action_id}	Firewall Actions	get_firewall_action	yes	no	no	resource-action-get	3635223803d42bb9303985de6d4cca7967a65f2054730043dfe80c346c0cde48
-cloud	GET	/floating_ips	Floating IPs	list_floating_ips	no	yes	yes	none	dc21e715119d9e48e77618db68b74e786476afdd1db35963e5e3a2dcd3f7ecaf
+cloud	GET	/floating_ips	Floating IPs	list_floating_ips	no	yes	yes	none	1b0e398f00f264f8753d741e4b566bfdfa0321e2fe13427ddd453b70fae5a4d4
 cloud	POST	/floating_ips	Floating IPs	create_floating_ip	no	no	no	none	ba7e8966d2ef10b99fe9efacaf34a169c92165512e5b1f643e14f6b326e4b600
 cloud	GET	/floating_ips/actions	Floating IP Actions	list_floating_ips_actions	no	yes	yes	action-list	662ebd698ce76f98b17b9c90c208bdd68c925e403fda6621022acad409109046
 cloud	GET	/floating_ips/actions/{id}	Floating IP Actions	get_floating_ips_action	no	no	no	action-get	b80e058e29042dfa9e49f2d9c924d8e170032d5fb8a0709ddbd2be4d4cafc602
@@ -49,7 +49,7 @@ cloud	POST	/images/{id}/actions/change_protection	Image Actions	change_image_pro
 cloud	GET	/images/{id}/actions/{action_id}	Image Actions	get_image_action	yes	no	no	resource-action-get	9599cbec5b5459aa9038ab5199707f3a88d6312ad55794a519383c38a6276e2d
 cloud	GET	/isos	ISOs	list_isos	no	yes	yes	none	4d5543f3287fc5642ff889cbdb58759b6aaae14f4c1a5639fc5c039ae43081ff
 cloud	GET	/isos/{id}	ISOs	get_iso	no	no	no	none	068744d90799c50aa387c347c3315b776104a71391222c4d1f9bfeea0040b26f
-cloud	GET	/load_balancer_types	Load Balancer Types	list_load_balancer_types	no	yes	no	none	7c9e27e36f0be27e023c4d9a997879f66626e21152930b84e06c20e2e1fb0f07
+cloud	GET	/load_balancer_types	Load Balancer Types	list_load_balancer_types	no	yes	yes	none	f9d6d9b8059b04a4b0fdf316ab276b3aaceeb7464132adbb58b9eb99863ab39b
 cloud	GET	/load_balancer_types/{id}	Load Balancer Types	get_load_balancer_type	no	no	no	none	9aef876050c9b97d289852529183eaa4a87115384bf1815fd3ac6dd1887cb750
 cloud	GET	/load_balancers	Load Balancers	list_load_balancers	no	yes	yes	none	c7bdf0c9644c251f21c0d0347a1a4d297cc89a2cc0c91ce2b315c0b29610eba0
 cloud	POST	/load_balancers	Load Balancers	create_load_balancer	no	no	no	none	c8bdce6f7f2a8543ed116af45b596da6bcfb3771434e21b557f8b015c659f397
@@ -91,7 +91,7 @@ cloud	POST	/networks/{id}/actions/change_protection	Network Actions	change_netwo
 cloud	POST	/networks/{id}/actions/delete_route	Network Actions	delete_network_route	no	no	no	starts-action	5df5f33b04c928e18f1a10f4e26e9da547f1796a286cad67d7efc3bf71598b01
 cloud	POST	/networks/{id}/actions/delete_subnet	Network Actions	delete_network_subnet	no	no	no	starts-action	7c2587e6dc247157e118820df31910602ec290861e786d8f136496a362c6c1fb
 cloud	GET	/networks/{id}/actions/{action_id}	Network Actions	get_network_action	yes	no	no	resource-action-get	c7cb658029d9e717f968de8eeff68aaf29fabb48a876eb94087d185250e734dc
-cloud	GET	/networks/{id}/members	Networks	list_network_members	no	yes	yes	none	209d856eb3e1ae2897da5a0c3ebfd41f5a58cafbcc1da18878d3665083e8aa12
+cloud	GET	/networks/{id}/members	Networks	list_network_members	no	yes	yes	none	8b8e89370e1f78077c696c139b146fc514b3898e6b645269bfe5e0d73fac30c6
 cloud	GET	/placement_groups	Placement Groups	list_placement_groups	no	yes	yes	none	ee65b81b3839417f69f01ed8481bd0c075f1a866680e501dca2f22974e2c058c
 cloud	POST	/placement_groups	Placement Groups	create_placement_group	no	no	no	none	36610fe13385735de754f6002a8b2908cbed91e7ee364fe47addeded1aa47454
 cloud	DELETE	/placement_groups/{id}	Placement Groups	delete_placement_group	no	no	no	none	b95a43dfcb38250692c40180953f6bb68a5d49c4d2e54f179e3a2784bf918d02
@@ -187,7 +187,7 @@ cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_protect
 cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/change_ttl	Zone RRSet Actions	change_zone_rrset_ttl	no	no	no	starts-action	23eb8872ce169aef9b6861f17a2cd895883a330961b2dc90f97160800cf88464
 cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/remove_records	Zone RRSet Actions	remove_zone_rrset_records	no	no	no	starts-action	d67e08516f999bc957ea63eee7e1c303a2a761aebc6cc2b2371a10d366f3338e
 cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/set_records	Zone RRSet Actions	set_zone_rrset_records	no	no	no	starts-action	a7fa40582e23ce6e3e83aad4b85dbdb9f21c71bf1e17ca963f4f7f704147d6ac
-cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records	Zone RRSet Actions	update_zone_rrset_records	no	no	no	starts-action	6b8b2b4818b6eefbb0253668740f7e980dd71d41a0ffad2e7dea192acfdd1e52
+cloud	POST	/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}/actions/update_records	Zone RRSet Actions	update_zone_rrset_records	no	no	no	starts-action	373b1d8f14a3220048c8fa68497ed2b2e86ed954212f2933407af52e582bdf24
 cloud	GET	/zones/{id_or_name}/zonefile	Zones	get_zone_zonefile	no	no	no	none	ac1285039cb114ced320abbaeeb10ba84233030c4615d3c480b309034fa23b0a
 hetzner	GET	/inference_models	Inference Models	list_inference_models	no	yes	no	none	6d573e6db212d6afb991e65a1777ae54e6f4b2b98db7265fb9f263f7b4fde4b8
 hetzner	GET	/inference_models/{id}	Inference Models	get_inference_model	no	no	no	none	f03318015f82c8427601aaadc811c98af6cb78795dfef768a14b713e9cca6cc4

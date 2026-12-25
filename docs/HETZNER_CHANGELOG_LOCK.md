@@ -2,13 +2,13 @@
 
 Status: current operational source reviewed after stable `1.0.0`.
 
-Retrieved: 2026-12-01
+Retrieved: 2026-12-25
 
 Official source:
 <https://docs.hetzner.cloud/changelog/feed.rss>
 
 Normalized semantic SHA-256:
-`8cc5d39d0155bf5f3786fb951fd0def6b850b4bd1557dc1a6b8b0afa03e5e759`
+`ad6f7077bd96b5747c17c7d867b51110f3b6b1f9906eb22f271ef776fa93af9b`
 
 Latest reviewed entry:
 <https://docs.hetzner.cloud/changelog#2026-12-01-inference-api>

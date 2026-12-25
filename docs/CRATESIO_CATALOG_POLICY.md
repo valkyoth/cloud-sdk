@@ -50,8 +50,12 @@ the full web Crate schema and all three meta fields, including nullable
 [request policy](CRATESIO_REQUEST_POLICY.md).
 
 Metadata requires `crate`, `versions`, `keywords`, and `categories`, including
-explicit nullable fields. Omitted includes select upstream `full`; explicit
-include selectors determine which expansion arrays must be present or null.
+explicit nullable fields. With no selector, the three top-level sections must
+be all expanded or all null to accommodate the [February 2027 transition](https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/).
+Explicit selectors still determine which arrays must be present or null.
+Legacy full and versions selectors remain representable for compatibility,
+but will produce HTTP 400 on crate details from February 1. Use the
+[versions endpoint](CRATESIO_VERSION_POLICY.md#pagination) instead.
 Default-version-only expansion must contain exactly the selected version when
 one exists. Returned crate identity is bound using upstream ASCII case and
 hyphen/underscore equivalence. Included versions additionally require matching

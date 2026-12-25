@@ -84,15 +84,6 @@ def parse_registry_payload(payload: bytes, name: str) -> str:
         raise ValueError(f"crates.io returned mismatched metadata for {name}")
     if not isinstance(version, str) or not EXACT_VERSION.fullmatch(f"={version}"):
         raise ValueError(f"crates.io returned an invalid stable version for {name}")
-    # This release needs Rust 1.95. Do not waive future versions or yanked pins.
-    if name == "spdx" and version == "0.13.7":
-        rows = document.get("versions", [])
-        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
-            raise ValueError("crates.io returned malformed spdx version metadata")
-        if any(row.get("num") == version and row.get("rust_version") == "1.95.0"
-               for row in rows) and any(row.get("num") == "0.13.6"
-                                        and row.get("yanked") is False for row in rows):
-            return "0.13.6"
     return version
 
 

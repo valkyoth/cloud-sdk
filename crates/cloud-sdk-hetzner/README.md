@@ -29,7 +29,7 @@ Hetzner provider crate for the main GitHub
 [`cloud-sdk`](https://github.com/valkyoth/cloud-sdk) workspace and the
 [`cloud-sdk`](https://crates.io/crates/cloud-sdk) crate on crates.io.
 
-This crate is part of the cloud-sdk 1.1.3 release.
+This crate is part of the cloud-sdk 1.1.4 release.
 
 This is the main documentation surface for stable Hetzner support in
 `cloud-sdk`. It covers the complete claimed non-deprecated Hetzner Cloud, DNS,
@@ -774,14 +774,14 @@ requires a destructive permit. On creation, access the one-time key through
 
 | Capability | Current coverage | Release status |
 | --- | --- | --- |
-| Request models | Complete for all 219 non-deprecated operations | 1.1.3 |
-| Path/query encoding | Complete for all 219 non-deprecated operations | 1.1.3 |
-| Body serialization | Complete for all 93 non-deprecated operations with request bodies | 1.1.3 |
-| Success response models | Complete checked envelopes for all 219 operations; source-complete ordinary Cloud resources, DNS zones and RRSets, zonefiles, actions, metrics, composites, pricing, locations, certificates, SSH keys, Console Inference resources, and Console Storage Boxes, types, snapshots, subaccounts, and folders; operation-branded typed execution guards decode through `decode_associated_checked_response` | 1.1.3 |
-| Error response models | Complete checked typed API error decoding for all active operations | 1.1.3 |
-| End-to-end client | Complete named workflows for all 219 active Cloud, DNS, Security, Console Storage Box, and Console Inference operations; custom-endpoint execution remains unavailable | 1.1.3 |
-| Robot client | Complete typed contracts for all 89 supported Robot operations; 45 read-only routes execute directly and every state change remains permit-gated | 1.1.3 |
-| Server Metadata | Complete strict contracts for all seven canonical credential-free link-local reads | 1.1.3 |
+| Request models | Complete for all 219 non-deprecated operations | 1.1.4 |
+| Path/query encoding | Complete for all 219 non-deprecated operations | 1.1.4 |
+| Body serialization | Complete for all 93 non-deprecated operations with request bodies | 1.1.4 |
+| Success response models | Complete checked envelopes for all 219 operations; source-complete ordinary Cloud resources, DNS zones and RRSets, zonefiles, actions, metrics, composites, pricing, locations, certificates, SSH keys, Console Inference resources, and Console Storage Boxes, types, snapshots, subaccounts, and folders; operation-branded typed execution guards decode through `decode_associated_checked_response` | 1.1.4 |
+| Error response models | Complete checked typed API error decoding for all active operations | 1.1.4 |
+| End-to-end client | Complete named workflows for all 219 active Cloud, DNS, Security, Console Storage Box, and Console Inference operations; custom-endpoint execution remains unavailable | 1.1.4 |
+| Robot client | Complete typed contracts for all 89 supported Robot operations; 45 read-only routes execute directly and every state change remains permit-gated | 1.1.4 |
+| Server Metadata | Complete strict contracts for all seven canonical credential-free link-local reads | 1.1.4 |
 
 The convenience request types cover common filters with domain-specific
 values. `query::SourceLockedQuery` is the complete operation-bound fallback
@@ -807,7 +807,7 @@ The construction, storage, and trust boundaries are described in the
 Upstream source monitoring and lock-refresh decisions follow the
 [API drift maintenance runbook](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_DRIFT_MAINTENANCE.md).
 
-Version 1.1.3 retains the September 2026
+Version 1.1.4 retains the September 2026
 [schema and deprecation review](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SPEC_LOCK.md#reviewed-live-drift-2026-09-10).
 Use the replacement `deprecation` metadata: Hetzner has announced removal of
 legacy `deprecated` fields on November 2. Both present and omitted legacy

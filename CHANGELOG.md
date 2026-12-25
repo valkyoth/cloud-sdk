@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.1.3 - Candidate
+## 1.1.4 - Candidate
+
+- Prepare for the February 2027 crates.io metadata defaults and validate notable files.
+- Add Hetzner floating IP filtering and load balancer type sorting.
+- Refresh dependencies and develop on Rust 1.101.0. See the [release notes](release-notes/RELEASE_NOTES_1.1.4.md).
+
+## 1.1.3
 
 - Update Rust to 1.100.1, Cargo Deny to 0.22.2, and refresh compatible dependencies.
 - See the [maintenance and upstream drift notes](release-notes/RELEASE_NOTES_1.1.3.md).

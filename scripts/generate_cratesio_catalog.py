@@ -55,6 +55,15 @@ def projection(document, roots):
                 raise ValueError("unreviewed integer minimum")
             nodes.append("Node::PositiveInt64")
             return len(nodes) - 1
+        if "allOf" in schema:
+            parts = schema["allOf"]
+            if (set(schema) - {"allOf", "description"} or not isinstance(parts, list)
+                    or len(parts) != 2 or not all(isinstance(p, dict) for p in parts)
+                    or parts[0].get("$ref") != "#/components/schemas/NotableFile"
+                    or parts[1].get("type") != "object"):
+                raise ValueError("unreviewed allOf composition")
+            nodes.append(f"Node::Both({node(parts[0], depth+1)}, {node(parts[1], depth+1)})")
+            return len(nodes) - 1
         if set(schema) - allowed:
             raise ValueError("unreviewed catalog schema keyword")
         if schema.get("propertyNames", {"type": "string"}) != {"type": "string"}:
@@ -80,7 +89,16 @@ def projection(document, roots):
             choices = schema["oneOf"]
             if not isinstance(choices, list) or not choices or len(choices) > 8:
                 raise ValueError("catalog oneOf branch count")
-            entry = "Node::OneOf(&[" + ",".join(str(child(s)) for s in choices) + "])"
+            if schema is schemas.get("NotableFilesAnalysis"):
+                # The open success object would also match {"status":"error"}.
+                if (len(choices) != 2 or choices[0].get("required") != ["status"]
+                        or choices[0]["properties"]["status"].get("enum") != ["error"]
+                        or choices[1].get("$ref") != "#/components/schemas/NotableFiles"
+                        or set(schemas["NotableFiles"]["properties"]) != {"bins", "build", "lib", "readme", "changelog"}):
+                    raise ValueError("unreviewed notable files discriminator")
+                entry = f"Node::Notable({child(choices[0])}, {child(choices[1])})"
+            else:
+                entry = "Node::OneOf(&[" + ",".join(str(child(s)) for s in choices) + "])"
         elif isinstance(kind, list):
             if len(kind) != 2 or "null" not in kind:
                 raise ValueError("catalog type union")

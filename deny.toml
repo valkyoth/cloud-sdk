@@ -39,6 +39,8 @@ multiple-versions = "deny"
 wildcards = "deny"
 highlight = "all"
 skip = [
+    { crate = "windows-link@0.2.1", reason = "windows-sys 0.61.2 still requires the 0.2 ABI bindings while rustix uses windows-sys 0.101" },
+    { crate = "windows-link@0.100.0", reason = "jni 0.22.5 requires 0.100, incompatible with windows-sys 0.101's 0.101 line" },
     { crate = "syn@2.0.119", reason = "Platform macros require syn 2 while current Serde requires syn 3; both lines are compile-time only" },
 ]
 

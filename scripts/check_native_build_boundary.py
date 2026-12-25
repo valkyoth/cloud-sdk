@@ -23,34 +23,35 @@ PRODUCTION_TARGETS = (
     "x86_64-unknown-freebsd",
 )
 EXPECTED = {
-    "aws-lc-rs": ("1.19.0", "aws-lc-sys"),
-    "aws-lc-sys": ("0.47.0", None),
+    "aws-lc-rs": ("1.20.0", "aws-lc-sys"),
+    "aws-lc-sys": ("0.48.0", None),
     "ring": ("0.17.14", None),
 }
 EXPECTED_BUILD_SCRIPTS = {
-    ("aws-lc-rs", "1.19.0"),
-    ("aws-lc-sys", "0.47.0"),
-    ("getrandom", "0.4.3"),
+    ("aws-lc-rs", "1.20.0"),
+    ("aws-lc-sys", "0.48.0"),
+    ("cpufeatures", "0.3.2"),
+    ("getrandom", "0.4.4"),
     ("httparse", "1.10.1"),
     ("icu_normalizer_data", "2.4.0"),
     ("icu_properties_data", "2.4.0"),
-    ("jni", "0.22.4"),
-    ("jni-macros", "0.22.4"),
-    ("libc", "0.2.191"),
+    ("jni", "0.22.5"),
+    ("jni-macros", "0.22.5"),
+    ("libc", "0.2.192"),
     ("proc-macro2", "1.0.107"),
     ("quinn", "0.11.12"),
     ("quinn-udp", "0.5.16"),
     ("quote", "1.0.47"),
     ("ring", "0.17.14"),
-    ("rustix", "1.1.6"),
-    ("rustls", "0.23.46"),
+    ("rustix", "1.1.7"),
+    ("rustls", "0.23.49"),
     ("rustversion", "1.0.23"),
-    ("serde", "1.0.229"),
-    ("serde_core", "1.0.229"),
-    ("serde_json", "1.0.154"),
-    ("thiserror", "2.0.21"),
-    ("wasm-bindgen", "0.2.130"),
-    ("wasm-bindgen-shared", "0.2.130"),
+    ("serde", "1.0.230"),
+    ("serde_core", "1.0.230"),
+    ("serde_json", "1.0.157"),
+    ("thiserror", "2.0.24"),
+    ("wasm-bindgen", "0.2.131"),
+    ("wasm-bindgen-shared", "0.2.131"),
     ("windows_aarch64_gnullvm", "0.52.6"),
     ("windows_aarch64_msvc", "0.52.6"),
     ("windows_i686_gnu", "0.52.6"),
@@ -141,7 +142,7 @@ def production_failures(metadata: dict, feature: str, target: str) -> list[str]:
     reachable_ids = reachable_from(root, nodes, packages)
     reachable = [packages[package_id] for package_id in reachable_ids]
     active = {(package["name"], package["version"]) for package in reachable}
-    required = {("aws-lc-rs", "1.19.0"), ("aws-lc-sys", "0.47.0")}
+    required = {("aws-lc-rs", "1.20.0"), ("aws-lc-sys", "0.48.0")}
     if not required <= active:
         problems.append(f"{context}: AWS-LC production graph drifted")
     forbidden = sorted(
@@ -160,13 +161,13 @@ def production_failures(metadata: dict, feature: str, target: str) -> list[str]:
         package_id
         for package_id in reachable_ids
         if (packages[package_id]["name"], packages[package_id]["version"])
-        == ("aws-lc-rs", "1.19.0")
+        == ("aws-lc-rs", "1.20.0")
     ]
     sys_ids = [
         package_id
         for package_id in reachable_ids
         if (packages[package_id]["name"], packages[package_id]["version"])
-        == ("aws-lc-sys", "0.47.0")
+        == ("aws-lc-sys", "0.48.0")
     ]
     root_dependencies = normal_dependencies(nodes[root], packages[root])
     if len(aws_ids) != 1 or aws_ids[0] not in root_dependencies:

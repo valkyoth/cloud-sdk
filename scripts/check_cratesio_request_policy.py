@@ -12,37 +12,37 @@ from cratesio_source_fetch import fetch_source
 from cratesio_source_error import SourceLockError
 
 ROOT = Path(__file__).resolve().parents[1]
-COMMIT = "bf089f8151c1a6b8a1702918a309175bfe5169fe"
+COMMIT = "3965bae7eec33dd062565b90869f30498bb57602"
 BASE = f"https://raw.githubusercontent.com/rust-lang/crates.io/{COMMIT}/"
 SOURCES = {
     "src/controllers/version/yank.rs": (2973, "be6d39543023d81c98eb7dc2392bc96cdbb03cdef34075e79437b74d051782af"),
     "src/controllers/krate/update.rs": (7281, "d8608ef4b7e0c207423f257bf8c1f11bdb32975869ee4cda6282936d7c92cea0"),
     "src/controllers/version/update.rs": (6194, "e12743c911d524b931b41fc80153db9424e4629506d7da1bdb5574b0281124e9"),
-    "src/controllers/token.rs": (11490, "931f184de5b06f3713e1f3842bcdc13283c3a515dc98ddc3db1171280fb7b875"),
+    "src/controllers/token.rs": (11603, "363264d9170821bf1ca8251fe2fe276db1db080383e516d2e1e463215f72bcc0"),
     "src/controllers/user/update.rs": (4881, "b2e5bc645b025670b923dc332bbf404895947f0b99795db6e2e27d807ef5e68e"),
     "src/controllers/user/email_verification.rs": (3764, "d8ce3e5d1bd9ecd61855e6c76abe8fc0fe9f7ba5d81fcdd1f262f81ef1144750"),
     "src/controllers/user/email_notifications.rs": (3230, "8dcd046e1d4203427540bc24a75afbbe2eb1052c16acbaa8bbca4f424105b74a"),
     "src/controllers/krate/follow.rs": (4197, "c9eea899901aa1d7affc3b2f968e2062838c5f84f696accae99056a74faab30f"),
-    "src/controllers/crate_owner_invitation.rs": (20736, "41b16c0f37353b18c2d60e369c1b4432385d0b5bb2eafe45ef331e2c2412135e"),
+    "src/controllers/crate_owner_invitation.rs": (20746, "81bdbc9c03057b064a81a2a2fc76723ec16c73c605c5c116b354dbf6a0c3ed9e"),
     "crates/crates_io_database/tests/canon_username.rs": (1097, "b8b793aa0eb28dd2ab6bd0b767a0805a641019bae1a4cc668c0c36566a8ddd39"),
     "src/controllers/user/other.rs": (5446, "3ac97197f2e023fcbbbe710d921bdf1fede042b13589129f7d38714ceac06f81"),
     "src/controllers/team.rs": (1357, "9faaa3c9ed6f1e94ed76cb34319aa70764145d0da591fb321d7bb4a7940bd180"),
-    "src/controllers/krate/owners.rs": (29817, "5978cb34728d50aa1ebd11d1bde0c26ec2824d55f3efb477bbb9f19ad8812f6e"),
+    "src/controllers/krate/owners.rs": (30137, "3b618d081c0038a3864f6dce6cc9c119988e0b0a3b59480df729e113fdaefbb9"),
     "src/controllers/krate/downloads.rs": (7293, "2a1e7cb2a931f5b0852fd145f62351dcc6e039af31bbfc1417b3bdc5941b507a"),
-    "src/controllers/version/downloads.rs": (4389, "9bf674031f86cf160d297fd20171867da04c8ce261eeede3410ac1e6af189eb3"),
+    "src/controllers/version/downloads.rs": (4418, "45a2d5389b4b48b84fea16f89d2e216189da1ed9b7e6fdaaa9dc5cd99e10d975"),
     "src/controllers/krate/rev_deps.rs": (3387, "c9ed6499ccf2f6538e5dd1e3d5f11277a8a10bd3aaeb1e3e70c2c64762ad42e1"),
-    "src/controllers/krate/versions.rs": (11345, "91128369284b1fb234e1755e3484a2ef8e1125fb53b7139617a0845dfd1d5657"),
+    "src/controllers/krate/versions.rs": (11353, "97d3b9d02356d9fb3b94e1cf52b4cb00864c3a062210ba8f815dca49eac55c25"),
     "src/controllers/version/readme.rs": (1742, "52c964ddcf2465d51299976236221d1c4de09445c0e30ede5265f2924de3e8f6"),
     "src/controllers/version/authors.rs": (876, "e9b6133bd5e2f1a6526ffe80161d91cb89142fa1f79f4dc668eb4a7995ee4658"),
     "src/controllers/version/dependencies.rs": (1827, "4472318fa0ff54aceec778780a6ecf9b463bbfbecff2deb364aa9839d7e72377"),
-    "src/controllers/krate/search.rs": (34131, "7b3edaa2b3d11625d172d43d07cb6ed667666c37e1c7e3bcc2d66a8665a13bc9"),
-    "src/controllers/krate/metadata.rs": (12252, "5047343f0a804cef130f7db533812b49dbe1521a0c58df057b73034f7c5927a9"),
+    "src/controllers/krate/search.rs": (34302, "ca52c30b18ac6f7b1e82bf2d7eb0990268a413b05ce63503ca2f239549e08407"),
+    "src/controllers/krate/metadata.rs": (12726, "a47d06d8d665db8c6f678629ee7c19e9239a9633cf3e666af3dc5e622bfe487d"),
     "src/controllers/category.rs": (5949, "f2c5aac350751d18486ca5379e15e61880db61e84de71bd74b4770290945bb07"),
     "src/controllers/keyword.rs": (4101, "01a5909ec7ed6976bdb614335af3fa03ed3fab212345c339d6573bf53cd13549"),
     "crates/crates_io_validation/src/lib.rs": (13085, "277878c3e24ad0b3c0cb88caaf86a55a17866825f1803d29d944e4ef20f063ba"),
-    "src/controllers/helpers/pagination.rs": (23575, "507334f94048c1c2f77b4494e6fd48d03c5b3b1ac252f84b57d1cc70b9f0fd3a"),
-    "src/controllers/krate/publish.rs": (44545, "733c63ef7aa7a5fc6c490719c11f7b6fe778a081e4871219c680e301fa46a1e1"),
-    "crates/crates_io_database/src/models/keyword.rs": (3662, "6817786f81454e55ebf0de77f44042c2d46f96fff7ef0aa24c94c86fd5cb1299"),
+    "src/controllers/helpers/pagination.rs": (23168, "34a8dbf0d44b49e8d3133c58e76d7a6792a41c36d491c817caba695d5a7982fc"),
+    "src/controllers/krate/publish.rs": (44803, "0ef1a6eec64f69a9f6babc6c5dbebeb87025e6598f791645961f8b77f0765807"),
+    "crates/crates_io_database/src/models/keyword.rs": (3920, "a86eb23b2a7004c99fb4c1d8decc8a896f3154cb62fde894083c0ad6f5649618"),
 }
 PATHS = {
     "Categories": "/api/v1/categories", "Keywords": "/api/v1/keywords",

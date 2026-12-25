@@ -5,11 +5,12 @@ fn text(value: &str) -> SourceQueryText<'_> {
 }
 
 #[test]
-fn iso_and_server_type_sort_preserves_priority_and_checks_each_field() {
+fn catalog_sort_preserves_priority_and_checks_each_field() {
     let sort = |value| SourceQueryArgument::text(SourceQueryParameter::Sort, text(value));
     for operation in [
         SourceQueryOperation::LIST_ISOS,
         SourceQueryOperation::LIST_SERVER_TYPES,
+        SourceQueryOperation::LIST_LOAD_BALANCER_TYPES,
     ] {
         for value in ["id", "id:asc", "id:desc", "name", "name:asc", "name:desc"] {
             assert!(SourceLockedQuery::try_new(operation, &[sort(value)]).is_ok());
@@ -32,6 +33,29 @@ fn iso_and_server_type_sort_preserves_priority_and_checks_each_field() {
             );
         }
     }
+}
+
+#[test]
+fn load_balancer_limits_and_floating_ip_filters_are_operation_bound() {
+    let types = SourceQueryOperation::LIST_LOAD_BALANCER_TYPES;
+    let ips = SourceQueryOperation::LIST_FLOATING_IPS;
+    for key in [
+        "max_connections",
+        "max_services",
+        "max_targets",
+        "max_assigned_certificates",
+    ] {
+        let args = [SourceQueryArgument::text(
+            SourceQueryParameter::Sort,
+            text(key),
+        )];
+        assert!(SourceLockedQuery::try_new(types, &args).is_ok());
+        assert!(SourceLockedQuery::try_new(ips, &args).is_err());
+    }
+    let ip = SourceQueryArgument::text(SourceQueryParameter::Ip, text("192.0.2.1"));
+    assert!(SourceLockedQuery::try_new(ips, &[ip]).is_ok());
+    assert!(SourceLockedQuery::try_new(ips, &[ip, ip]).is_err());
+    assert!(SourceLockedQuery::try_new(types, &[ip]).is_err());
 }
 
 #[test]

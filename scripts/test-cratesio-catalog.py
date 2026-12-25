@@ -33,6 +33,16 @@ def document():
 
 
 def main():
+    source = document()
+    schemas = source["components"]["schemas"]
+    schemas["NotableFile"] = {"type": "object"}
+    parts = [{"$ref": "#/components/schemas/NotableFile"}, {"type": "object"}]
+    assert "Node::Both" in projection(source, {"TARGET": {"allOf": parts}})
+    for bad in (parts[:1], parts + [{}], list(reversed(parts)), [parts[0], {"type": "string"}]):
+        rejected(lambda: projection(source, {"TARGET": {"allOf": bad}}))
+    rejected(lambda: projection(source, {"TARGET": {"allOf": parts, "oneOf": []}}))
+    schemas["NotableFilesAnalysis"] = {"oneOf": [{"type": "string"}]}
+    rejected(lambda: projection(source, {"FILES": schemas["NotableFilesAnalysis"]}))
     positive = {"type": "integer", "format": "int64", "minimum": 1}
     assert "Node::PositiveInt64" in projection(document(), {"COUNT": positive})
     for change in ({"minimum": True}, {"minimum": 1.0}, {"minimum": 2}, {"type": "string"},

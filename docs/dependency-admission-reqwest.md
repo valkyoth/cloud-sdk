@@ -13,22 +13,22 @@ Checked: 2026-12-01 for maintenance pins; prior admissions below retain their re
 | Crate | Version | Role | Default features |
 | --- | --- | --- | --- |
 | `reqwest` | `0.13.5` | blocking/async HTTP client and URL/header types | disabled |
-| `base64-ng` | `2.1.2` | bounded RFC 4648 Basic authorization encoding | disabled |
+| `base64-ng` | `2.1.3` | bounded RFC 4648 Basic authorization encoding | disabled |
 | `bytes` | `1.12.2` | sanitized owned async request-body handoff | disabled |
-| `http` | `1.5.0` | raw request and response-head representation | disabled |
+| `http` | `1.6.0` | raw request and response-head representation | disabled |
 | `http-body-util` | `0.1.5` | raw body ownership and response-frame access | disabled |
-| `hyper` | `1.13.0` | bounded raw HTTP/1 implementation | disabled |
-| `hyper-rustls` | `0.27.10` | raw rustls HTTPS connector | disabled |
-| `hyper-util` | `0.1.21` | raw client, connector, and Tokio adapters | disabled |
-| `tokio` | `1.54.1` | opt-in reqwest and raw executor runtime | disabled |
+| `hyper` | `1.13.1` | bounded raw HTTP/1 implementation | disabled |
+| `hyper-rustls` | `0.27.11` | raw rustls HTTPS connector | disabled |
+| `hyper-util` | `0.1.22` | raw client, connector, and Tokio adapters | disabled |
+| `tokio` | `1.55.0` | opt-in reqwest and raw executor runtime | disabled |
 | `url` | `2.5.9` | authority-preserving endpoint parsing | transitive |
-| `rustls` | `0.23.46` | TLS implementation | transitive |
+| `rustls` | `0.23.49` | TLS implementation | transitive |
 | `rustls-platform-verifier` | `0.7.1` | platform trust-store verification | transitive |
 | `webpki-roots` | `1.0.12` | deterministic Mozilla trust-root snapshot | disabled |
-| `aws-lc-rs` | `1.19.0` | rustls cryptographic provider | transitive |
-| `aws-lc-sys` | `0.47.0` | bundled native AWS-LC implementation | disabled |
-| `cloud-sdk-sanitization` | `1.1.3` | mandatory core and adapter-owned secret-buffer cleanup | disabled |
-| `sanitization` | `2.2.1` | reviewed volatile cleanup primitive | disabled |
+| `aws-lc-rs` | `1.20.0` | rustls cryptographic provider | transitive |
+| `aws-lc-sys` | `0.48.0` | bundled native AWS-LC implementation | disabled |
+| `cloud-sdk-sanitization` | `1.1.4` | mandatory core and adapter-owned secret-buffer cleanup | disabled |
+| `sanitization` | `2.2.2` | reviewed volatile cleanup primitive | disabled |
 
 The exact repository graph is pinned by `Cargo.lock`, checked by `cargo deny`,
 and recorded in the generated SBOM. Applications own their downstream
@@ -36,7 +36,7 @@ resolution and must retain a reviewed lockfile or vendored source set; a
 library lockfile is not published as a consumer constraint. All admitted
 licenses satisfy `deny.toml`. The rustls trust-root data requires
 `CDLA-Permissive-2.0`, which is explicitly admitted. The ordinary transport
-graph now uses one `base64 0.23.1` line after hyper-util 0.1.21 converged
+graph now uses one `base64 0.23.1` line after hyper-util 0.1.22 converged
 with reqwest; the former duplicate-version exception is removed. The boundary rejects legacy
 `windows-sys` `0.52.0` if it becomes reachable again.
 

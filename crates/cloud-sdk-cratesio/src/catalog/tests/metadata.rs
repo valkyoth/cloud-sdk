@@ -48,6 +48,55 @@ fn every_include_expands_only_the_requested_sections() {
         }
     }
 }
+
+#[test]
+fn notable_files_validate_both_target_fields_and_analysis_state() {
+    let request = *requests().get(1).fixture("metadata request");
+    let mut v = value(1);
+    for (files, valid) in [
+        (json!({"status":"error"}), true),
+        (json!({"status":"unknown"}), false),
+        (json!({"status":"error","bins":[]}), false),
+        (
+            json!({"lib":{"path":"src/lib.rs","name":"example","is_proc_macro":true}}),
+            true,
+        ),
+        (json!({"bins":[{"path":"src/main.rs","name":"app"}]}), true),
+        (json!({"bins":[{"path":"src/main.rs"}]}), false),
+        (json!({"lib":{"name":"example"}}), false),
+        (
+            json!({"lib":{"name":"example","path":"lib.rs","exists":1}}),
+            false,
+        ),
+        (Value::Null, false),
+    ] {
+        put(&mut v, "/versions/0", "notable_files", files);
+        assert_eq!(changed(request, &v).is_ok(), valid);
+    }
+}
+
+#[test]
+fn metadata_accepts_both_registry_defaults_but_not_partial_expansions() {
+    for index in [1, 2] {
+        let request = *requests().get(index).fixture("metadata request");
+        let mut v = value(index);
+        assert!(changed(request, &v).is_ok());
+        for key in ["versions", "keywords", "categories"] {
+            put(&mut v, "", key, Value::Null);
+            put(&mut v, "/crate", key, Value::Null);
+            assert_eq!(changed(request, &v).is_ok(), key == "categories");
+        }
+        let choices = [Include::Keywords];
+        let params = [Parameter::Include(
+            IncludeSet::new(&choices).fixture("include"),
+        )];
+        let name = if index == 1 { "serde" } else { "new" };
+        let explicit =
+            CatalogRequest::crate_metadata(CrateName::new(name).fixture("name"), &params)
+                .fixture("explicit request");
+        assert!(matches!(changed(explicit, &v), Err(CatalogError::Binding)));
+    }
+}
 #[test]
 fn version_expansion_preserves_future_fields_but_checks_known_schema() {
     let request = *requests().get(1).fixture("request");

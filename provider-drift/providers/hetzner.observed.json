@@ -123,7 +123,7 @@
           "active_count": 219,
           "count": 232,
           "path": "docs/API_FINGERPRINTS.tsv",
-          "sha256": "9f70631546576d27b611ec1200a80b8a64a1b1533d78948a706cb0aba4c8838c"
+          "sha256": "6eed0192caef4ed4833daf4909b03291f5f5d683499f4c37bb1a9cbbe42bb1ba"
         }
       },
       {
@@ -192,13 +192,13 @@
     {
       "id": "cloud-openapi",
       "max_bytes": 33554432,
-      "sha256": "9f98dc27649dd3ebd48d7accf2cd2273924e67344715b78e95596082ac80ac9d",
+      "sha256": "e0d3fd939e2594d3f68a599f9f8776eea873a9b16e591e19e58ed07c132a83e4",
       "url": "https://docs.hetzner.cloud/cloud.spec.json"
     },
     {
       "id": "storage-openapi",
       "max_bytes": 33554432,
-      "sha256": "17245c025dd9900926436ca92cc693e8da33f38f635fe2f61af56dde9635ecf7",
+      "sha256": "09b79a37d048c8fd95b7c9f5c2ecf1ea6a34861d446e34f45f13027c78dacf8f",
       "url": "https://docs.hetzner.cloud/hetzner.spec.json"
     }
   ]
