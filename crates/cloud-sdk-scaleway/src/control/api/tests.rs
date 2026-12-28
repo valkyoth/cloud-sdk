@@ -34,6 +34,7 @@ mod kube;
 mod lb;
 mod metal;
 mod mongodb;
+mod opensearch;
 mod rdb;
 mod redis;
 mod serverless;

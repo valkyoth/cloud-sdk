@@ -57,6 +57,8 @@ pub mod registry;
 pub mod s2s_vpn;
 /// search contracts.
 pub mod search;
+/// searchdb contracts.
+pub mod searchdb;
 /// serverless jobs contracts.
 pub mod serverless_jobs;
 /// serverless sqldb contracts.

@@ -38,9 +38,12 @@ from .redis import REQUIRED as REDIS
 
 from .mongodb import REQUIRED as MONGODB
 
+from .opensearch import REQUIRED as OPENSEARCH
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **OPENSEARCH,
     **MONGODB,
     **REDIS,
     **RDB,

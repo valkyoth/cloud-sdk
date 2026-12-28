@@ -182,6 +182,25 @@ fn management_access_is_bound_to_one_zonal_metal_server() -> Result<(), Identity
 }
 
 #[test]
+fn search_user_srn_preserves_the_exact_name_only_in_its_own_namespace() -> Result<(), IdentityError>
+{
+    let user = Srn::parse(
+        "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$",
+    )?;
+    assert_eq!(user.resource_id(), "ops$");
+    for rejected in [
+        "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops%24",
+        "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$/other",
+        "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$?grant",
+        "srn://datawarehouse.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$",
+        "srn://object.scw.eu/buckets/archive/objects/ops$",
+    ] {
+        assert!(Srn::parse(rejected).is_err());
+    }
+    Ok(())
+}
+
+#[test]
 fn srns_are_never_generic_urls_or_authorizations() {
     for invalid in [
         "https://object.scw.eu/buckets/archive",
