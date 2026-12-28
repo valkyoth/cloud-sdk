@@ -1,6 +1,17 @@
 # Changelog
 
-## 1.1.4 - Candidate
+## 1.2.0 - Review candidate
+
+- Add [cloud-sdk-scaleway](crates/cloud-sdk-scaleway/README.md) with
+  opt-in control and data-plane features. See the [service tables](docs/SCALEWAY_SERVICES.md)
+  for supported API versions, experimental interfaces and protocol limits.
+- Support checked response headers, scoped uploads, transactional downloads
+  and streaming event exchanges in the shared client and HTTP adapter.
+- Align all seven packages to `1.2.0` without enabling publication. See
+  the [release notes](release-notes/RELEASE_NOTES_1.2.0.md) and
+  [qualification evidence](docs/SCALEWAY_QUALIFICATION.md).
+
+## 1.1.4
 
 - Prepare for the February 2027 crates.io metadata defaults and validate notable files.
 - Add Hetzner floating IP filtering and load balancer type sorting.

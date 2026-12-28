@@ -50,5 +50,6 @@ origin and transport contracts. No Scaleway dependency is added to Hetzner
 or crates.io. The minimum compiler remains Rust 1.92.0; development uses
 Rust 1.101.0. [FIPS remains deferred](../docs/RELEASE_PLAN.md).
 
-See the [package matrix](../docs/CRATE_VERSION_MATRIX.md) and
+See the [qualification record](../docs/SCALEWAY_QUALIFICATION.md),
+[package matrix](../docs/CRATE_VERSION_MATRIX.md) and
 [dependency review](../docs/SCALEWAY_DEPENDENCIES.md) for release scope.

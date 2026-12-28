@@ -2,8 +2,9 @@
 
 The [JSON Lines ledger](../provider-drift/scaleway/contracts.jsonl) is the
 source denominator. A source disposition of `supported` means **required by the
-reviewed scope**, not implemented in the SDK. Executable coverage is checked
-separately. Do not infer either from the number of Rust modules or HTTP paths.
+reviewed scope**. It is not proof of implementation. The separate execution
+check replays all 1,762 such contracts in three modes. Do not infer either
+measure from the number of Rust modules or HTTP paths.
 
 See the [service index](SCALEWAY_SERVICES.md) for the implemented interfaces
 and the [Rust projection audit](SCALEWAY_PROJECTIONS.md) for required fields,

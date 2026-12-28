@@ -177,5 +177,5 @@ the reviewed commit belongs in the independent report, not a self-reference.
 | 76 | Completeness And Freshness Audit | `d7b7bc24`, `c3830ffd`, `ebda92c5`, `eec8a322`, `f6bf39d5` |
 | 77 | Live Evidence And Cleanup Qualification | `af760e20`, `57ac737f`, `3f8f0e11`, `50bcd5dc`, `c8deebd2`, `8d2ed8ad`, `ba509d84`, `4a409668`, `91a7be40`, `a30a377e`, `9da4128d`, `fea709e0` |
 | 78 | Adversarial And Fuzz Qualification | `3c888227`, `14543868`, `76243e0a`, `1bad75d8`, `9d44f317`, `a89dda74`, `35c1e516`, `76bce500` |
-| 79 | Compatibility, Packaging And Supply Chain | `bc6ff178`, `d1707d9d`, `ed9fea7a` |
-| 80 | Full Provider Review And Release Candidate | This review candidate |
+| 79 | Compatibility, Packaging And Supply Chain | `bc6ff178`, `d1707d9d`, `ed9fea7a`, `fd6b6d70`, `dd201683` |
+| 80 | Full Provider Review And Release Candidate | `c5caed56`, `0803bfdf` and this review candidate |

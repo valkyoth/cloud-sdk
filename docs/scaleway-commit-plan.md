@@ -1,9 +1,8 @@
 # Scaleway Commit Plan
 
-Status: full public Scaleway API implementation roadmap, refreshed 2026-12-28.
+Status: implementation checkpoints 1-80 assembled for review, 2026-12-28.
 The [review candidate](SCALEWAY_QUALIFICATION.md) is on `scaleway`.
-Commit 1 was independently
-reviewed through `545cfae3`. The December scope review supersedes the
+Commit 1 was independently reviewed through `545cfae3`. The December scope review supersedes the
 September follow-up allowance. Final independent review and GitHub acceptance
 are still required.
 The maintainer selected `1.2.0` for all seven review-candidate packages.
@@ -59,8 +58,11 @@ Current evidence and blockers: [control plane](SCALEWAY_SOURCE_INVENTORY.md),
 The [implementation index](SCALEWAY_SERVICES.md) records 1,591 control and
 171 data-plane operations after Commit 75. [Commit 76](SCALEWAY_PROJECTIONS.md)
 checks generated control declarations against the accepted field graph.
-The approved scope has no unresolved discrepancies. Monitor the 74
-unlisted-only operations but never enable them on that evidence alone.
+The approved remote inventory has no unresolved discrepancies. Monitor
+the 74 unlisted-only operations but never enable them on that evidence
+alone. See the [integration limits](SCALEWAY_QUALIFICATION.md#integration-limits)
+for the separate guest-local and identity-provider interfaces, live
+catalog results and operator cleanup still to confirm.
 
 The original release baseline was `v1.1.0` at
 `1f9634df50703f19dc43c8213eb0421c97255857`; Commit 1 began from
