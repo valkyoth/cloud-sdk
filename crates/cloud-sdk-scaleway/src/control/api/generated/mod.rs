@@ -11,6 +11,8 @@ pub mod autoscaling;
 pub mod billing;
 /// block contracts.
 pub mod block;
+/// edge services contracts.
+pub mod edge_services;
 /// file contracts.
 pub mod file;
 /// iam contracts.

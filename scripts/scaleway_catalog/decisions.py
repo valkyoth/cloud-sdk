@@ -18,9 +18,12 @@ from .gateways import REQUIRED as GATEWAYS
 
 from .interlink import REQUIRED as INTERLINK
 
+from .edge import REQUIRED as EDGE
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **EDGE,
     **INTERLINK,
     **GATEWAYS,
     **VPC,

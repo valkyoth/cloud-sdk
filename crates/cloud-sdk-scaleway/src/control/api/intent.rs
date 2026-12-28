@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod edge;
+pub use edge::*;
 mod interlink;
 pub use interlink::InterlinkReview;
 mod gateways;
@@ -53,6 +55,7 @@ contracts! {
     30..=31 => vpc,
     32 => gateways,
     33 => interlink,
+    34 => edge,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -91,6 +94,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Edge(EdgeReview<'a>),
     Interlink(&'a InterlinkReview<'a>),
     Gateways(GatewayReview<'a>),
     Vpc(vpc::Review<'a>),

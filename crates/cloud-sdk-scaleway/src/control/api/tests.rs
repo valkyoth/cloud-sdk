@@ -20,6 +20,7 @@ use core::task::{Context, Poll, Waker};
 mod account;
 mod commercial;
 mod compute;
+mod edge;
 mod filesystems;
 mod gateways;
 mod iam;
