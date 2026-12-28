@@ -115,6 +115,18 @@ def main() -> None:
                 "missing required wire control",
             ),
             (
+                "raw_hyper",
+                ".store(response.status().as_u16(), Ordering::Release)",
+                ".store(0, Ordering::Release)",
+                "missing required wire control",
+            ),
+            (
+                "raw_hyper",
+                "self.final_status.load(Ordering::Acquire) != 0",
+                "false",
+                "missing required wire control",
+            ),
+            (
                 "live_smoke",
                 ".execute_blocking(",
                 ".execute_unchecked(",
@@ -147,7 +159,7 @@ def main() -> None:
         assert duplicate.returncode == 1, duplicate
         assert "exactly one wire assembly point" in duplicate.stderr
 
-    print("12 Hetzner wire-migration regression groups passed.")
+    print(f"{len(mutations) + 2} Hetzner wire-migration regression groups passed.")
 
 
 if __name__ == "__main__":

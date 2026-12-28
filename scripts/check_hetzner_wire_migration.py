@@ -92,7 +92,10 @@ REQUIRED = {
         if let Some(error) = state.informational_rejection() {
             return Err(TransportFailure::response_started(error));
         }
-        state.final_started.store(true, Ordering::Release);""",
+        state
+            .final_status
+            .store(response.status().as_u16(), Ordering::Release);""",
+        "self.final_status.load(Ordering::Acquire) != 0",
     ],
     "live_smoke": [
         ".prepare(storage)",

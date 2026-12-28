@@ -172,7 +172,7 @@ impl AsyncAuthenticatedTransport for AsyncClient {
 
     async fn send_authenticated<'transport, 'request, 'policy, 'writer, 'buffer>(
         &'transport self,
-        request: AuthenticatedRequest<'request, 'policy>,
+        authenticated: AuthenticatedRequest<'request, 'policy>,
         response: AsyncResponseStaging<'writer, 'buffer>,
     ) -> Result<ResponseCompletion, Self::Error>
     where
@@ -187,7 +187,7 @@ impl AsyncAuthenticatedTransport for AsyncClient {
         validate_bearer_authentication(
             endpoint_identity,
             &self.scope,
-            request.policy(),
+            authenticated.policy(),
             self.allow_insecure_loopback,
         )
         .map_err(|error| TransportFailure::not_sent(map_authentication_error(error)))?;
@@ -201,8 +201,8 @@ impl AsyncAuthenticatedTransport for AsyncClient {
         drop(token_snapshot);
         self.client
             .execute_authenticated(
-                request.transport_request(),
-                request.response_policy(),
+                authenticated.transport_request(),
+                authenticated.response_policy(),
                 authorization,
                 response,
             )
