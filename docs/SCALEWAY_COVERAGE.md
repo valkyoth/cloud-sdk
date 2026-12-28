@@ -40,6 +40,11 @@ The 74 unlisted-only operations are explicitly tracked but non-callable.
 The experimental review also identifies 15 non-customer or excluded SDK
 operations beyond the 53 superseded regional load-balancer methods.
 
+Each supported control-plane and generative contract includes a pinned
+[operation-risk decision](SCALEWAY_RISKS.md). The three SSE variants inherit
+the decision of the corresponding operation. Changes to required authority
+invalidate old execution evidence even with identical paths and payloads.
+
 Only regenerate with `--write` after reviewing both source inventories and
 their diffs. The implementation check requires an exact owner, contract digest
 and all three execution modes for each implemented operation; a stale partial

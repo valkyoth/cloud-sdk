@@ -41,6 +41,7 @@ python3 scripts/check_scaleway_protocols.py
 python3 scripts/test-scaleway-protocols.py
 python3 scripts/check_scaleway_drift.py
 python3 scripts/test-scaleway-coverage.py
+python3 scripts/test-scaleway-risk.py
 python3 scripts/test-scaleway-control-drift.py
 python3 scripts/test-scaleway-drift.py
 scripts/check_scaleway_features.sh

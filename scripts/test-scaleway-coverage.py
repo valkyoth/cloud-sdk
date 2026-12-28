@@ -169,6 +169,12 @@ class Coverage(unittest.TestCase):
             self.assertEqual((row["owner"], row["authority"], row["auth"]),
                              (71, "api.scaleway.com", "X-Auth-Token"))
         self.assertTrue(all(r["fields"] and r["contract_sha256"] for r in entries.values()))
+        reviewed = [r for r in entries.values() if "effect" in r]
+        self.assertEqual(len(reviewed), 1605)
+        for r in reviewed:
+            self.assertEqual(r["effect"]["retry"], "Never")
+            if r["id"].endswith("/sse"):
+                self.assertEqual(r["effect"], entries[r["id"].removesuffix("/sse")]["effect"])
 
 
 if __name__ == "__main__":
