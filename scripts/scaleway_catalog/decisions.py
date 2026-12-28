@@ -28,9 +28,12 @@ from .dedicated import REQUIRED as DEDICATED
 
 from .apple import REQUIRED as APPLE
 
+from .kube import REQUIRED as KUBE
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **KUBE,
     **APPLE,
     **DEDICATED,
     **METAL,

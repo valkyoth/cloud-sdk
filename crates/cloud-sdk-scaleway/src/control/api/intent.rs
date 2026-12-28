@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod kube;
+pub use kube::{KubeAcl, KubePool, KubeReview, KubeState};
 mod apple;
 pub use apple::{AppleCommitment, AppleEffect, AppleLease, ApplePrice, AppleReview};
 mod dedicated;
@@ -67,6 +69,7 @@ contracts! {
     37..=38 => metal,
     39..=40 => dedicated,
     41 => apple,
+    42 => kube,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -105,6 +108,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Kube(&'a KubeReview<'a>),
     Apple(&'a AppleReview<'a>),
     Dedicated(&'a DedicatedReview<'a>),
     Metal(&'a metal::MetalReview<'a>),

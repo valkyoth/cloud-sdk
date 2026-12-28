@@ -30,6 +30,7 @@ mod iam_security;
 mod images;
 mod instance_raw;
 mod interlink;
+mod kube;
 mod lb;
 mod metal;
 mod storage;
