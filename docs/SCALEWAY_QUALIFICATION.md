@@ -16,6 +16,12 @@ merge resolutions. Compare the full candidate with the published baseline,
 not just its first-parent commits. The earlier review does not certify the
 combined branch. Record the exact reviewed hash only after acceptance.
 
+The 1,460 listed operations and 142 experimental extensions account for
+1,602 contracts: 1,591 control operations and 11 Generative API operations.
+The [protocol review](SCALEWAY_COVERAGE.md) adds 157 other data-plane
+contracts and three streaming variants. The 11 Generative operations count
+only once, giving 1,591 control and 171 data-plane contracts in total.
+
 | Evidence | What it establishes |
 | --- | --- |
 | [Source inventory](SCALEWAY_SOURCE_INVENTORY.md) and [scope research](SCALEWAY_SCOPE_RESEARCH.md) | 1,460 listed operations plus 142 separately approved experimental customer contracts. The 74 unlisted-only operations have no binding. |
@@ -29,8 +35,9 @@ combined branch. Record the exact reviewed hash only after acceptance.
 
 - No live mutation, service activation, customer-resource inspection or data
   plane was authorized. The catalog budgets were consumed. Do not retry
-  these reads or use the test key in a release check. The operator must
-  confirm key revocation and local cleanup before live qualification closes.
+  these reads or use the test key in a release check. The
+  [operator handoff](SCALEWAY_LIVE.md#operator-handoff) records intentional
+  retention for separate work, not revocation or permission to reuse it.
 - On 2026-12-28 the maintainer approved the remote SDK scope. Remote
   Instance user data and IAM SCIM configuration and token management are
   included. The [in-VM metadata service](SCALEWAY_SCOPE_RESEARCH.md#instance-local-metadata-api)
@@ -88,6 +95,26 @@ candidate preparation. In particular there is no placeholder pentest report.
 The [package matrix](CRATE_VERSION_MATRIX.md) is a preview, not authorization.
 After first upload, the publisher checks the archive against the index
 and verifies the required owner before proceeding.
+
+### Additional package checks
+
+On 2026-12-28 at `baafbf6f`, we extracted the `cloud-sdk-scaleway` archive
+outside the workspace and used offline Cargo patches for its four unpublished
+first-party dependencies. This tests the packaged files, not installation
+from a public index.
+
+- Rust 1.92.0 and 1.101.0 each passed 1,650 tests including doctests with
+  all features. Only the four operator-only live profiles were ignored.
+  The optimized workspace build passed 1,432 provider unit tests.
+- On 1.101.0, package tests and all-target Clippy with warnings denied passed
+  without default features, with each of the 19 features alone and with seven
+  combinations: `control` or `generative` paired with either Rustls adapter,
+  `registry,ingestion,s3`, `s3,serde` and `queues,topics`.
+- The [portable feature set](PLATFORM_SUPPORT.md#feature-evidence) also
+  compiled on 19 additional targets including 32-bit RISC-V, 32-bit Android,
+  big-endian PowerPC and s390x. Two bare-metal builds had
+  [dependency diagnostics](PLATFORM_SUPPORT.md#additional-targets). No
+  extra target was run natively or added to the supported CI matrix.
 
 ## Checkpoint index
 
@@ -178,4 +205,4 @@ the reviewed commit belongs in the independent report, not a self-reference.
 | 77 | Live Evidence And Cleanup Qualification | `af760e20`, `57ac737f`, `3f8f0e11`, `50bcd5dc`, `c8deebd2`, `8d2ed8ad`, `ba509d84`, `4a409668`, `91a7be40`, `a30a377e`, `9da4128d`, `fea709e0` |
 | 78 | Adversarial And Fuzz Qualification | `3c888227`, `14543868`, `76243e0a`, `1bad75d8`, `9d44f317`, `a89dda74`, `35c1e516`, `76bce500` |
 | 79 | Compatibility, Packaging And Supply Chain | `bc6ff178`, `d1707d9d`, `ed9fea7a`, `fd6b6d70`, `dd201683` |
-| 80 | Full Provider Review And Release Candidate | `c5caed56`, `0803bfdf` and this review candidate |
+| 80 | Full Provider Review And Release Candidate | `c5caed56`, `0803bfdf`, `c137e6ac`, `9d78eedf`, `baafbf6f`, `d23ca978`, `07861fb1` and this review candidate |

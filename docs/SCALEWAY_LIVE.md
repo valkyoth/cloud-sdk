@@ -20,7 +20,7 @@ The source and contract pins below were checked before the request.
 | Result | Fixture shape matched. The response body and count were not retained. |
 | Other requests | None. No redirects, retries, project reads, writes or billable operations. |
 | Resource cleanup | Not applicable; no resources were provisioned or changed. |
-| Operator cleanup | Staged executable removed. Key revocation and local removal pending operator confirmation. |
+| Cleanup | Staged executable removed. See the [operator handoff](#operator-handoff) for credential disposition. |
 
 ### Public catalog pass
 
@@ -80,12 +80,19 @@ Across revisions, 28 distinct routes had a matching observation out of 32
 (62 total GETs, including the separate Edge read). Neither combined group
 qualified. File Storage and the three Data Lab catalogs have no live success.
 All approved reads are exhausted. The staged executables were removed.
-No resource was created or changed. Operator confirmation of key revocation
-and removal of the local test copy is **pending**.
+No resource was created or changed.
 
 Evidence applies only to the listed revisions and operations. Async paths,
 other products and later changes use offline fixtures. Approval details
 stay outside Git.
+
+### Operator handoff
+
+On 2026-12-28 the operator confirmed intentional retention of the credential
+for separate work. This closes the SDK's use of the credential. Revocation
+and local deletion are **not** claimed. The handoff does not authorize
+another read, change the normal cleanup procedure for future runs or
+qualify the unsuccessful catalog checks.
 
 ## Single-read eligibility
 

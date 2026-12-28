@@ -66,6 +66,22 @@ matrix. Aesynx is not yet a Rust target and cannot be compiled here today; its
 future integration should implement the provider-neutral transport contracts
 without changing default crate dependencies.
 
+### Additional Targets
+
+The [Scaleway candidate checks](SCALEWAY_QUALIFICATION.md#additional-package-checks)
+found two bare-metal combinations outside the matrix that **do not qualify**
+for the combined optional protocol features. The default build checked
+cleanly, but Rust 1.101.0 reported future-incompatibility warnings for:
+
+- `aarch64-unknown-none-softfloat`: `sha2` and `memchr` (via `serde_json`)
+  enable NEON on a soft-float target. See [rust-lang/rust#134375](https://github.com/rust-lang/rust/issues/134375).
+- `x86_64-unknown-none`: `sha2` enables SIMD features affected by
+  [rust-lang/rust#117938](https://github.com/rust-lang/rust/issues/117938).
+
+Do not treat a successful `cargo check` as evidence for deployment on these
+targets. Recheck upstream fixes with `--future-incompat-report` and qualify
+the exact target and feature set before claiming support.
+
 ## Feature Evidence
 
 For every portable target, CI runs these equivalent checks:

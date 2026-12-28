@@ -62,7 +62,7 @@ The approved remote inventory has no unresolved discrepancies. Monitor
 the 74 unlisted-only operations but never enable them on that evidence
 alone. See the [integration limits](SCALEWAY_QUALIFICATION.md#integration-limits)
 for the separate guest-local and identity-provider interfaces, live
-catalog results and operator cleanup still to confirm.
+catalog results and [operator handoff](SCALEWAY_LIVE.md#operator-handoff).
 
 The original release baseline was `v1.1.0` at
 `1f9634df50703f19dc43c8213eb0421c97255857`; Commit 1 began from
