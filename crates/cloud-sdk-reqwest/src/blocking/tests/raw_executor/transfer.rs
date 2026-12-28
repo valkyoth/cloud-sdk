@@ -14,6 +14,35 @@ fn response_policy() -> RawResponsePolicy<'static> {
 }
 
 #[test]
+fn ranged_patch_preserves_declared_length_and_endpoints() {
+    let server = ok(spawn(
+        "202 Accepted",
+        &[("Content-Type", "application/json")],
+        b"{}",
+        Duration::ZERO,
+    ));
+    let client = client(&server.endpoint);
+    let fields = ranged_fields();
+    let prepared = transfer(
+        origin(&client),
+        &fields,
+        "Bearer fixture",
+        Method::Patch,
+        StreamFraming::Declared(6),
+    );
+    let mut body = [0; 16];
+    let mut response = ResponseBuffer::new(&mut body, 16, &mut []);
+    ok(client.upload_prepared(
+        prepared,
+        response_policy(),
+        &mut Source::new(),
+        &mut [0; 4],
+        response.writer(),
+    ));
+    verify_wire(&server, Method::Patch, "Bearer fixture");
+}
+
+#[test]
 fn prepared_upload_and_transactional_download_send_one_exact_field() {
     for auth in AUTH {
         let fields = fields(auth);

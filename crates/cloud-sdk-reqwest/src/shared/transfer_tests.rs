@@ -8,6 +8,44 @@ pub(crate) fn ok<T, E: core::fmt::Debug>(value: Result<T, E>) -> T {
     value.unwrap_or_else(|e| unreachable!("unexpected fixture error: {e:?}"))
 }
 
+pub(crate) fn empty_entity(method: Method) -> TransportRequest<'static> {
+    let path = match method {
+        Method::Post => "/objects/uploads/",
+        Method::Put => "/objects/uploads/123?_state=fixture&digest=sha256%3Aabc",
+        _ => "/objects/123",
+    };
+    TransportRequest::new(method, ok(RequestTarget::new(path)))
+}
+
+pub(crate) fn check_empty_wire(server: &TestServer, method: Method, authorized: bool) {
+    let bytes = ok(server.request.recv_timeout(Duration::from_secs(2))).bytes;
+    let wire = ok(core::str::from_utf8(&bytes));
+    let (head, body) = ok(wire.split_once("\r\n\r\n").ok_or(()));
+    assert!(head.starts_with(&format!(
+        "{} /v1{} HTTP/1.1\r\n",
+        method.as_str(),
+        empty_entity(method).target().as_str(),
+    )));
+    let values = |name: &str| {
+        head.lines()
+            .filter_map(|line| line.split_once(": "))
+            .filter_map(|(key, value)| key.eq_ignore_ascii_case(name).then_some(value))
+            .collect::<Vec<_>>()
+    };
+    if matches!(method, Method::Post | Method::Put) {
+        assert_eq!(values("content-length"), ["0"]);
+    } else {
+        assert!(values("content-length").is_empty());
+    }
+    if authorized {
+        assert_eq!(values("authorization"), ["Bearer fixture"]);
+    } else {
+        assert!(values("authorization").is_empty());
+    }
+    assert!(values("transfer-encoding").is_empty());
+    assert!(body.is_empty());
+}
+
 pub(crate) fn origin(client: &impl BoundTransport) -> EndpointIdentity<'_> {
     let identity = ok(client.endpoint_identity());
     ok(EndpointIdentity::new(
@@ -146,9 +184,31 @@ pub(crate) fn verify_wire(server: &TestServer, method: Method, value: &str) {
     if method == Method::Get {
         assert!(body.is_empty());
     } else {
-        assert!(head.lines().any(|line| line == "content-length: 6"));
+        let lengths = head
+            .lines()
+            .filter_map(|s| s.strip_prefix("content-length: "))
+            .collect::<Vec<_>>();
+        assert_eq!(lengths, ["6"]);
+        if method == Method::Patch {
+            assert!(head.lines().any(|line| line == "content-range: 8-13"));
+            assert!(
+                head.lines()
+                    .any(|line| line == "content-type: application/octet-stream")
+            );
+        }
         assert_eq!(body, "abcdef");
     }
+}
+
+pub(crate) fn ranged_fields() -> [RequestHeader<'static>; 3] {
+    [
+        ok(RequestHeader::new("accept-encoding", "identity")),
+        ok(RequestHeader::new(
+            "content-type",
+            "application/octet-stream",
+        )),
+        ok(RequestHeader::new("content-range", "8-13")),
+    ]
 }
 
 pub(crate) struct Source {

@@ -11,6 +11,39 @@ use crate::blocking::{MAX_RAW_REQUEST_BODY_BYTES, RawHttpError};
 use crate::test_server::spawn;
 
 #[test]
+fn buffered_empty_entities_have_unambiguous_wire_framing() {
+    use crate::shared::transfer_tests::{check_empty_wire, empty_entity, ok};
+    use cloud_sdk::transport::{BlockingAuthorizedRawHttpExecutor, BoundTransport, HeaderValue};
+    for method in [Method::Post, Method::Put, Method::Get] {
+        for authorized in [false, true] {
+            let server = ok(spawn(
+                "200 OK",
+                &[("Content-Type", "application/json")],
+                b"{}",
+                Duration::ZERO,
+            ));
+            let client = ok(build_raw_loopback(&server.endpoint).ok_or(()));
+            let policy = ok(json_policy(&[]).ok_or(()));
+            let mut body = [0; 16];
+            let mut response = ResponseBuffer::new(&mut body, 16, &mut []);
+            let request = empty_entity(method);
+            if authorized {
+                ok(client.execute_authorized(
+                    ok(client.endpoint_identity()),
+                    ok(HeaderValue::new("Bearer fixture")),
+                    request,
+                    policy,
+                    response.writer(),
+                ));
+            } else {
+                ok(client.execute(request, policy, response.writer()));
+            }
+            check_empty_wire(&server, method, authorized);
+        }
+    }
+}
+
+#[test]
 fn public_path_accepts_exact_and_rejects_plus_one_request_body() {
     let Ok(server) = spawn(
         "200 OK",

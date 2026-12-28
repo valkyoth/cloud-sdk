@@ -244,10 +244,19 @@ impl RawHyperClient {
         response: &mut impl RawResponseSink<'buffer>,
     ) -> Result<ResponseCompletion, RawTransportFailure> {
         let method = request.method();
-        let request = self.prepare_request(request, authorization)?;
+        let empty_entity =
+            request.body().is_empty() && matches!(method, Method::Post | Method::Put);
+        let mut request = self.prepare_request(request, authorization)?;
+        // Hyper omits framing for an already exhausted Full body. Explicit
+        // zero is required by some entity endpoints. Do not frame stream
+        // placeholders here: their separate upload driver owns the length.
+        if empty_entity {
+            request
+                .headers_mut()
+                .insert(http::header::CONTENT_LENGTH, HeaderValue::from_static("0"));
+        }
         let state = Arc::new(ResponseState::new(policy.informational_limit()));
         let observer = Arc::clone(&state);
-        let mut request = request;
         hyper::ext::on_informational(&mut request, move |head| {
             observer.observe_informational(head.status().as_u16());
         });

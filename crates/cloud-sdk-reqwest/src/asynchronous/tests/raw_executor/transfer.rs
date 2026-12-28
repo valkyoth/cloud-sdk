@@ -61,6 +61,54 @@ fn response_policy() -> RawResponsePolicy<'static> {
     policy(2).unwrap_or_else(|| unreachable!())
 }
 
+#[test]
+fn ranged_patch_preserves_declared_length_and_endpoints() {
+    run_async_test(async {
+        for local in [false, true] {
+            let server = ok(spawn(
+                "202 Accepted",
+                &[("Content-Type", "application/json")],
+                b"{}",
+                Duration::ZERO,
+            ));
+            let client = client(&server.endpoint);
+            let fields = ranged_fields();
+            let prepared = transfer(
+                origin(&client),
+                &fields,
+                "Bearer fixture",
+                Method::Patch,
+                StreamFraming::Declared(6),
+            );
+            let mut body = [0; 16];
+            let mut response = ResponseBuffer::new(&mut body, 16, &mut []);
+            let mut source = Source::new();
+            let mut scratch = [0; 4];
+            if local {
+                ok(client
+                    .upload_prepared_local(
+                        prepared,
+                        response_policy(),
+                        &mut Local(&mut source, Rc::new(())),
+                        &mut scratch,
+                        response.writer(),
+                    )
+                    .await);
+            } else {
+                ok(send(client.upload_prepared(
+                    prepared,
+                    response_policy(),
+                    &mut source,
+                    &mut scratch,
+                    response.writer(),
+                ))
+                .await);
+            }
+            verify_wire(&server, Method::Patch, "Bearer fixture");
+        }
+    });
+}
+
 fn send<F: Future + Send>(f: F) -> F {
     f
 }

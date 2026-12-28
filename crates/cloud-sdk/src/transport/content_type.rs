@@ -122,15 +122,17 @@ impl<'a> MediaType<'a> {
     pub const TEXT_YAML: Self = Self { value: "text/yaml" };
 
     /// Validates a media-type essence without parameters.
-    pub fn new(value: &'a str) -> Result<Self, ContentTypeError> {
+    pub const fn new(value: &'a str) -> Result<Self, ContentTypeError> {
         if value.is_empty() {
             return Err(ContentTypeError::Empty);
         }
         if value.len() > MAX_CONTENT_TYPE_BYTES {
             return Err(ContentTypeError::TooLong);
         }
-        validate_essence(value)?;
-        Ok(Self { value })
+        match validate_essence(value) {
+            Ok(()) => Ok(Self { value }),
+            Err(error) => Err(error),
+        }
     }
 
     /// Returns the validated media-type essence.
@@ -177,16 +179,21 @@ impl fmt::Debug for ResponseContentType<'_> {
     }
 }
 
-fn validate_essence(value: &str) -> Result<(), ContentTypeError> {
-    let Some((media_type, subtype)) = value.split_once('/') else {
-        return Err(ContentTypeError::Invalid);
-    };
-    if media_type.is_empty()
-        || subtype.is_empty()
-        || subtype.contains('/')
-        || !media_type.bytes().all(is_http_token_byte)
-        || !subtype.bytes().all(is_http_token_byte)
-    {
+const fn validate_essence(value: &str) -> Result<(), ContentTypeError> {
+    let mut remaining = value.as_bytes();
+    let mut separator = false;
+    while let Some((&byte, rest)) = remaining.split_first() {
+        if byte == b'/' {
+            if separator || remaining.len() == value.len() || rest.is_empty() {
+                return Err(ContentTypeError::Invalid);
+            }
+            separator = true;
+        } else if !is_http_token_byte(byte) {
+            return Err(ContentTypeError::Invalid);
+        }
+        remaining = rest;
+    }
+    if !separator {
         return Err(ContentTypeError::Invalid);
     }
     Ok(())
@@ -349,6 +356,18 @@ mod tests {
                     .map(|media| { BINARY.iter().any(|expected| media.matches(*expected)) }),
                 Ok(admitted)
             );
+        }
+    }
+
+    #[test]
+    fn static_media_types_use_the_same_token_grammar() {
+        const MEDIA: Result<MediaType<'static>, ContentTypeError> =
+            MediaType::new("application/octet-stream");
+        assert_eq!(MEDIA.map(MediaType::as_str), Ok("application/octet-stream"));
+        for invalid in [
+            "/", "a", "/subtype", "type/", "a//b", "a/b/c", "a b/c", "a/b c", "a/b\r",
+        ] {
+            assert_eq!(MediaType::new(invalid), Err(ContentTypeError::Invalid));
         }
     }
 
