@@ -34,6 +34,8 @@ python3 scripts/check_scaleway_inventory.py --qualify
 python3 scripts/test-scaleway-inventory.py
 python3 scripts/check_scaleway_protocols.py
 python3 scripts/test-scaleway-protocols.py
+python3 scripts/check_scaleway_coverage.py
+python3 scripts/test-scaleway-coverage.py
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin source-yaml-json
 scripts/test-provider-identities.py
 scripts/check_provider_identities.sh

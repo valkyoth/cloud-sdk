@@ -50,8 +50,9 @@ final qualification checkpoint.
 
 ## Commit Checkpoint Workflow
 
-Current evidence and blockers: [control plane](SCALEWAY_SOURCE_INVENTORY.md)
-and [data planes](SCALEWAY_PROTOCOL_INVENTORY.md).
+Current evidence and blockers: [control plane](SCALEWAY_SOURCE_INVENTORY.md),
+[data planes](SCALEWAY_PROTOCOL_INVENTORY.md) and
+[field coverage](SCALEWAY_COVERAGE.md).
 The accepted release baseline is `v1.1.0` at
 `1f9634df50703f19dc43c8213eb0421c97255857`; Commit 1 began from
 `49ee09d7284b187d4b1d4b032de20765a6b3e524`. The intervening commits
