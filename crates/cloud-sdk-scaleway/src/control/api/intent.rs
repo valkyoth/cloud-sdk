@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod edge;
+mod lb;
 pub use edge::*;
 mod interlink;
 pub use interlink::InterlinkReview;
@@ -56,6 +57,7 @@ contracts! {
     32 => gateways,
     33 => interlink,
     34 => edge,
+    35 => lb,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.

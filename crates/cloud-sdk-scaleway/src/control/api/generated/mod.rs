@@ -23,6 +23,8 @@ pub mod instance;
 pub mod interlink;
 /// ipam contracts.
 pub mod ipam;
+/// lb contracts.
+pub mod lb;
 /// marketplace contracts.
 pub mod marketplace;
 /// partner contracts.

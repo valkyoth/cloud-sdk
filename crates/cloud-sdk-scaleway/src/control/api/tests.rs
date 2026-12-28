@@ -28,6 +28,7 @@ mod iam_security;
 mod images;
 mod instance_raw;
 mod interlink;
+mod lb;
 mod storage;
 mod validation;
 mod vpc;
