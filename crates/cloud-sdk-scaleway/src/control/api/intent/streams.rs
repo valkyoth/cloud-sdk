@@ -6,10 +6,10 @@
 //! Returned endpoints are observations, never destinations for SDK credentials.
 
 use super::*;
+use crate::control::mnq::v1beta1::nats as n;
 use crate::identity::{Region, ResourceId, ResourceName, Srn, Zone};
 use crate::wire::{json::Kind, scalar::Timestamp};
 use kafka::v1alpha1::api as k;
-use mnq::v1beta1::nats as n;
 
 mod brokers;
 mod capacity;

@@ -15,7 +15,7 @@ mod version;
 pub use ids::{AccountScope, BucketName, OrganizationId, ProjectId, ResourceId, ResourceName};
 pub use locality::{Locality, LocalityPolicy, Region, Zone};
 pub(crate) use messaging::valid_messaging_name;
-pub use messaging::{MessagingArn, MessagingResource};
+pub use messaging::{MessagingArn, MessagingPermissions, MessagingResource};
 pub use srn::{MAX_SRN_BYTES, Partition, Srn};
 pub use version::{ApiVersion, ReleaseTrack};
 

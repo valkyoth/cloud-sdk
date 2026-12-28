@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod mnq;
+pub use mnq::{MessagingPermissions, MessagingProtocol, MessagingReview};
 pub mod analytics;
 pub mod opensearch;
 mod sql;
@@ -90,6 +92,7 @@ contracts! {
     51 => opensearch,
     52 => streams,
     53 => analytics,
+    54 => mnq,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -128,6 +131,12 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Messaging(
+        ProjectId<'a>,
+        crate::identity::Region,
+        MessagingProtocol,
+        MessagingReview<'a>,
+    ),
     Analytics(analytics::Review<'a>),
     Streams(&'a streams::StreamReview<'a>),
     OpenSearch(&'a opensearch::OpenSearchReview<'a>),

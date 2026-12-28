@@ -44,9 +44,12 @@ from .streams import REQUIRED as STREAMS
 
 from .analytics import REQUIRED as ANALYTICS
 
+from .mnq import REQUIRED as MNQ
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **MNQ,
     **ANALYTICS,
     **STREAMS,
     **OPENSEARCH,

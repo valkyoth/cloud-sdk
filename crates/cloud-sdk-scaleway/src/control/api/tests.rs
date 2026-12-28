@@ -34,6 +34,7 @@ mod interlink;
 mod kube;
 mod lb;
 mod metal;
+mod mnq;
 mod mongodb;
 mod opensearch;
 mod rdb;

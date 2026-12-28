@@ -120,3 +120,14 @@ pub(crate) fn valid_messaging_name(name: &str) -> bool {
             .bytes()
             .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-'))
 }
+
+/// Independent product-credential permissions, never proof of a current grant.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct MessagingPermissions {
+    /// Manage queues or topics.
+    pub can_manage: bool,
+    /// Send or publish messages.
+    pub can_publish: bool,
+    /// Receive, acknowledge or subscribe.
+    pub can_receive: bool,
+}
