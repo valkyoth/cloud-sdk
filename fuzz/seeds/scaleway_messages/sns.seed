@@ -1,0 +1,1 @@
+<ListTopicsResponse xmlns="https://sns.amazonaws.com/doc/2010-03-31/"><ListTopicsResult><Topics><member><TopicArn>arn:scw:sns:fr-par:project-11111111-2222-4333-8444-555555555555:News.fifo</TopicArn></member></Topics></ListTopicsResult><ResponseMetadata><RequestId>fixture</RequestId></ResponseMetadata></ListTopicsResponse>

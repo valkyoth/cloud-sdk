@@ -9,6 +9,10 @@ edition = "2024"
 cargo-fuzz = true
 
 [dependencies]
+cloud-sdk-testkit = { path = "../crates/cloud-sdk-testkit", version = "=1.1.4", default-features = false }
+cloud-sdk-scaleway = { path = "../crates/cloud-sdk-scaleway", version = "=0.0.0", default-features = false, features = [
+    "control", "s3", "queues", "topics", "registry", "sse", "cockpit", "remote-read", "ingestion", "generative",
+] }
 cloud-sdk-cratesio = { path = "../crates/cloud-sdk-cratesio", version = "=1.1.4", default-features = false, features = ["alloc"] }
 cloud-sdk = { path = "../crates/cloud-sdk", version = "=1.1.4" }
 cloud-sdk-hetzner = { path = "../crates/cloud-sdk-hetzner", version = "=1.1.4", features = ["serde"] }
@@ -285,6 +289,118 @@ bench = false
 [[bin]]
 name = "cratesio_redirect"
 path = "fuzz_targets/cratesio_redirect.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_json"
+path = "fuzz_targets/scaleway_json.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_scalar"
+path = "fuzz_targets/scaleway_scalar.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_xml"
+path = "fuzz_targets/scaleway_xml.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_forms"
+path = "fuzz_targets/scaleway_forms.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_sse"
+path = "fuzz_targets/scaleway_sse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_routes"
+path = "fuzz_targets/scaleway_routes.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_pages"
+path = "fuzz_targets/scaleway_pages.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_storage"
+path = "fuzz_targets/scaleway_storage.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_signing"
+path = "fuzz_targets/scaleway_signing.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_registry"
+path = "fuzz_targets/scaleway_registry.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_messages"
+path = "fuzz_targets/scaleway_messages.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_cockpit"
+path = "fuzz_targets/scaleway_cockpit.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_remote_read"
+path = "fuzz_targets/scaleway_remote_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_ingestion"
+path = "fuzz_targets/scaleway_ingestion.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_generative"
+path = "fuzz_targets/scaleway_generative.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "scaleway_control"
+path = "fuzz_targets/scaleway_control.rs"
 test = false
 doc = false
 bench = false

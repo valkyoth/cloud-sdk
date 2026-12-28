@@ -1,0 +1,3 @@
+calertmanager_config: |
+  route:
+    receiver: ops

@@ -1,0 +1,1 @@
+policy:s3:GetObject test/"prefix"

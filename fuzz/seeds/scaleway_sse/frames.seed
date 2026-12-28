@@ -1,0 +1,9 @@
+id: 42
+retry: 25
+event: update
+data: first
+data: second
+
+data: [DONE]
+
+: end

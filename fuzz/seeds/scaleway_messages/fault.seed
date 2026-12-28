@@ -1,0 +1,1 @@
+<ErrorResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/"><Error><Type>Sender</Type><Code>InvalidParameter</Code><Message>fixture</Message></Error><RequestId>id</RequestId></ErrorResponse>

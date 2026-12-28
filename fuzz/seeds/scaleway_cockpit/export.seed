@@ -1,0 +1,3 @@
+yops:
+- name: latency
+  rules: []

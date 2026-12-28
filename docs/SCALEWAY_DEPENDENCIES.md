@@ -67,6 +67,8 @@ caller-bounded encoders. Neither dependency reaches the default graph.
 
 The isolated C77 Unix integration test reuses [rustix](dependency-admission-rustix.md) only as a development dependency for descriptor-relative metadata checks. There is no credential discovery in the library or live test execution in CI.
 
+The non-publishing fuzz package selects the Scaleway provider, testkit and offline protocol codecs for 16 new targets. No live credentials, cloud transport feature, remote provider or additional direct third-party dependency is needed.
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
@@ -78,6 +80,17 @@ The isolated C77 Unix integration test reuses [rustix](dependency-admission-rust
 | `Cargo.lock` | `pacn` | `-` | `f0754ed727573f217796f5a6d2cb6b7795a82f5e0030467906535ae62ace9f67` |
 | `Cargo.lock` | `prost` | `-` | `18d90dbe08c8512d7da8a1b0188857e2c10a129ead75a7c6a23bbff958941cbe` |
 | `Cargo.lock` | `xmlparser` | `-` | `5cff5d26e8f35a396ba47cc345d819f6b91be8ca7b3a53d41245a53c4840538b` |
+| `fuzz/Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
+| `fuzz/Cargo.lock` | `cloud-sdk-fuzz` | `31e6aca85a9aa36388f20cf7fc4d6daa172a8c533a397ff2cba52d816c947f07` | `1935c696f5154579e32b2d714ad5a6228880275b01b0ee5340ba638f360f08fa` |
+| `fuzz/Cargo.lock` | `cloud-sdk-scaleway` | `-` | `8197cebaef41e58a3810109eb2920ade17f5a554e99f492d7b0546dd82291002` |
+| `fuzz/Cargo.lock` | `cloud-sdk-testkit` | `-` | `4bbcb31a2bf6d0ac407cd25db1fe3454bbbd8d3d0d03f352fbababb00b635448` |
+| `fuzz/Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
+| `fuzz/Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
+| `fuzz/Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |
+| `fuzz/Cargo.lock` | `hmac` | `-` | `7298628d34e7a552fe324acf6f6acfc9ca617d4b889abb5f839b3ccdc7140c6c` |
+| `fuzz/Cargo.lock` | `pacn` | `-` | `f0754ed727573f217796f5a6d2cb6b7795a82f5e0030467906535ae62ace9f67` |
+| `fuzz/Cargo.lock` | `prost` | `-` | `18d90dbe08c8512d7da8a1b0188857e2c10a129ead75a7c6a23bbff958941cbe` |
+| `fuzz/Cargo.lock` | `xmlparser` | `-` | `5cff5d26e8f35a396ba47cc345d819f6b91be8ca7b3a53d41245a53c4840538b` |
 | `tools/prepared-coverage-check/Cargo.lock` | `cloud-sdk-prepared-coverage-check` | `7f8e0e55c47f30ac3f7d9a7cf2d753e04c62239a97ead769cb6286b1f93fba40` | `d50d8671f1bc1c5df0a2d433c6bbfbf635e75dfb67324ec02539dfa81e0715c3` |
 | `tools/prepared-coverage-check/Cargo.lock` | `regex-automata` | `-` | `14ee55e6d1ceff6cf3aead85996495dde5b955093259c428953213c5e4755b46` |
 | `tools/prepared-coverage-check/Cargo.lock` | `regex-syntax` | `-` | `92b673328c1ab928f9d8ba7d4b4a8be2b309ad925dd57f547503fdf758c9441b` |

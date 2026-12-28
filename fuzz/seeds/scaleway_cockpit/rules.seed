@@ -1,0 +1,1 @@
+r{"status":"success","data":{"groups":[{"file":"ops","name":"latency","rules":[{"query":"up","name":"latency","type":"recording","health":"ok"}]}]}}

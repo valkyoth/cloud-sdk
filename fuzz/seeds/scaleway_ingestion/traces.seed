@@ -1,0 +1,1 @@
+t{"resourceSpans":[{"scopeSpans":[{"spans":[{"name":"foo","traceId":"1234567890abcdef1234567890abcdef","spanId":"1234567890abcdef","startTimeUnixNano":"1","endTimeUnixNano":"5"}]}]}]}

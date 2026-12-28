@@ -1,0 +1,1 @@
+A{"status":"success","data":{"alerts":[{"labels":{"alertname":"latency"},"annotations":{"summary":"High"},"state":"pending","value":"1"}]}}

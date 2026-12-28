@@ -1,0 +1,1 @@
+m{"resourceMetrics":[{"scopeMetrics":[{"metrics":[{"name":"foo","gauge":{"dataPoints":[{"timeUnixNano":"5","asInt":"1"}]}}]}]}]}

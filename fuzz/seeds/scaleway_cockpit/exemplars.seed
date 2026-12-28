@@ -1,0 +1,1 @@
+x{"status":"success","data":[{"seriesLabels":{"job":"api"},"exemplars":[{"labels":{"job":"api"},"value":"1.2","timestamp":1700000000}]}]}

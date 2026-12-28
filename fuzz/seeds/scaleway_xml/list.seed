@@ -1,0 +1,1 @@
+<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/"><Name>fixture</Name><Contents><Key>A&amp;B<![CDATA[<raw>]]>&#65;</Key><Size>42</Size></Contents></ListBucketResult>

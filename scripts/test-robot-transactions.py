@@ -119,7 +119,7 @@ def main() -> None:
         assert run(module=module).returncode != 0
         gate = root / "fuzz-gate.sh"
         original = FUZZ_GATE.read_text(encoding="ascii")
-        changed = original.replace("passed for 39 targets", "passed for 38 targets")
+        changed = original.replace("passed for 55 targets", "passed for 54 targets")
         assert changed != original
         gate.write_text(changed, encoding="ascii")
         assert run(fuzz_gate=gate).returncode != 0

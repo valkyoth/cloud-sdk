@@ -1,0 +1,1 @@
+N[{"fingerprint":"ab12","labels":{"alertname":"latency"},"annotations":{"summary":"High"},"receivers":[{"name":"ops"}],"status":{"state":"active","inhibitedBy":[],"silencedBy":[],"mutedBy":[]},"startsAt":"2023-11-14T22:13:20Z","endsAt":"2023-11-14T23:13:20Z","updatedAt":"2023-11-14T22:13:20Z"}]

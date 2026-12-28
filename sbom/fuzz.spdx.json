@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-25T16:55:57Z",
+    "created": "2026-12-28T14:41:22Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/fuzz-85843b1c-d674-4fd9-94f8-46f8b21fd8f7",
+  "documentNamespace": "https://spdx.org/spdxdocs/fuzz-ab2d8eec-23bc-4f9b-a636-9938a040fc89",
   "files": [
     {
       "SPDXID": "SPDXRef-File-buffer_writers",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -127,7 +127,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -141,7 +141,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -155,7 +155,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -169,7 +169,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -183,7 +183,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -197,7 +197,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -211,7 +211,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -225,7 +225,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -239,7 +239,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -253,7 +253,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -267,7 +267,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -281,7 +281,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -295,7 +295,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -309,7 +309,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -323,7 +323,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -337,7 +337,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -351,7 +351,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -365,7 +365,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -379,7 +379,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -393,7 +393,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -407,7 +407,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -421,7 +421,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -435,7 +435,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -449,7 +449,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -463,7 +463,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -477,7 +477,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -491,7 +491,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -505,7 +505,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -519,7 +519,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -533,7 +533,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -547,7 +547,231 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a98c429fba6f28c9e4566abe57128c186ef19280"
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_json",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_scalar",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_xml",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_forms",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_sse",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_routes",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_pages",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_storage",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_signing",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_registry",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_messages",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_cockpit",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_remote_read",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_ingestion",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_generative",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway_control",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -856,6 +1080,24 @@
       "versionInfo": "1.1.4"
     },
     {
+      "SPDXID": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "description": "Typed, no_std-first Scaleway APIs for cloud-sdk.",
+      "downloadLocation": "NONE",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "cloud-sdk-scaleway",
+      "versionInfo": "0.0.0"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",
+      "description": "Provider-neutral mock transport and fixture boundary for cloud-sdk.",
+      "downloadLocation": "NONE",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "cloud-sdk-testkit",
+      "versionInfo": "1.1.4"
+    },
+    {
       "SPDXID": "SPDXRef-Package-cmake-0.1.58",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "licenseConcluded": "MIT OR Apache-2.0",
@@ -871,6 +1113,22 @@
           "referenceType": "purl"
         }
       ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-cmov-0.5.4",
+      "description": "Conditional move CPU intrinsics which are guaranteed on major platforms (ARM32/ARM64, x86/x86_64,\nRISC-V) to execute in constant-time and not be rewritten as branches by the compiler. Provides\nwrappers for the CMOV family of instructions on x86/x86_64 and CSEL on AArch64, along with a\nportable \"best-effort\" pure Rust fallback implementation.\n",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/cmov@0.5.4",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "name": "cmov",
+      "versionInfo": "0.5.4"
     },
     {
       "SPDXID": "SPDXRef-Package-core-foundation-0.10.1",
@@ -936,6 +1194,22 @@
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "crypto-common",
       "versionInfo": "0.2.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ctutils-0.4.9",
+      "description": "Constant-time utility library with selection and equality testing support targeting cryptographic\napplications. Supports `const fn` where appropriate. Built on the `cmov` crate which provides\narchitecture-specific predication intrinsics. Heavily inspired by the `subtle` crate.\n",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/ctutils@0.4.9",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "name": "ctutils",
+      "versionInfo": "0.4.9"
     },
     {
       "SPDXID": "SPDXRef-Package-digest-0.11.3",
@@ -1152,6 +1426,22 @@
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "getrandom",
       "versionInfo": "0.4.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-hmac-0.13.0",
+      "description": "Generic implementation of Hash-based Message Authentication Code (HMAC)",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/hmac@0.13.0",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "hmac",
+      "versionInfo": "0.13.0"
     },
     {
       "SPDXID": "SPDXRef-Package-http-1.6.0",
@@ -1729,6 +2019,22 @@
       "versionInfo": "0.2.2"
     },
     {
+      "SPDXID": "SPDXRef-Package-pacn-0.1.0",
+      "description": "Lodolite Packing Utility \u2014 deterministic no_std DEFLATE, zlib, ZIP, GZIP, LZ4, Snappy, and RLE codec",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/pacn@0.1.0",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "name": "pacn",
+      "versionInfo": "0.1.0"
+    },
+    {
       "SPDXID": "SPDXRef-Package-percent-encoding-2.3.2",
       "description": "Percent encoding and decoding",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
@@ -1808,6 +2114,22 @@
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "proc-macro2",
       "versionInfo": "1.0.107"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-prost-0.14.6",
+      "description": "A Protocol Buffers implementation for the Rust Language.",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/prost@0.14.6",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "name": "prost",
+      "versionInfo": "0.14.6"
     },
     {
       "SPDXID": "SPDXRef-Package-quinn-0.11.12",
@@ -3221,6 +3543,22 @@
       "versionInfo": "0.6.4"
     },
     {
+      "SPDXID": "SPDXRef-Package-xmlparser-0.13.6",
+      "description": "Pull-based, zero-allocation XML parser.",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/xmlparser@0.13.6",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "xmlparser",
+      "versionInfo": "0.13.6"
+    },
+    {
       "SPDXID": "SPDXRef-Package-yoke-0.8.4",
       "description": "Abstraction allowing borrowed data to be carried along with the backing data it borrows from",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
@@ -3563,6 +3901,86 @@
       "relatedSpdxElement": "SPDXRef-File-robot_vswitch_response"
     },
     {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_cockpit"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_control"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_forms"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_generative"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_ingestion"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_json"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_messages"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_pages"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_registry"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_remote_read"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_routes"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_scalar"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_signing"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_sse"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_storage"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway_xml"
+    },
+    {
       "spdxElementId": "SPDXRef-File-action_polling",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
@@ -3758,6 +4176,86 @@
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
     },
     {
+      "spdxElementId": "SPDXRef-File-scaleway_cockpit",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_control",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_forms",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_generative",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_ingestion",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_json",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_messages",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_pages",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_registry",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_remote_read",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_routes",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_scalar",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_signing",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_sse",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_storage",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway_xml",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-android--system--properties-0.1.7",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-libc-0.2.192"
@@ -3796,6 +4294,11 @@
       "spdxElementId": "SPDXRef-Package-block-buffer-0.12.3",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hybrid-array-0.4.16"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-block-buffer-0.12.3",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-zeroize-1.9.2"
     },
     {
       "spdxElementId": "SPDXRef-Package-cc-1.16.0",
@@ -3911,6 +4414,16 @@
       "spdxElementId": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.1.4"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-fuzz-0.0.0",
@@ -4043,6 +4556,66 @@
       "relatedSpdxElement": "SPDXRef-Package-sanitization-2.2.2"
     },
     {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-base64-ng-2.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-hmac-0.13.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-md-5-0.11.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-pacn-0.1.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-prost-0.14.6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-serde--json-1.0.157"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-serde-1.0.230"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-sha2-0.11.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-xmlparser-0.13.6"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-cmake-0.1.58",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "relatedSpdxElement": "SPDXRef-Package-aws-lc-sys-0.48.0"
@@ -4073,6 +4646,11 @@
       "relatedSpdxElement": "SPDXRef-Package-hybrid-array-0.4.16"
     },
     {
+      "spdxElementId": "SPDXRef-Package-ctutils-0.4.9",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cmov-0.5.4"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-digest-0.11.3",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-block-buffer-0.12.3"
@@ -4081,6 +4659,16 @@
       "spdxElementId": "SPDXRef-Package-digest-0.11.3",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-crypto-common-0.2.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-digest-0.11.3",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-ctutils-0.4.9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-digest-0.11.3",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-zeroize-1.9.2"
     },
     {
       "spdxElementId": "SPDXRef-Package-displaydoc-0.2.7",
@@ -4206,6 +4794,11 @@
       "spdxElementId": "SPDXRef-Package-getrandom-0.4.4",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-wasm-bindgen-0.2.131"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-hmac-0.13.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-digest-0.11.3"
     },
     {
       "spdxElementId": "SPDXRef-Package-http-1.6.0",
@@ -4776,6 +5369,11 @@
       "spdxElementId": "SPDXRef-Package-proc-macro2-1.0.107",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-unicode-ident-1.0.27"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-prost-0.14.6",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-bytes-1.12.2"
     },
     {
       "spdxElementId": "SPDXRef-Package-quinn-0.11.12",

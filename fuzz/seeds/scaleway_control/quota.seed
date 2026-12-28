@@ -1,0 +1,1 @@
+e{"type":"quotas_exceeded","message":"scw-marker","details":[{"resource":"servers","quota":10,"current":11}]}

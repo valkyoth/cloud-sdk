@@ -1,0 +1,1 @@
+<ListQueuesResponse xmlns="http://queue.amazonaws.com/doc/2012-11-05/"><ListQueuesResult><QueueUrl>https://sqs.mnq.fr-par.scaleway.com/project-11111111-2222-4333-8444-555555555555/Work</QueueUrl></ListQueuesResult><ResponseMetadata><RequestId>fixture</RequestId></ResponseMetadata></ListQueuesResponse>

@@ -39,6 +39,9 @@ scripts/check_fuzz_harness.sh --smoke
 
 ## Targets
 
+The 16 Scaleway targets, selector formats, generated boundaries and offline
+coverage limits are listed in [Scaleway fuzz qualification](SCALEWAY_FUZZ.md).
+
 | Target | Security boundary |
 | --- | --- |
 | `buffer_writers` | decimal, percent, and atomic JSON fixed-buffer writers |

@@ -57,7 +57,7 @@ case "$mode" in
     ;;
 --build)
     require_fuzz_tooling
-    cargo "+${toolchain}" fuzz build
+    cargo "+${toolchain}" fuzz build --codegen-units 16
     ;;
 --smoke)
     require_fuzz_tooling
@@ -107,7 +107,7 @@ case "$mode" in
         elif [ "$target" = cratesio_metadata ]; then
             max_len=131073
         fi
-        cargo "+${toolchain}" fuzz run "$target" "$corpus" -- \
+        cargo "+${toolchain}" fuzz run --codegen-units 16 "$target" "$corpus" -- \
             -runs=64 "-max_len=${max_len}" -timeout=10
     done
     ;;
@@ -117,4 +117,4 @@ case "$mode" in
     ;;
 esac
 
-echo "fuzz harness: ${mode} passed for 39 targets"
+echo "fuzz harness: ${mode} passed for 55 targets"

@@ -46,6 +46,22 @@ TARGETS = (
     "cratesio_metadata",
     "cratesio_continuation",
     "cratesio_redirect",
+    "scaleway_json",
+    "scaleway_scalar",
+    "scaleway_xml",
+    "scaleway_forms",
+    "scaleway_sse",
+    "scaleway_routes",
+    "scaleway_pages",
+    "scaleway_storage",
+    "scaleway_signing",
+    "scaleway_registry",
+    "scaleway_messages",
+    "scaleway_cockpit",
+    "scaleway_remote_read",
+    "scaleway_ingestion",
+    "scaleway_generative",
+    "scaleway_control",
 )
 
 
