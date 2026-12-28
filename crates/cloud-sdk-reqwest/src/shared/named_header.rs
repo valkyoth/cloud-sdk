@@ -118,13 +118,7 @@ impl NamedHeaderCredential {
         scope: NamedHeaderCredentialScope,
     ) -> Result<Self, NamedHeaderCredentialError> {
         let name = HeaderName::new(name).map_err(|_| NamedHeaderCredentialError::InvalidName)?;
-        let mut segments = name.as_str().split('-');
-        if !segments.next().is_some_and(|s| s.eq_ignore_ascii_case("x"))
-            || !segments
-                .next_back()
-                .is_some_and(|s| s.eq_ignore_ascii_case("token") || s.eq_ignore_ascii_case("key"))
-            || !segments.all(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric()))
-        {
+        if !name.is_credential_extension() {
             return Err(NamedHeaderCredentialError::InvalidName);
         }
         Ok(Self(Arc::new(State {
@@ -198,9 +192,7 @@ impl NamedHeaderCredential {
         .map_err(|error| TransportFailure::not_sent(map_authentication_error(error)))?;
         let fields = request.transport_request().headers().as_slice();
         if fields.len() >= MAX_REQUEST_HEADERS
-            || fields
-                .iter()
-                .any(|h| conflicts(self.header_name(), h.name()))
+            || fields.iter().any(|h| self.header_name().aliases(h.name()))
         {
             return Err(TransportFailure::not_sent(TransportError::HeaderRejected));
         }
@@ -213,16 +205,6 @@ impl NamedHeaderCredential {
             request: request.transport_request(),
         })
     }
-}
-
-// Some gateways map both hyphens and underscores to underscores.
-fn conflicts(name: HeaderName<'_>, supplied: HeaderName<'_>) -> bool {
-    name.as_str().len() == supplied.as_str().len()
-        && name
-            .as_str()
-            .bytes()
-            .zip(supplied.as_str().bytes())
-            .all(|(a, b)| a.eq_ignore_ascii_case(&b) || (a == b'-' && b == b'_'))
 }
 
 impl fmt::Debug for NamedHeaderCredential {

@@ -19,6 +19,7 @@ mod config;
 #[cfg(test)]
 mod content_type;
 mod credentials;
+pub(crate) mod download;
 mod endpoint;
 mod error;
 #[cfg(test)]
@@ -32,6 +33,8 @@ mod raw_hyper;
 mod raw_wire_fuzz;
 mod scope;
 mod secret_header;
+#[cfg(test)]
+pub(crate) mod transfer_tests;
 
 pub use auth::{BearerToken, BearerTokenError, MAX_BEARER_TOKEN_BYTES};
 pub(crate) use authentication::{

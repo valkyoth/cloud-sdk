@@ -67,10 +67,85 @@ fn server(mode: u8, gate: Arc<Notify>) -> (std::string::String, thread::JoinHand
             1 => {
                 stream.write_all(b"HTTP/1.1 413 Content Too Large\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}").unwrap_or_else(|e| unreachable!("early reply: {e}"));
             }
+            3 => {
+                stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}").unwrap_or_else(|e| unreachable!("early reply: {e}"));
+            }
             _ => thread::sleep(Duration::from_millis(500)),
         }
     });
     (std::format!("http://{address}/v1"), worker)
+}
+
+#[test]
+fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
+    use crate::shared::transfer_tests::{fields, ok, origin, transfer};
+    use cloud_sdk::transport::{AsyncTransferExecutor, LocalTransferExecutor};
+    run_async_test(async {
+        for (mode, code) in [(0, None), (1, Some(413)), (3, Some(200))] {
+            let gate = Arc::new(Notify::new());
+            let (endpoint, worker) = server(mode, Arc::clone(&gate));
+            let client = build_raw_loopback(&endpoint).unwrap_or_else(|| unreachable!());
+            let mut source = GatedSource {
+                source: Source {
+                    bytes: b"abcde",
+                    reads: 0,
+                    pending: false,
+                },
+                gate,
+            };
+            let mut scratch = [0xa5; 2];
+            let mut body = [0xa5; 16];
+            let mut headers = [0xa5; 128];
+            let mut response = ResponseBuffer::new(&mut body, 16, &mut headers);
+            let fields = fields("named-fixture");
+            let prepared = transfer(
+                origin(&client),
+                &fields,
+                "named-fixture",
+                Method::Put,
+                StreamFraming::Declared(5),
+            );
+            let policy = policy(2).unwrap_or_else(|| unreachable!());
+            let result = if mode == 1 {
+                client
+                    .upload_prepared_local(
+                        prepared,
+                        policy,
+                        &mut source,
+                        &mut scratch,
+                        response.writer(),
+                    )
+                    .await
+            } else {
+                client
+                    .upload_prepared(
+                        prepared,
+                        policy,
+                        &mut source,
+                        &mut scratch,
+                        response.writer(),
+                    )
+                    .await
+            };
+            if let Some(code) = code {
+                let error = result.err().unwrap_or_else(|| unreachable!());
+                assert_eq!(error.observed_status(), StatusCode::new(code));
+                assert_eq!(error.phase(), DeliveryPhase::ResponseStarted);
+                assert_eq!(error.error(), &RawHttpError::RequestFailed);
+                assert!(!response.writer().is_committed());
+                assert_eq!(source.source.reads, 1);
+            } else {
+                ok(result);
+                assert!(response.writer().is_committed());
+                assert_eq!(source.source.reads, 4);
+            }
+            drop(response);
+            assert_eq!(scratch, [0; 2]);
+            assert_eq!(body, [0; 16]);
+            assert_eq!(headers, [0; 128]);
+            ok(worker.join());
+        }
+    });
 }
 
 #[test]

@@ -6,6 +6,7 @@ mod client;
 mod config;
 mod named_header;
 mod raw;
+mod transfer;
 mod upload;
 
 pub use crate::shared::{

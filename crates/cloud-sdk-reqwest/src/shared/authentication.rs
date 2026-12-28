@@ -125,7 +125,7 @@ fn validate_test_loopback_scope<'a, S: CredentialScopeView>(
         .map_err(|_| AuthenticationValidationError::ScopeRejected)
 }
 
-fn is_numeric_loopback(host: &str) -> bool {
+pub(super) fn is_numeric_loopback(host: &str) -> bool {
     let address = host
         .strip_prefix('[')
         .and_then(|value| value.strip_suffix(']'))

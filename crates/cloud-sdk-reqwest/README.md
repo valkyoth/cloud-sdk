@@ -176,6 +176,14 @@ occurs. An error/cancellation cannot roll back bytes already sent. Sources must
 cooperate: deadlines cannot preempt synchronous caller code or a non-returning
 future poll. Providers still own operation consent and credential-scope checks.
 
+For a provider-authorized upload or transactional GET, use the
+`BlockingTransferExecutor`, `AsyncTransferExecutor` or `LocalTransferExecutor`
+trait with a `PreparedTransfer`. The provider chooses a complete Authorization
+value or a dedicated credential header and binds the expected HTTPS endpoint.
+Downloads require identity coding; only the sink may commit verified bytes.
+See the [finite transfer contract](https://docs.rs/cloud-sdk-reqwest/latest/cloud_sdk_reqwest/#prepared-finite-transfers)
+for framing, deadlines, cancellation, and ownership.
+
 Raw request paths and queries use sanitization-owned URI storage, preserving
 exact validated bytes without an intermediate URL/String copy. URI clones share
 that owner until the last request reference drops; non-secret origin keys use

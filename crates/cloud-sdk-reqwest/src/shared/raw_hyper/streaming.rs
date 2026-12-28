@@ -1,10 +1,12 @@
 use super::*;
-use cloud_sdk::transport::{AsyncStreamSource, StreamRead, StreamReplayability};
+use cloud_sdk::transport::{
+    AsyncStreamSource, PreparedTransfer, StreamFraming, StreamKind, StreamRead, StreamReplayability,
+};
 use tokio::time::{Instant, timeout_at};
 
-/// Anonymous HTTP/1 response body, read incrementally under the original
+/// HTTP/1 response body, read incrementally under the original
 /// request deadline. Dropping this value closes the unpooled exchange. No
-/// credentials, decompression, redirects, trailers, cookies or retries are used.
+/// decompression, redirects, trailers, cookies or retries are used.
 /// Each source is single-use, including after a read error or cancellation.
 pub struct StreamingResponse {
     body: Option<Incoming>,
@@ -23,6 +25,10 @@ impl core::fmt::Debug for StreamingResponse {
     }
 }
 impl StreamingResponse {
+    pub(crate) const fn deadline(&self) -> Instant {
+        self.deadline
+    }
+
     /// Validated optional Content-Length; the source also enforces it at EOF.
     #[must_use]
     pub const fn content_length(&self) -> Option<u64> {
@@ -136,14 +142,51 @@ impl RawHyperClient {
         if request.method() != Method::Get || !request.body().is_empty() || maximum == 0 {
             return Err(TransportFailure::not_sent(RawHttpError::RequestBuildFailed));
         }
-        let deadline = Instant::now()
-            .checked_add(self.timeouts.total())
-            .ok_or_else(|| TransportFailure::not_sent(RawHttpError::TimedOut))?;
+        let deadline = self.stream_deadline()?;
         let mut request = self.prepare_request(request, None)?;
         request.headers_mut().insert(
             http::header::ACCEPT_ENCODING,
             HeaderValue::from_static("identity"),
         );
+        self.open_body(request, maximum, None, deadline).await
+    }
+
+    pub(crate) async fn open_prepared(
+        &self,
+        transfer: PreparedTransfer<'_>,
+    ) -> Result<StreamingResponse, RawTransportFailure> {
+        if transfer.policy().kind() != StreamKind::FiniteDownload {
+            return Err(TransportFailure::not_sent(RawHttpError::RequestBuildFailed));
+        }
+        self.check_prepared_target(transfer.expected())
+            .map_err(TransportFailure::not_sent)?;
+        let deadline = self.stream_deadline()?;
+        let request = self.prepare_transfer(transfer.request(), transfer.authorization())?;
+        self.open_body(
+            request,
+            transfer.policy().limits().max_bytes(),
+            Some(transfer.policy().framing()),
+            deadline,
+        )
+        .await
+    }
+
+    fn stream_deadline(&self) -> Result<Instant, RawTransportFailure> {
+        Instant::now()
+            .checked_add(self.timeouts.total())
+            .ok_or_else(|| TransportFailure::not_sent(RawHttpError::TimedOut))
+    }
+
+    async fn open_body(
+        &self,
+        mut request: http::Request<RequestBody>,
+        maximum: u64,
+        framing: Option<StreamFraming>,
+        deadline: Instant,
+    ) -> Result<StreamingResponse, RawTransportFailure> {
+        if Instant::now() >= deadline {
+            return Err(TransportFailure::not_sent(RawHttpError::TimedOut));
+        }
         let state = Arc::new(ResponseState::new(
             cloud_sdk::transport::MAX_INFORMATIONAL_RESPONSES,
         ));
@@ -187,6 +230,30 @@ impl RawHyperClient {
             .ok_or_else(|| TransportFailure::response_started(RawHttpError::InvalidStatus))?;
         let length = stream_head(status, response.headers(), maximum)
             .map_err(|error| TransportFailure::response_started_with_status(status, error))?;
+        if let Some(framing) = framing {
+            if response.headers().contains_key(http::header::CONTENT_RANGE) {
+                return Err(TransportFailure::response_started_with_status(
+                    status,
+                    RawHttpError::InvalidResponseHeader,
+                ));
+            }
+            let mismatched = matches!(
+                (framing, length),
+                (StreamFraming::Declared(expected), Some(actual)) if expected != actual
+            );
+            // Connection close alone cannot prove a complete unknown-length download.
+            if mismatched
+                || (length.is_none()
+                    && !response
+                        .headers()
+                        .contains_key(http::header::TRANSFER_ENCODING))
+            {
+                return Err(TransportFailure::response_started_with_status(
+                    status,
+                    RawHttpError::InvalidNoBodyFraming,
+                ));
+            }
+        }
         Ok(StreamingResponse {
             body: Some(response.into_body()),
             pending: Bytes::new(),
@@ -212,19 +279,7 @@ fn stream_head(
     if headers.contains_key(http::header::TRAILER) {
         return Err(RawHttpError::ResponseTrailersRejected);
     }
-    if headers
-        .get(http::header::CONTENT_ENCODING)
-        .is_some_and(|v| v.as_bytes() != b"identity")
-    {
-        return Err(RawHttpError::InvalidResponseHeader);
-    }
-    let length = super::super::raw::declared_content_length(headers)?;
-    if headers
-        .get(http::header::TRANSFER_ENCODING)
-        .is_some_and(|v| v.as_bytes() != b"chunked" || length.is_some())
-    {
-        return Err(RawHttpError::InvalidNoBodyFraming);
-    }
+    let length = super::transfer::identity_framing(headers)?;
     if length.is_some_and(|len| len > maximum) {
         return Err(RawHttpError::ResponseTooLarge);
     }

@@ -1,5 +1,6 @@
 #![no_std]
 #![doc = include_str!("../README.md")]
+#![doc = include_str!("../TRANSFERS.md")]
 
 // The core SDK is part of the adapter's dependency contract even without a transport.
 use cloud_sdk as _;

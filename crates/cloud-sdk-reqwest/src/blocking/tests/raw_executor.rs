@@ -13,6 +13,7 @@ use crate::test_server::{spawn, spawn_concurrent_pair, spawn_raw_response};
 
 mod request_body;
 mod streaming;
+mod transfer;
 mod upload;
 
 fn build_raw_loopback(endpoint: &str) -> Option<RawBlockingClient> {

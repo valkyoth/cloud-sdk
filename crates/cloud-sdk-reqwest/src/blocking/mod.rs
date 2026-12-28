@@ -10,6 +10,7 @@ mod named_header;
 mod raw;
 mod runtime;
 mod streaming;
+mod transfer;
 mod upload;
 pub use crate::shared::RawUpload;
 pub use streaming::BlockingStreamingResponse;

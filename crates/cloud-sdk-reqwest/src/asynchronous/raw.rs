@@ -88,9 +88,9 @@ impl cloud_sdk::transport::AsyncAuthorizedRawHttpExecutor for RawAsyncClient {
     {
         use crate::shared::RawHttpError;
         use cloud_sdk::transport::TransportFailure;
-        if self.endpoint_identity().ok() != Some(expected) {
-            return Err(TransportFailure::not_sent(RawHttpError::TargetRejected));
-        }
+        self.inner
+            .check_authorized_target(expected)
+            .map_err(TransportFailure::not_sent)?;
         let authorization =
             crate::shared::sensitive_header_value(authorization.as_str().as_bytes())
                 .map_err(|_| TransportFailure::not_sent(RawHttpError::HeaderRejected))?;

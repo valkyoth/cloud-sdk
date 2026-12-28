@@ -11,6 +11,7 @@ mod request_target;
 mod response;
 mod retained;
 mod streaming;
+mod transfer;
 mod upload;
 mod user_agent;
 mod workspace;
@@ -65,6 +66,10 @@ pub use streaming::{
     StreamProgress, StreamProgressError, StreamRead, StreamReplayError, StreamReplayability,
     StreamSinkMode, StreamSourceId, StreamSourceIdError, StreamState, drive_async_stream,
     drive_blocking_stream, drive_local_stream, validate_stream_replay,
+};
+pub use transfer::{
+    AsyncTransferExecutor, BlockingTransferExecutor, DownloadFailure, LocalTransferExecutor,
+    PreparedTransfer, TransferAuthorization, TransferError,
 };
 pub use workspace::{
     RESPONSE_CURSOR_SCRATCH_BYTES, RESPONSE_DECODER_SCRATCH_BYTES,

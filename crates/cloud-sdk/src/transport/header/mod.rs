@@ -107,6 +107,32 @@ impl<'a> HeaderName<'a> {
     pub fn eq_ignore_ascii_case(self, other: &str) -> bool {
         self.0.eq_ignore_ascii_case(other)
     }
+
+    /// Whether this name belongs to the narrow extension credential family:
+    /// hyphen-separated alphanumeric segments from `X` to `Token` or `Key`.
+    #[must_use]
+    pub fn is_credential_extension(self) -> bool {
+        let mut segments = self.0.split('-');
+        segments.next().is_some_and(|s| s.eq_ignore_ascii_case("x"))
+            && segments
+                .next_back()
+                .is_some_and(|s| s.eq_ignore_ascii_case("token") || s.eq_ignore_ascii_case("key"))
+            && segments.all(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric()))
+    }
+
+    /// Checks field ownership across gateways which fold case and map both
+    /// hyphens and underscores to underscores. Ordinary HTTP equality is unchanged.
+    #[must_use]
+    pub fn aliases(self, other: Self) -> bool {
+        fn fold(b: u8) -> u8 {
+            if b == b'_' {
+                b'-'
+            } else {
+                b.to_ascii_lowercase()
+            }
+        }
+        self.0.bytes().map(fold).eq(other.0.bytes().map(fold))
+    }
 }
 
 impl PartialEq for HeaderName<'_> {

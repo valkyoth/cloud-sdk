@@ -1,7 +1,7 @@
 use core::future::{Future, poll_fn};
 use core::task::Poll;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
+use std::sync::atomic::{AtomicU8, AtomicU16, Ordering};
 
 use bytes::Bytes;
 use cloud_sdk::Method;
@@ -37,6 +37,7 @@ mod streaming;
 pub use streaming::StreamingResponse;
 mod body;
 mod resolver;
+mod transfer;
 mod upload;
 mod uri;
 use body::{RequestBody, SanitizedBody};
@@ -83,7 +84,8 @@ pub(super) struct ResponseState {
     informational_count: AtomicU8,
     informational_rejection: AtomicU8,
     rejection_notification: Notify,
-    final_started: AtomicBool,
+    final_status: AtomicU16,
+    prepared_transfer: bool,
 }
 
 impl ResponseState {
@@ -93,7 +95,8 @@ impl ResponseState {
             informational_count: AtomicU8::new(0),
             informational_rejection: AtomicU8::new(0),
             rejection_notification: Notify::const_new(),
-            final_started: AtomicBool::new(false),
+            final_status: AtomicU16::new(0),
+            prepared_transfer: false,
         }
     }
 
@@ -153,7 +156,7 @@ impl ResponseState {
     }
 
     fn response_started(&self) -> bool {
-        self.final_started.load(Ordering::Acquire)
+        self.final_status.load(Ordering::Acquire) != 0
             || self.informational_count.load(Ordering::Acquire) != 0
             || self.informational_rejection.load(Ordering::Acquire) != 0
     }
@@ -336,9 +339,15 @@ impl RawHyperClient {
         if let Some(error) = state.informational_rejection() {
             return Err(TransportFailure::response_started(error));
         }
-        state.final_started.store(true, Ordering::Release);
+        state
+            .final_status
+            .store(response.status().as_u16(), Ordering::Release);
         let status = StatusCode::new(response.status().as_u16())
             .ok_or_else(|| TransportFailure::response_started(RawHttpError::InvalidStatus))?;
+        if state.prepared_transfer {
+            transfer::check_upload_head(status, response.headers())
+                .map_err(|error| TransportFailure::response_started_with_status(status, error))?;
+        }
         let writer_capacity = sink.body_capacity();
         let body_limit = {
             let headers = sink.headers_mut().map_err(|_| {

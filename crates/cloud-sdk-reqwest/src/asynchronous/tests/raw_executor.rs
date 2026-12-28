@@ -17,6 +17,7 @@ mod precommitted;
 mod request_body;
 mod secret_target;
 mod streaming;
+mod transfer;
 mod upload;
 
 pub(super) use driver::RawAsyncTestExt;
