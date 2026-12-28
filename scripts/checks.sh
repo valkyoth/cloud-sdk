@@ -30,7 +30,7 @@ scripts/check_review_digests.py
 scripts/test-publishable-readmes.py
 scripts/check-release-plan-structure.py
 scripts/test-release-plan-structure.py
-python3 scripts/check_scaleway_inventory.py --qualify
+python3 scripts/check_scaleway_inventory.py --release
 python3 scripts/test-scaleway-inventory.py
 python3 scripts/test-scaleway-sdk-surface.py
 python3 scripts/test-scaleway-sdk-experimental.py
@@ -42,6 +42,8 @@ python3 scripts/test-scaleway-protocols.py
 python3 scripts/check_scaleway_drift.py
 python3 scripts/test-scaleway-codec-pins.py
 python3 scripts/test-scaleway-coverage.py
+python3 scripts/check_scaleway_services.py
+python3 scripts/test-scaleway-services.py
 python3 scripts/test-scaleway-risk.py
 python3 scripts/test-scaleway-control-drift.py
 python3 scripts/test-scaleway-control.py

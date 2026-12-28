@@ -18,6 +18,13 @@ compares complete Git trees for new or removed documents and changed
 protocol candidates, and reprojects the reviewed provider support tables.
 Whitespace-only changes still require review.
 
+Both modes validate the exact reference tables for [Remote Read](SCALEWAY_REMOTE_READ.md)
+and [ingestion](SCALEWAY_INGESTION.md). A live comparison additionally
+retrieves all 33 pinned public codec files. This checks the selected
+protocol revisions, not whether an upstream project made a newer release.
+Run `python3 scripts/check_scaleway_codec_pins.py --fetch` to isolate these
+comparisons. Review these pins again before broadening codec support.
+
 To isolate the control-plane component and run offline tests:
 
 ~~~sh

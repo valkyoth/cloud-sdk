@@ -47,8 +47,10 @@ direct HTTP support guarantee or another trusted origin for execution.
   schema-input registry must agree. JavaScript is inspected, never executed.
 - Documented versions are retained unless explicit supersession evidence exists.
   Deprecation flags are recorded separately and do not silently remove operations.
-- `owner_candidates` identifies the planned product checkpoints; Commit 3 assigns
-  exact field-level and execution ownership. Nothing is advertised as implemented.
+- `owner_candidates` identifies the planned product checkpoints. The
+  [coverage ledger](SCALEWAY_COVERAGE.md) assigns exact field-level and execution
+  ownership. Use the [service tables](SCALEWAY_SERVICES.md) and
+  [projection audit](SCALEWAY_PROJECTIONS.md) for what the SDK implements.
 
 ## Commands
 

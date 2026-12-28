@@ -1,8 +1,9 @@
 # cloud-sdk-scaleway
 
 Scaleway provider for [cloud-sdk](https://github.com/valkyoth/cloud-sdk).
-This branch is under development. The crate is not published. Source
-inventories describe provider contracts, not completed SDK coverage.
+This crate is not yet published. See the [service index](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_SERVICES.md)
+for the supported versions, protocol features and limits. Execution counts
+refer to offline fixtures, not live access to every service.
 
 From a checkout of the `scaleway` branch, replace the path with the
 absolute location of the provider in that checkout:

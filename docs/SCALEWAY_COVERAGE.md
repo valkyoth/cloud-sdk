@@ -5,6 +5,10 @@ source denominator. A source disposition of `supported` means **required by the
 reviewed scope**, not implemented in the SDK. Executable coverage is checked
 separately. Do not infer either from the number of Rust modules or HTTP paths.
 
+See the [service index](SCALEWAY_SERVICES.md) for the implemented interfaces
+and the [Rust projection audit](SCALEWAY_PROJECTIONS.md) for required fields,
+null handling, representations and product-specific restrictions.
+
 ```sh
 python3 scripts/check_scaleway_coverage.py
 python3 scripts/test-scaleway-coverage.py
@@ -90,3 +94,4 @@ to the source ledger. Each independent producer must account for its
 entire set. Duplicate contributions, mismatched versions and skipped
 or unrecognized tests are errors. `--require-complete` replays the
 control and data-plane fixtures before testing the full denominator.
+This combined check is mandatory in `scripts/check_scaleway_features.sh`.

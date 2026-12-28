@@ -5,8 +5,8 @@ Implementation is in progress on `scaleway`. Commit 1 was independently
 reviewed through `545cfae3`. The December scope review supersedes the
 September follow-up allowance. Final independent review and GitHub acceptance
 are still required.
-The tentative release target is `1.2.0`, after the complete train is qualified;
-published package versions have not changed.
+The maintainer selected `1.2.0` for all seven review-candidate packages.
+This does not authorize publication.
 This document supersedes the earlier GA-only 30-checkpoint assessment and the
 historical version-based Scaleway sketch in RELEASE_PLAN.md.
 
@@ -54,6 +54,13 @@ Current evidence and blockers: [control plane](SCALEWAY_SOURCE_INVENTORY.md),
 [data planes](SCALEWAY_PROTOCOL_INVENTORY.md) and
 [field coverage](SCALEWAY_COVERAGE.md). Use the
 [drift gate](SCALEWAY_CONTROL_DRIFT.md) for all three.
+
+The [implementation index](SCALEWAY_SERVICES.md) records 1,591 control and
+171 data-plane operations after Commit 75. [Commit 76](SCALEWAY_PROJECTIONS.md)
+checks generated control declarations against the accepted field graph.
+The approved scope has no unresolved discrepancies. Monitor the 74
+unlisted-only operations but never enable them on that evidence alone.
+
 The accepted release baseline is `v1.1.0` at
 `1f9634df50703f19dc43c8213eb0421c97255857`; Commit 1 began from
 `49ee09d7284b187d4b1d4b032de20765a6b3e524`. The intervening commits
@@ -252,9 +259,9 @@ Goal: Identify every documented public Scaleway control-plane contract.
 Deliverables: Bounded retrieval of the index, nested navigation, all versions and
 schemas; source digests, public/private evidence, deprecations, supported-version
 decisions, and ownership assignments. Resolve Billing and auxiliary-schema
-discrepancies; record unresolved candidates explicitly. The 2026-09-26 approved
-follow-ups may remain unresolved through this checkpoint with exact evidence
-binding; resolve them earlier when information arrives and no later than Commit 76.
+discrepancies; record unresolved candidates explicitly. The historical
+September follow-ups were resolved or superseded by the December
+[scope review](SCALEWAY_SCOPE_RESEARCH.md#september-follow-ups).
 
 Verification: Reproduce digests; reject duplicate YAML keys, unsafe tags, unbounded
 aliases/depth, unreviewed references, cross-origin redirects, malformed versions, and
@@ -285,8 +292,8 @@ behavior, and partial source retrieval.
 
 Exit criteria: The finite full public inventory covers control and data planes. No
 public product is excluded merely because it is alpha/beta, lacks OpenAPI, or requires a
-different protocol. The approved Commit 1 follow-ups remain explicitly unresolved,
-not excluded; this allowance does not cover newly discovered data-plane ambiguity.
+different protocol. A historical follow-up allowance never extends to
+newly discovered data-plane ambiguity.
 
 Pentest stop: Run the incremental pentest for the complete Commit 2 range, remediate and
 retest, then wait for green GitHub CI and CodeQL before continuing.
@@ -1688,11 +1695,11 @@ an explicit follow-up scope, compatibility review, tests and pentest.
 
 ## Release Decision
 
-Do not preassign a release version in this plan. After Commit 80 is qualified,
-choose a SemVer-compatible workspace release and an appropriate initial
-cloud-sdk-scaleway package version. Existing packages use the repository's
-independent-version policy; adding a provider does not automatically justify
-republishing every package.
+The maintainer selected `1.2.0` for all seven packages on 2026-12-28,
+including the new `cloud-sdk-scaleway`. This explicit alignment does not set
+a new default for future independent releases. The candidate must not
+publish any package. Validate an ordered, seven-package public preview
+separately before enabling the release plan after independent review.
 
 The first publication must account for the initially absent provider namespace,
 verify package contents and README status, and verify ownership immediately
