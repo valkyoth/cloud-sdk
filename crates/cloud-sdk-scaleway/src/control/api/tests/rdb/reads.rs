@@ -88,6 +88,86 @@ fn engine_constraints_and_node_types() -> Result<()> {
         .required()?;
     let node = nodes.iter().next().ok_or(ContractError::Missing)??;
     assert_eq!(node.get(NodeType::MEMORY)?.required()?, 8_589_934_592);
+    public_node_constraints()
+}
+
+const NODE_PATH: &str =
+    "/rdb/v1/regions/fr-par/node-types?include_disabled_types=false&page_size=3";
+const NODE_PAGE: &str = r#"{"node_types":[
+    {"name":"db-pro2-xxs","region":"fr-par","stock_status":"available","vcpus":2,
+     "memory":"8589934592","disabled":false},
+    {"name":"db-pro2-xs","region":"fr-par","stock_status":"available","vcpus":4,
+     "memory":"17179869184","disabled":false,"volume_constraint":null,"is_bssd_compatible":false,
+     "available_volume_types":[{"type":"sbs_5k","min_size":"10000000000","max_size":"100000000000"}]},
+    {"name":"db-pro2-s","region":"fr-par","stock_status":"available","vcpus":8,
+     "memory":"34359738368","disabled":false,"volume_constraint":{"min_size":100,"max_size":"200"}}
+],"total_count":12}"#;
+
+fn public_catalog() -> Case<'static> {
+    Case {
+        account: AccountScope::Unscoped,
+        locality: Locality::Regional(Region::FrPar),
+        intent: Intent::default(),
+    }
+}
+
+fn public_node_constraints() -> Result<()> {
+    let response = public_catalog().exchange(
+        ListNodeTypes::request(false)?.with(ListNodeTypes::PAGE_SIZE, 3)?,
+        Method::Get,
+        NODE_PATH,
+        None,
+        NODE_PAGE,
+    );
+    assert_eq!(response.page().map(Page::count), Some(3));
+    assert_eq!(response.page().and_then(Page::total), Some(12));
+    let nodes = response
+        .data()?
+        .get(ListNodeTypesResponse::NODE_TYPES)?
+        .required()?;
+    let mut items = nodes.iter();
+    let absent = items.next().ok_or(ContractError::Missing)??;
+    let current = items.next().ok_or(ContractError::Missing)??;
+    let legacy = items.next().ok_or(ContractError::Missing)??;
+    assert!(matches!(
+        absent.get(NodeType::VOLUME_CONSTRAINT)?,
+        Presence::Absent
+    ));
+    assert!(matches!(
+        current.get(NodeType::VOLUME_CONSTRAINT)?,
+        Presence::Null
+    ));
+    let limit = legacy.get(NodeType::VOLUME_CONSTRAINT)?.required()?;
+    assert_eq!(
+        limit.get(NodeTypeVolumeConstraintSizes::MIN_SIZE)?,
+        Presence::Value(100)
+    );
+    assert_eq!(
+        limit.get(NodeTypeVolumeConstraintSizes::MAX_SIZE)?,
+        Presence::Value(200)
+    );
+    Ok(())
+}
+
+#[test]
+fn node_type_null_does_not_relax_other_volume_checks() -> Result<()> {
+    let request = ListNodeTypes::request(false)?.with(ListNodeTypes::PAGE_SIZE, 3)?;
+    for invalid in [
+        NODE_PAGE.replace("null", "false"),
+        NODE_PAGE.replace("null", "{}"),
+        NODE_PAGE.replace("null", r#"{"max_size":10}"#),
+        NODE_PAGE.replace("null", r#"{"min_size":1}"#),
+        NODE_PAGE.replace("null", r#"{"min_size":null,"max_size":10}"#),
+        NODE_PAGE.replace("null", r#"{"min_size":1,"max_size":null}"#),
+        NODE_PAGE.replace(r#""max_size":"200""#, r#""max_size":99"#),
+        NODE_PAGE.replace(
+            r#""is_bssd_compatible":false"#,
+            r#""is_bssd_compatible":null"#,
+        ),
+        NODE_PAGE.replace(r#""max_size":"100000000000""#, r#""max_size":1"#),
+    ] {
+        public_catalog().rejects_body(&request, NODE_PATH, &invalid);
+    }
     Ok(())
 }
 

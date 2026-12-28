@@ -45,6 +45,9 @@ assert_eq!(format!("{request:?}"), "Record([redacted])");
   and snapshot tags remain scalar. A flexible IP selector accepts an ID
   or a single address. CIDR prefixes, family, network membership, MAC spelling
   and port range order are checked where present. Use canonical UUIDs, not URLs.
+- Both v1 `ListServersTypes` and v2alpha1 `ListServerTypes` can return
+  `gpu_info: null`. Use `Presence` to distinguish this from a missing
+  member or typed hardware details. Do not infer GPU capacity from null.
 - Check `response.page()` before advancing. v1 header totals come from
   `X-Total-Count`, including the three map catalogs. Private NIC lists use a
   JSON total. Alpha pages use `total_count` with a nullable `next_page_token`;

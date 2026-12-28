@@ -223,3 +223,260 @@ fn autoscaler_identity_and_maintenance_window() -> Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn version_catalog_with_regional_srns_and_kubelet_metadata() -> Result<()> {
+    // Reduced synthetic shape of Scaleway CLI v2.69.0's k8s version list.
+    let body = r#"{"versions":[{
+        "name":"1.37.4","label":"Kubernetes 1.37.4","region":"fr-par",
+        "srn":"srn://k8s.scw.eu/regions/fr-par/versions/1.37.4",
+        "available_cnis":["cilium","cilium_native","calico","kilo","none"],
+        "available_feature_gates":[],"available_admission_plugins":[],
+        "available_kubelet_args":{
+            "memorySwap.swapBehavior":"enum:LimitedSwap|NoSwap",
+            "evictionSoft":"map[string]string"
+        },
+        "released_at":"2026-08-26T00:00:00Z","deprecated_at":null,
+        "end_of_life_at":"2027-10-28T00:00:00Z","additional_components":{}
+    }]}"#;
+    let case = Case {
+        locality: Locality::Regional(Region::FrPar),
+        ..Case::default()
+    };
+    let path = format!("{ROOT}/versions");
+    let reply = case.exchange(ListVersions::request()?, Method::Get, &path, None, body);
+    let list = reply
+        .data()?
+        .get(ListVersionsResponse::VERSIONS)?
+        .required()?;
+    let item = list.iter().next().ok_or(ContractError::Missing)??;
+    assert!(matches!(item.get(Version::DEPRECATED_AT)?, Presence::Null));
+    let args = item.get(Version::AVAILABLE_KUBELET_ARGS)?.required()?;
+    let mut swap = false;
+    args.visit(|key, value| {
+        if key == "memorySwap.swapBehavior" {
+            swap = value.inspect(|v| v == "enum:LimitedSwap|NoSwap")?;
+        }
+        Ok(())
+    })?;
+    assert!(swap);
+    for invalid in [
+        body.replace("/versions/1.37.4", "/versions/1.37.5"),
+        body.replace("/regions/fr-par/", "/regions/nl-ams/"),
+        body.replace(r#""map[string]string""#, "false"),
+    ] {
+        case.rejects_body(&ListVersions::request()?, &path, &invalid);
+    }
+    Ok(())
+}
+
+#[test]
+fn cluster_type_catalog_with_regional_srns_and_commitments() -> Result<()> {
+    // Synthetic wire values for the shared and dedicated offers in the CLI guide.
+    let body = r#"{"total_count":"8","cluster_types":[{
+        "name":"kapsule","region":"fr-par","availability":"available",
+        "srn":"srn://k8s.scw.eu/regions/fr-par/cluster-types/kapsule",
+        "max_nodes":150,"commitment_delay":null,"dedicated":false,
+        "memory":4294967296,"resiliency":"standard","sla":0
+    },{
+        "name":"kapsule-dedicated-4","region":"fr-par","availability":"available",
+        "srn":"srn://k8s.scw.eu/regions/fr-par/cluster-types/kapsule-dedicated-4",
+        "max_nodes":250,"commitment_delay":"2592000s","dedicated":true,
+        "memory":"4294967296","resiliency":"high_availability","sla":99.5,
+        "audit_logs_supported":true
+    },{
+        "name":"kapsule-dedicated-8","region":"fr-par","availability":"available",
+        "srn":"srn://k8s.scw.eu/regions/fr-par/cluster-types/kapsule-dedicated-8",
+        "max_nodes":500,"commitment_delay":"2592000s","dedicated":true,
+        "memory":8589934592,"resiliency":"high_availability","sla":99.5
+    }]}"#;
+    let case = Case {
+        locality: Locality::Regional(Region::FrPar),
+        ..Case::default()
+    };
+    let path = format!("{ROOT}/cluster-types?page_size=3");
+    let request = || ListClusterTypes::request()?.with(ListClusterTypes::PAGE_SIZE, 3);
+    let reply = case.exchange(request()?, Method::Get, &path, None, body);
+    assert_eq!(reply.page().and_then(Page::total), Some(8));
+    let list = reply
+        .data()?
+        .get(ListClusterTypesResponse::CLUSTER_TYPES)?
+        .required()?;
+    assert_eq!(list.len(), 3);
+    for (item, gib) in list.iter().zip([4_u64, 4, 8]) {
+        let item = item?;
+        assert_eq!(item.get(ClusterType::MEMORY)?.required()?, gib << 30);
+        let delay = item.get(ClusterType::COMMITMENT_DELAY)?;
+        if item.get(ClusterType::DEDICATED)?.required()? {
+            assert!(delay.required()?.inspect(|s| s == "2592000s")?);
+        } else {
+            assert!(matches!(delay, Presence::Null));
+        }
+    }
+    for invalid in [
+        body.replace(
+            "/cluster-types/kapsule-dedicated-4",
+            "/cluster-types/kapsule",
+        ),
+        body.replace("/regions/fr-par/", "/regions/it-mil/"),
+        body.replace("2592000s", "-1s"),
+    ] {
+        case.rejects_body(&request()?, &path, &invalid);
+    }
+    Ok(())
+}
+
+// Exercise intent independently: a structural rejection must not mask a
+// product policy that would trust the wrong scope or a malformed identity.
+fn catalog_policy<O: Operation>(c: Case<'_>, request: &Record<'_, O>, body: &str) -> Result<()> {
+    let client = c.client::<O>(&[]);
+    let subject = intent::Subject {
+        destination: client.destination(),
+        fields: &request.values,
+        intent: c.intent,
+    };
+    let data = ok(crate::wire::json::decode(body.as_bytes(), 4096));
+    subject.check_result(&O::SPEC, &data)
+}
+
+fn reject_catalog<O: Operation>(c: Case<'_>, request: &Record<'_, O>, path: &str, body: &str) {
+    assert!(catalog_policy(c, request, body).is_err(), "{}", O::ID);
+    c.rejects_body(request, path, body);
+}
+
+const VERSION_ENTRY: &str =
+    r#"{"name":"1.37.4","region":"fr-par","srn":"","available_cnis":["cilium","future_cni"]}"#;
+const TYPE_ENTRY: &str =
+    r#"{"name":"kapsule","region":"","srn":"","availability":"future_stock","max_nodes":150}"#;
+
+fn versions(entry: &str) -> String {
+    format!(r#"{{"versions":[{entry}]}}"#)
+}
+
+#[test]
+fn listed_catalog_echoes_can_be_unavailable_without_changing_request_scope() -> Result<()> {
+    let c = Case {
+        account: AccountScope::Unscoped,
+        locality: Locality::Regional(Region::FrPar),
+        ..Case::default()
+    };
+    let result = c.exchange(
+        ListVersions::request()?,
+        Method::Get,
+        &format!("{ROOT}/versions"),
+        None,
+        &versions(VERSION_ENTRY),
+    );
+    let rows = result
+        .data()?
+        .get(ListVersionsResponse::VERSIONS)?
+        .required()?;
+    let version = rows.iter().next().ok_or(ContractError::Missing)??;
+    assert!(
+        version
+            .get(Version::SRN)?
+            .required()?
+            .inspect(str::is_empty)?
+    );
+    let result = c.exchange(
+        ListClusterTypes::request()?,
+        Method::Get,
+        &format!("{ROOT}/cluster-types"),
+        None,
+        &page("cluster_types", TYPE_ENTRY),
+    );
+    let types = result
+        .data()?
+        .get(ListClusterTypesResponse::CLUSTER_TYPES)?
+        .required()?;
+    let typ = types.iter().next().ok_or(ContractError::Missing)??;
+    assert!(
+        typ.get(ClusterType::REGION)?
+            .required()?
+            .inspect(str::is_empty)?
+    );
+    assert!(
+        typ.get(ClusterType::SRN)?
+            .required()?
+            .inspect(str::is_empty)?
+    );
+    Ok(())
+}
+
+#[test]
+fn catalog_policy_distinguishes_unavailable_and_contradictory_evidence() -> Result<()> {
+    let c = cx();
+    let version = ListVersions::request()?;
+    let types = ListClusterTypes::request()?;
+    catalog_policy(c, &version, &versions(VERSION_ENTRY))?;
+    catalog_policy(c, &types, &page("cluster_types", TYPE_ENTRY))?;
+
+    for bad in [
+        VERSION_ENTRY.replace("fr-par", ""),
+        VERSION_ENTRY.replace("fr-par", "nl-ams"),
+        VERSION_ENTRY.replace(r#""fr-par""#, "null"),
+        VERSION_ENTRY.replace(r#""region":"fr-par","#, ""),
+        VERSION_ENTRY.replace(r#""srn":"""#, r#""srn":null"#),
+        VERSION_ENTRY.replace(r#""srn":"""#, r#""srn":" ""#),
+        VERSION_ENTRY.replace("1.37.4", "latest"),
+        VERSION_ENTRY.replace(r#""srn":"""#, r#""srn":false"#),
+        VERSION_ENTRY.replace(r#""srn":"""#, r#""srn":"","project_id":"""#),
+    ] {
+        reject_catalog(c, &version, &format!("{ROOT}/versions"), &versions(&bad));
+    }
+    for bad in [
+        TYPE_ENTRY.replace(r#""region":"""#, r#""region":"pl-waw""#),
+        TYPE_ENTRY.replace(r#""region":"""#, r#""region":"unknown""#),
+        TYPE_ENTRY.replace(r#""region":"""#, r#""region":null"#),
+        TYPE_ENTRY.replace(r#""region":"""#, r#""region":false"#),
+        TYPE_ENTRY.replace(r#""region":"","#, ""),
+        TYPE_ENTRY.replace(r#""srn":"""#, r#""srn":null"#),
+        TYPE_ENTRY.replace(r#""srn":"""#, r#""srn":"invalid""#),
+        TYPE_ENTRY.replace(
+            r#""srn":"""#,
+            r#""srn":"srn://k8s.scw.eu/regions/nl-ams/cluster-types/kapsule""#,
+        ),
+        TYPE_ENTRY.replace(r#""srn":"""#, r#""srn":"","organization_id":"""#),
+        TYPE_ENTRY.replace("150", "0"),
+    ] {
+        reject_catalog(
+            c,
+            &types,
+            &format!("{ROOT}/cluster-types"),
+            &page("cluster_types", &bad),
+        );
+    }
+    let body = page("cluster_types", TYPE_ENTRY).replacen('{', r#"{"region":"","#, 1);
+    reject_catalog(c, &types, &format!("{ROOT}/cluster-types"), &body);
+    Ok(())
+}
+
+#[test]
+fn catalog_policy_keeps_get_and_cluster_specific_routes_strict() -> Result<()> {
+    let get = GetVersion::request("1.37.4")?;
+    reject_catalog(
+        cx(),
+        &get,
+        &format!("{ROOT}/versions/1.37.4"),
+        VERSION_ENTRY,
+    );
+    let path = format!("{ROOT}/clusters/{CLUSTER}");
+    reject_catalog(
+        approved(&review::<ListClusterAvailableVersions>()),
+        &ListClusterAvailableVersions::request(CLUSTER)?,
+        &format!("{path}/available-versions"),
+        &versions(VERSION_ENTRY),
+    );
+    for entry in [
+        TYPE_ENTRY.replace(r#""region":"""#, r#""region":"fr-par""#),
+        TYPE_ENTRY.replace(r#""srn":"","#, ""),
+    ] {
+        reject_catalog(
+            approved(&review::<ListClusterAvailableTypes>()),
+            &ListClusterAvailableTypes::request(CLUSTER)?,
+            &format!("{path}/available-types"),
+            &page("cluster_types", &entry),
+        );
+    }
+    Ok(())
+}

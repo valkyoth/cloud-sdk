@@ -89,9 +89,8 @@ pub(super) fn rejected_reply<O: Operation>(
         intent: cx.intent,
     };
     let data = ok(crate::wire::json::decode(response.as_bytes(), 4096));
-    let result =
-        super::super::validation::response(<O::Output as schema::Sealed>::definition(), &data)
-            .and_then(|()| subject.check_result(&O::SPEC, &data));
+    let result = super::super::validation::response::<O>(&data)
+        .and_then(|()| subject.check_result(&O::SPEC, &data));
     assert_eq!(result, Err(expected), "{}", O::ID);
 }
 

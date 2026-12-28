@@ -39,6 +39,10 @@ fn main() -> Result<(), ContractError> {
 | `ListInstanceLogs`, `GetInstanceLog`, `ListInstanceLogsDetails` | Log IDs, daily archive metadata and remote file sizes | yes |
 | `GetInstanceMetrics` | Deprecated but still listed: exact timestamp and decimal pairs | yes |
 
+On `ListNodeTypes`, the deprecated `volume_constraint` can be absent or
+explicitly null. Use the typed `available_volume_types` entries for
+individual capabilities. A supplied legacy constraint is still checked.
+
 Use an account except for the two catalogs. For lists of instances, backups
 and snapshots, supply the matching project (organization if bound only to an
 organization). Tags are repeated keys, not joined text. Child-only resources

@@ -17,6 +17,11 @@ not an inferred region from the overview). Check current regional availability.
 ## Scope and preparation
 
 - `ListClusterTypes`, `ListVersions` and `GetVersion` discover catalog data.
+  The two public lists can return an empty `srn`; only `ListClusterTypes`
+  can also echo an empty `region`. These strings are unavailable metadata,
+  not identities. The route stays fixed and nonempty references must match.
+  No such exception applies to `GetVersion` or cluster-specific listings.
+
   `ListClusters` needs `project_id` matching project scope or `organization_id`
   with organization-only scope. `GetCluster` needs a project. Use
   `Intent::default().sensitive()` for cluster data, node diagnostics, pool

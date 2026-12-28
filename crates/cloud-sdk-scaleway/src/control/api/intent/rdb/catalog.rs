@@ -14,7 +14,8 @@ pub(super) fn node(s: Subject<'_>, v: &Value) -> Result<()> {
     {
         return Err(ContractError::Scope);
     }
-    if let Some(constraint) = v.get("volume_constraint")? {
+    // The catalog can return null for this deprecated constraint.
+    if let Some(constraint) = present(v, "volume_constraint")? {
         sizes(constraint)?;
     }
     if let Some(volumes) = v.get("available_volume_types")? {

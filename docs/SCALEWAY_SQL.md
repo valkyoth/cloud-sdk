@@ -38,7 +38,11 @@ actual state instead of retrying automatically.
   an observation, not a quotation. Check applicable quotas and prices separately.
 - Include the exact project on `ListDatabases` and `CreateDatabase`. The create
   body has no organization field; the account context and returned organization
-  are checked separately. For non-version resources, validate the ID, region,
+  are checked separately. An empty `srn` on `ListVersions` means no
+  reference was supplied; the version and region must still match. Nonempty
+  SRNs must identify the exact version. This exception never applies to
+  database or backup replies, including a database's nested version.
+  For non-version resources, validate the ID, region,
   project, organization when known and any returned SRN. The service prefix in a
   resource name is `serverless-db`, unlike the path segment `serverless-sqldb`.
 - `SqlReview::Create` distinguishes an empty database from a specific source backup.

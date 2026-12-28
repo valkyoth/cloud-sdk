@@ -47,6 +47,41 @@ fn backup() -> String {
 }
 
 #[test]
+fn empty_catalog_reference_does_not_prove_a_resource_identity() -> Result<()> {
+    let cx = Case {
+        account: AccountScope::Unscoped,
+        ..context()
+    };
+    let path = format!("{PATH}/versions");
+    let page = r#"{"versions":[{"name":"16","srn":"","region":"fr-par"}],"total_count":1}"#;
+    let result = cx.exchange(ListVersions::request()?, Method::Get, &path, None, page);
+    assert_eq!(result.page().and_then(Page::total), Some(1));
+    for bad in [
+        page.replace("fr-par", "nl-ams"),
+        page.replace(r#""srn":"""#, r#""srn":null"#),
+        page.replace(r#""srn":"""#, r#""srn":" ""#),
+        page.replace(
+            r#""srn":"""#,
+            r#""srn":"srn://serverless-db.scw.eu/regions/fr-par/versions/15""#,
+        ),
+    ] {
+        cx.rejects_body(&ListVersions::request()?, &path, &bad);
+    }
+    let db_path = format!("{PATH}/databases/{DATABASE}");
+    for reference in [
+        String::from("srn://serverless-db.scw.eu/regions/fr-par/versions/16"),
+        format!("srn://serverless-db.scw.eu/regions/fr-par/databases/{DATABASE}"),
+    ] {
+        context().rejects_body(
+            &GetDatabase::request(DATABASE)?,
+            &db_path,
+            &db().replace(&reference, ""),
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn database_inventory_binds_project_filters_region_and_version() -> Result<()> {
     let cx = context();
     let _ = cx.exchange(

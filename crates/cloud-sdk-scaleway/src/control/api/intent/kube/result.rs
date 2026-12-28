@@ -1,11 +1,24 @@
 use super::*;
 
+// Only entries on the public list routes can return unavailable identity
+// metadata as empty strings. Envelopes and scoped resources stay strict.
+#[derive(Clone, Copy)]
+enum Echo {
+    Strict,
+    ListedVersion,
+    ListedType,
+}
+
 // Some envelopes do not normally carry scope. Never allow extra identity
 // evidence to contradict the route, even when the schema omits it.
-fn binding(s: Subject<'_>, item: &Value) -> Result<()> {
+fn binding(s: Subject<'_>, item: &Value, policy: Echo) -> Result<()> {
     check_account(s.account(), item)?;
     if let Some(value) = item.get("region")? {
-        equal(value, region(s)?.as_str())?;
+        let expected = region(s)?.as_str();
+        let empty_ok = matches!(policy, Echo::ListedType);
+        if !value.with_text(|v| v == expected || (empty_ok && v.is_empty()))? {
+            return Err(ContractError::Scope);
+        }
     }
     for key in ["cluster_id", "pool_id", "node_id"] {
         if let (Some(expected), Some(actual)) = (s.get(key), item.get(key)?) {
@@ -22,7 +35,18 @@ pub(super) fn resource(
     key: &str,
     path: Option<&str>,
 ) -> Result<()> {
-    binding(s, item)?;
+    identified(s, item, kind, key, path, Echo::Strict)
+}
+
+fn identified(
+    s: Subject<'_>,
+    item: &Value,
+    kind: &str,
+    key: &str,
+    path: Option<&str>,
+    policy: Echo,
+) -> Result<()> {
+    binding(s, item, policy)?;
     item.required("region")?;
     let actual = item.required(key)?;
     if key == "id" {
@@ -37,6 +61,9 @@ pub(super) fn resource(
     }
     if let Some(value) = item.get("srn")? {
         value.with_text(|v| {
+            if v.is_empty() && matches!(policy, Echo::ListedVersion | Echo::ListedType) {
+                return Ok(());
+            }
             let srn = Srn::parse(v).map_err(|_| ContractError::Value)?;
             srn.verify_scope(
                 s.destination.service(),
@@ -87,9 +114,9 @@ pub(super) fn upgrade(s: Subject<'_>, item: &Value, pending: &str) -> Result<()>
     selected(s, "version", item, "version")
 }
 
-fn catalog(s: Subject<'_>, item: &Value, types: bool) -> Result<()> {
+fn catalog(s: Subject<'_>, item: &Value, types: bool, policy: Echo) -> Result<()> {
     if types {
-        resource(s, item, "cluster-types", "name", None)?;
+        identified(s, item, "cluster-types", "name", None, policy)?;
         item.required("availability")?.with_text(string)??;
         if !(1..=500).contains(&item.required("max_nodes")?.unsigned()?) {
             return Err(ContractError::Limit);
@@ -105,7 +132,7 @@ fn catalog(s: Subject<'_>, item: &Value, types: bool) -> Result<()> {
             })??;
         }
     } else {
-        resource(s, item, "versions", "name", Some("version_name"))?;
+        identified(s, item, "versions", "name", Some("version_name"), policy)?;
         item.required("name")?.with_text(cluster::version)??;
         for key in [
             "available_cnis",
@@ -180,8 +207,10 @@ fn child(s: Subject<'_>, op: &str, item: &Value, node: bool) -> Result<()> {
 
 fn record(s: Subject<'_>, op: &str, item: &Value) -> Result<()> {
     match op {
-        "ListClusterTypes" | "ListClusterAvailableTypes" => catalog(s, item, true),
-        "ListVersions" | "ListClusterAvailableVersions" | "GetVersion" => catalog(s, item, false),
+        "ListClusterTypes" => catalog(s, item, true, Echo::ListedType),
+        "ListVersions" => catalog(s, item, false, Echo::ListedVersion),
+        "ListClusterAvailableTypes" => catalog(s, item, true, Echo::Strict),
+        "ListClusterAvailableVersions" | "GetVersion" => catalog(s, item, false, Echo::Strict),
         "ListClusters" | "GetCluster" | "CreateCluster" | "UpdateCluster" | "DeleteCluster"
         | "UpgradeCluster" | "SetClusterType" => {
             resource(s, item, "clusters", "id", Some("cluster_id"))?;
@@ -217,7 +246,7 @@ fn record(s: Subject<'_>, op: &str, item: &Value) -> Result<()> {
 pub(super) fn check(s: Subject<'_>, op: &str, data: &Value) -> Result<()> {
     match op {
         "GetClusterKubeConfig" | "GetUserData" => {
-            binding(s, data)?;
+            binding(s, data, Echo::Strict)?;
             let r = review(s)?;
             for (key, expected) in [("cluster_id", r.cluster), ("pool_id", r.pool)] {
                 if let Some(actual) = data.get(key)? {
@@ -230,7 +259,7 @@ pub(super) fn check(s: Subject<'_>, op: &str, data: &Value) -> Result<()> {
             return file::response(op == "GetClusterKubeConfig", data);
         }
         "ListClusterACLRules" | "AddClusterACLRules" | "SetClusterACLRules" => {
-            binding(s, data)?;
+            binding(s, data, Echo::Strict)?;
             return access::response(s, data);
         }
         _ => {}
@@ -245,7 +274,7 @@ pub(super) fn check(s: Subject<'_>, op: &str, data: &Value) -> Result<()> {
         "ListUserData" => ("user_data", "key", 256),
         _ => return record(s, op, data),
     };
-    binding(s, data)?;
+    binding(s, data, Echo::Strict)?;
     let list = data.required(key)?.array()?;
     if list.len() > limit {
         return Err(ContractError::Limit);

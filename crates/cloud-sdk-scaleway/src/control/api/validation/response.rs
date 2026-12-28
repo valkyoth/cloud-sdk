@@ -1,14 +1,26 @@
+use super::catalog::Catalog;
 use super::*;
+
+pub(in crate::control::api) fn check<O: Operation>(value: &Value) -> Result<()> {
+    let def = <O::Output as schema::Sealed>::definition();
+    record(def, value, Catalog::for_operation(O::ID))
+}
 
 // The protected decoder has already enforced a 32-level depth limit,
 // bounded collection sizes and unique decoded object names.
-pub(in crate::control::api) fn check(def: &Definition, value: &Value) -> Result<()> {
+fn record(def: &Definition, value: &Value, catalog: Option<Catalog>) -> Result<()> {
     if value.kind() != Json::Object {
         return Err(ContractError::Value);
     }
     for field in def.fields {
         if let Some(node) = value.get(field.name)? {
-            validate(&field.rule, node)?;
+            let path = catalog.and_then(|scope| scope.descend(field.name));
+            if let Some(scope) = path
+                && scope.accepts(field, node)?
+            {
+                continue;
+            }
+            validate(&field.rule, node, path)?;
         } else if field.required {
             return Err(ContractError::Missing);
         }
@@ -29,7 +41,7 @@ pub(in crate::control::api) fn check(def: &Definition, value: &Value) -> Result<
     Ok(())
 }
 
-fn validate(rule: &Rule, v: &Value) -> Result<()> {
+fn validate(rule: &Rule, v: &Value, catalog: Option<Catalog>) -> Result<()> {
     if v.kind() == Json::Null && rule.nullable {
         return Ok(());
     }
@@ -57,12 +69,12 @@ fn validate(rule: &Rule, v: &Value) -> Result<()> {
             }
             Ok(())
         }
-        Kind::Object(def) => check(def(), v),
+        Kind::Object(def) => record(def(), v, catalog),
         Kind::List(item) => {
             let array = v.array()?;
             count(rule, array.len())?;
             for value in array {
-                validate(item, value)?;
+                validate(item, value, catalog)?;
             }
             Ok(())
         }
@@ -70,7 +82,7 @@ fn validate(rule: &Rule, v: &Value) -> Result<()> {
             if key.is_empty() || key.contains(char::is_control) {
                 return Err(ContractError::Value);
             }
-            validate(item, value)
+            validate(item, value, catalog)
         }),
         _ => v.with_text(|s| text(rule, s, false))?,
     }

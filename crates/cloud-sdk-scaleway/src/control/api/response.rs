@@ -145,7 +145,7 @@ pub(super) fn decode<O: Operation>(
             }
             Reply::Json200 | Reply::Json201 | Reply::Json2xx => {
                 let value = json::decode(bytes, MAX_BODY_BYTES)?;
-                validation::response(<O::Output as schema::Sealed>::definition(), &value)?;
+                validation::response::<O>(&value)?;
                 subject.check_result(spec, &value)?;
                 Some(value)
             }

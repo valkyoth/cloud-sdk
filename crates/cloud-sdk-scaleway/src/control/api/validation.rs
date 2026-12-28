@@ -3,6 +3,7 @@ use super::*;
 use crate::identity::{ResourceId, Srn};
 use crate::wire::{json::Kind as Json, scalar};
 
+mod catalog;
 mod request;
 mod response;
 

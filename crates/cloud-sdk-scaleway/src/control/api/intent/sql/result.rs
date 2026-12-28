@@ -7,6 +7,11 @@ fn regional(s: Subject<'_>, item: &Value, kind: &str, key: &Value) -> Result<()>
     equal(item.required("region")?, region.as_str())?;
     if let Some(raw) = item.get("srn")? {
         raw.with_text(|name| {
+            // Only the ListVersions decoder admits an empty SRN. This
+            // sentinel is not an identifier; the region still has to match.
+            if kind == "versions" && name.is_empty() {
+                return Ok(());
+            }
             let resource = Srn::parse(name).map_err(|_| ContractError::Value)?;
             resource
                 .verify_scope(

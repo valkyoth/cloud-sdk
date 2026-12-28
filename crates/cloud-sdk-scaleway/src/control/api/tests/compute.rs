@@ -13,6 +13,7 @@ mod alpha_servers;
 mod alpha_templates;
 mod alpha_volumes;
 mod autoscale;
+mod catalog;
 mod invalid_alpha;
 mod invalid_mutations;
 mod invalid_reads;
