@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Check all planes and preserve the strongest failure without using public services."""
 
+import hashlib
 import json
 import subprocess
 import unittest
 from unittest.mock import patch
 
 import check_scaleway_drift as command
+import scaleway_protocol_drift as drift
+from provider_drift_model import canonical_bytes
 from scaleway_protocol_drift import DOC_REV, PAGES, REF, REPO, latest, page_changes, pages
 from scaleway_protocol_sources import PROVIDER
 from scaleway_source_fetch import InventoryError, approved_url, fetch
@@ -75,6 +78,30 @@ class ProtocolDrift(unittest.TestCase):
         for change in ({"truncated": True}, {"tree": []}, {"tree": [row, row]}, {"sha": "1" * 40}):
             with self.assertRaises(InventoryError):
                 pages(lambda _: json.dumps(tree | change).encode(), DOC_REV)
+
+    def test_reviewed_tree_must_match_the_independent_digest(self):
+        baseline = dict.fromkeys(PAGES, DOC_REV)
+        digest = hashlib.sha256(canonical_bytes(baseline)).hexdigest()
+        with patch.object(drift, "TREE_SHA256", digest), patch.object(drift, "pages") as request:
+            request.return_value = baseline
+            self.assertEqual(drift.reviewed_pages(None), baseline)
+            request.assert_called_once_with(None, drift.TREE_REV)
+            for other in ({"pages/new.mdx": DOC_REV},
+                          baseline | {"pages/new.mdx": DOC_REV},
+                          baseline | {next(iter(PAGES)): "a" * 40}):
+                request.return_value = other
+                with self.assertRaisesRegex(ValueError, "baseline documentation tree"):
+                    drift.reviewed_pages(None)
+
+    def test_prose_can_change_without_api_keywords_in_its_path(self):
+        path = "pages/vpc/troubleshooting/private-dns-dhcp-not-working.mdx"
+        docs = dict.fromkeys(PAGES, DOC_REV) | {path: DOC_REV}
+        self.assertEqual(page_changes(docs, docs | {path: "a" * 40}),
+                         [f"changed document: {path!r}"])
+        md = "pages/next/guide.md"
+        row = dict(path=md, sha=DOC_REV, type="blob", mode="100644")
+        tree = dict(sha=DOC_REV, truncated=False, tree=[row])
+        self.assertEqual(pages(lambda _: json.dumps(tree).encode(), DOC_REV), {md: DOC_REV})
 
     def test_doc_add_remove_edit_and_unrelated_build(self):
         docs = dict.fromkeys(PAGES, DOC_REV)

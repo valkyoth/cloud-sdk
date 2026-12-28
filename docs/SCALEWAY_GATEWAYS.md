@@ -49,6 +49,9 @@ let request = CreateGatewayNetwork::request(
 
 ## Review checklist
 
+- Verify the target product before changing forwarding rules. Public
+  Gateways forward IPv4 only, and static NAT does not support Managed
+  Databases for PostgreSQL or MySQL. See [provider limitations](https://github.com/scaleway/docs-content/blob/220b0a92aca99f8ead14d6806f940d21f4d41443/pages/public-gateways/troubleshooting/gw-limitations.mdx).
 - `CreateGateway` and `CreateIP` are billable mutations. Confirm `offer`
   from ListGatewayTypes for creation and offer changes. UpgradeGateway
   is billable and disruptive even with `{}` (software only). Plan downtime.

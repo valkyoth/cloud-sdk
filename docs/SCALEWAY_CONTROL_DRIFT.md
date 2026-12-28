@@ -14,9 +14,24 @@ to additionally require execution coverage. Public developer documents use
 the system curl (8.4 or newer) with its configuration disabled, exact HTTPS
 origins, no redirects/proxies, an enforced byte cap and an outer deadline.
 The data-plane observer resolves the official docs-content revision once,
-compares complete Git trees for new or removed documents and changed
-protocol candidates, and reprojects the reviewed provider support tables.
-Whitespace-only changes still require review.
+compares the Markdown and MDX pages in complete Git trees and reprojects
+the reviewed provider support tables. New, removed or modified pages need
+review regardless of filename. Whitespace-only changes still count.
+
+The [reviewed discovery tree](https://github.com/scaleway/docs-content/tree/220b0a92aca99f8ead14d6806f940d21f4d41443)
+is independent of the immutable [compatibility references](SCALEWAY_PROTOCOL_INVENTORY.md).
+The December 28 comparison covered 1,843 pages. One VPC troubleshooting
+index was removed. Five pages updated public connectivity, gateway limits,
+security group guidance, Go samples and Terraform configuration. No locked
+protocol source changed. The [Instance](SCALEWAY_COMPUTE.md) and
+[gateway](SCALEWAY_GATEWAYS.md) guides record the relevant constraints.
+
+When a tree changes, inspect the complete diff before moving `TREE_REV`.
+Compute `TREE_SHA256` over `canonical_bytes(pages(get, revision))` with
+`scripts/scaleway_protocol_drift.py`. Both fields are review inputs,
+not auto-updates. Only move `DOC_REV` after recapturing and reviewing the
+protocol sources themselves. A tree update cannot waive a byte or
+permission-projection mismatch in one of those sources.
 
 Both modes validate the exact reference tables for [Remote Read](SCALEWAY_REMOTE_READ.md)
 and [ingestion](SCALEWAY_INGESTION.md). A live comparison additionally

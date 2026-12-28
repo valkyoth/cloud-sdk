@@ -8,7 +8,7 @@ import sys
 
 from check_scaleway_inventory import DIRECTORY, LOCK, Sources
 from check_scaleway_protocols import PROTOCOLS, projection, verify
-from provider_drift_model import read_bounded_bytes
+from provider_drift_model import canonical_bytes, read_bounded_bytes
 from scaleway_compatibility import require
 from scaleway_inventory import load_json
 from scaleway_protocol_sources import DOC_REV, DOCS, PROVIDER, URLS
@@ -18,6 +18,9 @@ REPO = "https://api.github.com/repos/scaleway/docs-content"
 REF = REPO + "/git/ref/heads/main"
 REVISION = re.compile(r"[a-f0-9]{40}")
 PAGES = {f"pages/{path}.mdx" for path in DOCS.values()}
+# A reviewed navigation change need not move the archived protocol sources.
+TREE_REV = "220b0a92aca99f8ead14d6806f940d21f4d41443"
+TREE_SHA256 = "aca1ceef41a9dab2245cf49ac1ecfe87ccee0aff6819bd1953b1a4d622c87c41"
 
 
 def latest(raw: bytes) -> str:
@@ -37,13 +40,20 @@ def pages(get, revision: str) -> dict:
     entries = {}
     for item in root["tree"]:
         path = item["path"]
-        if not path.startswith("pages/") or not path.endswith(".mdx"):
+        if not path.startswith("pages/") or not path.lower().endswith((".mdx", ".md")):
             continue
         require(item["mode"] == "100644" and item["type"] == "blob" and len(path) <= 1024
                 and path not in entries and REVISION.fullmatch(item["sha"]), "unexpected docs entry")
         entries[path] = item["sha"]
     require(entries, "documentation tree has no pages")
     return entries
+
+
+def reviewed_pages(get) -> dict:
+    reviewed = pages(get, TREE_REV)
+    require(hashlib.sha256(canonical_bytes(reviewed)).hexdigest() == TREE_SHA256,
+            "incomplete or changed baseline documentation tree")
+    return reviewed
 
 
 def page_changes(before: dict, after: dict) -> list[str]:
@@ -54,9 +64,8 @@ def page_changes(before: dict, after: dict) -> list[str]:
             action = "new document"
         elif path not in after:
             action = "removed document"
-        elif before[path] != after[path] and (path in PAGES or
-                any(term in path for term in ("/api-", "compatib", "support", "endpoint", "changelog"))):
-            action = "changed protocol candidate"
+        elif before[path] != after[path]:
+            action = "changed protocol source" if path in PAGES else "changed document"
         else:
             continue
         changes.append(f"{action}: {ascii(path)[:280]}")
@@ -65,8 +74,8 @@ def page_changes(before: dict, after: dict) -> list[str]:
 
 def compare(lock: dict, source: Sources) -> list[str]:
     revision = latest(source.get(REF))
-    pinned = pages(source.get, DOC_REV)
-    current = pinned if revision == DOC_REV else pages(source.get, revision)
+    pinned = reviewed_pages(source.get)
+    current = pinned if revision == TREE_REV else pages(source.get, revision)
     changes = page_changes(pinned, current)
     archive = Sources(PROTOCOLS)
     documents = {}
@@ -83,7 +92,8 @@ def compare(lock: dict, source: Sources) -> list[str]:
     for name in projected:
         if projected[name] != lock["products"][name]:
             changes.append(f"{name}: compatibility or permission projection changed")
-    print(f"Scaleway protocols: docs {DOC_REV} -> {revision}; {len(documents)} documents compared")
+    print(f"Scaleway protocols: docs tree {TREE_REV} -> {revision}; "
+          f"{len(current)} pages, {len(documents)} protocol documents compared")
     return changes
 
 

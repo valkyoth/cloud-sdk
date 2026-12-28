@@ -210,6 +210,12 @@ v1 write with an alpha call. In particular:
 | Uppercase rule protocol, destination port scalars | Lowercase protocol, separate source/destination ranges, one-based positions |
 | Raw server user data | JSON containing one Base64 encoding of the supplied bytes |
 
+When a private interface uses a security group, confirm that the group
+is stateful (`stateless = false` on v2alpha1) before approving the network
+policy. A group ID alone cannot establish that fact. The provider also
+filters traffic between Instances on the same Private Network; see
+[Scaleway's connectivity guidance](https://github.com/scaleway/docs-content/blob/220b0a92aca99f8ead14d6806f940d21f4d41443/pages/ipam/reference-content/public-connectivity-best-practices.mdx).
+
 Use an organization for Dedicated Pools. Other changes need a trusted project.
 Server names use ASCII letters, numbers, spaces, dots and hyphens. Choose
 an existing volume ID or a new configuration per entry. A new disk needs
