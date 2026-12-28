@@ -18,6 +18,7 @@ use core::future::Future;
 use core::task::{Context, Poll, Waker};
 
 mod account;
+mod analytics;
 mod apple;
 mod commercial;
 mod compute;

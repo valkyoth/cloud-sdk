@@ -232,6 +232,11 @@ fn validate_root(
         ("data-orchestrator", Regional(_), "workflow-definitions" | "workflow-runs") => {
             service_id!("data-orchestrator")
         }
+        (
+            "datalab",
+            Regional(_),
+            "datalabs" | "cluster-versions" | "node-types" | "notebook-versions",
+        ) => service_id!("datalab"),
         ("dataviz", Regional(_), "deployments" | "endpoints" | "node-types" | "versions") => {
             service_id!("dataviz")
         }
@@ -337,7 +342,7 @@ fn validate_root(
             ResourceName::new(id)?;
         }
         "api-keys" | "quota" | "jwts" | "cluster-types" | "versions" | "volume-types"
-        | "lb-types" | "node-types" => {
+        | "lb-types" | "node-types" | "cluster-versions" | "notebook-versions" => {
             ResourceName::new(id)?;
         }
         _ => {

@@ -3,6 +3,7 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+pub mod analytics;
 pub mod opensearch;
 mod sql;
 pub mod streams;
@@ -88,6 +89,7 @@ contracts! {
     50 => sql,
     51 => opensearch,
     52 => streams,
+    53 => analytics,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -126,6 +128,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Analytics(analytics::Review<'a>),
     Streams(&'a streams::StreamReview<'a>),
     OpenSearch(&'a opensearch::OpenSearchReview<'a>),
     Sql(SqlReview<'a>),

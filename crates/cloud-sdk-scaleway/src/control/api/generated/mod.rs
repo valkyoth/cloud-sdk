@@ -17,6 +17,12 @@ pub mod billing;
 pub mod block;
 /// containers contracts.
 pub mod containers;
+/// data orchestrator contracts.
+pub mod data_orchestrator;
+/// datalab contracts.
+pub mod datalab;
+/// datawarehouse contracts.
+pub mod datawarehouse;
 /// dedibox contracts.
 pub mod dedibox;
 /// edge services contracts.

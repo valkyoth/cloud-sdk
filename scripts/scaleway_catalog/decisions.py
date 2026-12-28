@@ -42,9 +42,12 @@ from .opensearch import REQUIRED as OPENSEARCH
 
 from .streams import REQUIRED as STREAMS
 
+from .analytics import REQUIRED as ANALYTICS
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **ANALYTICS,
     **STREAMS,
     **OPENSEARCH,
     **MONGODB,
