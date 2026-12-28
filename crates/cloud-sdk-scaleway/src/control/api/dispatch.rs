@@ -13,7 +13,7 @@ use core::marker::PhantomData;
 
 mod read;
 
-/// An immutable request snapshot, tied to the typed inputs and trusted destination.
+/// An immutable request snapshot, tied to the typed inputs, reviewed intent and trusted destination.
 /// The target and encoded payload are cleared on drop. Source data is caller-owned.
 #[must_use]
 pub struct Prepared<'a, O: Operation> {
@@ -28,16 +28,16 @@ impl<T: BoundTransport> ControlClient<'_, T> {
     pub fn prepare<'a, O: Operation>(
         &'a self,
         request: &'a Record<'_, O>,
-        intent: Intent<'_>,
+        intent: Intent<'a>,
     ) -> Result<Prepared<'a, O>> {
         let subject = Subject {
             destination: self.destination(),
             fields: &request.values,
-            invoice_currency: intent.reviewed_currency(),
+            intent,
         };
         let spec = &O::SPEC;
         validation::request(O::definition(), subject.fields)?;
-        subject.check(spec, intent)?;
+        subject.check(spec)?;
         let wire = wire::Snapshot::new(subject.destination, spec, O::definition(), subject.fields)?;
         Ok(Prepared {
             wire,

@@ -2,6 +2,28 @@ use super::super::super::billing::v2beta1::{api::*, fin_ops::ListCharges};
 use super::*;
 
 #[test]
+fn prepared_read_retains_its_independent_currency_through_decode() -> Result<()> {
+    let path = format!("/billing/v2beta1/invoices/{ID}");
+    let item = format!(
+        r#"{{"id":"{ID}","organization_id":"{ORG}","type":"credit_note","total_taxed":{EUR}}}"#
+    );
+    let dollars = item.replace("EUR", "USD");
+    let eur = financial();
+    let usd = Case {
+        intent: eur
+            .intent
+            .invoice_currency(owner(), ok(CurrencyCode::new("USD"))),
+        ..eur
+    };
+    for (cx, good, bad) in [(eur, &item, &dollars), (usd, &dollars, &item)] {
+        let account = target(cx, ID);
+        account.rejects_body(&GetInvoice::request(ID)?, &path, bad);
+        let _ = account.exchange(GetInvoice::request(ID)?, Method::Get, &path, None, good);
+    }
+    Ok(())
+}
+
+#[test]
 fn invoices_and_lines_preserve_exact_money_and_parent() -> Result<()> {
     let cx = target(financial(), ID);
     let credit = r#"{"currency_code":"EUR","units":"-9007199254740993","nanos":-2}"#;

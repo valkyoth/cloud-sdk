@@ -93,7 +93,10 @@ pub(super) fn money(s: Subject<'_>, value: &Value) -> Result<CurrencyCode> {
         .required("currency_code")?
         .with_text(CurrencyCode::new)?
         .map_err(|_| ContractError::Value)?;
-    if s.invoice_currency.is_some_and(|expected| expected != code) {
+    if s.intent
+        .reviewed_currency()
+        .is_some_and(|expected| expected != code)
+    {
         return Err(ContractError::Scope);
     }
     Ok(code)
@@ -246,7 +249,10 @@ pub(super) fn response(s: Subject<'_>, action: &str, data: &Value) -> Result<()>
                     .required("currency")?
                     .with_text(CurrencyCode::new)?
                     .map_err(|_| ContractError::Value)?;
-                if s.invoice_currency.is_some_and(|expected| expected != code) {
+                if s.intent
+                    .reviewed_currency()
+                    .is_some_and(|expected| expected != code)
+                {
                     return Err(ContractError::Scope);
                 }
                 // SDK evidence lowers the protobuf wrappers to nullable JSON numbers.

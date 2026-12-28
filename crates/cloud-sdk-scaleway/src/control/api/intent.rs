@@ -17,9 +17,9 @@ pub use iam_security::{
 // fall back to generic shape checks for newly admitted operations.
 macro_rules! contracts {
     ($($owner:pat => $module:ident),+ $(,)?) => {
-        fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
+        fn request(s: Subject<'_>, spec: &Spec) -> Result<()> {
             match spec.owner {
-                $($owner => $module::request(s, spec, intent),)+
+                $($owner => $module::request(s, spec, s.intent),)+
                 _ => Err(ContractError::Route),
             }
         }
@@ -111,7 +111,7 @@ impl<'a> Intent<'a> {
 pub(super) struct Subject<'a> {
     pub destination: Destination<'a>,
     pub fields: &'a [Assigned<'a>],
-    pub invoice_currency: Option<cloud_sdk::operation::CurrencyCode>,
+    pub intent: Intent<'a>,
 }
 
 impl<'a> Subject<'a> {
@@ -134,7 +134,8 @@ impl<'a> Subject<'a> {
         input::find(self.fields, Location::Query, name)
     }
 
-    pub fn check(self, spec: &Spec, intent: Intent<'_>) -> Result<()> {
+    pub fn check(self, spec: &Spec) -> Result<()> {
+        let intent = self.intent;
         if spec.experimental && !intent.experimental || spec.sensitive_read && !intent.sensitive {
             return Err(ContractError::Intent);
         }
@@ -169,7 +170,7 @@ impl<'a> Subject<'a> {
                 return Err(ContractError::Value);
             }
         }
-        request(self, spec, intent)
+        request(self, spec)
     }
 
     pub fn check_result(self, spec: &Spec, data: &Value) -> Result<()> {
@@ -232,12 +233,9 @@ mod tests {
             destination: Destination::control(spec.route(Locality::Global)?, account)
                 .map_err(|_| ContractError::Route)?,
             fields: &[],
-            invoice_currency: None,
+            intent: Intent::default(),
         };
-        assert_eq!(
-            request(subject, &spec, Intent::default()),
-            Err(ContractError::Route)
-        );
+        assert_eq!(request(subject, &spec), Err(ContractError::Route));
         assert_eq!(
             response(subject, &spec, &crate::wire::json::decode(b"{}", 10)?),
             Err(ContractError::Route)
