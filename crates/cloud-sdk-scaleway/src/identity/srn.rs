@@ -355,6 +355,9 @@ fn validate_root(
 
 fn validate_child(product: &str, parent: &str, kind: &str, id: &str) -> Result<(), IdentityError> {
     match (product, parent, kind) {
+        ("cockpit", "data-sources", "exporters") | ("dataviz", "deployments", "certificates") => {
+            ResourceId::new(id)?;
+        }
         ("object", "buckets", "objects") if id.len() <= 1024 => {
             for part in id.split('/') {
                 ResourceName::new(part)?;

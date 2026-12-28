@@ -41,6 +41,7 @@ mod mailbox;
 mod metal;
 mod mnq;
 mod mongodb;
+mod monitoring;
 mod opensearch;
 mod rabbitmq;
 mod rdb;

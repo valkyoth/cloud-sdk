@@ -15,12 +15,16 @@ pub mod baremetal;
 pub mod billing;
 /// block contracts.
 pub mod block;
+/// cockpit contracts.
+pub mod cockpit;
 /// containers contracts.
 pub mod containers;
 /// data orchestrator contracts.
 pub mod data_orchestrator;
 /// datalab contracts.
 pub mod datalab;
+/// dataviz contracts.
+pub mod dataviz;
 /// datawarehouse contracts.
 pub mod datawarehouse;
 /// dedibox contracts.

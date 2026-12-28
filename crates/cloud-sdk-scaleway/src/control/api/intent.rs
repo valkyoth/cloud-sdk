@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod mailbox;
+pub mod monitoring;
 pub use mailbox::{MailboxChange, MailboxReview, MailboxRouting, MailboxTerm};
 mod dns;
 pub mod email;
@@ -108,6 +109,7 @@ contracts! {
     60..=61 => hosting,
     62 => email,
     63 => mailbox,
+    64 => monitoring,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -146,6 +148,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Monitoring(&'a monitoring::Review<'a>),
     Mailbox(&'a MailboxReview<'a>),
     Email(&'a email::EmailReview<'a>),
     Hosting(&'a hosting::HostingReview<'a>),
