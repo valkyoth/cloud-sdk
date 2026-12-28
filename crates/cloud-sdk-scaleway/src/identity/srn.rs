@@ -265,7 +265,7 @@ fn validate_root(
             Global,
             "applications" | "api-keys" | "customer-levels" | "groups" | "jwts" | "limits" | "logs"
             | "permission-sets" | "policies" | "quota" | "rules" | "saml" | "saml-certificates"
-            | "ssh-keys" | "users",
+            | "scim" | "scim-tokens" | "ssh-keys" | "users",
         ) => service_id!("iam"),
         ("block", Zonal(_), "snapshots" | "volumes" | "volume-types") => service_id!("block"),
         ("datawarehouse", Regional(_), "deployments" | "endpoints") => service_id!("datawarehouse"),

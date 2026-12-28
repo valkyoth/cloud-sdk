@@ -73,7 +73,7 @@ fn dedicated_pool_and_capacity_use_organization_or_project() -> Result<()> {
 fn project_scoped_servers_bind_repeated_filters_and_preserve_opaque_cursors() -> Result<()> {
     let cx = case();
     let server = format!(
-        r#"{{{},"status":"in_progress","placement_group_id":null,"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/{ID}"}}"#,
+        r#"{{{},"status":"started","tags":["one","a+b"],"placement_group_id":null,"srn":"srn://instance.scw.eu/zones/fr-par-1/servers/{ID}"}}"#,
         zonal()
     );
     let list = ListServers::request(PROJECT)?
@@ -111,6 +111,41 @@ fn project_scoped_servers_bind_repeated_filters_and_preserve_opaque_cursors() ->
         &format!("{ALPHA}/placement-groups/{ID}"),
         None,
         &base,
+    );
+    Ok(())
+}
+
+#[test]
+fn unknown_server_status_is_preserved_in_list_and_detail() -> Result<()> {
+    let server = format!(r#"{{{},"status":"future_server_state"}}"#, zonal());
+    let list = case().exchange(
+        ListServers::request(PROJECT)?,
+        Method::Get,
+        &format!("{ALPHA}/servers?project_id={PROJECT}"),
+        None,
+        &format!(r#"{{"servers":[{server}],"total_count":1}}"#),
+    );
+    let summaries = list.data()?.get(ListServersResponse::SERVERS)?.required()?;
+    let summary = summaries.iter().next().ok_or(ContractError::Missing)??;
+    assert!(
+        summary
+            .get(ServerSummary::STATUS)?
+            .required()?
+            .inspect(|s| s == "future_server_state")?
+    );
+    let detail = case().exchange(
+        GetServer::request(ID)?,
+        Method::Get,
+        &format!("{ALPHA}/servers/{ID}"),
+        None,
+        &server,
+    );
+    assert!(
+        detail
+            .data()?
+            .get(Server::STATUS)?
+            .required()?
+            .inspect(|s| s == "future_server_state")?
     );
     Ok(())
 }

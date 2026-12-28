@@ -136,3 +136,17 @@ metadata must contain 1-32 signing certificates. No metadata result can
 authorize a configuration change. Require a separate `IamSecurity` decision
 and a tested recovery route before provisioning, changing trust or revoking
 the old configuration.
+
+SCIM configuration and token metadata can omit `srn`. If supplied, it must
+be a global IAM name: `srn://iam.scw.eu/scim/{id}` for the configuration or
+`srn://iam.scw.eu/scim-tokens/{id}` for a token. The UUID must match the
+returned object's own `id`, not the organization ID or the token's parent
+`scim_id`. An empty, null or mismatched name fails the entire response,
+including a token page or the one-time token handoff.
+
+The rendered resource table omits both SCIM forms. Run
+`python3 scripts/check_scaleway_srn_patterns.py` offline to exercise the
+Rust parser against the locked control schemas directly. It checks one
+synthetic example per distinct pattern branch and rejects a foreign
+partition for each. This tests the shapes, not every possible identifier
+matched by the schemas' wildcards or fields with no pattern.

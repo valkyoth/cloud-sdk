@@ -231,21 +231,21 @@ pub(super) fn response(s: Subject<'_>, op: &str, data: &Value) -> Result<()> {
             }
             Ok(())
         }
-        "GetOrganizationScim" | "EnableOrganizationScim" => checked_id(data, "id"),
+        "GetOrganizationScim" | "EnableOrganizationScim" => scim_identity(s, data, "scim"),
         "GetScimToken" => {
             target(s, "scim_token_id", data, "id")?;
-            token(data)
+            token(s, data)
         }
         "CreateScimToken" => {
             let metadata = data.required("token")?;
             target(s, "scim_id", metadata, "scim_id")?;
-            token(metadata)?;
+            token(s, metadata)?;
             one_time(data.required("bearer_token")?)
         }
         "ListScimTokens" => {
             for item in rows(data, "scim_tokens", "id", id)? {
                 target(s, "scim_id", item, "scim_id")?;
-                token(item)?;
+                token(s, item)?;
             }
             Ok(())
         }
@@ -261,8 +261,27 @@ fn cert_result(item: &Value) -> Result<()> {
     Ok(())
 }
 
-fn token(item: &Value) -> Result<()> {
-    checked_id(item, "id")?;
+fn scim_identity(s: Subject<'_>, item: &Value, kind: &str) -> Result<()> {
+    let observed = item.required("id")?;
+    observed.with_text(id)??;
+    if let Some(value) = item.get("srn")? {
+        value.with_text(|name| {
+            let srn = crate::identity::Srn::parse(name).map_err(|_| ContractError::Value)?;
+            srn.verify_scope(
+                s.destination.service(),
+                s.destination.locality(),
+                None,
+                kind,
+            )
+            .map_err(|_| ContractError::Scope)?;
+            equal(observed, srn.resource_id())
+        })??;
+    }
+    Ok(())
+}
+
+fn token(s: Subject<'_>, item: &Value) -> Result<()> {
+    scim_identity(s, item, "scim-tokens")?;
     checked_id(item, "scim_id")?;
     credential_times(item)?;
     if present(item, "bearer_token")?.is_some() {

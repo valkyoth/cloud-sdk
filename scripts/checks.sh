@@ -36,6 +36,7 @@ python3 scripts/test-scaleway-sdk-surface.py
 python3 scripts/test-scaleway-sdk-experimental.py
 python3 scripts/test-scaleway-clients.py
 python3 scripts/check_scaleway_routes.py
+python3 scripts/check_scaleway_srn_patterns.py
 python3 scripts/test-scaleway-routes.py
 python3 scripts/check_scaleway_protocols.py
 python3 scripts/test-scaleway-protocols.py
