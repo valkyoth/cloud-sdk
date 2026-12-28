@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod audit;
+pub mod vault;
 pub use audit::{AuditChange, AuditReview};
 mod mailbox;
 pub mod monitoring;
@@ -113,6 +114,7 @@ contracts! {
     63 => mailbox,
     64 => monitoring,
     67 => audit,
+    68 => vault,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -151,6 +153,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Vault(vault::Review<'a>),
     Audit(&'a AuditReview<'a>),
     Monitoring(&'a monitoring::Review<'a>),
     Mailbox(&'a MailboxReview<'a>),

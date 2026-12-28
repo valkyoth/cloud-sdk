@@ -57,6 +57,8 @@ pub mod ipam;
 pub mod k8s;
 /// kafka contracts.
 pub mod kafka;
+/// key manager contracts.
+pub mod key_manager;
 /// lb contracts.
 pub mod lb;
 /// mailbox contracts.
@@ -85,6 +87,8 @@ pub mod s2s_vpn;
 pub mod search;
 /// searchdb contracts.
 pub mod searchdb;
+/// secret manager contracts.
+pub mod secret_manager;
 /// serverless jobs contracts.
 pub mod serverless_jobs;
 /// serverless sqldb contracts.

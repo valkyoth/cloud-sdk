@@ -52,6 +52,7 @@ mod sql;
 mod storage;
 mod streams;
 mod validation;
+mod vault;
 mod vpc;
 
 // Only report the static contract ID and test name after a checked decode and
