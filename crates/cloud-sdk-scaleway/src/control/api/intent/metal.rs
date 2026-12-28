@@ -25,20 +25,40 @@ use baremetal::v1::api as bm;
 mod credentials;
 mod install;
 mod layout;
+mod network;
 mod observe;
 mod request;
 mod response;
 mod review;
 
+pub use network::*;
 pub use observe::MetalGoal;
 pub use review::*;
 
 fn action(spec: &Spec) -> Result<&str> {
+    if spec.owner == 38 {
+        return network::action(spec);
+    }
     if spec.owner != 37 || spec.service.as_str() != "baremetal" || spec.version != ApiVersion::V1 {
+        return Err(ContractError::Route);
+    }
+    // An empty collection has no rows on which to enforce the operation match.
+    if spec.pages.is_some()
+        && !matches!(
+            spec.key,
+            bm::ListOffers::ID
+                | bm::ListOptions::ID
+                | bm::ListOS::ID
+                | bm::ListServerEvents::ID
+                | bm::ListServers::ID
+                | bm::ListSettings::ID
+        )
+    {
         return Err(ContractError::Route);
     }
     spec.key
         .strip_prefix("baremetal/v1/Api/")
+        .filter(|action| *action != "UpdateIP")
         .ok_or(ContractError::Route)
 }
 
@@ -58,7 +78,11 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result
     let mut ids = v.path.iter();
     for field in s.fields {
         let name = field.field.name;
-        if name.ends_with("_id") {
+        if name.ends_with("_id")
+            && !(operation == "CreateFlexibleIP"
+                && name == "server_id"
+                && matches!(field.part, Part::Null))
+        {
             uuid(field.part.text()?)?;
         }
         if field.field.location == Location::Path && Some(&field.part.text()?) != ids.next() {
@@ -68,11 +92,20 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result
     if ids.next().is_some() {
         return Err(ContractError::Scope);
     }
-    request::check(s, operation, v)
+    if spec.owner == 38 {
+        network::request(s, spec, operation, v)
+    } else {
+        request::check(s, operation, v)
+    }
 }
 
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
-    response::check(s, spec, action(spec)?, data)
+    let operation = action(spec)?;
+    if spec.owner == 38 {
+        network::result(s, spec, operation, data)
+    } else {
+        response::check(s, spec, operation, data)
+    }
 }
 
 fn uuid(s: &str) -> Result<()> {

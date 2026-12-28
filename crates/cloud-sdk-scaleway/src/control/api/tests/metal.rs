@@ -10,6 +10,7 @@ use cloud_sdk::async_resource::AsyncResourceStatus as State;
 
 mod inventory;
 mod lifecycle;
+mod network;
 mod orders;
 mod storage;
 

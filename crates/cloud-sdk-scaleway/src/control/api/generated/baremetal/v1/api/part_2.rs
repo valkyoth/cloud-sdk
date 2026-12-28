@@ -88,3 +88,22 @@ sdk::define::operation! { UpdateSetting => super::Setting, sdk::schema::Spec {
     risk: sdk::Risk::Destructive, precondition: true,
     sensitive_read: false, experimental: false,
 } }
+
+sdk::define::model! { UpdateIP, "Update IP (Mutation).", &[], &[], false;
+    SERVER_ID: sdk::Text = ("server_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path server_id (required). ID of the server.");
+    IP_ID: sdk::Text = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path ip_id (required). ID of the IP to update.");
+    REVERSE: sdk::Text = ("reverse", Body, true, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body reverse (required). New reverse IP to update, not updated if null.");
+}
+sdk::define::constructor! { UpdateIP, request; server_id: sdk::Text = SERVER_ID, ip_id: sdk::Text = IP_ID, reverse: sdk::Text = REVERSE }
+
+// baremetal/v1/Api/UpdateIP 85a7ae654fe9973e43403699ce5e326d13e0c038c6c7eda4dcfbcfc5675e6b2d
+sdk::define::operation! { UpdateIP => super::IP, sdk::schema::Spec {
+    key: "baremetal/v1/Api/UpdateIP", owner: 38, operation: cloud_sdk::operation_id!("baremetal_v1_api_update_ip"),
+    service: cloud_sdk::service_id!("baremetal"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3]),
+    method: sdk::Method::Patch, template: "/baremetal/v1/zones/{zone}/servers/{server_id}/ips/{ip_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }

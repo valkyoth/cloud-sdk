@@ -60,7 +60,7 @@ contracts! {
     33 => interlink,
     34 => edge,
     35..=36 => lb,
-    37 => metal,
+    37..=38 => metal,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.

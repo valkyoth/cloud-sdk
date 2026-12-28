@@ -17,6 +17,8 @@ pub mod block;
 pub mod edge_services;
 /// file contracts.
 pub mod file;
+/// flexible ip contracts.
+pub mod flexible_ip;
 /// iam contracts.
 pub mod iam;
 /// instance contracts.

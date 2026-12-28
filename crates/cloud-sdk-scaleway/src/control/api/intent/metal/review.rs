@@ -94,6 +94,8 @@ pub enum MetalChange<'a> {
     /// Metadata only. Sensitive output still requires `Intent::sensitive`.
     #[default]
     Observe,
+    /// Dedicated networking, separate from the server lifecycle.
+    Network(MetalNetwork<'a>),
     /// Order one or more physical servers.
     Order(&'a MetalOrder<'a>),
     /// Destructive operating system installation.

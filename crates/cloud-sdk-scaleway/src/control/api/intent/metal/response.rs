@@ -1,6 +1,7 @@
 use super::*;
 
 mod server;
+pub(super) use server::address;
 
 pub(super) fn check(s: Subject<'_>, spec: &Spec, action: &str, data: &Value) -> Result<()> {
     match action {
@@ -82,7 +83,13 @@ pub(super) fn unique(items: &[Value], maximum: usize) -> Result<()> {
     Ok(())
 }
 
-fn resource(s: Subject<'_>, spec: &Spec, item: &Value, kind: &str, key: &str) -> Result<()> {
+pub(super) fn resource(
+    s: Subject<'_>,
+    spec: &Spec,
+    item: &Value,
+    kind: &str,
+    key: &str,
+) -> Result<()> {
     if let Some(path) = s.path(key) {
         echo(item.required("id")?, path)?;
     }
@@ -97,7 +104,7 @@ fn resource(s: Subject<'_>, spec: &Spec, item: &Value, kind: &str, key: &str) ->
     Ok(())
 }
 
-fn times(item: &Value) -> Result<()> {
+pub(super) fn times(item: &Value) -> Result<()> {
     let instant = |key| -> Result<Option<Timestamp>> {
         let Some(v) = item.get(key)?.filter(|v| v.kind() != Json::Null) else {
             return Ok(None);
