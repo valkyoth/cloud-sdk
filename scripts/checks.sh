@@ -155,6 +155,7 @@ scripts/test-fuzz-aws-lc-tree.py
 python3 scripts/test-fuzz-inventory.py
 scripts/check_fuzz_harness.sh --metadata
 scripts/validate-file-lengths.sh
+python3 scripts/test-file-lengths.py
 scripts/validate-modularity-policy.sh check
 python3 scripts/test-scaleway-modularity.py
 scripts/validate-security-policy.sh

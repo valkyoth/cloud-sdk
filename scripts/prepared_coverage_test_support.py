@@ -5,8 +5,6 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from check_prepared_operation_coverage import cargo_library_source
-
 ROOT = Path(__file__).resolve().parents[1]
 CHECKER = ROOT / "scripts" / "check_prepared_operation_coverage.py"
 LOCKS = ROOT / "tools" / "prepared-coverage-check" / "locks"
@@ -56,31 +54,6 @@ def row(operation: str, *, deprecated: str = "no") -> str:
         f"| cloud | Test | POST | `/test` | `{operation}` | `test` | no | no | "
         f"none | {deprecated} | {status} |\n"
     )
-
-
-def assert_ambiguous_metadata_rejected(directory: Path) -> None:
-    """Require fail-closed parsing for missing or ambiguous Cargo evidence."""
-    manifest_path = (directory / "Cargo.toml").resolve(strict=True)
-    source_path = (directory / "src" / "lib.rs").resolve(strict=True)
-    package = {
-        "manifest_path": str(manifest_path),
-        "targets": [{"kind": ["lib"], "src_path": str(source_path)}],
-    }
-    for packages in ([], [package, package]):
-        try:
-            cargo_library_source({"packages": packages}, manifest_path)
-        except ValueError as error:
-            assert "package is missing or ambiguous" in str(error), error
-        else:
-            raise AssertionError("ambiguous package metadata was accepted")
-    ambiguous_targets = dict(package)
-    ambiguous_targets["targets"] = package["targets"] * 2
-    try:
-        cargo_library_source({"packages": [ambiguous_targets]}, manifest_path)
-    except ValueError as error:
-        assert "library target is missing or ambiguous" in str(error), error
-    else:
-        raise AssertionError("ambiguous library metadata was accepted")
 
 
 def assert_endpoint_group_definition_rejected(directory: Path) -> None:

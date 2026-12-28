@@ -7,16 +7,16 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from prepared_coverage_cargo_tests import assert_library_targets_rejected
 from prepared_coverage_test_support import (
     BODIES,
     BODY_DEFINITIONS,
     CHECKER,
     ENDPOINT_DEFINITIONS,
     ENDPOINTS,
-    MANIFEST,
     ROOT,
     assert_accepts_operation_mutations_rejected,
-    assert_ambiguous_metadata_rejected, assert_endpoint_group_definition_rejected,
+    assert_endpoint_group_definition_rejected,
     run,
 )
 
@@ -37,31 +37,7 @@ def main() -> None:
         )
         assert missing_identity.returncode == 1, missing_identity
         assert "expected identity response binding" in missing_identity.stderr
-        redirected_library = run(
-            directory,
-            manifest=MANIFEST + '\n[lib]\npath = "src/decoy.rs"\n',
-            extra_source_files={"decoy.rs": "pub const DECOY: () = ();\n"},
-        )
-        assert redirected_library.returncode == 1, redirected_library
-        assert "does not use canonical src/lib.rs" in redirected_library.stderr
-        disabled_automatic_library = run(
-            directory,
-            manifest=MANIFEST + "autolib = false\n",
-        )
-        assert disabled_automatic_library.returncode == 1, disabled_automatic_library
-        assert "Cargo metadata failed" in disabled_automatic_library.stderr
-        missing_library = run(
-            directory,
-            manifest=(
-                MANIFEST
-                + 'autolib = false\n\n[[bin]]\nname = "fixture"\n'
-                + 'path = "src/main.rs"\n'
-            ),
-            extra_source_files={"main.rs": "fn main() {}\n"},
-        )
-        assert missing_library.returncode == 1, missing_library
-        assert "library target is missing or ambiguous" in missing_library.stderr
-        assert_ambiguous_metadata_rejected(directory)
+        assert_library_targets_rejected(directory)
         assert_accepts_operation_mutations_rejected(directory)
         missing_prepared_edge = run(directory, crate_root="")
         assert missing_prepared_edge.returncode == 1, missing_prepared_edge

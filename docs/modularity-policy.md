@@ -13,7 +13,9 @@ Rules:
 - Provider-specific authentication, models, errors, and fixtures stay in the
   provider crate; do not create transport or testkit crates per provider.
 - Keep `lib.rs` as module wiring and public API shape.
-- Non-generated Rust source files must stay under 500 lines.
+- Each Rust, Python and shell source file is limited to 500 lines, including
+  generated code, tests, tools, provider probes and fuzz targets. Run
+  `scripts/validate-file-lengths.sh` from the repository root.
 - A file approaching 300 lines should be reviewed for splitting.
 - Adapter crates may depend inward on the stable SDK crate; the SDK crate must
   not depend outward on adapters.
@@ -21,13 +23,16 @@ Rules:
   has a documented technical reason that cannot be shared.
 - Feature flags must not silently enable networking, TLS, filesystem, clocks,
   token storage, or async runtimes.
-- `std` paths are prohibited except under explicitly reviewed optional
-  `cloud-sdk-reqwest` blocking, async, shared-policy, and test modules, plus the
-  ignored `cloud-sdk-hetzner` live-smoke integration test. The live harness may
-  use provider-neutral adapters only through dev dependencies and must never
-  enter the provider's normal graph. Public blocking and async modules remain
-  guarded by their reviewed non-default `blocking-rustls`,
-  `blocking-rustls-webpki-roots`, and `async-rustls` features.
+- Production `std` paths require a reviewed feature boundary. The crates.io
+  shared rate gate and optional clients require `std`. Native network access
+  requires a separate transport selection: `blocking-rustls`,
+  `blocking-rustls-webpki-roots` or `async-rustls` on `cloud-sdk-reqwest`.
+- Live integration tests are ignored unless explicitly selected. Hetzner
+  uses a dev-only adapter. The crates.io and Scaleway harnesses require the
+  provider's optional `blocking-rustls` feature. No test harness or credential
+  loader belongs in a library build. The [Scaleway live harness](SCALEWAY_LIVE.md)
+  exception for direct `std` imports lists individual test files, not a blanket
+  exemption for the provider's test tree.
 - FIPS remains outside active manifests and transport source until the Brynja
   admission conditions in `docs/FIPS_DEFERMENT.md` are satisfied.
 
