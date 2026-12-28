@@ -56,9 +56,12 @@ from .hosting import REQUIRED as HOSTING
 
 from .email import REQUIRED as EMAIL
 
+from .mailbox import REQUIRED as MAILBOX
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **MAILBOX,
     **EMAIL,
     **HOSTING,
     **DNS,

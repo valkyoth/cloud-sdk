@@ -37,6 +37,7 @@ mod interlink;
 mod iot;
 mod kube;
 mod lb;
+mod mailbox;
 mod metal;
 mod mnq;
 mod mongodb;

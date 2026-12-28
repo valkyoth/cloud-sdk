@@ -51,6 +51,8 @@ pub mod k8s;
 pub mod kafka;
 /// lb contracts.
 pub mod lb;
+/// mailbox contracts.
+pub mod mailbox;
 /// marketplace contracts.
 pub mod marketplace;
 /// messageq contracts.
