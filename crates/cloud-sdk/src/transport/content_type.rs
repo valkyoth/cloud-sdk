@@ -98,6 +98,11 @@ impl<'a> MediaType<'a> {
         value: "application/json",
     };
 
+    /// `application/octet-stream`.
+    pub const OCTET_STREAM: Self = Self {
+        value: "application/octet-stream",
+    };
+
     /// `application/x-www-form-urlencoded`.
     pub const FORM_URLENCODED: Self = Self {
         value: "application/x-www-form-urlencoded",
@@ -322,6 +327,28 @@ mod tests {
             assert!(!response.matches(MediaType::new("text/plain").unwrap_or(MediaType::JSON)));
         } else {
             unreachable!("response content-type fixture construction failed");
+        }
+    }
+
+    #[test]
+    fn static_octet_stream_policy_matches_only_binary_essence() {
+        const BINARY: &[MediaType<'static>] = &[MediaType::OCTET_STREAM];
+        assert_eq!(
+            MediaType::new("application/octet-stream"),
+            Ok(MediaType::OCTET_STREAM)
+        );
+        for (value, admitted) in [
+            ("application/octet-stream", true),
+            ("Application/Octet-Stream; version=1", true),
+            ("application/octet-stream+json", false),
+            ("application/json", false),
+            ("text/plain", false),
+        ] {
+            assert_eq!(
+                ResponseContentType::new(value)
+                    .map(|media| { BINARY.iter().any(|expected| media.matches(*expected)) }),
+                Ok(admitted)
+            );
         }
     }
 

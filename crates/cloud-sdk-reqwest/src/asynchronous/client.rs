@@ -165,40 +165,6 @@ impl AsyncClient {
         self.credentials
             .refresh_from_secret_buffer_with_lifetime(handoff, source, lifetime)
     }
-
-    async fn send_inner<'writer, 'buffer>(
-        &self,
-        authenticated: AuthenticatedRequest<'_, '_>,
-        response: AsyncResponseStaging<'writer, 'buffer>,
-    ) -> Result<ResponseCompletion, AuthenticatedTransportFailure> {
-        let endpoint_identity = self.endpoint.identity().map_err(|_| {
-            TransportFailure::not_sent(TransportError::AuthenticationEndpointMismatch)
-        })?;
-        validate_bearer_authentication(
-            endpoint_identity,
-            &self.scope,
-            authenticated.policy(),
-            self.allow_insecure_loopback,
-        )
-        .map_err(|error| TransportFailure::not_sent(map_authentication_error(error)))?;
-        let token_snapshot = self
-            .credentials
-            .snapshot()
-            .map_err(|_| TransportFailure::not_sent(TransportError::CredentialStateUnavailable))?;
-        let authorization = token_snapshot
-            .header_value()
-            .map_err(|_| TransportFailure::not_sent(TransportError::HeaderRejected))?;
-        drop(token_snapshot);
-        self.client
-            .execute_authenticated(
-                authenticated.transport_request(),
-                authenticated.response_policy(),
-                authorization,
-                response,
-            )
-            .await
-            .map_err(|failure| failure.map(TransportError::RawHttp))
-    }
 }
 
 impl AsyncAuthenticatedTransport for AsyncClient {
@@ -215,7 +181,33 @@ impl AsyncAuthenticatedTransport for AsyncClient {
         'policy: 'writer,
         'buffer: 'writer,
     {
-        self.send_inner(request, response).await
+        let endpoint_identity = self.endpoint.identity().map_err(|_| {
+            TransportFailure::not_sent(TransportError::AuthenticationEndpointMismatch)
+        })?;
+        validate_bearer_authentication(
+            endpoint_identity,
+            &self.scope,
+            request.policy(),
+            self.allow_insecure_loopback,
+        )
+        .map_err(|error| TransportFailure::not_sent(map_authentication_error(error)))?;
+        let token_snapshot = self
+            .credentials
+            .snapshot()
+            .map_err(|_| TransportFailure::not_sent(TransportError::CredentialStateUnavailable))?;
+        let authorization = token_snapshot
+            .header_value()
+            .map_err(|_| TransportFailure::not_sent(TransportError::HeaderRejected))?;
+        drop(token_snapshot);
+        self.client
+            .execute_authenticated(
+                request.transport_request(),
+                request.response_policy(),
+                authorization,
+                response,
+            )
+            .await
+            .map_err(|failure| failure.map(TransportError::RawHttp))
     }
 }
 
