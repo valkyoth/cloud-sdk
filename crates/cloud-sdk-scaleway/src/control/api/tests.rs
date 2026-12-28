@@ -29,6 +29,7 @@ mod images;
 mod instance_raw;
 mod interlink;
 mod lb;
+mod metal;
 mod storage;
 mod validation;
 mod vpc;

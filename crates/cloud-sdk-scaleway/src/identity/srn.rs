@@ -71,6 +71,7 @@ impl<'a> Srn<'a> {
                         "projects",
                         "alert-manager"
                     ) | ("cockpit", Locality::Global, "projects", "grafana")
+                        | ("elastic-metal", Locality::Zonal(_), "servers", "bmc-access")
                         | ("domain", Locality::Global, "dns-zones", "ssl-certificate")
                 ) =>
             {
@@ -140,7 +141,7 @@ impl<'a> Srn<'a> {
     }
 
     /// Returns the leaf identifier. An object key may contain slashes.
-    /// A singleton (Grafana, alert manager or a DNS zone's certificate)
+    /// A singleton (Grafana, alert manager, BMC access or a DNS zone's certificate)
     /// is identified by its parent ID and its own distinct resource type.
     #[must_use]
     pub const fn resource_id(self) -> &'a str {
@@ -197,6 +198,9 @@ fn validate_root(
     use Locality::{Global, Regional, Zonal};
 
     let service = match (product, locality, kind) {
+        ("elastic-metal", Zonal(_), "os" | "options" | "offers" | "servers" | "settings") => {
+            service_id!("baremetal")
+        }
         ("object", Global, "buckets") => service_id!("s3"),
         (
             "account",

@@ -160,6 +160,28 @@ fn srns_retain_partition_locality_parents_and_aliases() -> Result<(), IdentityEr
 }
 
 #[test]
+fn management_access_is_bound_to_one_zonal_metal_server() -> Result<(), IdentityError> {
+    let access = Srn::parse(
+        "srn://elastic-metal.scw.eu/zones/fr-par-1/servers/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/bmc-access",
+    )?;
+    assert_eq!(access.resource_id(), ID);
+    access.verify_scope(
+        service_id!("baremetal"),
+        Locality::Zonal(Zone::FrPar1),
+        Some(("servers", ID)),
+        "bmc-access",
+    )?;
+    for invalid in [
+        "srn://elastic-metal.scw.eu/zones/fr-par-1/offers/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/bmc-access",
+        "srn://elastic-metal.scw.eu/regions/fr-par/servers/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/bmc-access",
+        "srn://elastic-metal.scw.eu/zones/fr-par-1/servers/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/bmc-access/other",
+    ] {
+        assert!(Srn::parse(invalid).is_err());
+    }
+    Ok(())
+}
+
+#[test]
 fn srns_are_never_generic_urls_or_authorizations() {
     for invalid in [
         "https://object.scw.eu/buckets/archive",

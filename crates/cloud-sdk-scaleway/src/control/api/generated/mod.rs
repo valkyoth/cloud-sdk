@@ -7,6 +7,8 @@ pub mod annotations;
 pub mod artifactregistry;
 /// autoscaling contracts.
 pub mod autoscaling;
+/// baremetal contracts.
+pub mod baremetal;
 /// billing contracts.
 pub mod billing;
 /// block contracts.

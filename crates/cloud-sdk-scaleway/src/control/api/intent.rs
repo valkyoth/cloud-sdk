@@ -5,6 +5,7 @@ use crate::identity::{AccountScope, ProjectId};
 mod account;
 mod edge;
 mod lb;
+pub mod metal;
 pub use edge::*;
 pub use lb::{LbChange, LbReview, LbRoutes};
 mod interlink;
@@ -59,6 +60,7 @@ contracts! {
     33 => interlink,
     34 => edge,
     35..=36 => lb,
+    37 => metal,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -97,6 +99,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Metal(&'a metal::MetalReview<'a>),
     Lb(lb::LbReview<'a>),
     Edge(EdgeReview<'a>),
     Interlink(&'a InterlinkReview<'a>),

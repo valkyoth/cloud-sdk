@@ -22,9 +22,12 @@ from .edge import REQUIRED as EDGE
 
 from .lb import REQUIRED as LB
 
+from .metal import REQUIRED as METAL
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **METAL,
     **LB,
     **EDGE,
     **INTERLINK,
