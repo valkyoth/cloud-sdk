@@ -33,6 +33,7 @@ impl<T: BoundTransport> ControlClient<'_, T> {
         let subject = Subject {
             destination: self.destination(),
             fields: &request.values,
+            invoice_currency: intent.reviewed_currency(),
         };
         let spec = &O::SPEC;
         validation::request(O::definition(), subject.fields)?;

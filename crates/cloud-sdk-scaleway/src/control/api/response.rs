@@ -175,7 +175,10 @@ fn pagination(
         if total.is_some() {
             return Err(ContractError::Value);
         }
-        if let Some(cursor) = value.get("next_page_token")? {
+        if let Some(cursor) = value
+            .get("next_page_token")?
+            .filter(|v| v.kind() != json::Kind::Null)
+        {
             cursor.with_text(|token| {
                 if !token.is_empty()
                     && (count == 0

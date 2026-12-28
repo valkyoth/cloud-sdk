@@ -3,6 +3,7 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod commercial;
 mod iam;
 mod iam_security;
 pub use iam::{IamChange, IamPrincipal, SshAlgorithm, SshPublicKey};
@@ -34,6 +35,7 @@ contracts! {
     14 => account,
     15 => iam,
     16 => iam_security,
+    17 => commercial,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -75,6 +77,7 @@ enum Approval<'a> {
     Removal(ProjectRemoval<'a>),
     Iam(crate::identity::OrganizationId<'a>, IamChange<'a>),
     IamSecurity(crate::identity::OrganizationId<'a>, IamSecurity<'a>, bool),
+    Commercial(commercial::Commercial<'a>),
 }
 
 impl<'a> Intent<'a> {
@@ -104,6 +107,7 @@ impl<'a> Intent<'a> {
 pub(super) struct Subject<'a> {
     pub destination: Destination<'a>,
     pub fields: &'a [Assigned<'a>],
+    pub invoice_currency: Option<cloud_sdk::operation::CurrencyCode>,
 }
 
 impl<'a> Subject<'a> {
@@ -224,6 +228,7 @@ mod tests {
             destination: Destination::control(spec.route(Locality::Global)?, account)
                 .map_err(|_| ContractError::Route)?,
             fields: &[],
+            invoice_currency: None,
         };
         assert_eq!(
             request(subject, &spec, Intent::default()),

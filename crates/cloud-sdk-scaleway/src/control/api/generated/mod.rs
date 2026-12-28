@@ -3,7 +3,15 @@
 pub mod account;
 /// annotations contracts.
 pub mod annotations;
+/// billing contracts.
+pub mod billing;
 /// iam contracts.
 pub mod iam;
+/// marketplace contracts.
+pub mod marketplace;
+/// partner contracts.
+pub mod partner;
+/// product catalog contracts.
+pub mod product_catalog;
 /// search contracts.
 pub mod search;

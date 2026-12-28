@@ -86,6 +86,7 @@ pub(super) fn rejected_reply<O: Operation>(
     let subject = intent::Subject {
         destination: client.destination(),
         fields: &request.values,
+        invoice_currency: None,
     };
     let data = ok(crate::wire::json::decode(response.as_bytes(), 4096));
     let result =
