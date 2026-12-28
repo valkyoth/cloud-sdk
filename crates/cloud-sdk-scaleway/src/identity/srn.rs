@@ -363,9 +363,9 @@ fn validate_child(product: &str, parent: &str, kind: &str, id: &str) -> Result<(
             if !id.starts_with('0')
                 && id.bytes().all(|b| b.is_ascii_digit())
                 && id.parse::<u32>().is_ok() => {}
-        // SearchDB usernames admit a literal '$' in an SRN segment. This is
+        // These usernames admit a literal '$' in an SRN segment. This is
         // resource data, not a percent-encoded HTTP path or a general alias.
-        ("searchdb", "deployments", "users") if id.contains('$') => {
+        ("searchdb" | "messageq", "deployments", "users") if id.contains('$') => {
             if id.len() > 128
                 || !id
                     .bytes()

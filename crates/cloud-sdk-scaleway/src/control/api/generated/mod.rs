@@ -49,6 +49,8 @@ pub mod kafka;
 pub mod lb;
 /// marketplace contracts.
 pub mod marketplace;
+/// messageq contracts.
+pub mod messageq;
 /// mnq contracts.
 pub mod mnq;
 /// mongodb contracts.

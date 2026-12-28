@@ -37,6 +37,7 @@ mod metal;
 mod mnq;
 mod mongodb;
 mod opensearch;
+mod rabbitmq;
 mod rdb;
 mod redis;
 mod serverless;

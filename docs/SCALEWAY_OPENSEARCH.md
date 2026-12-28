@@ -163,8 +163,8 @@ fn rotate(
 For Send or local async work, keep a caller-owned `SecretBuffer` alive
 through completion or cancellation. The caller must clear copies elsewhere.
 User request paths percent-encode `$`. SearchDB deployment user SRNs retain
-the literal `$` from the pinned username pattern. Only that specific SRN
-kind accepts this additional character, with no percent-decoding.
+the literal `$` from the pinned username pattern. This exception is limited
+to SearchDB and RabbitMQ deployment users, with no percent-decoding.
 Do not skip SRN checks on a malformed or unsupported reply.
 
 `DownloadDeploymentCertificateAuthority` returns a scoped JSON file.

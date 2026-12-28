@@ -182,13 +182,17 @@ fn management_access_is_bound_to_one_zonal_metal_server() -> Result<(), Identity
 }
 
 #[test]
-fn search_user_srn_preserves_the_exact_name_only_in_its_own_namespace() -> Result<(), IdentityError>
-{
+fn named_user_srns_preserve_dollars_only_in_supported_namespaces() -> Result<(), IdentityError> {
     let user = Srn::parse(
         "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$",
     )?;
     assert_eq!(user.resource_id(), "ops$");
+    let broker = Srn::parse(
+        "srn://messageq.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$",
+    )?;
+    assert_eq!(broker.resource_id(), "ops$");
     for rejected in [
+        "srn://messageq.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops%24",
         "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops%24",
         "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$/other",
         "srn://searchdb.scw.eu/regions/fr-par/deployments/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/users/ops$?grant",

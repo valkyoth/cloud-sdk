@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod mnq;
+pub mod rabbitmq;
 pub use mnq::{MessagingPermissions, MessagingProtocol, MessagingReview};
 pub mod analytics;
 pub mod opensearch;
@@ -93,6 +94,7 @@ contracts! {
     52 => streams,
     53 => analytics,
     54 => mnq,
+    57 => rabbitmq,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -131,6 +133,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    RabbitMq(&'a rabbitmq::RabbitMqReview<'a>),
     Messaging(
         ProjectId<'a>,
         crate::identity::Region,

@@ -46,9 +46,12 @@ from .analytics import REQUIRED as ANALYTICS
 
 from .mnq import REQUIRED as MNQ
 
+from .rabbitmq import REQUIRED as RABBITMQ
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **RABBITMQ,
     **MNQ,
     **ANALYTICS,
     **STREAMS,

@@ -18,7 +18,7 @@ from scaleway_ownership import operation_key
 from scaleway_risk import effect
 from scaleway_supplement_types import enriched
 
-ACTIVE = 54
+ACTIVE = 57
 TARGET = ROOT / "crates/cloud-sdk-scaleway/src/control/api/generated"
 
 
