@@ -50,7 +50,9 @@ bodies, credentials or sensitive callback arguments.
 - `Intent::default()` opts into neither protected reads nor
   [experimental customer contracts](SCALEWAY_SDK_EXPERIMENTAL.md). Use
   `sensitive()` or `experimental()` deliberately for the selected request.
-  Neither supplies cost or destructive authority.
+  Neither supplies cost or destructive authority. Product approvals never
+  accumulate: for example, accepting a contract replaces an earlier
+  [IAM change review](SCALEWAY_IAM.md), and vice versa.
 - All methods return checked HTTP metadata plus a response model specific to
   the operation. For JSON call `response.data()?.get(Model::FIELD)?` to
   distinguish absent, null and present; `required()?` rejects absent and
@@ -77,6 +79,8 @@ to compare provider sources. After reviewing any changes, regenerate the
 [ledger](SCALEWAY_COVERAGE.md), then run
 `python3 scripts/generate_scaleway_control.py --write`. The no-argument
 command requires an exact match, including pattern bytes and module paths.
+Each generated ledger owner must select a product-specific request **and**
+response validator; unknown owners are rejected before execution.
 The ledger constrains the implementation, but source counts alone do not
 establish working calls. Add independent exact-wire and rejection fixtures
 and run the feature matrix before extending the active checkpoint.

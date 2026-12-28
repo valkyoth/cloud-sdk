@@ -123,6 +123,7 @@ pub(super) struct Pages {
 
 pub struct Spec {
     pub(super) key: &'static str,
+    pub(super) owner: u8,
     pub(super) operation: OperationId,
     pub(super) service: ServiceId,
     pub(super) version: ApiVersion,

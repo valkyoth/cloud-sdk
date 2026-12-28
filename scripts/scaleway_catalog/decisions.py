@@ -1,8 +1,11 @@
 """Reviewed constraints not fully expressed by the public OpenAPI documents."""
 
+from .iam import REQUIRED as IAM
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **IAM,
     "account/v3/ContractApi/CheckContractSignature": "organization_id contract_type contract_name",
     "account/v3/ContractApi/CreateContractSignature": "organization_id contract_type contract_name validated",
     "account/v3/ProjectApi/CreateProject": "organization_id name",

@@ -131,7 +131,7 @@ def operation(call: Call, ids: set[str]) -> str:
     version = version.replace("v","V").replace("alpha","Alpha").replace("beta","Beta")
     return f'''// {key} {row["contract_sha256"]}
 sdk::define::operation! {{ {call.model.name} => super::{call.output}, sdk::schema::Spec {{
-    key: {quote(key)}, operation: cloud_sdk::operation_id!("{operation_id}"),
+    key: {quote(key)}, owner: {row["owner"]}, operation: cloud_sdk::operation_id!("{operation_id}"),
     service: cloud_sdk::service_id!({quote(service)}), version: sdk::ApiVersion::{version},
     locations: {locations(call)},
     method: sdk::Method::{method}, template: {quote(row["path"])},

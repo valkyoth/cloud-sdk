@@ -3,5 +3,7 @@
 pub mod account;
 /// annotations contracts.
 pub mod annotations;
+/// iam contracts.
+pub mod iam;
 /// search contracts.
 pub mod search;

@@ -3,6 +3,33 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod iam;
+pub use iam::{IamChange, IamPrincipal, SshAlgorithm, SshPublicKey};
+
+// The same source-ledger owner selects both validators. Never silently
+// fall back to generic shape checks for newly admitted operations.
+macro_rules! contracts {
+    ($($owner:pat => $module:ident),+ $(,)?) => {
+        fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
+            match spec.owner {
+                $($owner => $module::request(s, spec, intent),)+
+                _ => Err(ContractError::Route),
+            }
+        }
+
+        fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
+            match spec.owner {
+                $($owner => $module::response(s, spec, data),)+
+                _ => Err(ContractError::Route),
+            }
+        }
+    };
+}
+
+contracts! {
+    14 => account,
+    15 => iam,
+}
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
 ///
@@ -26,13 +53,22 @@ pub enum ProjectRemoval<'a> {
 ///
 /// Scope, account permissions, cost and destructive approval, permit validity
 /// and remote-state checks remain independent of these acknowledgements.
+/// Reviewing a different operation replaces the previous product decision.
 #[derive(Default, Clone, Copy)]
 #[must_use]
 pub struct Intent<'a> {
     experimental: bool,
     sensitive: bool,
-    contract: bool,
-    removal: Option<ProjectRemoval<'a>>,
+    approval: Approval<'a>,
+}
+
+#[derive(Default, Clone, Copy)]
+enum Approval<'a> {
+    #[default]
+    None,
+    Contract,
+    Removal(ProjectRemoval<'a>),
+    Iam(crate::identity::OrganizationId<'a>, IamChange<'a>),
 }
 
 impl<'a> Intent<'a> {
@@ -48,12 +84,12 @@ impl<'a> Intent<'a> {
     }
     /// Confirm the exact organization and applicable terms were independently reviewed.
     pub const fn accept_contract(mut self) -> Self {
-        self.contract = true;
+        self.approval = Approval::Contract;
         self
     }
     /// Confirm the scope of a single project removal.
     pub const fn remove_project(mut self, evidence: ProjectRemoval<'a>) -> Self {
-        self.removal = Some(evidence);
+        self.approval = Approval::Removal(evidence);
         self
     }
 }
@@ -119,12 +155,12 @@ impl<'a> Subject<'a> {
                 return Err(ContractError::Value);
             }
         }
-        account::request(self, spec, intent)
+        request(self, spec, intent)
     }
 
     pub fn check_result(self, spec: &Spec, data: &Value) -> Result<()> {
         check_account(self.account(), data)?;
-        account::response(self, spec, data)
+        response(self, spec, data)
     }
 }
 
@@ -161,4 +197,36 @@ fn echo(value: &Value, part: &Part<'_>) -> Result<()> {
         return Err(ContractError::Scope);
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::control::account::v3::project::ListProjects;
+    use crate::identity::OrganizationId;
+    use schema::Source;
+
+    #[test]
+    fn unknown_ledger_owner_cannot_use_shape_only_validation() -> Result<()> {
+        let account = AccountScope::Organization(
+            OrganizationId::new("22222222-2222-4222-8222-222222222222")
+                .map_err(|_| ContractError::Value)?,
+        );
+        let mut spec = ListProjects::SPEC;
+        spec.owner = 0;
+        let subject = Subject {
+            destination: Destination::control(spec.route(Locality::Global)?, account)
+                .map_err(|_| ContractError::Route)?,
+            fields: &[],
+        };
+        assert_eq!(
+            request(subject, &spec, Intent::default()),
+            Err(ContractError::Route)
+        );
+        assert_eq!(
+            response(subject, &spec, &crate::wire::json::decode(b"{}", 10)?),
+            Err(ContractError::Route)
+        );
+        Ok(())
+    }
 }

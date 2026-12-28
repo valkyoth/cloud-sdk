@@ -19,7 +19,7 @@ sdk::define::constructor! { SearchResources, request; query: sdk::Text = QUERY, 
 
 // search/v1alpha1/Api/SearchResources 868674d82f11e82cf26137ac97fceed544efd53e416cf9339b1762bc6b95dfd4
 sdk::define::operation! { SearchResources => super::SearchResourcesResponse, sdk::schema::Spec {
-    key: "search/v1alpha1/Api/SearchResources", operation: cloud_sdk::operation_id!("search_v1alpha1_api_search_resources"),
+    key: "search/v1alpha1/Api/SearchResources", owner: 14, operation: cloud_sdk::operation_id!("search_v1alpha1_api_search_resources"),
     service: cloud_sdk::service_id!("search"), version: sdk::ApiVersion::V1Alpha1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/search/v1alpha1/resources",

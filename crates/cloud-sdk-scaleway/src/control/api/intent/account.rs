@@ -40,11 +40,12 @@ pub(super) fn request(subject: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> 
             if account.organization().map(|org| org.as_str()) == Some(project.as_str()) {
                 return Err(ContractError::Intent);
             }
-            match (action, intent.removal) {
-                ("DeleteProject", Some(ProjectRemoval::Empty(id))) if project == id => {}
+            match (action, intent.approval) {
+                ("DeleteProject", Approval::Removal(ProjectRemoval::Empty(id)))
+                    if project == id => {}
                 (
                     "DeleteProjectWithResources",
-                    Some(ProjectRemoval::WithResources { id, name }),
+                    Approval::Removal(ProjectRemoval::WithResources { id, name }),
                 ) if project == id
                     && subject
                         .get("project_name")
@@ -54,7 +55,9 @@ pub(super) fn request(subject: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> 
                 _ => return Err(ContractError::Intent),
             }
         }
-        "CreateContractSignature" | "ValidateContractSignature" if !intent.contract => {
+        "CreateContractSignature" | "ValidateContractSignature"
+            if !matches!(intent.approval, Approval::Contract) =>
+        {
             return Err(ContractError::Intent);
         }
         "ListProjects" | "SearchResources"

@@ -13,7 +13,7 @@ sdk::define::constructor! { ListProjects, request; organization_id: sdk::Text = 
 
 // account/v3/ProjectApi/ListProjects f347b1ea02d7a330efbf4ff4049fc379102871d8df7e8ec1a54405df6739a4df
 sdk::define::operation! { ListProjects => super::ListProjectsResponse, sdk::schema::Spec {
-    key: "account/v3/ProjectApi/ListProjects", operation: cloud_sdk::operation_id!("account_v3_project_api_list_projects"),
+    key: "account/v3/ProjectApi/ListProjects", owner: 14, operation: cloud_sdk::operation_id!("account_v3_project_api_list_projects"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/account/v3/projects",
@@ -98,7 +98,7 @@ sdk::define::constructor! { CreateProject, request; name: sdk::Text = NAME, orga
 
 // account/v3/ProjectApi/CreateProject 877e45b765fa26c63a6e82329971f1ab6398e2237b0ff7548f0d0ebdd710f63e
 sdk::define::operation! { CreateProject => super::Project, sdk::schema::Spec {
-    key: "account/v3/ProjectApi/CreateProject", operation: cloud_sdk::operation_id!("account_v3_project_api_create_project"),
+    key: "account/v3/ProjectApi/CreateProject", owner: 14, operation: cloud_sdk::operation_id!("account_v3_project_api_create_project"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/account/v3/projects",
@@ -115,7 +115,7 @@ sdk::define::constructor! { DeleteProject, request; project_id: sdk::Text = PROJ
 
 // account/v3/ProjectApi/DeleteProject 34e2967daaad16f6a8d8632daf86b21d1125c515827f37285969d9e4781afcdf
 sdk::define::operation! { DeleteProject => super::Empty, sdk::schema::Spec {
-    key: "account/v3/ProjectApi/DeleteProject", operation: cloud_sdk::operation_id!("account_v3_project_api_delete_project"),
+    key: "account/v3/ProjectApi/DeleteProject", owner: 14, operation: cloud_sdk::operation_id!("account_v3_project_api_delete_project"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Delete, template: "/account/v3/projects/{project_id}",
@@ -135,7 +135,7 @@ sdk::define::constructor! { GetProject, request; project_id: sdk::Text = PROJECT
 
 // account/v3/ProjectApi/GetProject b19a2af11b5ce56b6db8919794ab61f39cc94fd018535d8ad538ec490ef66ff0
 sdk::define::operation! { GetProject => super::Project, sdk::schema::Spec {
-    key: "account/v3/ProjectApi/GetProject", operation: cloud_sdk::operation_id!("account_v3_project_api_get_project"),
+    key: "account/v3/ProjectApi/GetProject", owner: 14, operation: cloud_sdk::operation_id!("account_v3_project_api_get_project"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/account/v3/projects/{project_id}",
@@ -154,7 +154,7 @@ sdk::define::constructor! { UpdateProject, request; project_id: sdk::Text = PROJ
 
 // account/v3/ProjectApi/UpdateProject 925b995e158892189329d2e59020c2dc8e5c57c6ae6c4f252e9f074625f1b89a
 sdk::define::operation! { UpdateProject => super::Project, sdk::schema::Spec {
-    key: "account/v3/ProjectApi/UpdateProject", operation: cloud_sdk::operation_id!("account_v3_project_api_update_project"),
+    key: "account/v3/ProjectApi/UpdateProject", owner: 14, operation: cloud_sdk::operation_id!("account_v3_project_api_update_project"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Patch, template: "/account/v3/projects/{project_id}",
@@ -172,7 +172,7 @@ sdk::define::constructor! { DeleteProjectWithResources, request; project_id: sdk
 
 // account/v3/ProjectApi/DeleteProjectWithResources c09474e283e22cca85b579ae1c3db23fa9cd325eba83c3b284cf6e4c87aa69ed
 sdk::define::operation! { DeleteProjectWithResources => super::Project, sdk::schema::Spec {
-    key: "account/v3/ProjectApi/DeleteProjectWithResources", operation: cloud_sdk::operation_id!("account_v3_project_api_delete_project_with_resources"),
+    key: "account/v3/ProjectApi/DeleteProjectWithResources", owner: 14, operation: cloud_sdk::operation_id!("account_v3_project_api_delete_project_with_resources"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/account/v3/projects/{project_id}/delete-with-resources",
@@ -249,7 +249,7 @@ sdk::define::constructor! { SetProjectQualification, request; project_id: sdk::T
 
 // account/v3/ProjectApi/SetProjectQualification ad80c416564bcd3ff12739f9cf97d861ed1b5500584fa8b9b0a552b5f006a28d
 sdk::define::operation! { SetProjectQualification => super::ProjectQualification, sdk::schema::Spec {
-    key: "account/v3/ProjectApi/SetProjectQualification", operation: cloud_sdk::operation_id!("account_v3_project_api_set_project_qualification"),
+    key: "account/v3/ProjectApi/SetProjectQualification", owner: 14, operation: cloud_sdk::operation_id!("account_v3_project_api_set_project_qualification"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/account/v3/projects/{project_id}/project-qualification",

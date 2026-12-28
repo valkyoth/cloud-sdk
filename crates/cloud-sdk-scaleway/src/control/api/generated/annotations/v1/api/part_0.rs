@@ -8,7 +8,7 @@ sdk::define::constructor! { ListAllKeysAndValues, request; organization_id: sdk:
 
 // annotations/v1/Api/ListAllKeysAndValues f09a822233c38d57994ad4ee87886d884049b0f706aad6de75dd35f7df9df9eb
 sdk::define::operation! { ListAllKeysAndValues => super::ListAllKeysAndValuesResponse, sdk::schema::Spec {
-    key: "annotations/v1/Api/ListAllKeysAndValues", operation: cloud_sdk::operation_id!("annotations_v1_api_list_all_keys_and_values"),
+    key: "annotations/v1/Api/ListAllKeysAndValues", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_list_all_keys_and_values"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/all-keys-and-values",
@@ -48,7 +48,7 @@ sdk::define::constructor! { ListBindings, request; organization_id: sdk::Text = 
 
 // annotations/v1/Api/ListBindings 10c65b0d76a07d16a0e4e0186304fd13a13e559e410a612f2d8373aebdb9fe7c
 sdk::define::operation! { ListBindings => super::ListBindingsResponse, sdk::schema::Spec {
-    key: "annotations/v1/Api/ListBindings", operation: cloud_sdk::operation_id!("annotations_v1_api_list_bindings"),
+    key: "annotations/v1/Api/ListBindings", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_list_bindings"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/bindings",
@@ -93,7 +93,7 @@ sdk::define::constructor! { CreateBinding, request; target_srn: sdk::Text = TARG
 
 // annotations/v1/Api/CreateBinding c47dcf2e19ee53cd628e5d04eda19b6fc3c3413ff821bc8f0c475d707eeebefc
 sdk::define::operation! { CreateBinding => super::Binding, sdk::schema::Spec {
-    key: "annotations/v1/Api/CreateBinding", operation: cloud_sdk::operation_id!("annotations_v1_api_create_binding"),
+    key: "annotations/v1/Api/CreateBinding", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_create_binding"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/annotations/v1/bindings",
@@ -110,7 +110,7 @@ sdk::define::constructor! { DeleteBinding, request; binding_id: sdk::Text = BIND
 
 // annotations/v1/Api/DeleteBinding cb135a390c4a7b50a5980681ebb88795e7f136ec7ea5ded840bdb3a8bdb17360
 sdk::define::operation! { DeleteBinding => super::Empty, sdk::schema::Spec {
-    key: "annotations/v1/Api/DeleteBinding", operation: cloud_sdk::operation_id!("annotations_v1_api_delete_binding"),
+    key: "annotations/v1/Api/DeleteBinding", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_delete_binding"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Delete, template: "/annotations/v1/bindings/{binding_id}",
@@ -132,7 +132,7 @@ sdk::define::constructor! { ListKeys, request; organization_id: sdk::Text = ORGA
 
 // annotations/v1/Api/ListKeys ecb3c07111959fc7ecc3fed210425816faa704034593495645a46aada17a72f8
 sdk::define::operation! { ListKeys => super::ListKeysResponse, sdk::schema::Spec {
-    key: "annotations/v1/Api/ListKeys", operation: cloud_sdk::operation_id!("annotations_v1_api_list_keys"),
+    key: "annotations/v1/Api/ListKeys", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_list_keys"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/keys",
@@ -165,7 +165,7 @@ sdk::define::constructor! { CreateKey, request; organization_id: sdk::Text = ORG
 
 // annotations/v1/Api/CreateKey 31b9316dca0f0c7c53d9ff8c1357fa09ccfb14d760eaa5dd2c4a681f56dce254
 sdk::define::operation! { CreateKey => super::Key, sdk::schema::Spec {
-    key: "annotations/v1/Api/CreateKey", operation: cloud_sdk::operation_id!("annotations_v1_api_create_key"),
+    key: "annotations/v1/Api/CreateKey", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_create_key"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/annotations/v1/keys",
@@ -182,7 +182,7 @@ sdk::define::constructor! { DeleteKey, request; key_id: sdk::Text = KEY_ID }
 
 // annotations/v1/Api/DeleteKey a8e613569bf2016a57ecf9b7c4f06510f097cd6c12266fa7f01ff5e110147ba2
 sdk::define::operation! { DeleteKey => super::Empty, sdk::schema::Spec {
-    key: "annotations/v1/Api/DeleteKey", operation: cloud_sdk::operation_id!("annotations_v1_api_delete_key"),
+    key: "annotations/v1/Api/DeleteKey", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_delete_key"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Delete, template: "/annotations/v1/keys/{key_id}",
@@ -199,7 +199,7 @@ sdk::define::constructor! { GetKey, request; key_id: sdk::Text = KEY_ID }
 
 // annotations/v1/Api/GetKey ce9950f92c61244b521e6dfc304552bd14e8bb284413bb3598fdee06994b7652
 sdk::define::operation! { GetKey => super::Key, sdk::schema::Spec {
-    key: "annotations/v1/Api/GetKey", operation: cloud_sdk::operation_id!("annotations_v1_api_get_key"),
+    key: "annotations/v1/Api/GetKey", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_get_key"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/keys/{key_id}",
@@ -218,7 +218,7 @@ sdk::define::constructor! { UpdateKey, request; key_id: sdk::Text = KEY_ID }
 
 // annotations/v1/Api/UpdateKey 901002dab857a6b6305558b2c61daab85c8bd13a5f8fdf581989d9807f018338
 sdk::define::operation! { UpdateKey => super::Key, sdk::schema::Spec {
-    key: "annotations/v1/Api/UpdateKey", operation: cloud_sdk::operation_id!("annotations_v1_api_update_key"),
+    key: "annotations/v1/Api/UpdateKey", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_update_key"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Patch, template: "/annotations/v1/keys/{key_id}",
@@ -238,7 +238,7 @@ sdk::define::constructor! { ListValues, request; organization_id: sdk::Text = OR
 
 // annotations/v1/Api/ListValues 4b312a1f832fda9263ca72b073087f68d70eee3782723658fb67254ed80f9843
 sdk::define::operation! { ListValues => super::ListValuesResponse, sdk::schema::Spec {
-    key: "annotations/v1/Api/ListValues", operation: cloud_sdk::operation_id!("annotations_v1_api_list_values"),
+    key: "annotations/v1/Api/ListValues", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_list_values"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/values",
@@ -272,7 +272,7 @@ sdk::define::constructor! { CreateValue, request; key_id: sdk::Text = KEY_ID, na
 
 // annotations/v1/Api/CreateValue c5e3d430481fbdc9523259e91851ee5775a9dcbdce2308451098af0e62582cc8
 sdk::define::operation! { CreateValue => super::Value, sdk::schema::Spec {
-    key: "annotations/v1/Api/CreateValue", operation: cloud_sdk::operation_id!("annotations_v1_api_create_value"),
+    key: "annotations/v1/Api/CreateValue", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_create_value"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/annotations/v1/values",
@@ -289,7 +289,7 @@ sdk::define::constructor! { DeleteValue, request; value_id: sdk::Text = VALUE_ID
 
 // annotations/v1/Api/DeleteValue 003073b5c66a07f23f582e16e587fad17a732be66a503a9017587bec237b8e2b
 sdk::define::operation! { DeleteValue => super::Empty, sdk::schema::Spec {
-    key: "annotations/v1/Api/DeleteValue", operation: cloud_sdk::operation_id!("annotations_v1_api_delete_value"),
+    key: "annotations/v1/Api/DeleteValue", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_delete_value"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Delete, template: "/annotations/v1/values/{value_id}",
@@ -306,7 +306,7 @@ sdk::define::constructor! { GetValue, request; value_id: sdk::Text = VALUE_ID }
 
 // annotations/v1/Api/GetValue af245a70b0ce8e422ec23c2e618e2b10045b46f930dbec70831caf27e17f03d2
 sdk::define::operation! { GetValue => super::Value, sdk::schema::Spec {
-    key: "annotations/v1/Api/GetValue", operation: cloud_sdk::operation_id!("annotations_v1_api_get_value"),
+    key: "annotations/v1/Api/GetValue", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_get_value"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/values/{value_id}",
@@ -325,7 +325,7 @@ sdk::define::constructor! { UpdateValue, request; value_id: sdk::Text = VALUE_ID
 
 // annotations/v1/Api/UpdateValue 3b5b08469297dbafd82b59b2cd7554c39a29e67cbf3b1d9153e1828cd20f5e25
 sdk::define::operation! { UpdateValue => super::Value, sdk::schema::Spec {
-    key: "annotations/v1/Api/UpdateValue", operation: cloud_sdk::operation_id!("annotations_v1_api_update_value"),
+    key: "annotations/v1/Api/UpdateValue", owner: 14, operation: cloud_sdk::operation_id!("annotations_v1_api_update_value"),
     service: cloud_sdk::service_id!("annotations"), version: sdk::ApiVersion::V1,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Patch, template: "/annotations/v1/values/{value_id}",

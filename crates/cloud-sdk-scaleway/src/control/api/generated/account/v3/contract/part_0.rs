@@ -11,7 +11,7 @@ sdk::define::constructor! { ListContractSignatures, request; organization_id: sd
 
 // account/v3/ContractApi/ListContractSignatures 1b7e4afc26b3151321f4e204b108022a90fb09fc86f6b2039210e434b2c1e16d
 sdk::define::operation! { ListContractSignatures => super::ListContractSignaturesResponse, sdk::schema::Spec {
-    key: "account/v3/ContractApi/ListContractSignatures", operation: cloud_sdk::operation_id!("account_v3_contract_api_list_contract_signatures"),
+    key: "account/v3/ContractApi/ListContractSignatures", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_list_contract_signatures"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/account/v3/contract-signatures",
@@ -55,7 +55,7 @@ sdk::define::constructor! { CreateContractSignature, request; contract_type: sdk
 
 // account/v3/ContractApi/CreateContractSignature 146ac59fac77b015761f8a30a56a73d13ab1111e4b90eea198c482a5c7b89e59
 sdk::define::operation! { CreateContractSignature => super::ContractSignature, sdk::schema::Spec {
-    key: "account/v3/ContractApi/CreateContractSignature", operation: cloud_sdk::operation_id!("account_v3_contract_api_create_contract_signature"),
+    key: "account/v3/ContractApi/CreateContractSignature", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_create_contract_signature"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/account/v3/contract-signatures",
@@ -74,7 +74,7 @@ sdk::define::constructor! { CheckContractSignature, request; organization_id: sd
 
 // account/v3/ContractApi/CheckContractSignature a4d8d1ad5544f4cc544ec6f10130636de39b7608a3b3949eef7b523c200a8661
 sdk::define::operation! { CheckContractSignature => super::CheckContractSignatureResponse, sdk::schema::Spec {
-    key: "account/v3/ContractApi/CheckContractSignature", operation: cloud_sdk::operation_id!("account_v3_contract_api_check_contract_signature"),
+    key: "account/v3/ContractApi/CheckContractSignature", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_check_contract_signature"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/account/v3/contract-signatures/check",
@@ -97,7 +97,7 @@ sdk::define::constructor! { DownloadContractSignature, request; contract_signatu
 
 // account/v3/ContractApi/DownloadContractSignature e5ca6fd371f3286548a725df2c18dcce00258ade2f99f88406f3a389efffb624
 sdk::define::operation! { DownloadContractSignature => super::File, sdk::schema::Spec {
-    key: "account/v3/ContractApi/DownloadContractSignature", operation: cloud_sdk::operation_id!("account_v3_contract_api_download_contract_signature"),
+    key: "account/v3/ContractApi/DownloadContractSignature", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_download_contract_signature"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/account/v3/contract-signatures/{contract_signature_id}/download",
@@ -120,7 +120,7 @@ sdk::define::constructor! { ValidateContractSignature, request; contract_signatu
 
 // account/v3/ContractApi/ValidateContractSignature 0e1eb39507153c3e3a2d8eb605e27bf56d77430d2a6dcf8748a4dd7da8735232
 sdk::define::operation! { ValidateContractSignature => super::ContractSignature, sdk::schema::Spec {
-    key: "account/v3/ContractApi/ValidateContractSignature", operation: cloud_sdk::operation_id!("account_v3_contract_api_validate_contract_signature"),
+    key: "account/v3/ContractApi/ValidateContractSignature", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_validate_contract_signature"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Post, template: "/account/v3/contract-signatures/{contract_signature_id}/validate",
