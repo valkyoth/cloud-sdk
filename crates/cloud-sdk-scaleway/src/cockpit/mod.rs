@@ -34,6 +34,8 @@ mod native;
 mod policy;
 mod prepared;
 mod query;
+#[cfg(feature = "remote-read")]
+pub mod remote_read;
 mod response;
 mod session;
 mod types;

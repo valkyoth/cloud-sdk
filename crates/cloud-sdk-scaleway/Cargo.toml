@@ -26,6 +26,7 @@ xml = ["dep:xmlparser"]
 aws-query = []
 multipart = []
 sse = []
+remote-read = ["cockpit", "dep:pacn", "dep:prost"]
 cockpit = ["alloc", "dep:sha2"]
 topics = ["sigv4", "xml", "aws-query"]
 queues = ["sigv4", "xml", "aws-query"]
@@ -38,6 +39,8 @@ async-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/async-rustls"
 base64-ng = { workspace = true, optional = true }
 hmac = { workspace = true, optional = true, features = ["zeroize"] }
 md-5 = { workspace = true, optional = true, features = ["zeroize"] }
+pacn = { workspace = true, optional = true }
+prost = { workspace = true, optional = true }
 sha2 = { workspace = true, optional = true, features = ["zeroize"] }
 cloud-sdk.workspace = true
 cloud-sdk-reqwest = { workspace = true, optional = true }

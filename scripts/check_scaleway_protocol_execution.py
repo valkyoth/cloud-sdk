@@ -21,6 +21,17 @@ LOG_TAIL = "cockpit/logs/GET/loki/api/v1/tail"
 DEDICATED = {REMOTE_READ, LOG_TAIL}
 
 
+def dedicated(key: str, digest: str, ledger: Path = LEDGER) -> dict:
+    """Single exact-wire typed exchange with its own transport or media type."""
+    data = read_bounded_bytes(ledger, "Scaleway ledger", 16 * 1024 * 1024)
+    record, = (r for r in map(load_json, data.splitlines()) if r["id"] == key)
+    require(key in DEDICATED and record["owner"] == 65 and
+            record["disposition"] == "supported" and record["contract_sha256"] == digest
+            and key == "cockpit/" + key.split("/")[1] + "/" + record["method"] + record["path"],
+            "dedicated endpoint drift")
+    return {key: {"owner": 65, "contract_sha256": digest, "modes": ["blocking", "send", "local"]}}
+
+
 def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = LEDGER) -> dict:
     """Compare the exact table consumed by the Rust test with the reviewed source rows."""
     if name in {"queues", "topics"}:
@@ -60,6 +71,8 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
 
 # Accepted evidence cannot rely on another test populating the same counters.
 SUITES = (
+    ("remote-read", ("remote_read", "remote_read_exact_post_and_decode_all_three_modes"), 1,
+     partial(dedicated, REMOTE_READ, "2511994479374cc7afc5de75171bf7a37d43a904e261aa43c80744a3e35b8009")),
     ("cockpit", ("cockpit", "matrix::every_concrete_operation_in_three_modes"),
      55, partial(fixture_links, "cockpit", 65)),
     ("s3", "storage::tests::coverage::every_supported_contract_executes", 57, s3_links),

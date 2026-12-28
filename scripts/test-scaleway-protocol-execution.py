@@ -85,6 +85,13 @@ class ProtocolEvidence(unittest.TestCase):
                 with self.assertRaises(InventoryError):
                     check.fixture_links("cockpit", 65, tables=tables)
 
+    def test_dedicated_cockpit_exchange_keeps_method_path_and_digest(self):
+        digest = "2511994479374cc7afc5de75171bf7a37d43a904e261aa43c80744a3e35b8009"
+        self.assertEqual(set(check.dedicated(check.REMOTE_READ, digest)), {check.REMOTE_READ})
+        for key, changed in [(check.LOG_TAIL, digest), (check.REMOTE_READ, "0" * 64)]:
+            with self.assertRaises(InventoryError):
+                check.dedicated(key, changed)
+
     def test_sources_are_complete_and_disjoint(self):
         row = {"s3/op": {"owner": 24}}
         suite = ("s3", "storage::one", 1, lambda: row)

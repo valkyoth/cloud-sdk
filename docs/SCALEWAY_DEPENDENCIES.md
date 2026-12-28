@@ -56,14 +56,25 @@ Bucket policy parsing and encoding also use the existing pinned Serde and
 serde_json with allocation and no default features under `s3`. This changes
 neither the resolved package versions nor the default feature graph.
 
+The opt-in `remote-read` and `ingestion` features share `prost` 0.14.6
+(Apache-2.0) without derives, generators or `std`, and `pacn` 0.1.0 (MIT)
+without default features. Both are exactly pinned with registry checksums.
+Prost framing uses the existing `bytes` package. Pacn contributes no
+transitive package. [Remote Read](SCALEWAY_REMOTE_READ.md) preflights
+the raw Snappy block length, bounds both compressed and expanded bytes
+and clears private buffers even on decoder failure. Ingestion uses
+caller-bounded encoders. Neither dependency reaches the default graph.
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `f7f24aef8c558e9bc81585442f65d0725eb533706f8a7e122d5efa8ebe34a35f` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `e1f977aaf60b09f59b1f4ddb67e9837850311f52c537d3379ffea84033775aac` |
 | `Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
 | `Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
 | `Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |
 | `Cargo.lock` | `hmac` | `-` | `7298628d34e7a552fe324acf6f6acfc9ca617d4b889abb5f839b3ccdc7140c6c` |
+| `Cargo.lock` | `pacn` | `-` | `f0754ed727573f217796f5a6d2cb6b7795a82f5e0030467906535ae62ace9f67` |
+| `Cargo.lock` | `prost` | `-` | `18d90dbe08c8512d7da8a1b0188857e2c10a129ead75a7c6a23bbff958941cbe` |
 | `Cargo.lock` | `xmlparser` | `-` | `5cff5d26e8f35a396ba47cc345d819f6b91be8ca7b3a53d41245a53c4840538b` |
 | `tools/prepared-coverage-check/Cargo.lock` | `cloud-sdk-prepared-coverage-check` | `7f8e0e55c47f30ac3f7d9a7cf2d753e04c62239a97ead769cb6286b1f93fba40` | `d50d8671f1bc1c5df0a2d433c6bbfbf635e75dfb67324ec02539dfa81e0715c3` |
 | `tools/prepared-coverage-check/Cargo.lock` | `regex-automata` | `-` | `14ee55e6d1ceff6cf3aead85996495dde5b955093259c428953213c5e4755b46` |

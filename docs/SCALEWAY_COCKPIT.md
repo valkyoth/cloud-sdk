@@ -14,8 +14,8 @@ broadly than the actual upstream routes. Of 84 Cockpit method/path rows,
 operations after wildcard expansion. This is **not** a claim of 76 executable
 rows. The remaining 21 have explicit reasons below. In particular:
 
-- Remote read POST needs Prometheus binary protobuf and Snappy. Do not send a
-  form, JSON or raw byte substitute. This needs distinct codec admission.
+- [Remote Read](SCALEWAY_REMOTE_READ.md) needs Prometheus protobuf and
+  Snappy. Use `remote-read`, not form, JSON or raw byte substitutes.
 - Loki GET tail is a WebSocket upgrade, not a finite HTTP result. No upgrade
   or POST approximation is offered.
 - An absent upstream method or missing required path segment cannot be
@@ -171,7 +171,7 @@ writes on wildcard routes use the exact named segments from the templates.
 | metrics | GET | `/prometheus/api/v1/metadata` | `MetricMetadata` |
 | metrics | POST | `/prometheus/api/v1/metadata` | No matching upstream method/path |
 | metrics | GET | `/prometheus/api/v1/read` | No matching upstream method/path |
-| metrics | POST | `/prometheus/api/v1/read` | Binary remote read, not buffered |
+| metrics | POST | `/prometheus/api/v1/read` | [Binary Remote Read](SCALEWAY_REMOTE_READ.md) |
 | metrics | GET | `/prometheus/api/v1/status/buildinfo` | `MetricBuild` |
 | metrics | POST | `/prometheus/api/v1/status/buildinfo` | No matching upstream method/path |
 | metrics | GET | `/federate` | `Federate` |
