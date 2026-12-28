@@ -42,8 +42,8 @@ The [Cockpit route table](SCALEWAY_COCKPIT.md) identifies 19 combinations
 without a matching upstream route. These remain `no-upstream-route`;
 they are not aliases for actions on other resources. A new handler or
 changed provider table needs a fresh review. Of the 57 query/admin rows
-with matching contracts, 55 expand to 68 buffered actions. Remote Read
-and log tail have separate wire profiles.
+with matching contracts, 55 expand to 68 buffered actions. [Remote Read](SCALEWAY_REMOTE_READ.md)
+and [log tail](SCALEWAY_LOG_TAIL.md) have separate wire profiles.
 The 74 unlisted-only operations are explicitly tracked but non-callable.
 The experimental review also identifies 15 non-customer or excluded SDK
 operations beyond the 53 superseded regional load-balancer methods.

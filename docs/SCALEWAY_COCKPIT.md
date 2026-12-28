@@ -11,13 +11,13 @@ look up URLs, ingest telemetry, speak gRPC, or follow returned links.
 The [C2 inventory](SCALEWAY_PROTOCOL_INVENTORY.md) groups HTTP methods more
 broadly than the actual upstream routes. Of 84 Cockpit method/path rows,
 8 are C66 writes. Of the 76 C65 rows, 55 map to 68 concrete buffered
-operations after wildcard expansion. This is **not** a claim of 76 executable
-rows. The remaining 21 have explicit reasons below. In particular:
+operations after wildcard expansion. Two more have dedicated implementations;
+19 are not executable methods on the upstream resource:
 
 - [Remote Read](SCALEWAY_REMOTE_READ.md) needs Prometheus protobuf and
   Snappy. Use `remote-read`, not form, JSON or raw byte substitutes.
-- Loki GET tail is a WebSocket upgrade, not a finite HTTP result. No upgrade
-  or POST approximation is offered.
+- [Loki GET tail](SCALEWAY_LOG_TAIL.md) uses a caller-supplied, trusted
+  WebSocket connector. It is not a finite HTTP result or a POST.
 - An absent upstream method or missing required path segment cannot be
   inferred from an MDX group heading. No wildcard accepts a caller's path.
   Rule groups are set under a namespace, not the collection root.
@@ -197,7 +197,7 @@ writes on wildcard routes use the exact named segments from the templates.
 | logs | POST | `/loki/api/v1/label` | `LogLabelForm` |
 | logs | GET | `/loki/api/v1/label/*` | `LogValues` |
 | logs | POST | `/loki/api/v1/label/*` | `LogValuesForm` |
-| logs | GET | `/loki/api/v1/tail` | WebSocket only |
+| logs | GET | `/loki/api/v1/tail` | [WebSocket tail](SCALEWAY_LOG_TAIL.md) |
 | logs | POST | `/loki/api/v1/tail` | No matching upstream method/path |
 | logs | GET | `/loki/api/v1/series` | `LogSeries` |
 | logs | POST | `/loki/api/v1/series` | `LogSeriesForm` |

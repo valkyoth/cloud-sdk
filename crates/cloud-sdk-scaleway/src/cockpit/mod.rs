@@ -38,6 +38,7 @@ mod query;
 pub mod remote_read;
 mod response;
 mod session;
+pub mod tail;
 mod types;
 
 pub use admin::{
