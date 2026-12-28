@@ -49,7 +49,9 @@ assert_eq!(format!("{request:?}"), "Record([redacted])");
   `gpu_info: null`. Use `Presence` to distinguish this from a missing
   member or typed hardware details. Do not infer GPU capacity from null.
 - Check `response.page()` before advancing. v1 header totals come from
-  `X-Total-Count`, including the three map catalogs. Private NIC lists use a
+  `X-Total-Count`, including the three map catalogs. Only `ListServersTypes`
+  and `ListVolumesTypes` discard an advisory `Link` header. They never
+  navigate it or accept a `Location`. Private NIC lists use a
   JSON total. Alpha pages use `total_count` with a nullable `next_page_token`;
   a total does not encode the next cursor. Do not retain cursors across changes
   of scope, version or filter. Follow [pagination limits](SCALEWAY_PAGINATION.md)

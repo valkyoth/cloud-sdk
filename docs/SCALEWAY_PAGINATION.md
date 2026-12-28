@@ -61,8 +61,12 @@ continuation evidence, not the short-page rule.
    presence and value from the first accepted page.
 4. Retain `PageObservation::HEADER_NAMES` and `RateHeaders::names()` for
    the selected rate profile. Preserve duplicate detection before folding
-   header values. Treat `Link` and `Location` as sensitive. Both are rejected
-   by these page profiles, even for the same host. Reject redirects, unmodeled
+   header values. Treat `Link` and `Location` as sensitive. The generic
+   profiles reject both, even for the same host. The typed Instance v1
+   `ListServersTypes` and `ListVolumesTypes` decoders discard the observed
+   advisory `Link` header without reading its contents. A `Location` still
+   fails. Only local numbering and a checked `X-Total-Count` can advance
+   these pages. Reject redirects, unmodeled
    body links and unsupported continuation fields in execution and decoding.
 5. Before each request check the gate. `next_request(scope)?` returns an
    exclusive guard or `None` on success. Cap the transport body at the lesser

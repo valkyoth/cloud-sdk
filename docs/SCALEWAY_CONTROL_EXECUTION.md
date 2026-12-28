@@ -139,8 +139,9 @@ storage. Smaller buffers narrow what can be received.
 
 On success, copy `response.metadata()` first: `status`, `total_count` and
 `retry_after` are validated values. `response.checked().with_headers(...)`
-lends retained fields, including `Link` and `Location` for rejection by the
-[progress layer](SCALEWAY_PAGINATION.md). Do not follow them. Use
+lends retained fields, including `Link` and `Location`. The generic
+[progress layer](SCALEWAY_PAGINATION.md) rejects both. Two typed Instance
+catalogs discard `Link` instead. Never follow either header. Use
 `response.into_checked().decode_owned(...)` for the operation's full body
 schema and `view.with_request_id(...)` for the protected ID. This is a checked
 HTTP result, **not** JSON syntax or schema validation, proof of remote state,

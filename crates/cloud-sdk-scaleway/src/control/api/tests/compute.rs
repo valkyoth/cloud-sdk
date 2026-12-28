@@ -17,6 +17,7 @@ mod catalog;
 mod invalid_alpha;
 mod invalid_mutations;
 mod invalid_reads;
+mod product_links;
 mod v1_disks;
 mod v1_network;
 mod v1_reads;

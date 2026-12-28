@@ -118,10 +118,16 @@ pub(super) fn decode<O: Operation>(
 ) -> Result<ControlResponse<O>> {
     let metadata = response.metadata();
     let spec = &O::SPEC;
+    // Two Instance product listings attach advisory Link headers to
+    // ordinary numbered pages. Never parse, expose or follow that text.
+    let catalog_link = matches!(
+        O::ID,
+        instance::v1::api::ListServersTypes::ID | instance::v1::api::ListVolumesTypes::ID
+    );
     if spec.pages.is_some()
-        && response
-            .checked()
-            .with_headers(|h| h.get("link").is_some() || h.get("location").is_some())
+        && response.checked().with_headers(|h| {
+            h.get("location").is_some() || (!catalog_link && h.get("link").is_some())
+        })
     {
         return Err(ContractError::Value);
     }
