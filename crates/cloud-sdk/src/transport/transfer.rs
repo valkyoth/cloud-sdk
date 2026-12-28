@@ -4,8 +4,8 @@ use core::fmt;
 
 use super::{
     EndpointIdentity, EndpointScheme, HeaderName, HeaderSensitivity, HeaderValue,
-    MAX_REQUEST_HEADER_BYTES, MAX_REQUEST_HEADERS, RequestHeaders, StreamFraming, StreamKind,
-    StreamPolicy, StreamSinkMode, TransportRequest,
+    MAX_REQUEST_HEADER_BYTES, MAX_REQUEST_HEADERS, RequestHeaders, RequestQuery, StreamFraming,
+    StreamKind, StreamPolicy, StreamSinkMode, TransportRequest,
 };
 use crate::Method;
 
@@ -14,12 +14,16 @@ pub use executor::{
     AsyncTransferExecutor, BlockingTransferExecutor, DownloadFailure, LocalTransferExecutor,
 };
 
-/// One complete credential field supplied by trusted provider code.
+/// One complete authorization mechanism supplied by trusted provider code.
 ///
 /// The caller owns protected backing storage and must validate the credential's
 /// family, lifetime, service, audience, destination and operation authority.
 #[derive(Clone, Copy)]
 pub enum TransferAuthorization<'a> {
+    /// The exact target already contains a provider-validated signed query.
+    /// No credential header may accompany it. The provider verifies signature
+    /// parameters, signed fields, expiry and resource; the executor never signs.
+    PresignedQuery,
     /// Exact preformatted Authorization field, including any scheme or signature.
     Authorization(HeaderValue<'a>),
     /// A single unprefixed product token in a provider-selected extension field.
@@ -105,6 +109,11 @@ impl<'a> PreparedTransfer<'a> {
         if !valid || !request.body().is_empty() {
             return Err(TransferError::InvalidPolicy);
         }
+        if matches!(authorization, TransferAuthorization::PresignedQuery)
+            && !matches!(request.target().query(), RequestQuery::Canonical(q) if !q.as_str().is_empty())
+        {
+            return Err(TransferError::InvalidCredential);
+        }
         validate_headers(fields, authorization)?;
         Ok(Self {
             expected,
@@ -149,44 +158,55 @@ fn validate_headers(
     fields: RequestHeaders<'_>,
     authorization: TransferAuthorization<'_>,
 ) -> Result<(), TransferError> {
-    let (name, value) = match authorization {
-        TransferAuthorization::Authorization(value) => ("authorization", value),
+    let credential = match authorization {
+        TransferAuthorization::PresignedQuery => None,
+        TransferAuthorization::Authorization(value) => Some(("authorization", value)),
         TransferAuthorization::Named { name, value } => {
             if !HeaderName::new(name).is_ok_and(HeaderName::is_credential_extension)
                 || value.as_str().contains([' ', ','])
             {
                 return Err(TransferError::InvalidCredential);
             }
-            (name, value)
+            Some((name, value))
         }
     };
-    if value.as_str().is_empty() {
+    if credential.is_some_and(|(_, value)| value.as_str().is_empty()) {
         return Err(TransferError::InvalidCredential);
     }
     let encoding = fields.get("accept-encoding");
-    let (extra_fields, encoding_bytes) = if encoding.is_none() {
-        (2, "accept-encoding: identity\r\n".len())
-    } else {
-        (1, 0)
-    };
-    let size = fields
-        .encoded_len()
-        .checked_add(name.len())
-        .and_then(|n| n.checked_add(value.as_str().len()))
-        .and_then(|n| n.checked_add(4))
-        .and_then(|n| n.checked_add(encoding_bytes));
+    let mut extra_fields = 0usize;
+    let mut size = Some(fields.encoded_len());
+    if let Some((name, value)) = credential {
+        if fields.get(name).is_some() {
+            return Err(TransferError::InvalidHeaders);
+        }
+        extra_fields = 1;
+        size = size
+            .and_then(|n| n.checked_add(name.len()))
+            .and_then(|n| n.checked_add(value.as_str().len()))
+            .and_then(|n| n.checked_add(4));
+    }
+    if encoding.is_none() {
+        extra_fields = extra_fields.saturating_add(1);
+        size = size.and_then(|n| n.checked_add("accept-encoding: identity\r\n".len()));
+    }
     if fields.as_slice().len().saturating_add(extra_fields) > MAX_REQUEST_HEADERS
         || size.is_none_or(|n| n > MAX_REQUEST_HEADER_BYTES)
-        || fields.get(name).is_some()
         || fields.as_slice().iter().any(|field| {
             field.name().as_str().contains('_')
                 || (field.name().is_credential_extension()
-                    && (matches!(authorization, TransferAuthorization::Named { .. })
+                    && (!matches!(authorization, TransferAuthorization::Authorization(_))
                         || field.sensitivity() != HeaderSensitivity::Sensitive))
         })
-        || ["cookie", "expect", "x-http-method-override"]
-            .iter()
-            .any(|key| fields.get(key).is_some())
+        || [
+            "authorization",
+            "proxy-authorization",
+            "cookie",
+            "expect",
+            "x-http-method-override",
+        ]
+        .iter()
+        .any(|key| fields.get(key).is_some())
         || encoding.is_some_and(|field| field.value().as_str() != "identity")
     {
         return Err(TransferError::InvalidHeaders);

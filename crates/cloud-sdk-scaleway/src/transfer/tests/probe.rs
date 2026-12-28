@@ -54,6 +54,7 @@ impl<'a> Probe<'a> {
         assert_eq!(request.method(), self.method);
         assert!(request.body().is_empty());
         match transfer.authorization() {
+            TransferAuthorization::PresignedQuery => unreachable!("expected a credential field"),
             TransferAuthorization::Authorization(value) => {
                 assert!(self.credential.contains(' '));
                 assert!(value.as_str() == self.credential);

@@ -58,19 +58,22 @@ impl RawHyperClient {
         let mut prepared = self.prepare_request(request, None)?;
         let fields = prepared.headers_mut();
         let rejected = || TransportFailure::not_sent(RawHttpError::HeaderRejected);
-        let (name, value) = match authorization {
-            TransferAuthorization::Authorization(value) => (AUTHORIZATION, value),
-            TransferAuthorization::Named { name, value } => (
+        let credential = match authorization {
+            TransferAuthorization::PresignedQuery => None,
+            TransferAuthorization::Authorization(value) => Some((AUTHORIZATION, value)),
+            TransferAuthorization::Named { name, value } => Some((
                 HeaderName::from_bytes(name.as_bytes()).map_err(|_| rejected())?,
                 value,
-            ),
+            )),
         };
-        if fields.contains_key(&name) {
-            return Err(rejected());
+        if let Some((name, value)) = credential {
+            if fields.contains_key(&name) {
+                return Err(rejected());
+            }
+            let protected = super::super::sensitive_header_value(value.as_str().as_bytes())
+                .map_err(|_| rejected())?;
+            fields.insert(name, protected);
         }
-        let protected = super::super::sensitive_header_value(value.as_str().as_bytes())
-            .map_err(|_| rejected())?;
-        fields.insert(name, protected);
         if !fields.contains_key(ACCEPT_ENCODING) {
             fields.insert(ACCEPT_ENCODING, HeaderValue::from_static("identity"));
         }
@@ -188,6 +191,57 @@ mod tests {
             client.check_prepared_target(https),
             Err(RawHttpError::TargetRejected)
         );
+    }
+
+    #[test]
+    fn signed_query_is_preserved_without_forwarding_credentials() {
+        use cloud_sdk::transport::{
+            PreparedTransfer, RequestHeader, RequestHeaders, RequestTarget,
+        };
+        let identity = ok(EndpointIdentity::new(
+            EndpointScheme::Https,
+            "files.example",
+            443,
+            "/v1",
+        ));
+        let endpoint = ok(HttpsEndpoint::new_with_policy(
+            "https://files.example/v1",
+            EndpointPolicy::fixed(identity),
+        ));
+        let client = client(endpoint);
+        let fields = [ok(RequestHeader::new(
+            "content-type",
+            "application/octet-stream",
+        ))];
+        let template = transfer(
+            identity,
+            &fields,
+            "named-fixture",
+            Method::Put,
+            StreamFraming::Declared(4),
+        );
+        let query = "/object?date=1&signed=path%2Fvalue%3D";
+        let request = TransportRequest::new(Method::Put, ok(RequestTarget::new(query)))
+            .with_headers(ok(RequestHeaders::new(&fields)));
+        let call = ok(PreparedTransfer::new(
+            identity,
+            request,
+            TransferAuthorization::PresignedQuery,
+            template.policy(),
+        ));
+        let wire = ok(client.prepare_transfer(call.request(), call.authorization()));
+        assert!(
+            wire.uri()
+                .path_and_query()
+                .is_some_and(|p| p.as_str() == format!("/v1{query}"))
+        );
+        assert!(!wire.headers().contains_key(AUTHORIZATION));
+        assert!(!wire.headers().contains_key("x-auth-token"));
+        assert_eq!(
+            wire.headers().get(ACCEPT_ENCODING),
+            Some(&HeaderValue::from_static("identity"))
+        );
+        assert!(wire.headers().values().all(HeaderValue::is_sensitive));
     }
 
     #[test]

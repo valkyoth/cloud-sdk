@@ -38,6 +38,12 @@ or decompress response bodies.
    mode accepts no additional credential extensions. The normal header
    bounds apply, including 1024 bytes per field value. The credential and
    automatic `Accept-Encoding: identity` count toward the request budget.
+   For an independently approved signed target, use
+   `TransferAuthorization::PresignedQuery` **instead of** a header. Only a
+   nonempty canonical query is accepted. Verify every required query field,
+   resource identifier, signature profile and lifetime before dispatch. No
+   authorization header is generated; credential extensions are forbidden.
+   The full target is a secret. Do not record URIs or enable wire logging.
 4. Bind the request and stream policy with `PreparedTransfer::new`. The
    adapter verifies the HTTPS scheme, normalized host, effective port and
    exact base path before staging credentials or polling the source. HTTP

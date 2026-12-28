@@ -1000,6 +1000,13 @@ environment, scaling and execution endpoints only where documented public provid
 Verification: Code payload bounds, secret/environment erasure, upload origin binding,
 invocation cost, timeout/scale limits and deployment races.
 
+The [documented archive upload](https://www.scaleway.com/en/docs/serverless-functions/how-to/package-function-dependencies-in-zip/)
+is a separate object transfer. Checkpoint 43a adds the neutral signed-query
+handoff without a credential header. Complete that workflow in checkpoint
+75, with reviewed bucket and function association, bounded archive size,
+expiry, transactional downloads and all three executors. Getting a URL alone
+is not evidence that an archive was transferred or deployed.
+
 Exit criteria: All public function rows are executable; source compilation and arbitrary
 application HTTP calls are not SDK behavior.
 
@@ -1525,6 +1532,10 @@ Goal: Make the complete provider usable without unsafe assembly work.
 Deliverables: Official-endpoint clients, version/track discovery, pagers/waiters,
 reconciliation, cross-product recipes, optional feature examples and three-mode parity
 across every operation.
+
+Include the function archive workflow from 43a and keep the provider-issued
+storage capability separate from both control-plane credentials and approval
+to deploy the transferred bytes.
 
 Verification: External-consumer compile tests, provider/version mixing rejection, custom
 endpoint warnings, cancellations and representative secret/cost/destructive workflows.

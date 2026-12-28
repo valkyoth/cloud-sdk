@@ -51,6 +51,53 @@ fn download<'a>(
 }
 
 #[test]
+fn presigned_targets_cannot_be_replaced_by_form_queries_or_other_credentials() {
+    use crate::transport::{FormQuery, RequestPath};
+    let mode = TransferAuthorization::PresignedQuery;
+    let mut buffer = [0; 64];
+    let form = ok(RequestTarget::assemble(
+        ok(RequestPath::new("/file")),
+        RequestQuery::Form(ok(FormQuery::new("q=one+two"))),
+        &mut buffer,
+    ));
+    for bad in [
+        ok(RequestTarget::new("/file")),
+        ok(RequestTarget::new("/file?")),
+        form,
+    ] {
+        let result = PreparedTransfer::new(
+            endpoint(EndpointScheme::Https),
+            TransportRequest::new(Method::Get, bad),
+            mode,
+            policy(
+                StreamKind::FiniteDownload,
+                StreamFraming::ExecutorOwned,
+                StreamSinkMode::Transactional,
+            ),
+        );
+        assert_eq!(result.err(), Some(TransferError::InvalidCredential));
+    }
+    let prepared = ok(download(&[], mode));
+    assert!(matches!(
+        prepared.authorization(),
+        TransferAuthorization::PresignedQuery
+    ));
+    assert_eq!(prepared.request().target().as_str(), "/file?part=1");
+    for name in [
+        "x-auth-token",
+        "X-API-Key",
+        "X-Amz-Security-Token",
+        "cookie",
+    ] {
+        let fields = [ok(RequestHeader::sensitive(name, "fixture"))];
+        assert_eq!(
+            download(&fields, mode).err(),
+            Some(TransferError::InvalidHeaders)
+        );
+    }
+}
+
+#[test]
 fn prepared_metadata_is_preserved_and_http_is_never_an_origin() {
     let fields = [
         ok(RequestHeader::new(
