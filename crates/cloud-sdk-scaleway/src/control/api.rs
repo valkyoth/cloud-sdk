@@ -15,6 +15,7 @@ mod intent;
 mod output;
 mod response;
 mod schema;
+mod special;
 mod validation;
 mod wire;
 
@@ -24,12 +25,15 @@ mod tests;
 #[rustfmt::skip]
 mod generated;
 pub use dispatch::{Authorized, CallError, Prepared, Reviewed};
-pub use fields::{Array, Bytes, DataType, Decimal, Dictionary, Field, Item, Object, Text};
+pub use fields::{
+    Array, Bytes, DataType, Decimal, Dictionary, Field, Item, Object, Point, Structured, Text,
+};
 pub use generated::*;
 pub use input::Record;
 pub use intent::{Intent, ProjectRemoval};
 pub use output::{Entries, List, Observed, Presence, View};
 pub use response::{ControlResponse, Page};
+pub use special::Measurement;
 
 use input::{Assigned, Part};
 use schema::{Definition, Member, Rule};

@@ -110,7 +110,7 @@ sdk::define::operation! { DownloadContractSignature => super::File, sdk::schema:
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
     NAME: sdk::Text = ("name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body name.");
     CONTENT_TYPE: sdk::Text = ("content_type", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body content_type.");
-    CONTENT: sdk::Text = ("content", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body content.");
+    CONTENT: sdk::Bytes = ("content", Body, false, sdk::Rule::new(sdk::schema::Kind::Base64), "Body content.");
 }
 
 sdk::define::model! { ValidateContractSignature, "Sign a contract for your Organization (BillableDestructive).", &[], &[], false;

@@ -15,6 +15,8 @@ from scaleway_catalog.project import Projection, module
 from scaleway_compatibility import require
 from scaleway_inventory import ROOT, load_json
 from scaleway_ownership import operation_key
+from scaleway_risk import effect
+from scaleway_supplement_types import enriched
 
 ACTIVE = 14
 TARGET = ROOT / "crates/cloud-sdk-scaleway/src/control/api/generated"
@@ -23,13 +25,18 @@ TARGET = ROOT / "crates/cloud-sdk-scaleway/src/control/api/generated"
 def projects(ledger: dict) -> dict[tuple, Projection]:
     collected = defaultdict(list)
     for entry, schema in schemas(load_json(LOCK.read_bytes())):
-        if entry["disposition"] != "supported":
+        if entry["disposition"] != "supported" or entry["interface"] == "OpenaiApi":
             continue
+        mapped = None
         for row in entry["operations"]:
             wire = ledger[operation_key(entry,row)]
             if wire["authority"] != "api.scaleway.com" or wire["owner"] > ACTIVE:
                 continue
-            collected[module(entry)].append((entry,schema,row,wire))
+            operation = schema["paths"][row["path"]][row["method"].lower()]
+            require(wire["effect"] == effect(entry,schema,row,operation), "stale effect")
+            if mapped is None:
+                mapped = enriched(entry,schema)
+            collected[module(entry)].append((entry,mapped,row,wire))
     return {path: Projection(sorted(group,key=lambda row:row[3]["owner"]))
             for path,group in collected.items()}
 

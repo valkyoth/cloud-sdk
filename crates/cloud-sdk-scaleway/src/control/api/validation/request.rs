@@ -23,6 +23,29 @@ impl Budget {
         Ok(())
     }
 
+    fn structured(&mut self, depth: usize, value: &Value) -> Result<()> {
+        self.nodes = self.nodes.checked_sub(1).ok_or(ContractError::Limit)?;
+        let next = depth
+            .checked_add(1)
+            .filter(|n| *n <= 32)
+            .ok_or(ContractError::Limit)?;
+        match value.kind() {
+            Json::Null | Json::Boolean => Ok(()),
+            Json::Number => value.with_number(|n| self.consume(n.len()))?,
+            Json::Text => value.with_text(|s| self.consume(s.len()))?,
+            Json::Array => {
+                for item in value.array()? {
+                    self.structured(next, item)?;
+                }
+                Ok(())
+            }
+            Json::Object => output::visit(value, |name, item| {
+                self.consume(name.len())?;
+                self.structured(next, item)
+            }),
+        }
+    }
+
     fn record(&mut self, depth: usize, def: &Definition, fields: &[Assigned<'_>]) -> Result<()> {
         if depth > 32 {
             return Err(ContractError::Limit);
@@ -70,6 +93,17 @@ impl Budget {
         match (rule.kind, part) {
             (_, Part::Null) if rule.nullable => Ok(()),
             (Kind::Boolean, Part::Bool(_)) => Ok(()),
+            (Kind::Structured, Part::Structured(value)) => self.structured(next, value),
+            (Kind::Csv, Part::Array(items)) => {
+                for item in items {
+                    let value = item.text()?;
+                    if value.is_empty() || value.contains(',') || value.contains(char::is_control) {
+                        return Err(ContractError::Value);
+                    }
+                    self.consume(value.len())?;
+                }
+                Ok(())
+            }
             (Kind::F32, Part::Float(n)) if n.is_finite() => Ok(()),
             (Kind::F64, Part::Double(n)) if n.is_finite() => Ok(()),
             (Kind::U32 | Kind::U64, Part::Unsigned(_))

@@ -14,6 +14,7 @@ pub(super) enum Part<'a> {
     Float(f32),
     Double(f64),
     Bool(bool),
+    Structured(&'a Value),
     Object(&'a [Assigned<'a>]),
     Array(Vec<Part<'a>>),
     Map(Vec<(&'a str, Part<'a>)>),

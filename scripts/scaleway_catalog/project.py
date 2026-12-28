@@ -7,7 +7,7 @@ from check_scaleway_routes import locations
 from scaleway_compatibility import require
 from scaleway_ownership import operation_key
 from scaleway_pagination import deref
-from scaleway_risk import effect
+from scaleway_control_wire import query_plan
 
 from .decisions import REQUIRED
 from .schema import Model, Property, Type, Types, snake, unwrap
@@ -94,6 +94,14 @@ class Projection(Types):
                 and wire["path"]==path and op["operationId"]==row["operation_id"]
                 and wire["authority"]=="api.scaleway.com","wrong operation or audience")
         call, mode = self.inputs(schema,key,path,method,op)
+        query = query_plan(entry, schema, row)
+        call.groups.extend(query["exclusive"])
+        call.mandatory.extend(query["mandatory"])
+        for field in call.fields:
+            if field.where=="Query" and field.name in query["csv"]:
+                require(field.kind==Type("String"),"CSV must not discard scalar constraints")
+                field.kind=Type("Csv")
+                field.help+=" Supply separate values without embedded commas."
         require(call.name not in self.models, "duplicate operation")
         self.models[call.name] = call
         status, = [code for code in op["responses"] if code.startswith("2")]
@@ -108,7 +116,7 @@ class Projection(Types):
             output = self.record(schema,node,ref,call.name+"Response",False,0)
         else:
             output = self.record(schema,{"type":"object"},None,"Empty",False,0)
-        risk = effect(entry,schema,row,op)
+        risk = wire["effect"]
         stage = " Experimental SDK contract." if entry.get("experimental") else ""
         call.help = f"{call.help} ({risk['risk']})." + stage
         self.calls.append(Call(call,output,wire,risk,locations(path,item,op),mode,reply))

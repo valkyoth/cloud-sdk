@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 import re
 
 from scaleway_compatibility import require
+from scaleway_control_wire import body_groups
 from scaleway_field_graph import fingerprint
 from scaleway_pagination import deref
 from scaleway_source_fetch import InventoryError
@@ -181,6 +182,12 @@ class Types:
              depth: int, description: str = "") -> Type:
         require(depth <= 32, "schema nesting limit")
         node, ref, nullable = unwrap(schema, raw)
+        if node.get("x-time-series-point"):
+            require(not build and node["type"]=="array" and not nullable, "time series shape changed")
+            return Type("Point")
+        if node.get("x-open-json"):
+            require(node["type"]=="object" and not nullable, "open-map value shape changed")
+            return Type("Structured")
         text = description or raw.get("description", node.get("description", ""))
         options = dict(optional=nullable, pattern=node.get("pattern"),
                        minimum=size(node, "minimum", "minLength", "minItems"),
@@ -208,22 +215,10 @@ class Types:
         if build:
             needed.update(name for name, field in properties.items() if field.get("x-python-required"))
         require(needed <= properties.keys(), f"absent requirement: {model.name} {needed-properties.keys()}")
-        groups = {}
         for name, raw in properties.items():
             value = self.kind(schema,raw,name,model.name,build,depth+1)
             model.append(Property(name,"Body",value,name in needed,raw.get("description", "")))
-            if group := raw.get("x-one-of"):
-                groups.setdefault(group,[]).append(name)
-        alternatives = node.get("allOf",[])
-        if "oneOf" in node:
-            alternatives = [*alternatives, {"oneOf":node["oneOf"]}]
-        for clause in alternatives:
-            require(set(clause) == {"oneOf"}, "unsupported conjunction")
-            members = []
-            for part in clause["oneOf"]:
-                require(set(part)=={"required"} and len(part["required"])==1,"unsupported oneOf")
-                members.extend(part["required"])
-            require(set(members) <= properties.keys() and members, "dangling oneOf")
-            model.mandatory.append(members)
-        model.groups.extend(names for names in groups.values() if len(names)>1)
+        choices = body_groups(node)
+        model.mandatory.extend(choices["mandatory"])
+        model.groups.extend(choices["exclusive"])
         model.money = set(properties) == {"currency_code","units","nanos"}

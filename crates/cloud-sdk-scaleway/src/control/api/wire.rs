@@ -7,6 +7,9 @@ use cloud_sdk::transport::{MAX_REQUEST_TARGET_BYTES, RequestTarget};
 use cloud_sdk_sanitization::{SecretBuffer, sanitize_bytes};
 use core::fmt::Write;
 
+#[cfg(test)]
+mod tests;
+
 type Writer<'a> = SnapshotEncoder<'a, ContractError>;
 
 struct Storage(Vec<u8>);
@@ -118,7 +121,7 @@ fn target(
             continue;
         };
         let values = match value {
-            Part::Array(items) => items.as_slice(),
+            Part::Array(items) if !matches!(field.rule.kind, Kind::Csv) => items.as_slice(),
             item => core::slice::from_ref(item),
         };
         for part in values {
@@ -128,7 +131,16 @@ fn target(
             writer.query_separator(&mut first)?;
             writer.percent_encoded(field.name)?;
             writer.byte(b'=')?;
-            component(part, writer)?;
+            if let Part::Array(items) = part {
+                for (i, item) in items.iter().enumerate() {
+                    if i != 0 {
+                        writer.percent_encoded(",")?;
+                    }
+                    component(item, writer)?;
+                }
+            } else {
+                component(part, writer)?;
+            }
         }
     }
     Ok(())
@@ -174,6 +186,7 @@ fn json(part: &Part<'_>, rule: &Rule, writer: &mut Writer<'_>) -> Result<()> {
     match (part, rule.kind) {
         (Part::Null, _) => writer.string("null"),
         (Part::Text(value), _) => writer.json_string(value),
+        (Part::Structured(value), Kind::Structured) => special::encode(value, writer),
         (Part::Bool(_) | Part::Unsigned(_) | Part::Signed(_), _) => component(part, writer),
         (Part::Float(n), _) => {
             write!(DecimalWriter(writer), "{n}").map_err(|_| ContractError::Limit)

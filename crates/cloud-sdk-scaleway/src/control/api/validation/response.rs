@@ -34,6 +34,8 @@ fn validate(rule: &Rule, v: &Value) -> Result<()> {
         return Ok(());
     }
     match rule.kind {
+        Kind::Point => Measurement::read(v).map(|_| ()),
+        Kind::Structured => Ok(()),
         Kind::Boolean => v.boolean().map(|_| ()).map_err(Into::into),
         Kind::U32 => range(
             rule,

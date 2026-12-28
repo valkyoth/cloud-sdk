@@ -71,6 +71,10 @@ pub enum Text {}
 pub enum Bytes {}
 /// A decimal number, retaining the original response spelling for inspection.
 pub enum Decimal {}
+/// A value inside one of the source-verified open metadata maps.
+pub enum Structured {}
+/// An exact pair of observation time and numeric sample.
+pub enum Point {}
 /// An object with the named source fields.
 pub struct Object<M: Model>(PhantomData<M>);
 /// A bounded list.
@@ -97,6 +101,18 @@ macro_rules! scalar {
 }
 
 scalar!(Text, &'a str, Observed<'a>, Part::Text, Observed::text);
+scalar!(Structured, &'a Value, &'a Value, Part::Structured, Ok);
+impl sealed::Tag for Point {}
+impl DataType for Point {
+    type Input<'a> = core::convert::Infallible;
+    type Output<'a> = Measurement<'a>;
+    fn convert<'a>(_: &mut Budget, never: Self::Input<'a>) -> Result<Input<'a>> {
+        match never {}
+    }
+    fn observe(_: Checked, value: &Value) -> Result<Self::Output<'_>> {
+        Measurement::read(value)
+    }
+}
 scalar!(Bytes, &'a [u8], Observed<'a>, Part::Bytes, Observed::text);
 scalar!(Decimal, f64, Observed<'a>, Part::Double, Observed::decimal);
 scalar!(f32, f32, Observed<'a>, Part::Float, Observed::decimal);
