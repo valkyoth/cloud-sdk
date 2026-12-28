@@ -2,6 +2,7 @@
 
 mod local_async;
 mod metadata;
+mod observed;
 mod operation_id;
 mod permit;
 mod policy;

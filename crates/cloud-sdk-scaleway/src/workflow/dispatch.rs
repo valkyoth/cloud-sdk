@@ -10,6 +10,8 @@ use core::future::Future;
 
 use super::{Delivery, permit::Record};
 
+mod observed;
+
 /// Consumable inventory read. Costs and state changes cannot enter here.
 #[must_use]
 pub struct ReadRequest<'a>(pub(super) PreparedRequest<'a>);

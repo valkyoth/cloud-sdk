@@ -1,5 +1,7 @@
 //! Direct permit transitions and execution-attempt ownership.
 
+mod observed;
+
 use super::{
     ExecutionPermitError, PermitClock, PermitDisposition, PermitExecutionError,
     PermitIdempotencyKey, PermitScope, PermitState, PermitTimestamp, PlanSubject,

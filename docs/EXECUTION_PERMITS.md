@@ -46,6 +46,9 @@ failure, panic, and drop.
    `execute_blocking`, `execute_async`, or `execute_local_async`, passing a
    caller-owned `PermitClock` sampled by the SDK at dispatch.
 
+The [observed execution variants](OBSERVED_RESPONSES.md) can lend bounded
+provider error evidence to a decoder without changing the permit disposition.
+
 Provider crates can retain response provenance through this lifecycle. For
 Hetzner typed operations, construct `AssociatedPlanConfirmation` from the
 original `Prepared<O>`, build an associated exact or strong-digest

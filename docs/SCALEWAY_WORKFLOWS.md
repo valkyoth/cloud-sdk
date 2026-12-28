@@ -52,12 +52,11 @@ operation. The response and response-header buffers must outlive the guard.
 Use `with_borrowed` or `decode_owned`. A checked HTTP response is not a
 decoded success, completed task, postcondition or per-item success.
 
-The core's checked interface at this checkpoint does not expose arbitrary
-response headers or a raw error body. Unexpected statuses and policy failures
-are typed errors. Operations needing additional error decoding or retained
-headers need a compatible neutral checked-execution extension. Do not send a
-second request, manually classify delivery or bypass permit execution to
-recover those fields.
+Use the [checked observer](OBSERVED_RESPONSES.md) for a scoped view of a
+committed and admitted provider error. The execution still returns an error
+and an observed rejection does not authorize replay. Read retained success
+headers through `with_headers` or the checked response view. Never issue a
+second request to recover missing response evidence.
 
 The short example propagates errors and drops the single-use authority.
 In an executor keep `plan` and `permit` in the caller's scope through
