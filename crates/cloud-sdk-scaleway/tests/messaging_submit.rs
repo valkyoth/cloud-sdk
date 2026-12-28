@@ -1,5 +1,5 @@
 //! Offline signed dispatch, all admitted operations, lifecycle and cancellation.
-#![cfg(feature = "queues")]
+#![cfg(any(feature = "queues", feature = "topics"))]
 
 extern crate alloc;
 
@@ -21,12 +21,17 @@ use core::{
     task::{Context, Poll, Waker},
 };
 
+#[cfg(feature = "queues")]
 #[path = "messaging_submit/delivery.rs"]
 mod delivery;
 #[path = "messaging_submit/fixture.rs"]
 mod fixture;
+#[cfg(feature = "queues")]
 #[path = "messaging_submit/queues.rs"]
 mod queues;
+#[cfg(feature = "topics")]
+#[path = "messaging_submit/topics.rs"]
+mod topics;
 use fixture::*;
 #[path = "messaging_submit/witness.rs"]
 mod witness;

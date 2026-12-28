@@ -34,6 +34,20 @@ impl Action {
             Action::ChangeMessageVisibility => "sqs_change_message_visibility",
             Action::ChangeMessageVisibilityBatch => "sqs_change_message_visibility_batch",
             Action::PurgeQueue => "sqs_purge_queue",
+            Action::CreateTopic => "sns_create_topic",
+            Action::DeleteTopic => "sns_delete_topic",
+            Action::ListTopics => "sns_list_topics",
+            Action::ListSubscriptions => "sns_list_subscriptions",
+            Action::ListSubscriptionsByTopic => "sns_list_subscriptions_by_topic",
+            Action::Publish => "sns_publish",
+            Action::PublishBatch => "sns_publish_batch",
+            Action::Subscribe => "sns_subscribe",
+            Action::Unsubscribe => "sns_unsubscribe",
+            Action::GetTopicAttributes => "sns_get_topic_attributes",
+            Action::SetTopicAttributes => "sns_set_topic_attributes",
+            Action::ConfirmSubscription => "sns_confirm_subscription",
+            Action::GetSubscriptionAttributes => "sns_get_subscription_attributes",
+            Action::SetSubscriptionAttributes => "sns_set_subscription_attributes",
         }
     }
 

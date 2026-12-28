@@ -83,6 +83,20 @@ def control_contracts(control: dict):
                        graph | {"protocol": {"media": "text/event-stream", "terminal": "[DONE]"}})
 
 
+def subscription_support(product: dict, row: dict) -> tuple[str, None]:
+    # Scaleway lists the action, but not a single writable Subscription attribute.
+    # Fail on changes so even the first permitted input requires a new decision.
+    attributes = product["attributes"]["Subscription attributes"]
+    expected = {"DeliveryPolicy", "FilterPolicy", "RawMessageDelivery",
+                "RedrivePolicy", "SubscriptionRoleArn"}
+    require(row["name"] == "SetSubscriptionAttributes" and row["owner"] == 56
+            and row["request"]["AttributeName"]["support"] == "P"
+            and set(attributes) == expected
+            and all(a["support"] == "N" for a in attributes.values()),
+            "review changed SNS subscription attribute support")
+    return "no-supported-input", None
+
+
 def protocol_contracts(lock: dict):
     source = Sources(protocols.PROTOCOLS)
     records = {s["url"]: s for s in lock["sources"]}
@@ -95,6 +109,9 @@ def protocol_contracts(lock: dict):
             for row in product["actions"]:
                 action = row.get("standard", row["name"])
                 status = row.get("status", "supported")
+                checkpoint = row["owner"]
+                if kind == "sns" and action == "SetSubscriptionAttributes":
+                    status, checkpoint = subscription_support(product, row)
                 graph = aws_graph(model, action)
                 graph["provider"] = row
                 for direction in ("request", "response"):
@@ -104,7 +121,7 @@ def protocol_contracts(lock: dict):
                     for name, field in fields.items():
                         graph[f"provider/attribute/{table}/{name}"] = field
                 yield dict(id=f"{kind}/{VERSIONS[kind]}/{action}", source=URLS[kind],
-                           authority=product["authority"], auth=product["auth"], owner=row["owner"],
+                           authority=product["authority"], auth=product["auth"], owner=checkpoint,
                            disposition=status, path=row.get("uri", "/"),
                            method=row.get("method", "POST")), graph
         elif kind == "registry":

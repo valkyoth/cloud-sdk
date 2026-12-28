@@ -32,7 +32,8 @@ impl<'a> MessagingArn<'a> {
     /// Parses the `arn:scw` partition, exact service, region, account and resource.
     pub fn parse(value: &'a str) -> Result<Self, IdentityError> {
         use IdentityError::InvalidMessagingArn as Invalid;
-        if value.len() > 256 {
+        // A 256-byte topic may also carry a subscription UUID.
+        if value.len() > 512 {
             return Err(Invalid);
         }
         let mut parts = value.strip_prefix("arn:scw:").ok_or(Invalid)?.split(':');
@@ -47,7 +48,7 @@ impl<'a> MessagingArn<'a> {
             .ok_or(Invalid)?;
         let project = ProjectId::new(owner)?;
         let name = ResourceName::new(parts.next().ok_or(Invalid)?)?;
-        if !valid_messaging_name(name.as_str()) {
+        if !valid_name(name.as_str(), if service == "sns" { 256 } else { 80 }) {
             return Err(Invalid);
         }
         let resource = match (service, parts.next()) {
@@ -113,8 +114,12 @@ impl fmt::Debug for MessagingArn<'_> {
 }
 
 pub(crate) fn valid_messaging_name(name: &str) -> bool {
+    valid_name(name, 80)
+}
+
+fn valid_name(name: &str, limit: usize) -> bool {
     let stem = name.strip_suffix(".fifo").unwrap_or(name);
-    name.len() <= 80
+    name.len() <= limit
         && !stem.is_empty()
         && stem
             .bytes()

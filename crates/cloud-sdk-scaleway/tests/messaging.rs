@@ -1,5 +1,5 @@
 //! Shared prepared-request invariants, AWS Query faults and closed envelopes.
-#![cfg(feature = "queues")]
+#![cfg(any(feature = "queues", feature = "topics"))]
 
 mod messaging_common;
 
@@ -71,7 +71,11 @@ fn credential_scope_and_independent_permissions() -> Result<(), Error> {
         ..none
     };
     assert!(!manage.permits(Action::SendMessage));
+    assert!(!manage.permits(Action::Subscribe));
+    assert!(!receive.permits(Action::PublishBatch));
     assert!(!publish.permits(Action::ReceiveMessage));
+    assert!(none.permits(Action::ConfirmSubscription));
+    assert!(!receive.permits(Action::SetSubscriptionAttributes));
     assert!(receive.permits(Action::ChangeMessageVisibility));
     assert!(manage.permits(Action::ChangeMessageVisibility));
     assert!(publish.permits(Action::GetQueueAttributes));

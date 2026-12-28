@@ -5,7 +5,7 @@ from copy import deepcopy
 from decimal import Decimal
 import unittest
 
-from check_scaleway_coverage import MODES, summarize, verify, verify_links
+from check_scaleway_coverage import MODES, protocols, subscription_support, summarize, verify, verify_links
 from scaleway_field_graph import fingerprint, operation_graph
 from scaleway_ownership import owner
 from scaleway_pagination import profile
@@ -139,8 +139,38 @@ class Coverage(unittest.TestCase):
         with self.assertRaises(InventoryError):
             profile(self.schema, row, ai=False)
 
+    def test_sns_subscription_exclusion_requires_all_five_unsupported(self):
+        sns = protocols.verify()["products"]["sns"]
+        row, = [v for v in sns["actions"] if v["name"] == "SetSubscriptionAttributes"]
+        self.assertEqual(subscription_support(sns, row), ("no-supported-input", None))
+        for key in sns["attributes"]["Subscription attributes"]:
+            for value in ("P", "Y", "", None):
+                copy = deepcopy(sns)
+                table = copy["attributes"]["Subscription attributes"]
+                if value is None:
+                    del table[key]
+                else:
+                    table[key]["support"] = value
+                with self.assertRaises(InventoryError):
+                    subscription_support(copy, row)
+        copy = deepcopy(sns)
+        copy["attributes"]["Subscription attributes"]["Additional"] = {"support": "N"}
+        with self.assertRaises(InventoryError):
+            subscription_support(copy, row)
+        for field in ("P", "Y", "N"):
+            candidate = deepcopy(row)
+            candidate["request"]["AttributeName"]["support"] = field
+            if field == "P":
+                candidate["owner"] = None
+            with self.assertRaises(InventoryError):
+                subscription_support(sns, candidate)
+
     def test_real_owners_and_denominator(self):
         entries = verify()
+        excluded = [r for r in entries.values() if r["disposition"] == "no-supported-input"]
+        self.assertEqual([r["id"] for r in excluded], ["sns/2010-03-31/SetSubscriptionAttributes"])
+        self.assertIsNone(excluded[0]["owner"])
+        self.assertEqual(excluded[0]["required_modes"], [])
         pages = [r["progress"] for r in entries.values() if "style" in r.get("progress", {})]
         self.assertEqual(len(pages), 327)
         self.assertEqual(sum(p["style"] == "PageToken" for p in pages), 24)

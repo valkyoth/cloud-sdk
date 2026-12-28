@@ -12,7 +12,7 @@ pub mod control;
 pub mod credentials;
 pub mod endpoint;
 pub mod identity;
-#[cfg(feature = "queues")]
+#[cfg(any(feature = "queues", feature = "topics"))]
 pub mod messaging;
 pub mod progress;
 #[cfg(feature = "queues")]
@@ -24,6 +24,8 @@ pub mod service;
 pub mod signing;
 #[cfg(feature = "s3")]
 pub mod storage;
+#[cfg(feature = "topics")]
+pub mod topics;
 #[cfg(feature = "alloc")]
 pub mod transfer;
 pub mod wire;

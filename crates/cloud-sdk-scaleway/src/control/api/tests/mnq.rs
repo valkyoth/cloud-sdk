@@ -202,7 +202,7 @@ macro_rules! exercise {
             let mut storage=[0;MAX_SCOPE_VALUE_BYTES];
             let trusted=ok(ok(ok(Destination::$service(project,REGION)).authentication(&mut storage)).credential_scope());
             let snapshot=ok(credentials.snapshot(trusted,now));
-            #[cfg(feature = "queues")]
+            #[cfg(any(feature = "queues", feature = "topics"))]
             {
                 use crate::{messaging, wire::aws_query::Service};
                 let scope=ok(messaging::Scope::new(messaging::Region::FrPar,PROJECT));

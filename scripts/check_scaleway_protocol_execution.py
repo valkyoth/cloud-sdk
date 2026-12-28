@@ -52,6 +52,8 @@ SUITES = (
     ("registry", "registry::tests::all_routes_execute", 9, partial(fixture_links, "registry", 29)),
     ("queues", ("messaging_submit", "queues::every_queue_action_signed_and_submitted_in_three_modes"),
      14, partial(fixture_links, "queues", 55)),
+    ("topics", ("messaging_submit", "topics::management_publish_and_subscription_lifecycle_in_all_modes"),
+     13, partial(fixture_links, "topics", 56)),
 )
 
 

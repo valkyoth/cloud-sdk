@@ -78,7 +78,7 @@ use cloud_sdk::{
 use core::fmt;
 
 mod auth;
-#[cfg(feature = "queues")]
+#[cfg(any(feature = "queues", feature = "topics"))]
 pub(crate) mod buffered;
 mod dispatch;
 mod error;

@@ -126,6 +126,8 @@ support without selecting a network client.
 for prepared S3, SQS and SNS requests without an implicit clock or credential
 lookup. Presigned URLs grant access and must be kept out of logs.
 
+Enable `topics` for [signed topic requests](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_TOPICS.md). Publication and subscription are independent permissions. Review destinations before confirming delivery.
+
 Enable `queues` for [signed queue requests](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_QUEUES.md). Use project- and region-scoped messaging credentials, not control-plane keys.
 
 `registry` enables the [Distribution v2 client](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_REGISTRY.md)

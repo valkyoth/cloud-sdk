@@ -118,6 +118,20 @@ actions! {
     ChangeMessageVisibility => Sqs, Visibility, [CanReceive, CanManage];
     ChangeMessageVisibilityBatch => Sqs, Visibility, [CanReceive, CanManage];
     PurgeQueue => Sqs, Destroy, [CanManage];
+    CreateTopic => Sns, Configure, [CanManage];
+    DeleteTopic => Sns, Destroy, [CanManage];
+    ListTopics => Sns, Inspect, [CanPublish, CanReceive, CanManage];
+    ListSubscriptions => Sns, Inspect, [CanReceive, CanManage];
+    ListSubscriptionsByTopic => Sns, Inspect, [CanReceive, CanManage];
+    Publish => Sns, Publish, [CanPublish];
+    PublishBatch => Sns, Publish, [CanPublish];
+    Subscribe => Sns, Subscribe, [CanReceive];
+    Unsubscribe => Sns, Destroy, [CanReceive, CanManage];
+    GetTopicAttributes => Sns, Inspect, [CanReceive, CanManage];
+    SetTopicAttributes => Sns, Configure, [CanManage];
+    ConfirmSubscription => Sns, Confirm, [];
+    GetSubscriptionAttributes => Sns, Inspect, [CanReceive, CanManage];
+    SetSubscriptionAttributes => Sns, Configure, [CanReceive, CanManage];
 }
 
 impl Action {
@@ -128,9 +142,9 @@ impl Action {
         !matches!(self.effect(), Effect::Inspect) && !matches!(phase, DeliveryPhase::NotSent)
     }
 
-    /// Whether this operation has an admitted parameter combination.
+    /// The table lists SetSubscriptionAttributes, but no writable attributes.
     #[must_use]
     pub const fn has_supported_input(self) -> bool {
-        true
+        !matches!(self, Self::SetSubscriptionAttributes)
     }
 }

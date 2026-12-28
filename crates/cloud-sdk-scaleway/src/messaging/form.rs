@@ -49,6 +49,11 @@ impl<'a> Fields<'a> {
         )
     }
 
+    #[cfg(feature = "topics")]
+    pub fn flag(&mut self, field: &str, value: bool) -> Result<(), Error> {
+        self.add(field, if value { "true" } else { "false" })
+    }
+
     pub fn encode(mut self, output: &mut [u8]) -> Result<Encoded<'_>, Error> {
         self.values.sort_unstable_by(|a, b| a.0.cmp(&b.0));
         let mut pairs = Vec::new();

@@ -42,6 +42,13 @@ as appropriate. Pinned-source equality alone does not detect newer revisions.
 | [Cockpit](https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-supported-endpoints/) | 84 listed method/path pairs for metrics, logs, traces and alert manager. A wildcard is an upstream route family, not a caller-controlled suffix. Intersect it with the relevant Mimir, Loki, Tempo, Prometheus, Alertmanager or OTLP contract. Writes require a custom source where specified. Federation is not assumed to be free. | 64-66 |
 | [Generative APIs](https://www.scaleway.com/en/developers/api/generative-apis) | 11 operations shared with the OpenAPI snapshot, not counted twice. Public model discovery, project calls and dedicated deployment URLs have separate scopes. The legacy completions endpoint is explicitly unsupported. Batch, audio, streaming, limits and authorization are not inferred from OpenAI compatibility alone. | 71-74 |
 
+All 14 listed SQS actions and 13 SNS actions have independently replayed
+fixtures. The SNS table marks `AttributeName` partial for
+`SetSubscriptionAttributes` but marks all five subscription attributes
+unsupported. No safe request can be constructed for that action. The
+[coverage gate](SCALEWAY_COVERAGE.md) requires re-review if the exact set
+or any support status changes. Do not retry with unrestricted AWS settings.
+
 The AWS model dates are S3 2006-03-01, SQS 2012-11-05 and SNS 2010-03-31.
 They describe wire shapes, **not** all supported options. Y/N/P preserves
 Scaleway's full/no/partial distinction; a partial row is not a blanket grant.

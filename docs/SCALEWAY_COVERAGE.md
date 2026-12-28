@@ -34,8 +34,10 @@ OpenAPI operations and 142 experimental customer contracts: two unlisted
 customer-tool reads, 18 [Artifact Registry](SCALEWAY_SDK_SUPPLEMENT.md)
 control operations and 122 [other SDK contracts](SCALEWAY_SDK_EXPERIMENTAL.md).
 The three distinct streaming variants, 57 S3, 28 SQS/SNS, nine registry
-and 84 Cockpit method/path rows make 1,783 contracts to check. Compatibility
+and 84 Cockpit method/path rows make 1,783 candidate contracts. Compatibility
 methods are subject to [provider restrictions](SCALEWAY_PROTOCOL_INVENTORY.md).
+`SetSubscriptionAttributes` has no writable input. It stays in the ledger
+as `no-supported-input` and does not count towards executable coverage.
 The 74 unlisted-only operations are explicitly tracked but non-callable.
 The experimental review also identifies 15 non-customer or excluded SDK
 operations beyond the 53 superseded regional load-balancer methods.
@@ -65,8 +67,8 @@ paths, bodies or provider data are included. These are offline tests, not
 evidence of access to a live customer account.
 
 `python3 scripts/check_scaleway_protocol_execution.py` replays the
-[Object Storage](SCALEWAY_STORAGE.md), [Registry](SCALEWAY_REGISTRY.md)
-and [Queues](SCALEWAY_QUEUES.md)
+[Object Storage](SCALEWAY_STORAGE.md), [Registry](SCALEWAY_REGISTRY.md),
+[Queues](SCALEWAY_QUEUES.md) and [Topics and Events](SCALEWAY_TOPICS.md)
 exercises in independent test processes.
 The inventory joins reviewed operation digests from the Rust descriptors
 to the source ledger. Each independent producer must account for its

@@ -29,6 +29,10 @@ pub enum Vocabulary {
     Queue,
     /// Message system metadata.
     Message,
+    /// Topic metadata.
+    Topic,
+    /// Subscription settings.
+    Subscription,
 }
 
 impl Action {
@@ -131,6 +135,79 @@ impl Action {
                 "ChangeMessageVisibilityBatchResultEntry.N (array)",
             ) => Support::Partial,
             (Self::PurgeQueue, Direction::Request, "QueueUrl") => Support::Yes,
+            (Self::CreateTopic, Direction::Request, "Attributes (map)") => Support::Partial,
+            (Self::CreateTopic, Direction::Request, "Name") => Support::Yes,
+            (Self::CreateTopic, Direction::Request, "Tags.member.N (array)") => Support::No,
+            (Self::CreateTopic, Direction::Response, "TopicArn") => Support::Yes,
+            (Self::DeleteTopic, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::ListTopics, Direction::Request, "NextToken") => Support::No,
+            (Self::ListTopics, Direction::Response, "NextToken") => Support::No,
+            (Self::ListTopics, Direction::Response, "Topics.member.N (array)") => Support::Yes,
+            (Self::ListSubscriptions, Direction::Request, "NextToken") => Support::No,
+            (Self::ListSubscriptions, Direction::Response, "NextToken") => Support::No,
+            (Self::ListSubscriptions, Direction::Response, "Subscriptions.member.N (array)") => {
+                Support::Yes
+            }
+            (Self::ListSubscriptionsByTopic, Direction::Request, "NextToken") => Support::No,
+            (Self::ListSubscriptionsByTopic, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::ListSubscriptionsByTopic, Direction::Response, "NextToken") => Support::No,
+            (
+                Self::ListSubscriptionsByTopic,
+                Direction::Response,
+                "Subscriptions.member.N (array)",
+            ) => Support::Yes,
+            (Self::Publish, Direction::Request, "Message") => Support::Yes,
+            (Self::Publish, Direction::Request, "MessageAttributes") => Support::Yes,
+            (Self::Publish, Direction::Request, "MessageDeduplicationId") => Support::Yes,
+            (Self::Publish, Direction::Request, "MessageGroupId") => Support::No,
+            (Self::Publish, Direction::Request, "MessageStructure") => Support::No,
+            (Self::Publish, Direction::Request, "PhoneNumber") => Support::No,
+            (Self::Publish, Direction::Request, "Subject") => Support::Yes,
+            (Self::Publish, Direction::Request, "TargetArn") => Support::No,
+            (Self::Publish, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::Publish, Direction::Response, "MessageId") => Support::Yes,
+            (Self::Publish, Direction::Response, "SequenceNumber") => Support::No,
+            (
+                Self::PublishBatch,
+                Direction::Request,
+                "PublishBatchRequestEntries.member.N (array)",
+            ) => Support::Partial,
+            (Self::PublishBatch, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::PublishBatch, Direction::Response, "Failed.member.N (array)") => Support::Yes,
+            (Self::PublishBatch, Direction::Response, "Successful.member.N (array)") => {
+                Support::Yes
+            }
+            (Self::Subscribe, Direction::Request, "Attributes (map)") => Support::Partial,
+            (Self::Subscribe, Direction::Request, "Endpoint") => Support::Yes,
+            (Self::Subscribe, Direction::Request, "Protocol") => Support::Partial,
+            (Self::Subscribe, Direction::Request, "ReturnSubscriptionArn") => Support::Yes,
+            (Self::Subscribe, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::Subscribe, Direction::Response, "SubscriptionArn") => Support::Yes,
+            (Self::Unsubscribe, Direction::Request, "SubscriptionArn") => Support::Yes,
+            (Self::GetTopicAttributes, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::GetTopicAttributes, Direction::Response, "Attributes (map)") => Support::Partial,
+            (Self::SetTopicAttributes, Direction::Request, "AttributeName") => Support::Partial,
+            (Self::SetTopicAttributes, Direction::Request, "AttributeValue") => Support::Yes,
+            (Self::SetTopicAttributes, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::ConfirmSubscription, Direction::Request, "AuthenticateOnUnsubscribe") => {
+                Support::No
+            }
+            (Self::ConfirmSubscription, Direction::Request, "Token") => Support::Yes,
+            (Self::ConfirmSubscription, Direction::Request, "TopicArn") => Support::Yes,
+            (Self::ConfirmSubscription, Direction::Response, "SubscriptionArn") => Support::Yes,
+            (Self::GetSubscriptionAttributes, Direction::Request, "SubscriptionArn") => {
+                Support::Yes
+            }
+            (Self::GetSubscriptionAttributes, Direction::Response, "Attributes (map)") => {
+                Support::Partial
+            }
+            (Self::SetSubscriptionAttributes, Direction::Request, "AttributeName") => {
+                Support::Partial
+            }
+            (Self::SetSubscriptionAttributes, Direction::Request, "AttributeValue") => Support::Yes,
+            (Self::SetSubscriptionAttributes, Direction::Request, "SubscriptionArn") => {
+                Support::Yes
+            }
             _ => Support::Unlisted,
         }
     }
@@ -173,6 +250,24 @@ impl Vocabulary {
             (Self::Message, "SequenceNumber") => Support::Yes,
             (Self::Message, "SenderId") => Support::Yes,
             (Self::Message, "SentTimestamp") => Support::Yes,
+            (Self::Topic, "ContentBasedDeduplication") => Support::Yes,
+            (Self::Topic, "DeliveryPolicy") => Support::No,
+            (Self::Topic, "DisplayName") => Support::No,
+            (Self::Topic, "EffectiveDeliveryPolicy") => Support::No,
+            (Self::Topic, "FifoTopic") => Support::Yes,
+            (Self::Topic, "KmsMasterKeyId") => Support::No,
+            (Self::Topic, "Owner") => Support::Yes,
+            (Self::Topic, "Policy") => Support::No,
+            (Self::Topic, "SignatureVersion") => Support::No,
+            (Self::Topic, "SubscriptionsConfirmed") => Support::Yes,
+            (Self::Topic, "SubscriptionsDeleted") => Support::Yes,
+            (Self::Topic, "SubscriptionsPending") => Support::Yes,
+            (Self::Topic, "TopicArn") => Support::Yes,
+            (Self::Subscription, "DeliveryPolicy") => Support::No,
+            (Self::Subscription, "FilterPolicy") => Support::No,
+            (Self::Subscription, "RawMessageDelivery") => Support::No,
+            (Self::Subscription, "RedrivePolicy") => Support::No,
+            (Self::Subscription, "SubscriptionRoleArn") => Support::No,
             _ => Support::Unlisted,
         }
     }
