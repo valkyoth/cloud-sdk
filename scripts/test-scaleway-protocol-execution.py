@@ -66,6 +66,25 @@ class ProtocolEvidence(unittest.TestCase):
                 with self.assertRaises(InventoryError):
                     check.fixture_links("queues", 55, tables=root / "src")
 
+    def test_cockpit_requires_every_row_and_unique_complete_expansion(self):
+        relative = Path("tests/cockpit/observed.tsv")
+        rows = (check.TABLES.parent / relative).read_bytes().splitlines()
+        observed = check.fixture_links("cockpit", 65)
+        self.assertEqual(len(observed), 55)
+        self.assertTrue(check.DEDICATED.isdisjoint(observed))
+        with tempfile.TemporaryDirectory() as work:
+            tables = Path(work) / "src"
+            target = tables.parent / relative
+            target.parent.mkdir(parents=True)
+            for changed in [rows[:-1], [*rows, rows[0]],
+                            [row.replace(b"managerstatus,", b"") for row in rows],
+                            [row.replace(b"managerstatus", b"managerbuild") for row in rows],
+                            [row.replace(b"managerstatus", b"manager?") for row in rows],
+                            [rows[0] + b"0", *rows[1:]]]:
+                target.write_bytes(b"\n".join(changed))
+                with self.assertRaises(InventoryError):
+                    check.fixture_links("cockpit", 65, tables=tables)
+
     def test_sources_are_complete_and_disjoint(self):
         row = {"s3/op": {"owner": 24}}
         suite = ("s3", "storage::one", 1, lambda: row)

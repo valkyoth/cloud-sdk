@@ -105,6 +105,12 @@ impl<'a> TransferAuth<'a> {
             (Family::Generative(_), Audience::Generative, Method::Get | Method::Post)
             | (Family::RegistryBearer(_) | Family::RegistryBasic(_), Audience::Registry, _)
             | (Family::Cockpit(..), Audience::Cockpit(_), Method::Get | Method::Post) => Ok(()),
+            // Buffered C13-approved administration only. The finite stream
+            // direction check still rejects bodyless DELETE.
+            #[cfg(feature = "cockpit")]
+            (Family::Cockpit(_, CockpitAuth::Bearer), Audience::Cockpit(_), Method::Delete) => {
+                Ok(())
+            }
             #[cfg(feature = "sigv4")]
             (Family::Signed { .. }, Audience::S3, Method::Put)
             | (

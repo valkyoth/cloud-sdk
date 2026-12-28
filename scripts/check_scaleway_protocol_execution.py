@@ -16,10 +16,17 @@ TABLES = ROOT / "crates/cloud-sdk-scaleway/src"
 LEDGER = ROOT / "provider-drift/scaleway/contracts.jsonl"
 
 
+REMOTE_READ = "cockpit/metrics/POST/prometheus/api/v1/read"
+LOG_TAIL = "cockpit/logs/GET/loki/api/v1/tail"
+DEDICATED = {REMOTE_READ, LOG_TAIL}
+
+
 def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = LEDGER) -> dict:
     """Compare the exact table consumed by the Rust test with the reviewed source rows."""
     if name in {"queues", "topics"}:
         path = tables.parent / "tests/messaging_submit" / (name + ".tsv")
+    elif name == "cockpit":
+        path = tables.parent / "tests/cockpit/observed.tsv"
     else:
         path = tables / name / "tests/evidence.tsv"
     data = read_bounded_bytes(path, name, 128 * 1024)
@@ -29,17 +36,22 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
         require(key and key not in observed, f"{name} duplicate fixture key")
         if name in {"queues", "topics"}:
             require(operation == key.rsplit("/", 1)[-1].lower(), f"{name} action mismatch")
-        require(operation not in ids and re.fullmatch(r"[a-z0-9_]+", operation),
-                f"{name} duplicate or malformed operation ID")
+        for label in operation.split(",") if name == "cockpit" else (operation,):
+            require(label not in ids and re.fullmatch(r"[a-z0-9_]+", label),
+                    f"{name} duplicate or malformed operation ID")
+            ids.add(label)
         require(re.fullmatch(r"[0-9a-f]{64}", digest), f"{name} malformed digest")
-        ids.add(operation)
         observed[key] = (method, digest)
+    if name == "cockpit":
+        require(len(ids) == 68, "Cockpit wildcard expansion drift")
     expected = {}
     source = read_bounded_bytes(ledger, "Scaleway ledger", 16 * 1024 * 1024)
     for row in map(load_json, source.splitlines()):
         if row["owner"] != owner:
             continue
         key = row["id"]
+        if name == "cockpit" and key in DEDICATED:
+            continue
         require(key not in expected, f"{name} duplicate ledger identity")
         expected[key] = (row["method"], row["contract_sha256"])
     require(observed and expected == observed, f"{name} protocol evidence drift")
@@ -48,6 +60,8 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
 
 # Accepted evidence cannot rely on another test populating the same counters.
 SUITES = (
+    ("cockpit", ("cockpit", "matrix::every_concrete_operation_in_three_modes"),
+     55, partial(fixture_links, "cockpit", 65)),
     ("s3", "storage::tests::coverage::every_supported_contract_executes", 57, s3_links),
     ("registry", "registry::tests::all_routes_execute", 9, partial(fixture_links, "registry", 29)),
     ("queues", ("messaging_submit", "queues::every_queue_action_signed_and_submitted_in_three_modes"),

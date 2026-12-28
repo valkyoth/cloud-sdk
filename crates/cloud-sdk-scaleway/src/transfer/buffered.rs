@@ -1,10 +1,12 @@
 //! Provider-private handoff for exact buffered requests. The permit executor
 //! owns the response (including the checked error observer), not a stream sink.
 use super::{DataError, DataTransfer, TransferAuth, dispatch::Admission};
-use crate::{
-    credentials::{AccessKeyPair, CredentialDispatch},
-    endpoint::BoundTarget,
-};
+#[cfg(any(feature = "queues", feature = "topics"))]
+use crate::credentials::AccessKeyPair;
+#[cfg(feature = "cockpit")]
+use crate::credentials::ProductToken;
+use crate::{credentials::CredentialDispatch, endpoint::BoundTarget};
+use cloud_sdk::retry::{DigestAlgorithm, FingerprintHasher};
 use cloud_sdk::{
     authentication::{
         AsyncAuthenticatedTransport, AuthenticatedRequest, BlockingAuthenticatedTransport,
@@ -18,10 +20,13 @@ use cloud_sdk::{
         TransportFailure, TransportRequest,
     },
 };
+use cloud_sdk_sanitization::sanitize_bytes;
+use sha2::{Digest, Sha256};
 
 impl<'a> TransferAuth<'a> {
     /// Share the stream admission rules without converting a buffered operation
     /// into a stream or exposing dispatch authority to application code.
+    #[cfg(any(feature = "queues", feature = "topics"))]
     pub(crate) fn reserve_query(
         self,
         bound: BoundTarget<'_>,
@@ -33,6 +38,38 @@ impl<'a> TransferAuth<'a> {
         match self.reserve_at(bound, transport, now)? {
             Admission::Signed(dispatch, _, None) => Ok(dispatch),
             _ => Err(DataError::Family),
+        }
+    }
+}
+
+#[cfg(feature = "cockpit")]
+impl<'a> TransferAuth<'a> {
+    /// Issue only the scoped Bearer header, with no fallback or URL credential.
+    pub(crate) fn cockpit_header<'b>(
+        self,
+        bound: BoundTarget<'b>,
+        request: PreparedRequest<'b>,
+        executor: &(impl BoundTransport + ?Sized),
+        now: CredentialTimestamp,
+        scratch: &'b mut cloud_sdk_sanitization::SecretBuffer<'_>,
+    ) -> Result<(CredentialDispatch<'a, ProductToken>, HeaderValue<'b>), DataError> {
+        use super::{CockpitAuth, wire::Proof};
+        use cloud_sdk::transport::TransferAuthorization;
+        if !matches!(self.0, super::auth::Family::Cockpit(_, CockpitAuth::Bearer)) {
+            return Err(DataError::Family);
+        }
+        DataTransfer::check_request(bound, request, &self)?;
+        let mut admission = self.reserve_at(bound, executor, now)?;
+        let head = admission.prepare(request, now, scratch);
+        let Admission::Product(dispatch, CockpitAuth::Bearer) = admission else {
+            return Err(DataError::Family);
+        };
+        match head {
+            Ok(Proof::Token(TransferAuthorization::Authorization(value))) => Ok((dispatch, value)),
+            other => {
+                dispatch.complete();
+                Err(other.err().unwrap_or(DataError::Family))
+            }
         }
     }
 }
@@ -190,5 +227,24 @@ where
             )
             .await
             .map_err(classify)
+    }
+}
+
+/// Shared one-attempt fingerprint for sensitive bodies and query text.
+pub(crate) struct PlanSha256;
+
+impl FingerprintHasher for PlanSha256 {
+    type Error = DataError;
+
+    fn algorithm(&self) -> DigestAlgorithm {
+        DigestAlgorithm::Sha256
+    }
+
+    fn digest(&self, input: &[u8], output: &mut [u8]) -> Result<usize, DataError> {
+        let target = output.get_mut(..32).ok_or(DataError::Encoding)?;
+        let mut digest = Sha256::digest(input);
+        target.copy_from_slice(&digest);
+        sanitize_bytes(&mut digest);
+        Ok(32)
     }
 }

@@ -6,6 +6,8 @@ extern crate alloc;
 #[cfg(any(test, feature = "std"))]
 extern crate std;
 
+#[cfg(feature = "cockpit")]
+pub mod cockpit;
 #[cfg(feature = "alloc")]
 pub mod control;
 #[cfg(feature = "alloc")]

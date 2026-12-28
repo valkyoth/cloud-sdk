@@ -97,6 +97,47 @@ def subscription_support(product: dict, row: dict) -> tuple[str, None]:
     return "no-supported-input", None
 
 
+# Broad Cockpit method lists are not Cartesian products. For these exact
+# pairs the pinned Loki/Mimir routers have no handler. See SCALEWAY_COCKPIT.
+UNMATCHED = frozenset({
+    "cockpit/metrics/POST/prometheus/api/v1/label/*",
+    "cockpit/metrics/POST/prometheus/api/v1/metadata",
+    "cockpit/metrics/GET/prometheus/api/v1/read",
+    "cockpit/metrics/POST/prometheus/api/v1/status/buildinfo",
+    "cockpit/metrics/POST/prometheus/api/v1/rules",
+    "cockpit/metrics/DELETE/prometheus/api/v1/rules",
+    "cockpit/metrics/POST/prometheus/api/v1/alerts",
+    "cockpit/metrics/DELETE/prometheus/api/v1/alerts",
+    "cockpit/metrics/POST/prometheus/config/v1/rules",
+    "cockpit/metrics/DELETE/prometheus/config/v1/rules",
+    "cockpit/logs/POST/loki/api/v1/tail",
+    "cockpit/logs/POST/loki/api/v1/rules",
+    "cockpit/logs/DELETE/loki/api/v1/rules",
+    "cockpit/logs/POST/api/prom/rules",
+    "cockpit/logs/DELETE/api/prom/rules",
+    "cockpit/logs/POST/prometheus/api/v1/rules",
+    "cockpit/logs/DELETE/prometheus/api/v1/rules",
+    "cockpit/logs/POST/prometheus/api/v1/alerts",
+    "cockpit/logs/DELETE/prometheus/api/v1/alerts",
+})
+
+
+def cockpit_contracts(product: dict):
+    seen = set()
+    for row in product["endpoints"]:
+        key = "cockpit/" + row["kind"] + "/" + row["method"] + row["path"]
+        require(key not in seen and row["owner"] in (65, 66), "duplicate or unknown Cockpit route")
+        seen.add(key)
+        checkpoint, status = row["owner"], "supported"
+        if key in UNMATCHED:
+            require(checkpoint == 65, "incorrect owner for unsupported Cockpit route")
+            checkpoint, status = None, "no-upstream-route"
+        yield dict(id=key, source=URLS["cockpit"], authority=row["authority"],
+                   auth=product["auth"], owner=checkpoint, path=row["path"],
+                   method=row["method"], disposition=status), {"provider": row}
+    require(UNMATCHED.issubset(seen), "Cockpit method exclusions changed")
+
+
 def protocol_contracts(lock: dict):
     source = Sources(protocols.PROTOCOLS)
     records = {s["url"]: s for s in lock["sources"]}
@@ -132,11 +173,7 @@ def protocol_contracts(lock: dict):
                                disposition="supported" if row["owner"] else "upstream-only",
                                path=row["uri"], method=method), {"oci": row}
         elif kind == "cockpit":
-            for row in product["endpoints"]:
-                yield dict(id="cockpit/" + row["kind"] + "/" + row["method"] + row["path"],
-                           source=URLS["cockpit"], authority=row["authority"], auth=product["auth"],
-                           owner=row["owner"], path=row["path"], method=row["method"],
-                           disposition="supported"), {"provider": row}
+            yield from cockpit_contracts(product)
         else:
             raise InventoryError(f"unassigned compatibility family: {kind}")
 

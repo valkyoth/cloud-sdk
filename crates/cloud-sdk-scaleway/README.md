@@ -126,6 +126,8 @@ support without selecting a network client.
 for prepared S3, SQS and SNS requests without an implicit clock or credential
 lookup. Presigned URLs grant access and must be kept out of logs.
 
+The `cockpit` feature provides [metrics, log and trace queries and administration](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COCKPIT.md). Use a separate data-source token with only the required grants, never a control-plane credential.
+
 Enable `topics` for [signed topic requests](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_TOPICS.md). Publication and subscription are independent permissions. Review destinations before confirming delivery.
 
 Enable `queues` for [signed queue requests](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_QUEUES.md). Use project- and region-scoped messaging credentials, not control-plane keys.

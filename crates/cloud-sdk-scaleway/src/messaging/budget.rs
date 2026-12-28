@@ -1,4 +1,5 @@
 use super::{Action, Error, MAX_REQUEST_BYTES, MAX_RESPONSE_BYTES, Operation, Prepared};
+use crate::transfer::buffered::PlanSha256;
 use crate::{
     endpoint::Destination,
     workflow::{Approval, Confirmation, ConfirmedPlan, RemoteState, WorkflowScope},
@@ -6,10 +7,8 @@ use crate::{
 use cloud_sdk::{
     authentication::{CredentialTimestamp, UnixTime},
     operation::{PermitContext, PermitTimestamp, PermitValidity, PreparedRequest},
-    retry::{DigestAlgorithm, FingerprintHasher},
 };
-use cloud_sdk_sanitization::{SecretBoxBytes, sanitize_bytes};
-use sha2::{Digest, Sha256};
+use cloud_sdk_sanitization::SecretBoxBytes;
 
 /// Caller-authorized bounds for a single transaction. These are local policy,
 /// not extra form parameters and not a provider idempotency guarantee.
@@ -206,23 +205,5 @@ impl Window {
             return Err(Error::Deadline);
         }
         Ok(())
-    }
-}
-
-struct PlanSha256;
-
-impl FingerprintHasher for PlanSha256 {
-    type Error = Error;
-
-    fn algorithm(&self) -> DigestAlgorithm {
-        DigestAlgorithm::Sha256
-    }
-
-    fn digest(&self, input: &[u8], output: &mut [u8]) -> Result<usize, Error> {
-        let target = output.get_mut(..32).ok_or(Error::Limit)?;
-        let mut digest = Sha256::digest(input);
-        target.copy_from_slice(&digest);
-        sanitize_bytes(&mut digest);
-        Ok(32)
     }
 }

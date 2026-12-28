@@ -165,6 +165,27 @@ class Coverage(unittest.TestCase):
             with self.assertRaises(InventoryError):
                 subscription_support(sns, candidate)
 
+    def test_cockpit_group_intersection(self):
+        from check_scaleway_coverage import UNMATCHED, cockpit_contracts
+        product = protocols.verify()["products"]["cockpit"]
+        source = list(cockpit_contracts(product))
+        self.assertEqual(len(source), 84)
+        self.assertEqual(len(UNMATCHED), 19)
+        for i, (contract, _) in enumerate(source):
+            if contract["id"] in UNMATCHED:
+                self.assertIsNone(contract["owner"])
+                self.assertEqual(contract["disposition"], "no-upstream-route")
+                for field, value in [("owner", 66), ("path", "/changed"), ("method", "PATCH")]:
+                    drift = deepcopy(product)
+                    drift["endpoints"][i][field] = value
+                    with self.assertRaises(InventoryError):
+                        list(cockpit_contracts(drift))
+        reviewed = {row["id"]: row["owner"] for row, _ in source}
+        self.assertEqual(reviewed["cockpit/metrics/POST/prometheus/api/v1/read"], 65)
+        self.assertEqual(reviewed["cockpit/logs/GET/loki/api/v1/tail"], 65)
+        self.assertIsNone(reviewed["cockpit/logs/POST/loki/api/v1/tail"])
+        self.assertIsNone(reviewed["cockpit/metrics/GET/prometheus/api/v1/read"])
+
     def test_real_owners_and_denominator(self):
         entries = verify()
         excluded = [r for r in entries.values() if r["disposition"] == "no-supported-input"]
