@@ -7,6 +7,8 @@ pub mod annotations;
 pub mod apple_silicon;
 /// artifactregistry contracts.
 pub mod artifactregistry;
+/// audit trail contracts.
+pub mod audit_trail;
 /// autoscaling contracts.
 pub mod autoscaling;
 /// baremetal contracts.
@@ -33,6 +35,8 @@ pub mod dedibox;
 pub mod domain;
 /// edge services contracts.
 pub mod edge_services;
+/// environmental footprint contracts.
+pub mod environmental_footprint;
 /// file contracts.
 pub mod file;
 /// flexible ip contracts.

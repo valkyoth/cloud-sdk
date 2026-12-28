@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod audit;
+pub use audit::{AuditChange, AuditReview};
 mod mailbox;
 pub mod monitoring;
 pub use mailbox::{MailboxChange, MailboxReview, MailboxRouting, MailboxTerm};
@@ -110,6 +112,7 @@ contracts! {
     62 => email,
     63 => mailbox,
     64 => monitoring,
+    67 => audit,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -148,6 +151,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Audit(&'a AuditReview<'a>),
     Monitoring(&'a monitoring::Review<'a>),
     Mailbox(&'a MailboxReview<'a>),
     Email(&'a email::EmailReview<'a>),

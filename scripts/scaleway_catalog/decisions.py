@@ -60,9 +60,12 @@ from .mailbox import REQUIRED as MAILBOX
 
 from .monitoring import REQUIRED as MONITORING
 
+from .audit import REQUIRED as AUDIT
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **AUDIT,
     **MONITORING,
     **MAILBOX,
     **EMAIL,
