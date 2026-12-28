@@ -1,3 +1,4 @@
+use super::access::{Attempt, dispatch_async};
 use core::{fmt, future::Future};
 
 use cloud_sdk::{
@@ -94,7 +95,7 @@ impl Download<'_> {
     fn prepare<'r>(
         &'r self,
         transport: &(impl BoundTransport + ?Sized),
-        access: &'r Access<'_>,
+        access: &'r mut Attempt<'_, '_>,
         scratch: &[u8],
     ) -> Result<PreparedTransfer<'r>, Error> {
         if scratch.is_empty() {
@@ -106,7 +107,13 @@ impl Download<'_> {
         let binding = destination
             .authentication(&mut audience)
             .map_err(|_| Error::Binding)?;
-        let field = access.resolve(binding.policy())?.ok_or(Error::Binding)?;
+        let field = access
+            .resolve(
+                self.repository(),
+                super::Operation::GetBlob,
+                binding.policy(),
+            )?
+            .ok_or(Error::Binding)?;
         PreparedTransfer::new(
             destination.identity(),
             request,
@@ -117,7 +124,7 @@ impl Download<'_> {
     }
 
     /// Download into a transactional blocking sink. The neutral transfer
-    /// executor requires a staged registry login; anonymous access is rejected.
+    /// executor requires a registry login; anonymous access is rejected.
     pub fn execute_blocking<T: BlockingTransferExecutor + ?Sized, D: BlockingStreamSink>(
         &self,
         transport: &T,
@@ -128,21 +135,23 @@ impl Download<'_> {
     ) -> Result<StreamCompletion, DownloadError<T::Error, D::Error>> {
         let mut pending =
             Pending::new(self.sink(sink), BlockingStreamSink::abort, scratch, outcome);
-        let transfer = self
-            .prepare(transport, &access, pending.scratch.as_slice())
-            .map_err(DownloadError::Admission)?;
-        transport
-            .download_prepared(
-                transfer,
-                &mut pending.sink,
-                pending.scratch.as_mut_slice(),
-                pending.outcome,
-            )
-            .map_err(DownloadError::Transfer)
+        access.dispatch(|login| {
+            let transfer = self
+                .prepare(transport, login, pending.scratch.as_slice())
+                .map_err(DownloadError::Admission)?;
+            transport
+                .download_prepared(
+                    transfer,
+                    &mut pending.sink,
+                    pending.scratch.as_mut_slice(),
+                    pending.outcome,
+                )
+                .map_err(DownloadError::Transfer)
+        })
     }
 
     /// Download into a transactional Send-async sink. Cancellation aborts
-    /// tentative output even before the first poll. Requires a staged login.
+    /// tentative output even before the first poll. Requires a registry login.
     pub fn execute_async<'a, T, D>(
         &'a self,
         transport: &'a T,
@@ -157,23 +166,25 @@ impl Download<'_> {
     {
         let mut pending = Pending::new(self.sink(sink), AsyncStreamSink::abort, scratch, outcome);
         async move {
-            let transfer = self
-                .prepare(transport, &access, pending.scratch.as_slice())
-                .map_err(DownloadError::Admission)?;
-            transport
-                .download_prepared(
-                    transfer,
-                    &mut pending.sink,
-                    pending.scratch.as_mut_slice(),
-                    pending.outcome,
-                )
-                .await
-                .map_err(DownloadError::Transfer)
+            dispatch_async!(access, |login| {
+                let transfer = self
+                    .prepare(transport, login, pending.scratch.as_slice())
+                    .map_err(DownloadError::Admission)?;
+                transport
+                    .download_prepared(
+                        transfer,
+                        &mut pending.sink,
+                        pending.scratch.as_mut_slice(),
+                        pending.outcome,
+                    )
+                    .await
+                    .map_err(DownloadError::Transfer)
+            })
         }
     }
 
     /// Download into a transactional local-async sink. Cancellation aborts
-    /// tentative output even before the first poll. Requires a staged login.
+    /// tentative output even before the first poll. Requires a registry login.
     pub fn execute_local_async<'a, T, D>(
         &'a self,
         transport: &'a T,
@@ -193,18 +204,20 @@ impl Download<'_> {
             outcome,
         );
         async move {
-            let transfer = self
-                .prepare(transport, &access, pending.scratch.as_slice())
-                .map_err(DownloadError::Admission)?;
-            transport
-                .download_prepared_local(
-                    transfer,
-                    &mut pending.sink,
-                    pending.scratch.as_mut_slice(),
-                    pending.outcome,
-                )
-                .await
-                .map_err(DownloadError::Transfer)
+            dispatch_async!(access, |login| {
+                let transfer = self
+                    .prepare(transport, login, pending.scratch.as_slice())
+                    .map_err(DownloadError::Admission)?;
+                transport
+                    .download_prepared_local(
+                        transfer,
+                        &mut pending.sink,
+                        pending.scratch.as_mut_slice(),
+                        pending.outcome,
+                    )
+                    .await
+                    .map_err(DownloadError::Transfer)
+            })
         }
     }
 }

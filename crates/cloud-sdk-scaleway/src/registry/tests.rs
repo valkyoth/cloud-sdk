@@ -14,6 +14,7 @@ mod authenticated;
 mod client;
 mod executor;
 mod handoff;
+mod login;
 mod protocol;
 mod stream;
 mod upload;

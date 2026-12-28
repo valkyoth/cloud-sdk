@@ -84,6 +84,44 @@ documents Docker login with the username `nologin` and an API secret key.
 This is not control-plane X-Auth-Token injection. The client never invokes a
 CLI, guesses an auth scheme or obtains a token.
 
+Prefer `Access::basic` for an independently configured Registry password
+or `Access::bearer` for a Registry bearer token. No header construction is
+necessary. The caller chooses the allowed repository, operation and grant
+independently of the request and all challenge metadata. The example uses
+an application-owned clock and credential owner; use a lifetime matching
+the actual credential and do not invent a fresh expiry for an existing key.
+
+```rust
+use cloud_sdk::authentication::{CredentialLifetime, CredentialTimestamp};
+use cloud_sdk_scaleway::{
+    credentials::{Credentials, ProductToken},
+    registry::{Access, Client, Operation, Repository},
+};
+# fn check(client: &Client<'_,cloud_sdk_reqwest::blocking::RawBlockingClient>,
+#          configured: Repository<'_>, password: &mut [u8],
+#          lifetime: Option<CredentialLifetime>, clock: &(dyn Fn() -> CredentialTimestamp + Sync))
+#     -> Result<(), Box<dyn core::error::Error>> {
+let password = ProductToken::from_mut_bytes(password)?;
+let mut audience = [0; 512];
+let scope = configured.destination().authentication(&mut audience)?.credential_scope()?;
+let owner = Credentials::new(scope, password, lifetime, clock())?;
+let snapshot = owner.snapshot(scope, clock())?;
+let login = Access::basic(configured, Operation::Check, &snapshot, clock);
+client.check()?.execute_blocking(login)?;
+# Ok(())
+# }
+```
+
+The login is consumed once. Each typed attempt checks the exact repository
+and operation, origin, project, namespace, generation and validity before
+dispatch. A queued future has no reservation until polled. Cancellation
+after reservation, an unknown delivery, HTTP 401 or 403 closes the
+generation. The adapter does not refresh, replay or follow a challenge.
+Other classified final responses and known non-delivery release the
+reservation. Keep the owner across attempts to coordinate rotation;
+the SDK checks local evidence, not the grants installed on the server.
+The same login forms apply to streamed uploads and verified downloads.
+
 A trusted data-plane credential adapter can hand one already encoded Basic
 or Bearer field to `Access::staged(stored_scope, protected_buffer)`. This
 accepts the **complete** Authorization value in a `SecretBuffer` of the exact
@@ -178,8 +216,8 @@ let complete = download.execute_blocking(
 ```
 
 The same arguments apply to `execute_async` and `execute_local_async`.
-These use the neutral transfer executor, which requires an explicitly
-staged registry login. For anonymous reads use the bounded client instead.
+These use the neutral transfer executor, which requires an explicit
+registry login. For anonymous reads use the bounded client instead.
 Before dispatch the client binds one full GET and the declared length to
 the exact destination and independently stored scope. The executor must
 enforce HTTPS, identity coding, 200, valid framing, deadlines, no redirects
@@ -267,7 +305,7 @@ A final nonempty PUT may instead supply the remaining bytes.
 For a nonempty, length-delimited source, use the same upload session and
 the neutral finite direct-upload executor. Each source supplies **only**
 the bytes for the current request and then EOF. A streaming call requires
-a pre-staged access field, a nonempty scratch buffer and caller-supplied
+a typed or staged login, a nonempty scratch buffer and caller-supplied
 `StreamLimits`; the 8 MiB buffered cap does not apply.
 
 ```rust

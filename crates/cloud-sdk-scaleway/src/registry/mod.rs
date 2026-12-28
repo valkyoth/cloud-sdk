@@ -59,6 +59,7 @@
 //! }
 //! ```
 
+mod access;
 mod challenge;
 mod client;
 mod dispatch;
@@ -77,9 +78,9 @@ mod target;
 mod transfer;
 mod upload;
 
+pub use access::Access;
 pub use challenge::Challenge;
 pub use client::{Call, Client, Write};
-pub use dispatch::Access;
 pub use error::{Code, Error, Failure};
 pub use manifest::{
     Descriptor, DescriptorRole, MAX_DESCRIPTORS, MAX_MANIFEST_BYTES, Manifest, ManifestType,

@@ -1,3 +1,4 @@
+use super::access::{Attempt, dispatch_async};
 use core::future::Future;
 
 use crate::cost::CostApproval;
@@ -26,7 +27,7 @@ use super::{
 #[must_use]
 pub struct StreamWrite<'a, 's, T: ?Sized, S, R>(StreamCall<'a, 's, T, S, R>);
 
-/// A confirmed, consumed-on-attempt direct transfer. Requires a staged login.
+/// A confirmed, consumed-on-attempt direct transfer. Requires a registry login.
 #[must_use]
 pub struct StreamCall<'a, 's, T: ?Sized, S, R> {
     call: Call<'a, 's, T, R>,
@@ -142,10 +143,10 @@ fn transfer<'r, T: BoundTransport + ?Sized, R>(
     call: &'r Call<'_, '_, T, R>,
     headers: &'r [RequestHeader<'r>],
     scratch: &'r mut [u8],
-    access: &'r Access<'_>,
+    access: &'r mut Attempt<'_, '_>,
     policy: StreamPolicy,
-) -> Result<(PreparedRequest<'r>, PreparedTransfer<'r>), Failure> {
-    let (prepared, field) = call.prepare(headers, scratch, access)?;
+) -> Result<(PreparedRequest<'r>, PreparedTransfer<'r>, Buffers), Failure> {
+    let (prepared, field, buffers) = call.prepare(headers, scratch, access)?;
     let transfer = PreparedTransfer::new(
         call.plan.repo.destination().identity(),
         prepared.transport_request(),
@@ -153,7 +154,7 @@ fn transfer<'r, T: BoundTransport + ?Sized, R>(
         policy,
     )
     .map_err(|_| Failure::not_sent(Error::Policy))?;
-    Ok((prepared, transfer))
+    Ok((prepared, transfer, buffers))
 }
 
 fn completed<H>(check: &Check, result: Result<(), TransportFailure<H>>) -> Result<(), Failure> {
@@ -176,8 +177,7 @@ macro_rules! execute {
         let mut audience = [0; MAX_SCOPE_VALUE_BYTES];
         let approval = $this.call.approval.take();
         let headers = $this.call.plan.headers().map_err(Failure::not_sent)?;
-        let (prepared, transfer) = transfer(&$this.call, &headers, &mut audience, &$access, $this.policy)?;
-        let mut buffers = Buffers::new(prepared)?;
+        let (prepared, transfer,mut buffers) = transfer(&$this.call, &headers, &mut audience, $access, $this.policy)?;
         let mut response = buffers.response();
         let mut source = Checked::<_, $local>($this.source, &mut $this.check);
         $this.call.authorize_cost(approval, prepared)?;
@@ -202,7 +202,7 @@ impl<T: ?Sized, S, R> StreamCall<'_, '_, T, S, R> {
         S: BlockingStreamSource,
     {
         let mut storage = SecretBuffer::new(scratch);
-        execute!(self, access, storage, upload_prepared, false)
+        access.dispatch(|login| execute!(self, login, storage, upload_prepared, false))
     }
 
     /// Stream one authenticated entity through the neutral Send executor.
@@ -219,7 +219,11 @@ impl<T: ?Sized, S, R> StreamCall<'_, '_, T, S, R> {
         R: Send,
     {
         let mut storage = SecretBuffer::new(scratch);
-        async move { execute!(self, access, storage, upload_prepared, false, await) }
+        async move {
+            dispatch_async!(access, |login| {
+                execute!(self, login, storage, upload_prepared, false, await)
+            })
+        }
     }
 
     /// Local asynchronous equivalent, including non-Send sources.
@@ -234,6 +238,10 @@ impl<T: ?Sized, S, R> StreamCall<'_, '_, T, S, R> {
         S: LocalAsyncStreamSource,
     {
         let mut storage = SecretBuffer::new(scratch);
-        async move { execute!(self, access, storage, upload_prepared_local, true, await) }
+        async move {
+            dispatch_async!(access, |login| {
+                execute!(self, login, storage, upload_prepared_local, true, await)
+            })
+        }
     }
 }

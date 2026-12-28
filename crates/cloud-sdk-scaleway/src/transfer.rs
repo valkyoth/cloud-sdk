@@ -87,6 +87,8 @@ mod wire;
 
 pub use auth::{CockpitAuth, TransferAuth};
 use dispatch::Direction;
+#[cfg(feature = "registry")]
+pub(crate) use dispatch::encode as encode_login;
 pub use error::{DataError, DownloadFailure, TransferFailure, UploadFailure};
 
 /// A checked data-plane request and a reference to one credential generation.

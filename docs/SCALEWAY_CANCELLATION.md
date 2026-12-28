@@ -25,6 +25,9 @@ thread order, sleeps or a wall-clock timeout.
 - [Registry](SCALEWAY_REGISTRY.md) `Access::staged` consumes one scoped field.
   It is not a `Credentials` owner; the caller handles login renewal. These tests
   do not infer rotation, challenge replay or a fallback authentication scheme.
+  The separate [typed login tests](../crates/cloud-sdk-scaleway/src/registry/tests/login.rs)
+  cover snapshot rotation, scratch cleanup and rejection on cancellation after
+  dispatch. Dropping an unpolled download leaves the generation available.
 
 ## Transfer checkpoints
 

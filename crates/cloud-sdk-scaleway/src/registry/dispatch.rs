@@ -1,8 +1,8 @@
+use super::access::{Attempt, dispatch_async};
 use alloc::vec::Vec;
-use core::fmt;
 
 use cloud_sdk::{
-    authentication::{AuthenticationScope, AuthenticationScopePolicy, MAX_SCOPE_VALUE_BYTES},
+    authentication::MAX_SCOPE_VALUE_BYTES,
     operation::PreparedRequest,
     transport::{
         AsyncAuthorizedRawHttpExecutor, AsyncExecutionError, BlockingAuthorizedRawHttpExecutor,
@@ -11,74 +11,8 @@ use cloud_sdk::{
         drive_async_raw, drive_local_authorized_raw, drive_local_raw,
     },
 };
-use cloud_sdk_sanitization::SecretBuffer;
 
-use super::{Call, Error, Failure, response};
-
-/// One explicit access choice. No credentials are loaded, minted or refreshed.
-pub struct Access<'a>(Option<(AuthenticationScope<'a>, SecretBuffer<'a>)>);
-
-impl<'a> Access<'a> {
-    /// Dispatch without an Authorization field, including for public pulls.
-    #[must_use]
-    pub const fn anonymous() -> Self {
-        Self(None)
-    }
-
-    /// Take an already encoded registry login from a trusted credential
-    /// adapter for this attempt only. The adapter owns expiry, rotation, scope
-    /// at ingestion and the original secret. Never derive the supplied scope
-    /// from a received URL, challenge or pending request. The staging buffer
-    /// is wiped on drop, including cancellation before the first poll.
-    #[must_use]
-    pub const fn staged(scope: AuthenticationScope<'a>, field: SecretBuffer<'a>) -> Self {
-        Self(Some((scope, field)))
-    }
-
-    pub(super) fn resolve(
-        &self,
-        policy: AuthenticationScopePolicy<'_>,
-    ) -> Result<Option<HeaderValue<'_>>, Error> {
-        let Some((scope, field)) = &self.0 else {
-            return Ok(None);
-        };
-        policy.validate(*scope).map_err(|_| Error::Binding)?;
-        let value = core::str::from_utf8(field.as_slice()).map_err(|_| Error::Binding)?;
-        let header = HeaderValue::new(value).map_err(|_| Error::Binding)?;
-        if let Some(basic) = value.strip_prefix("Basic ") {
-            let mut storage = [0; cloud_sdk::transport::MAX_HEADER_VALUE_BYTES];
-            let mut decoded = SecretBuffer::new(&mut storage);
-            let n = base64_ng::STANDARD
-                .decode_slice(basic.as_bytes(), decoded.as_mut_slice())
-                .map_err(|_| Error::Binding)?;
-            let password = decoded
-                .as_slice()
-                .get(..n)
-                .and_then(|bytes| bytes.strip_prefix(b"nologin:"))
-                .ok_or(Error::Binding)?;
-            if password.is_empty() || !password.iter().all(u8::is_ascii_graphic) {
-                return Err(Error::Binding);
-            }
-            return Ok(Some(header));
-        }
-        let token = value.strip_prefix("Bearer ").ok_or(Error::Binding)?;
-        let unpadded = token.trim_end_matches('=');
-        if unpadded.is_empty()
-            || !unpadded
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b"-._~+/".contains(&b))
-        {
-            return Err(Error::Binding);
-        }
-        Ok(Some(header))
-    }
-}
-
-impl fmt::Debug for Access<'_> {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str("Access([redacted])")
-    }
-}
+use super::{Access, Call, Error, Failure, response};
 
 fn failed<E: DeliveryClassified>(error: E) -> Failure {
     if let Some(status) = error.observed_status() {
@@ -131,8 +65,8 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
         &'r self,
         headers: &'r [RequestHeader<'r>],
         scratch: &'r mut [u8],
-        access: &'r Access<'_>,
-    ) -> Result<(PreparedRequest<'r>, Option<HeaderValue<'r>>), Failure> {
+        access: &'r mut Attempt<'_, '_>,
+    ) -> Result<(PreparedRequest<'r>, Option<HeaderValue<'r>>, Buffers), Failure> {
         self.plan
             .repo
             .destination()
@@ -142,10 +76,15 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
             .plan
             .prepare(self.body, headers, scratch)
             .map_err(Failure::not_sent)?;
+        let buffers = Buffers::new(prepared)?;
         let authorization = access
-            .resolve(prepared.authentication_policy())
+            .resolve(
+                self.plan.repo,
+                self.operation(),
+                prepared.authentication_policy(),
+            )
             .map_err(Failure::not_sent)?;
-        Ok((prepared, authorization))
+        Ok((prepared, authorization, buffers))
     }
 
     pub(super) fn finish(
@@ -165,28 +104,29 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
         T: BlockingAuthorizedRawHttpExecutor,
         T::Error: DeliveryClassified,
     {
-        let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
-        let approval = self.approval.take();
-        let headers = self.plan.headers().map_err(Failure::not_sent)?;
-        let (prepared, auth) = self.prepare(&headers, &mut scratch, &access)?;
-        let mut buffers = Buffers::new(prepared)?;
-        let mut response = buffers.response();
-        let request = prepared.transport_request();
-        let policy = prepared.raw_response_policy();
-        self.authorize_cost(approval, prepared)?;
-        match auth {
-            Some(value) => self.transport.execute_authorized(
-                self.plan.repo.destination().identity(),
-                value,
-                request,
-                policy,
-                response.writer(),
-            ),
-            None => self.transport.execute(request, policy, response.writer()),
-        }
-        .map_err(failed)?;
-        let (facts, checked) = response::admit(&self.plan, prepared, response)?;
-        self.finish(facts, checked)
+        access.dispatch(|login| {
+            let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
+            let approval = self.approval.take();
+            let headers = self.plan.headers().map_err(Failure::not_sent)?;
+            let (prepared, auth, mut buffers) = self.prepare(&headers, &mut scratch, login)?;
+            let mut response = buffers.response();
+            let request = prepared.transport_request();
+            let policy = prepared.raw_response_policy();
+            self.authorize_cost(approval, prepared)?;
+            match auth {
+                Some(value) => self.transport.execute_authorized(
+                    self.plan.repo.destination().identity(),
+                    value,
+                    request,
+                    policy,
+                    response.writer(),
+                ),
+                None => self.transport.execute(request, policy, response.writer()),
+            }
+            .map_err(failed)?;
+            let (facts, checked) = response::admit(&self.plan, prepared, response)?;
+            self.finish(facts, checked)
+        })
     }
 
     /// Execute once on a Send-async adapter. Dropping a pending future may
@@ -205,32 +145,35 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
         R: Send,
     {
         async move {
-            let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
-            let approval = self.approval.take();
-            let headers = self.plan.headers().map_err(Failure::not_sent)?;
-            let (prepared, auth) = self.prepare(&headers, &mut scratch, &access)?;
-            let mut buffers = Buffers::new(prepared)?;
-            let mut response = buffers.response();
-            let request = prepared.transport_request();
-            let policy = prepared.raw_response_policy();
-            self.authorize_cost(approval, prepared)?;
-            match auth {
-                Some(value) => {
-                    drive_async_authorized_raw(
-                        self.transport,
-                        self.plan.repo.destination().identity(),
-                        value,
-                        request,
-                        policy,
-                        response.writer(),
-                    )
-                    .await
+            dispatch_async!(access, |login| {
+                let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
+                let approval = self.approval.take();
+                let headers = self.plan.headers().map_err(Failure::not_sent)?;
+                let (prepared, auth, mut buffers) = self.prepare(&headers, &mut scratch, login)?;
+                let mut response = buffers.response();
+                let request = prepared.transport_request();
+                let policy = prepared.raw_response_policy();
+                self.authorize_cost(approval, prepared)?;
+                match auth {
+                    Some(value) => {
+                        drive_async_authorized_raw(
+                            self.transport,
+                            self.plan.repo.destination().identity(),
+                            value,
+                            request,
+                            policy,
+                            response.writer(),
+                        )
+                        .await
+                    }
+                    None => {
+                        drive_async_raw(self.transport, request, policy, response.writer()).await
+                    }
                 }
-                None => drive_async_raw(self.transport, request, policy, response.writer()).await,
-            }
-            .map_err(async_failed)?;
-            let (facts, checked) = response::admit(&self.plan, prepared, response)?;
-            self.finish(facts, checked)
+                .map_err(async_failed)?;
+                let (facts, checked) = response::admit(&self.plan, prepared, response)?;
+                self.finish(facts, checked)
+            })
         }
     }
 
@@ -241,31 +184,32 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
         T: LocalAuthorizedRawHttpExecutor,
         T::Error: DeliveryClassified,
     {
-        let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
-        let approval = self.approval.take();
-        let headers = self.plan.headers().map_err(Failure::not_sent)?;
-        let (prepared, auth) = self.prepare(&headers, &mut scratch, &access)?;
-        let mut buffers = Buffers::new(prepared)?;
-        let mut response = buffers.response();
-        let request = prepared.transport_request();
-        let policy = prepared.raw_response_policy();
-        self.authorize_cost(approval, prepared)?;
-        match auth {
-            Some(value) => {
-                drive_local_authorized_raw(
-                    self.transport,
-                    self.plan.repo.destination().identity(),
-                    value,
-                    request,
-                    policy,
-                    response.writer(),
-                )
-                .await
+        dispatch_async!(access, |login| {
+            let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
+            let approval = self.approval.take();
+            let headers = self.plan.headers().map_err(Failure::not_sent)?;
+            let (prepared, auth, mut buffers) = self.prepare(&headers, &mut scratch, login)?;
+            let mut response = buffers.response();
+            let request = prepared.transport_request();
+            let policy = prepared.raw_response_policy();
+            self.authorize_cost(approval, prepared)?;
+            match auth {
+                Some(value) => {
+                    drive_local_authorized_raw(
+                        self.transport,
+                        self.plan.repo.destination().identity(),
+                        value,
+                        request,
+                        policy,
+                        response.writer(),
+                    )
+                    .await
+                }
+                None => drive_local_raw(self.transport, request, policy, response.writer()).await,
             }
-            None => drive_local_raw(self.transport, request, policy, response.writer()).await,
-        }
-        .map_err(async_failed)?;
-        let (facts, checked) = response::admit(&self.plan, prepared, response)?;
-        self.finish(facts, checked)
+            .map_err(async_failed)?;
+            let (facts, checked) = response::admit(&self.plan, prepared, response)?;
+            self.finish(facts, checked)
+        })
     }
 }

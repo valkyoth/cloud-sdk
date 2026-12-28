@@ -169,7 +169,11 @@ impl Admission<'_> {
     }
 }
 
-fn encode(mode: CockpitAuth, value: &[u8], output: &mut [u8]) -> Result<usize, DataError> {
+pub(crate) fn encode(
+    mode: CockpitAuth,
+    value: &[u8],
+    output: &mut [u8],
+) -> Result<usize, DataError> {
     let prefix = match mode {
         CockpitAuth::Token => b"".as_slice(),
         CockpitAuth::Basic => b"Basic ",
