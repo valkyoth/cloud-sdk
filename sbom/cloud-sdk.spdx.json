@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-25T16:55:56Z",
+    "created": "2026-12-28T08:26:36Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-1be54ddf-89cf-4637-b809-2fba5def6543",
+  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-7803fb82-e667-4bee-bcec-392cd6e9fba8",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud_sdk",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f816bad970f3ddc39a62d63c0dd23c3eb49774dc"
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f816bad970f3ddc39a62d63c0dd23c3eb49774dc"
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f816bad970f3ddc39a62d63c0dd23c3eb49774dc"
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f816bad970f3ddc39a62d63c0dd23c3eb49774dc"
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,21 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f816bad970f3ddc39a62d63c0dd23c3eb49774dc"
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-cloud_sdk_scaleway",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f816bad970f3ddc39a62d63c0dd23c3eb49774dc"
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f816bad970f3ddc39a62d63c0dd23c3eb49774dc"
+          "checksumValue": "c311952e84ac89ec4adfd65566edf97e127f206c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -383,6 +397,15 @@
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-sanitization",
       "versionInfo": "1.1.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "description": "Typed, no_std-first Scaleway APIs for cloud-sdk.",
+      "downloadLocation": "NONE",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "cloud-sdk-scaleway",
+      "versionInfo": "0.0.0"
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",
@@ -3007,6 +3030,11 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-cloud_sdk_scaleway"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-File-cloud_sdk_testkit"
     },
     {
@@ -3038,6 +3066,11 @@
       "spdxElementId": "SPDXRef-File-cloud_sdk_sanitization",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-cloud_sdk_scaleway",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0"
     },
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk_testkit",
@@ -3343,6 +3376,21 @@
       "spdxElementId": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sanitization-2.2.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-serde--json-1.0.157"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-serde-1.0.230"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",

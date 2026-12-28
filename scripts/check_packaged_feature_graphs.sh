@@ -21,6 +21,9 @@ cargo package --locked -p cloud-sdk-cratesio --allow-dirty --all-features \
     --config 'patch.crates-io.cloud-sdk.path="crates/cloud-sdk"' \
     --config 'patch.crates-io.cloud-sdk-reqwest.path="crates/cloud-sdk-reqwest"' \
     --config 'patch.crates-io.cloud-sdk-sanitization.path="crates/cloud-sdk-sanitization"'
+cargo package --locked -p cloud-sdk-scaleway --allow-dirty --all-features \
+    --config 'patch.crates-io.cloud-sdk.path="crates/cloud-sdk"' \
+    --config 'patch.crates-io.cloud-sdk-sanitization.path="crates/cloud-sdk-sanitization"'
 scripts/check_packaged_reqwest_tests.sh
 
-printf '%s\n' "All six publishable package graphs passed Cargo verification."
+printf '%s\n' "Release packages and the unpublished Scaleway package passed Cargo verification."

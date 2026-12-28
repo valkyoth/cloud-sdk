@@ -68,6 +68,7 @@ check_portable_target() {
         -p cloud-sdk \
         -p cloud-sdk-cratesio \
         -p cloud-sdk-hetzner \
+        -p cloud-sdk-scaleway \
         -p cloud-sdk-sanitization \
         -p cloud-sdk-testkit
     cargo check --locked --target "$target" --no-default-features \
@@ -84,6 +85,10 @@ check_portable_target() {
         -p cloud-sdk-hetzner --features serde
     cargo check --locked --target "$target" --no-default-features \
         -p cloud-sdk-testkit --features alloc
+    cargo check --locked --target "$target" --no-default-features \
+        -p cloud-sdk-scaleway --features alloc
+    cargo check --locked --target "$target" --no-default-features \
+        -p cloud-sdk-scaleway --features serde
 
     case "$target" in
     aarch64-linux-android|aarch64-apple-ios|wasm32-unknown-unknown|thumbv7em-none-eabihf)
@@ -116,6 +121,7 @@ check_native() {
         -p cloud-sdk \
         -p cloud-sdk-cratesio \
         -p cloud-sdk-hetzner \
+        -p cloud-sdk-scaleway \
         -p cloud-sdk-sanitization \
         -p cloud-sdk-testkit
     cargo check --locked --all-targets --no-default-features \
@@ -143,7 +149,7 @@ check_default_boundary() {
         cargo tree --locked --workspace --target all \
             --edges normal --prefix none
     )"
-    allowed='^(cloud-sdk|cloud-sdk-cratesio|cloud-sdk-hetzner|cloud-sdk-reqwest|cloud-sdk-sanitization|cloud-sdk-testkit|ovhcloud-v2-probe|sanitization|subtle) v'
+    allowed='^(cloud-sdk|cloud-sdk-cratesio|cloud-sdk-hetzner|cloud-sdk-reqwest|cloud-sdk-scaleway|cloud-sdk-sanitization|cloud-sdk-testkit|ovhcloud-v2-probe|sanitization|subtle) v'
     unexpected="$(
         printf '%s\n' "$dependency_tree" \
             | grep -E '^[^[:space:]]+ v' \

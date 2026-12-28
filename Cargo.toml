@@ -4,6 +4,7 @@ members = [
     "crates/cloud-sdk-cratesio",
     "crates/cloud-sdk-hetzner",
     "crates/cloud-sdk-reqwest",
+    "crates/cloud-sdk-scaleway",
     "crates/cloud-sdk-sanitization",
     "crates/cloud-sdk-testkit",
     "provider-probes/ovhcloud-v2/harness",

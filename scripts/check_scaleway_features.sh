@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -eu
+
+# Exercise the provider in isolation so workspace feature unification cannot
+# conceal an accidental dependency on std or another feature.
+cargo test --locked -p cloud-sdk-scaleway --no-default-features
+for features in alloc serde std; do
+    cargo check --locked -p cloud-sdk-scaleway --no-default-features --features "$features"
+done
+cargo test --locked -p cloud-sdk-scaleway --all-features
+cargo clippy --locked -p cloud-sdk-scaleway --all-targets --all-features -- -D warnings

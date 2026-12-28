@@ -42,6 +42,7 @@ excluded = [
     "cloud-sdk-fuzz",
     "cloud-sdk-prepared-coverage-check",
     "cloud-sdk-reqwest-feature-unification-test",
+    "cloud-sdk-scaleway",
     "ovhcloud-v2-probe",
 ]
 

@@ -23,7 +23,7 @@ scripts/test-release-provenance.py
 scripts/test-latest-tools.py
 scripts/test-rustsec-advisories.py
 scripts/test-dependency-review.py
-scripts/check_dependency_review.py v1.1.3 1.1.4 docs/DEPENDENCY_REVIEW.md
+scripts/check_dependency_review.py v1.1.4 0.0.0 docs/SCALEWAY_DEPENDENCIES.md
 scripts/test-exact-dependency-pins.py
 scripts/check_exact_dependency_pins.py
 scripts/check_review_digests.py
@@ -38,6 +38,7 @@ python3 scripts/check_scaleway_drift.py
 python3 scripts/test-scaleway-coverage.py
 python3 scripts/test-scaleway-control-drift.py
 python3 scripts/test-scaleway-drift.py
+scripts/check_scaleway_features.sh
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin source-yaml-json
 scripts/test-provider-identities.py
 scripts/check_provider_identities.sh
