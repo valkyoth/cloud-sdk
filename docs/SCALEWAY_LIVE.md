@@ -1,9 +1,29 @@
 # Scaleway C77: one optional read
 
-**Status: offline fixtures only. No live result, account, entitlement, price
-or credential has been verified.** This is a local, ignored integration test,
-not a library feature or permission to run it. CI must never be given a key.
-If any prerequisite below is uncertain, skip the read and record **not run**.
+**Status: one blocking catalog read matched the fixture.** No other service,
+entitlement, account state or price was checked. This is a local, ignored
+integration test, not a library feature or permission to run it. CI must
+never be given a key. If any prerequisite below is uncertain, skip the
+read and record **not run**.
+
+## Evidence from 2026-12-28
+
+The maintainer approved exactly one no-cost `ListNodes` read with an
+isolated read-only application key. This approval has been consumed.
+The source and contract pins below were checked before the request.
+
+| Item | Result |
+| --- | --- |
+| Reviewed revision | `af760e20d3a982d8415d81116eca7d8119f918f3` |
+| Staged executable SHA-256 | `e354b6217b7970a05d20375d63213d721a074301e828cc20ba3a8056194d598d` |
+| Exercise | `control,blocking-rustls` on Linux; 1 passed, 0 failed, 0 ignored |
+| Result | Fixture shape matched. The response body and count were not retained. |
+| Other requests | None. No redirects, retries, project reads, writes or billable operations. |
+| Resource cleanup | Not applicable; no resources were provisioned or changed. |
+| Operator cleanup | Staged executable removed. Key revocation and local removal pending operator confirmation. |
+
+This evidence is for that revision only. Async paths, other products and
+later changes use offline fixtures. Approval details stay outside Git.
 
 ## Eligibility
 
@@ -176,9 +196,10 @@ inventory size. No body, address, count, request ID, key, path from the
 environment or provider error is logged. Only static test labels and
 outcomes are exposed by the harness; the Rust runner supplies its own summary.
 
-For **each** independently approved run, record the reviewed revision,
-binary digest, pinned contract digest, date, approval reference and static
-outcome outside the repository. Record `not run`, `rejected`, `failed`,
+For **each** independently approved run, keep the approval reference outside
+the repository. Record only the reviewed revision, binary digest, pinned
+contract digest, date, static outcome and cleanup status here. Record
+`not run`, `rejected`, `failed`,
 `timeout` or `fixture shape matched`. The last claim requires exit zero,
 `test read_only_edge_nodes ... ok` and exactly one passed test, none ignored
 or failed. A list, filter matching zero tests or skipped test is not evidence.
