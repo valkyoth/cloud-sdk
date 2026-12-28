@@ -207,33 +207,33 @@ fn dns_binds_an_explicit_destination_without_changing_projects() -> Check {
         scaleway_ns: true,
     };
     for (name, project_id, error) in [
-        (new, PROJECT, None),
-        ("", PROJECT, Some(ContractError::Missing)),
-        ("bad..name", PROJECT, Some(ContractError::Value)),
-        (new, OTHER, Some(ContractError::Scope)),
+        ("", PROJECT, ContractError::Missing),
+        ("bad..name", PROJECT, ContractError::Value),
+        (new, OTHER, ContractError::Scope),
     ] {
         let request = Rename::request(current, name, project_id)?;
         let review = DnsReview::new(account, DnsChange::Rename, &request).evidence(evidence);
         let intent = Intent::default().sensitive().review_dns(&review);
-        let prepared = client.prepare(&request, intent);
-        if let Some(error) = error {
-            assert_eq!(prepared.err(), Some(error));
-            continue;
-        }
-        let body = format!(r#"{{"new_dns_zone":"{new}","project_id":"{PROJECT}"}}"#);
-        prepared?.inspect(|method, path, data| {
+        assert_eq!(client.prepare(&request, intent).err(), Some(error));
+    }
+
+    assert!(Rename::NEW_DNS_ZONE.nullable());
+    let request = Rename::request(current, new, PROJECT)?;
+    let review = DnsReview::new(account, DnsChange::Rename, &request).evidence(evidence);
+    let intent = Intent::default().sensitive().review_dns(&review);
+    let body = format!(r#"{{"new_dns_zone":"{new}","project_id":"{PROJECT}"}}"#);
+    client
+        .prepare(&request, intent)?
+        .inspect(|method, path, data| {
             assert_eq!(method, Method::Patch);
             assert_eq!(path, "/domain/v2beta1/dns-zones/example.test");
             assert_eq!(data, Some(body.as_bytes()));
         })?;
-        let other = Rename::request(current, "other.example.test", PROJECT)?;
-        assert_eq!(
-            client.prepare(&other, intent).err(),
-            Some(ContractError::Intent)
-        );
-    }
-    assert!(Rename::NEW_DNS_ZONE.nullable());
-    let request = Rename::request(current, new, PROJECT)?;
+    let other = Rename::request(current, "other.example.test", PROJECT)?;
+    assert_eq!(
+        client.prepare(&other, intent).err(),
+        Some(ContractError::Intent)
+    );
     assert_eq!(
         request.with_null(Rename::NEW_DNS_ZONE).err(),
         Some(ContractError::Duplicate)
