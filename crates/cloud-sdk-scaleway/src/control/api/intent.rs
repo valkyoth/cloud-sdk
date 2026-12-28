@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod dedicated;
+pub use dedicated::{DedicatedAccess, DedicatedReview};
 mod edge;
 mod lb;
 pub mod metal;
@@ -61,6 +63,7 @@ contracts! {
     34 => edge,
     35..=36 => lb,
     37..=38 => metal,
+    39 => dedicated,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -99,6 +102,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Dedicated(&'a DedicatedReview<'a>),
     Metal(&'a metal::MetalReview<'a>),
     Lb(lb::LbReview<'a>),
     Edge(EdgeReview<'a>),

@@ -32,10 +32,6 @@ pub(super) struct Member {
 }
 
 #[derive(Clone, Copy)]
-#[expect(
-    dead_code,
-    reason = "The field compiler also covers the staged storage and networking formats"
-)]
 pub(super) enum Kind {
     String,
     Timestamp,
@@ -55,6 +51,10 @@ pub(super) enum Kind {
     Boolean,
     Binary,
     Point,
+    #[cfg_attr(
+        not(test),
+        expect(dead_code, reason = "First used by Serverless Functions")
+    )]
     Structured,
     Csv,
     Object(fn() -> &'static Definition),

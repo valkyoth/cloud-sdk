@@ -13,6 +13,8 @@ pub mod baremetal;
 pub mod billing;
 /// block contracts.
 pub mod block;
+/// dedibox contracts.
+pub mod dedibox;
 /// edge services contracts.
 pub mod edge_services;
 /// file contracts.
@@ -45,3 +47,5 @@ pub mod search;
 pub mod vpc;
 /// vpc gw contracts.
 pub mod vpc_gw;
+/// vps contracts.
+pub mod vps;
