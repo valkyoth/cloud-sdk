@@ -21,7 +21,7 @@ sdk::define::operation! { ListPublicCatalogProducts => super::ListPublicCatalogP
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/product-catalog/v2alpha1/public-catalog/products",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "products", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "products", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }

@@ -7,6 +7,8 @@ pub mod annotations;
 pub mod billing;
 /// iam contracts.
 pub mod iam;
+/// instance contracts.
+pub mod instance;
 /// marketplace contracts.
 pub mod marketplace;
 /// partner contracts.

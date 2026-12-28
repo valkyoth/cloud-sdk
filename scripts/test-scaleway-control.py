@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import check_scaleway_control_execution as runtime
 from generate_scaleway_control import reconcile
-from scaleway_catalog.emit import descriptor, quote, rule
+from scaleway_catalog.emit import descriptor, page, quote, rule
 from scaleway_catalog.patterns import table
 from scaleway_catalog.project import Projection, body_type
 from scaleway_catalog.schema import Model, Property, Type, Types, size, unwrap
@@ -42,6 +42,13 @@ class ExecutionLinks(unittest.TestCase):
 
 
 class ProjectionTests(unittest.TestCase):
+    def test_cursor_total_evidence_is_not_assumed_from_the_page_style(self):
+        cursor = dict(style="PageToken", field="servers", maximum=100, kind="Array")
+        for expected in ("Body", "Absent"):
+            self.assertIn("Total::" + expected, page(dict(cursor, total=expected)))
+        with self.assertRaises(InventoryError):
+            page(dict(cursor, total="Guess"))
+
     def test_unknown_constraints_are_not_treated_as_advice(self):
         for raw in [
             {"type": "string", "minProperties": 1},

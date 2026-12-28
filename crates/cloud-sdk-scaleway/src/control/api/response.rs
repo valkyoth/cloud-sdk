@@ -1,9 +1,10 @@
 use super::intent::Subject;
-use super::schema::{Collection, Pages, Paging, Reply};
+use super::schema::{Collection, Pages, Paging, Reply, Total};
 use super::*;
 use crate::control::execute::{MAX_BODY_BYTES, Metadata, Response};
 use crate::progress::{PageObservation, PageScope, ProgressError};
 use crate::wire::json;
+use cloud_sdk_sanitization::SecretBoxBytes;
 use core::marker::PhantomData;
 
 /// A schema-, scope- and HTTP-checked response. A success can still describe a
@@ -11,6 +12,7 @@ use core::marker::PhantomData;
 #[must_use]
 pub struct ControlResponse<O: Operation> {
     data: Option<Value>,
+    raw: Option<SecretBoxBytes>,
     metadata: Metadata,
     page: Option<Page>,
     marker: PhantomData<O>,
@@ -23,7 +25,7 @@ impl<O: Operation> fmt::Debug for ControlResponse<O> {
 }
 
 impl<O: Operation> ControlResponse<O> {
-    /// Access the operation's typed JSON object. No-content successes have none.
+    /// Access the typed JSON object. Empty and raw successes have none.
     pub fn data(&self) -> Result<View<'_, O::Output>> {
         View::new(self.data.as_ref().ok_or(ContractError::Missing)?)
     }
@@ -38,6 +40,25 @@ impl<O: Operation> ControlResponse<O> {
     #[must_use]
     pub const fn page(&self) -> Option<Page> {
         self.page
+    }
+}
+
+impl ControlResponse<instance::v1::api::GetServerUserData> {
+    /// Examine the original bytes without assuming UTF-8 or JSON. The SDK
+    /// clears its copy on drop. Never log the bytes; clear any copies you make.
+    ///
+    /// ```compile_fail
+    /// # use cloud_sdk_scaleway::control::{ControlResponse, instance::v1::api::GetServerUserData};
+    /// fn retain(response: &ControlResponse<GetServerUserData>) -> Option<&[u8]> {
+    ///     response.with_user_data(|bytes| bytes).ok()
+    /// }
+    /// ```
+    pub fn with_user_data<T>(&self, inspect: impl FnOnce(&[u8]) -> T) -> Result<T> {
+        Ok(self
+            .raw
+            .as_ref()
+            .ok_or(ContractError::Missing)?
+            .with_secret(inspect))
     }
 }
 
@@ -98,8 +119,22 @@ pub(super) fn decode<O: Operation>(
     }
     response.into_checked().decode_owned(|observed| {
         let bytes = observed.body();
+        let mut raw = None;
         let data = match spec.reply {
             Reply::Empty204 | Reply::Empty2xx if bytes.is_empty() => None,
+            Reply::Binary200 => {
+                if spec.key != "instance/v1/Api/GetServerUserData" {
+                    return Err(ContractError::Route);
+                }
+                if bytes.len() > MAX_BODY_BYTES {
+                    return Err(ContractError::Limit);
+                }
+                raw = Some(
+                    SecretBoxBytes::try_from_slice(bytes, MAX_BODY_BYTES)
+                        .map_err(|_| ContractError::Allocation)?,
+                );
+                None
+            }
             Reply::Json200 | Reply::Json201 | Reply::Json2xx => {
                 let value = json::decode(bytes, MAX_BODY_BYTES)?;
                 validation::response(<O::Output as schema::Sealed>::definition(), &value)?;
@@ -121,6 +156,7 @@ pub(super) fn decode<O: Operation>(
         };
         Ok(ControlResponse {
             data,
+            raw,
             metadata,
             page,
             marker: PhantomData,
@@ -171,29 +207,27 @@ fn pagination(
     {
         return Err(ContractError::Value);
     }
-    if profile.style == Paging::PageToken {
-        if total.is_some() {
-            return Err(ContractError::Value);
-        }
-        if let Some(cursor) = value
+    match profile.total {
+        Total::Body if body_total.is_none() => return Err(ContractError::Missing),
+        Total::Header if header_total.is_none() => return Err(ContractError::Missing),
+        Total::Absent if total.is_some() => return Err(ContractError::Value),
+        _ => {}
+    }
+    if profile.style == Paging::PageToken
+        && let Some(cursor) = value
             .get("next_page_token")?
             .filter(|v| v.kind() != json::Kind::Null)
-        {
-            cursor.with_text(|token| {
-                if !token.is_empty()
-                    && (count == 0
-                        || token.contains(char::is_control)
-                        || subject.query("page_token").map(Part::text).transpose()? == Some(token))
-                {
-                    return Err(ContractError::Value);
-                }
-                Ok(())
-            })??;
-        }
-    } else if (profile.header && header_total.is_none())
-        || (!profile.header && body_total.is_none())
     {
-        return Err(ContractError::Missing);
+        cursor.with_text(|token| {
+            if !token.is_empty()
+                && (count == 0
+                    || token.contains(char::is_control)
+                    || subject.query("page_token").map(Part::text).transpose()? == Some(token))
+            {
+                return Err(ContractError::Value);
+            }
+            Ok(())
+        })??;
     }
     if total.is_some_and(|n| u64::try_from(count).map_or(true, |c| c > n)) {
         return Err(ContractError::Value);

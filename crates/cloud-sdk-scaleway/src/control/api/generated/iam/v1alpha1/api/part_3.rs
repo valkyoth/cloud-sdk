@@ -126,7 +126,7 @@ sdk::define::operation! { ListQuota => super::ListQuotaResponse, sdk::schema::Sp
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/quota",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "quota", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "quota", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
@@ -188,7 +188,7 @@ sdk::define::operation! { ListRules => super::ListRulesResponse, sdk::schema::Sp
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/rules",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rules", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -425,7 +425,7 @@ sdk::define::operation! { ListScimTokens => super::ListScimTokensResponse, sdk::
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/scim/{scim_id}/tokens",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "scim_tokens", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "scim_tokens", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }

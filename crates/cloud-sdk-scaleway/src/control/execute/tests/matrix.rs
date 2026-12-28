@@ -83,12 +83,13 @@ fn success_contracts_require_the_exact_body_shape_and_media() {
         (Empty2xx, S::OK, b"unexpected", None, false),
         (Binary200, S::OK, b"\0\xff", BINARY, true),
         (Binary200, S::OK, b"", BINARY, true),
-        (Binary200, S::OK, b"data", Some("text/plain"), false),
+        (Binary200, S::OK, b"data", Some("text/plain"), true),
+        (Binary200, S::OK, b"data", Some("text/html"), false),
         (Binary200, S::OK, b"data", None, false),
         (Binary200, S::OK, b"{}", JSON, false),
         (Binary200, S::CREATED, b"", BINARY, false),
     ] {
-        let binary = [RequestHeader::accept(MediaType::OCTET_STREAM)];
+        let binary = [RequestHeader::accept(MediaType::TEXT_PLAIN)];
         let expected = if profile == Binary200 {
             binary.as_slice()
         } else {

@@ -7,7 +7,7 @@ from check_scaleway_routes import locations
 from scaleway_compatibility import require
 from scaleway_ownership import operation_key
 from scaleway_pagination import deref
-from scaleway_control_wire import query_plan
+from scaleway_control_wire import file_modes, query_plan
 
 from .decisions import REQUIRED
 from .schema import Model, Property, Type, Types, snake, unwrap
@@ -109,7 +109,11 @@ class Projection(Types):
         reply = ("Json" if media else "Empty")+status.lower()
         require(reply in {"Json200","Json201","Json2xx","Empty204","Empty2xx"},
                 "unreviewed success policy")
-        if media:
+        if file_modes(entry,schema,row).get(status) == "raw":
+            # Instance v1 uses a File schema for arbitrary bytes on the wire.
+            reply = "Binary200"
+            output = self.record(schema,{"type":"object"},None,"RawUserData",False,0)
+        elif media:
             node,ref,nullable = unwrap(schema,raw)
             require(not nullable and node["type"]=="object" and not node.get("additionalProperties"),
                     "unreviewed response envelope")

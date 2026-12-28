@@ -129,7 +129,9 @@ its input buffers. There is no global state or implicit secret lookup.
 | `Empty2xx` | 200, 204 | No body or content type |
 | `Binary200` | 200 | Octet stream, including zero bytes |
 
-JSON requires `application/json`; binary requires `application/octet-stream`.
+JSON requires `application/json`; the v1 Instance user-data GET requests
+`text/plain` and admits `text/plain` or `application/octet-stream` only.
+Both are opaque bytes, never implicit UTF-8, JSON or a download URL.
 Requests and nonempty success profiles have an 8 MiB ceiling. Errors have
 a separate 64 KiB ceiling, including for a 204-only operation. Provision the
 larger required body buffer and up to `MAX_RESPONSE_HEADER_BYTES` of header

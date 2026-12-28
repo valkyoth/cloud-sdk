@@ -94,7 +94,6 @@ pub(super) enum Body {
 pub(super) use crate::control::execute::Success as Reply;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[expect(dead_code, reason = "PerPage belongs to Instance v1")]
 pub(super) enum Paging {
     PageSize,
     PerPage,
@@ -102,14 +101,17 @@ pub(super) enum Paging {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[expect(
-    dead_code,
-    reason = "File and map collection sources are staged for Billing and Instance"
-)]
 pub(super) enum Collection {
     Array,
     Map,
     File,
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum Total {
+    Body,
+    Header,
+    Absent,
 }
 
 #[derive(Clone, Copy)]
@@ -118,7 +120,7 @@ pub(super) struct Pages {
     pub maximum: u32,
     pub name: &'static str,
     pub kind: Collection,
-    pub header: bool,
+    pub total: Total,
 }
 
 pub struct Spec {

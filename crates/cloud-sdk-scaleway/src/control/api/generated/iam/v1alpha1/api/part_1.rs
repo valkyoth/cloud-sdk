@@ -363,7 +363,7 @@ sdk::define::operation! { ListAPIKeys => super::ListAPIKeysResponse, sdk::schema
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/api-keys",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "api_keys", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "api_keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }

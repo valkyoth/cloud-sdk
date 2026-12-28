@@ -113,10 +113,11 @@ def page(profile: dict) -> str:
     if not profile.get("style"):
         return "None"
     require(profile["style"] in {"PageSize","PerPage","PageToken"}
-            and profile["kind"] in {"Array","File","Map"}, "unhandled pagination")
+            and profile["kind"] in {"Array","File","Map"}
+            and profile["total"] in {"Body","Header","Absent"}, "unhandled pagination")
     return (f'Some(sdk::schema::Pages {{ style: sdk::schema::Paging::{profile["style"]}, '
             f'maximum: {profile["maximum"]}, name: {quote(profile["field"])}, '
-            f'kind: sdk::schema::Collection::{profile["kind"]}, header: {flag(profile["total"]=="Header")} }})')
+            f'kind: sdk::schema::Collection::{profile["kind"]}, total: sdk::schema::Total::{profile["total"]} }})')
 
 
 def operation(call: Call, ids: set[str]) -> str:

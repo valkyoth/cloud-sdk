@@ -53,7 +53,7 @@ sdk::define::operation! { ListBindings => super::ListBindingsResponse, sdk::sche
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/bindings",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "bindings", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "bindings", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
@@ -137,7 +137,7 @@ sdk::define::operation! { ListKeys => super::ListKeysResponse, sdk::schema::Spec
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/keys",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "keys", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
@@ -243,7 +243,7 @@ sdk::define::operation! { ListValues => super::ListValuesResponse, sdk::schema::
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/annotations/v1/values",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "values", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "values", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }

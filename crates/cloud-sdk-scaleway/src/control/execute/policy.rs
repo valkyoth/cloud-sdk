@@ -14,7 +14,7 @@ use cloud_sdk::transport::{
 };
 
 const JSON: &[MediaType<'static>] = &[MediaType::JSON];
-const BINARY: &[MediaType<'static>] = &[MediaType::OCTET_STREAM];
+const BINARY: &[MediaType<'static>] = &[MediaType::TEXT_PLAIN, MediaType::OCTET_STREAM];
 const OK: StatusCode = StatusCode::OK;
 const CREATED: StatusCode = StatusCode::CREATED;
 const EMPTY: StatusCode = StatusCode::NO_CONTENT;
@@ -150,7 +150,7 @@ impl<'a> Call<'a> {
             return Err(PlanError::Policy);
         }
         let accept = RequestHeader::accept(if self.success == Success::Binary200 {
-            MediaType::OCTET_STREAM
+            MediaType::TEXT_PLAIN
         } else {
             MediaType::JSON
         });

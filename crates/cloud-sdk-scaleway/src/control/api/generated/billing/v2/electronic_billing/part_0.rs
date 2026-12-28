@@ -18,7 +18,7 @@ sdk::define::operation! { ListElectronicAddresses => super::ListElectronicAddres
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2/electronic-address",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "electronic_addresses", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "electronic_addresses", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: true,
 } }

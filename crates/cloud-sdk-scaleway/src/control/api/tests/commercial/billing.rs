@@ -182,6 +182,11 @@ fn finops_uses_opaque_token_and_repeated_filters() -> Result<()> {
     );
     assert_eq!(response.page().map(Page::count), Some(1));
     assert_eq!(response.page().and_then(Page::total), None);
+    financial().rejects_body(
+        &ListCharges::request(ORG)?,
+        &format!("/billing/v2beta1/charges?organization_id={ORG}"),
+        r#"{"charges":[],"total_count":0,"next_page_token":null}"#,
+    );
     let _ = financial().exchange(
         ListCharges::request(ORG)?,
         Method::Get,

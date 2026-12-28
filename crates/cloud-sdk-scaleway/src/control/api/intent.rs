@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod commercial;
+mod compute;
 mod iam;
 mod iam_security;
 pub use iam::{IamChange, IamPrincipal, SshAlgorithm, SshPublicKey};
@@ -36,6 +37,7 @@ contracts! {
     15 => iam,
     16 => iam_security,
     17 => commercial,
+    18 => compute,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.

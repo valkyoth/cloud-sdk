@@ -20,7 +20,7 @@ sdk::define::operation! { ListApplications => super::ListApplicationsResponse, s
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/applications",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "applications", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "applications", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -142,7 +142,7 @@ sdk::define::operation! { ListGroups => super::ListGroupsResponse, sdk::schema::
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/groups",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "groups", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "groups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -338,7 +338,7 @@ sdk::define::operation! { ListSSHKeys => super::ListSSHKeysResponse, sdk::schema
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/ssh-keys",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "ssh_keys", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "ssh_keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -452,7 +452,7 @@ sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Sp
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/iam/v1alpha1/users",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }

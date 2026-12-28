@@ -19,7 +19,7 @@ sdk::define::operation! { ListConsumptions => super::ListConsumptionsResponse, s
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/consumptions",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "consumptions", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "consumptions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -66,7 +66,7 @@ sdk::define::operation! { ListDiscounts => super::ListDiscountsResponse, sdk::sc
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/discounts",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "discounts", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "discounts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -120,7 +120,7 @@ sdk::define::operation! { ExportInvoices => super::File, sdk::schema::Spec {
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/export-invoices",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "content", kind: sdk::schema::Collection::File, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "content", kind: sdk::schema::Collection::File, total: sdk::schema::Total::Absent }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -149,7 +149,7 @@ sdk::define::operation! { ListInvoices => super::ListInvoicesResponse, sdk::sche
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/invoices",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "invoices", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "invoices", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -210,7 +210,7 @@ sdk::define::operation! { ListDiscountLines => super::ListDiscountLinesResponse,
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/invoices/{invoice_id}/discount-lines",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "discount_lines", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "discount_lines", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -259,7 +259,7 @@ sdk::define::operation! { ListInvoiceLines => super::ListInvoiceLinesResponse, s
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/invoices/{invoice_id}/lines",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "invoice_lines", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "invoice_lines", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
@@ -325,7 +325,7 @@ sdk::define::operation! { ListTaxes => super::ListTaxesResponse, sdk::schema::Sp
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/taxes",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "taxes", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "taxes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }

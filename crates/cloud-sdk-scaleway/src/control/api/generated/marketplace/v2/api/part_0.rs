@@ -14,7 +14,7 @@ sdk::define::operation! { ListCategories => super::ListCategoriesResponse, sdk::
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/marketplace/v2/categories",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "categories", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "categories", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
@@ -64,7 +64,7 @@ sdk::define::operation! { ListImages => super::ListImagesResponse, sdk::schema::
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/marketplace/v2/images",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "images", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "images", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
@@ -123,7 +123,7 @@ sdk::define::operation! { ListLocalImages => super::ListLocalImagesResponse, sdk
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/marketplace/v2/local-images",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "local_images", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "local_images", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
@@ -174,7 +174,7 @@ sdk::define::operation! { ListVersions => super::ListVersionsResponse, sdk::sche
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/marketplace/v2/versions",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }

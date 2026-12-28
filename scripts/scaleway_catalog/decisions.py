@@ -6,9 +6,12 @@ from .iam_security import REQUIRED as IAM_SECURITY
 
 from .commercial import REQUIRED as COMMERCIAL
 
+from .compute import REQUIRED as COMPUTE
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **COMPUTE,
     **COMMERCIAL,
     **IAM_SECURITY,
     **IAM,

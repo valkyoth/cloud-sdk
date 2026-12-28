@@ -24,7 +24,7 @@ sdk::define::operation! { ListCharges => super::ListChargesResponse, sdk::schema
     locations: crate::identity::LocalityPolicy::Global,
     method: sdk::Method::Get, template: "/billing/v2beta1/charges",
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
-    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "charges", kind: sdk::schema::Collection::Array, header: false }),
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "charges", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Absent }),
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
