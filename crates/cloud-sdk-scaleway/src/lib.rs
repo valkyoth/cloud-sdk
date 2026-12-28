@@ -12,6 +12,7 @@ pub mod control;
 pub mod credentials;
 pub mod endpoint;
 pub mod identity;
+pub mod progress;
 pub mod service;
 #[cfg(feature = "sigv4")]
 pub mod signing;

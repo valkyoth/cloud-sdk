@@ -18,6 +18,7 @@ from scaleway_ownership import locality, operation_key, owner
 from scaleway_protocol_sources import URLS, VERSIONS
 from scaleway_source_fetch import InventoryError
 from scaleway_scope import reviewed
+from scaleway_pagination import profile
 
 SUPPLEMENTS = {
     "s3": ("s3", "buckets", "objects", "multipart", "signature", "aws-s3"),
@@ -72,6 +73,8 @@ def control_contracts(control: dict):
                             responses=sorted(schema["paths"][path][method.lower()]["responses"]))
             if entry.get("experimental"):
                 contract["stability"] = "experimental"
+            if checkpoint:
+                contract["progress"] = profile(schema, op, ai=ai)
             yield contract, graph
             if ai and checkpoint and any(k.endswith("/properties/stream") for k in graph):
                 yield (contract | dict(id=key + "/sse", owner=74),

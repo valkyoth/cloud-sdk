@@ -114,14 +114,22 @@ const ROOT: Field<'static> = Field::record("ListBucketResult", &[
     Field::text("Name"),
     Field::record("Contents", &[Field::text("Key")]).occurs(Occurs::Repeated),
 ]);
-let limits = Limits {
-    max_bytes: 4096, max_depth: 3, max_elements: 16, max_text_bytes: 512,
-};
-let schema = Schema::new(ROOT, Some("http://s3.amazonaws.com/doc/2006-03-01/"), limits)?;
-let mut slots = [Slot::EMPTY; 16];
-let root = schema.parse(input, &mut slots)?;
-let name = root.single("Name")?.and_then(|e| e.value());
-let objects = root.children().filter(|e| e.name() == "Contents");
+fn main() -> Result<(), cloud_sdk_scaleway::wire::CodecError> {
+    let input = br#"<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+        <Name>example</Name><Contents><Key>readme</Key></Contents>
+    </ListBucketResult>"#;
+    let limits = Limits {
+        max_bytes: 4096, max_depth: 3, max_elements: 16, max_text_bytes: 512,
+    };
+    let schema = Schema::new(ROOT, Some("http://s3.amazonaws.com/doc/2006-03-01/"), limits)?;
+    let mut slots = [Slot::EMPTY; 16];
+    let root = schema.parse(input, &mut slots)?;
+    let name = root.single("Name")?.and_then(|e| e.value());
+    let objects = root.children().filter(|e| e.name() == "Contents");
+    assert!(name.is_some());
+    assert_eq!(objects.count(), 1);
+    Ok(())
+}
 ```
 
 - A record contains only declared children and XML whitespace, in any order.

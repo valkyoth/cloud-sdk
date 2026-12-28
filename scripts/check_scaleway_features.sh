@@ -9,4 +9,5 @@ for features in alloc serde std sigv4 xml aws-query multipart sse blocking-rustl
 done
 cargo test --locked -p cloud-sdk-scaleway --all-features
 python3 scripts/check_scaleway_signing.py
+python3 scripts/check_scaleway_examples.py
 cargo clippy --locked -p cloud-sdk-scaleway --all-targets --all-features -- -D warnings

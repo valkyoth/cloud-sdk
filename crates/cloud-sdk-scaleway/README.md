@@ -84,5 +84,10 @@ lookup. Presigned URLs grant access and must be kept out of logs.
 `xml`, `aws-query`, `multipart` and `sse` are independent, allocation-free
 protocol codecs. Parsing a response does not itself establish success.
 
+`progress` provides caller-driven numbered and cursor pagination, scoped
+rate gates and response header parsing with no default retries or sleeps.
+Choose the operation's declared count source and bound the whole traversal
+as well as individual responses.
+
 [Project roadmap](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/scaleway-commit-plan.md)
 and [coverage policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md).

@@ -16,20 +16,27 @@ supplies the validated IDs, token, endpoint policy, user agent and deadlines.
 
 ```rust
 use cloud_sdk_reqwest::blocking::{
-    BlockingNamedHeaderClientBuilder, NamedHeaderCredential,
-    NamedHeaderCredentialScope, NamedHeaderToken,
+    BlockingNamedHeaderClient, BlockingNamedHeaderClientBuilder, NamedHeaderCredential,
+    NamedHeaderCredentialScope, NamedHeaderToken, HttpsEndpoint, RequestTimeouts, UserAgent,
 };
-use cloud_sdk_reqwest::asynchronous::AsyncNamedHeaderClientBuilder;
+use cloud_sdk_reqwest::asynchronous::{AsyncNamedHeaderClient, AsyncNamedHeaderClientBuilder};
 
-let token = NamedHeaderToken::from_secret_buffer(source)?;
-let scope = NamedHeaderCredentialScope::new(provider, service, endpoint.clone());
-let credential = NamedHeaderCredential::new("X-Auth-Token", token, scope)?;
-let blocking = BlockingNamedHeaderClientBuilder::new(
-    endpoint.clone(), credential.clone(), blocking_agent, timeouts,
-).build()?;
-let asynchronous = AsyncNamedHeaderClientBuilder::new(
-    endpoint, credential.clone(), async_agent, timeouts,
-).build()?;
+fn clients(
+    provider: cloud_sdk::ProviderId, service: cloud_sdk::ServiceId,
+    endpoint: HttpsEndpoint, source: cloud_sdk_sanitization::SecretBuffer<'_>,
+    blocking_agent: UserAgent, async_agent: UserAgent, timeouts: RequestTimeouts,
+) -> Result<(BlockingNamedHeaderClient, AsyncNamedHeaderClient), Box<dyn std::error::Error>> {
+    let token = NamedHeaderToken::from_secret_buffer(source)?;
+    let scope = NamedHeaderCredentialScope::new(provider, service, endpoint.clone());
+    let credential = NamedHeaderCredential::new("X-Auth-Token", token, scope)?;
+    let blocking = BlockingNamedHeaderClientBuilder::new(
+        endpoint.clone(), credential.clone(), blocking_agent, timeouts,
+    ).build()?;
+    let asynchronous = AsyncNamedHeaderClientBuilder::new(
+        endpoint, credential, async_agent, timeouts,
+    ).build()?;
+    Ok((blocking, asynchronous))
+}
 ```
 
 - Derive the official control-plane endpoint with `HttpsEndpoint::new_with_policy`

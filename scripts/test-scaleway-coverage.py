@@ -8,6 +8,7 @@ import unittest
 from check_scaleway_coverage import MODES, summarize, verify, verify_links
 from scaleway_field_graph import fingerprint, operation_graph
 from scaleway_ownership import owner
+from scaleway_pagination import profile
 from scaleway_source_fetch import InventoryError
 
 
@@ -118,8 +119,35 @@ class Coverage(unittest.TestCase):
         with self.assertRaises(InventoryError):
             verify_links(revised, evidence, complete=True)
 
+    def test_pagination_requires_exact_progress_evidence(self):
+        row = dict(method="GET", path="/things/{id}", operation_id="GetThing")
+        query = self.operation["parameters"]
+        query.extend({"name": name, "in": "query", "schema": {"type": "integer"}}
+                     for name in ("page", "page_size"))
+        with self.assertRaises(InventoryError):
+            profile(self.schema, row, ai=False)
+        self.properties["total_count"] = {"type": "integer"}
+        self.assertEqual(profile(self.schema, row, ai=False),
+                         dict(rate="RetryAfterOnly", style="PageSize", maximum=100,
+                              total="Body", field="list", kind="Array"))
+        for field in ("next_page_token", "has_more", "last_id", "second_list"):
+            self.properties[field] = {"type": "array" if field == "second_list" else "string"}
+            with self.assertRaises(InventoryError):
+                profile(self.schema, row, ai=False)
+            del self.properties[field]
+        query.append({"name": "cursor", "in": "query"})
+        with self.assertRaises(InventoryError):
+            profile(self.schema, row, ai=False)
+
     def test_real_owners_and_denominator(self):
         entries = verify()
+        pages = [r["progress"] for r in entries.values() if "style" in r.get("progress", {})]
+        self.assertEqual(len(pages), 294)
+        self.assertEqual(sum(p["style"] == "PageToken" for p in pages), 23)
+        self.assertEqual(sum(p["kind"] == "Map" for p in pages), 3)
+        self.assertEqual(sum(p["maximum"] == 1000 for p in pages), 5)
+        self.assertEqual(sum(p["total"] == "Header" for p in pages), 11)
+        self.assertEqual(sum(p["kind"] == "File" for p in pages), 1)
         owners = {r["owner"] for r in entries.values() if r["owner"]}
         self.assertEqual(owners, set(range(14, 75)) - {23})  # 23 is a shared boundary, not a second S3 client.
         self.assertEqual(sum(r["disposition"] == "unlisted-only" for r in entries.values()), 74)
