@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod kube;
+mod rdb;
 pub mod serverless;
 pub use kube::{KubeAcl, KubePool, KubeReview, KubeState};
 mod apple;
@@ -72,6 +73,7 @@ contracts! {
     41 => apple,
     42 => kube,
     43..=45 => serverless,
+    46 => rdb,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.

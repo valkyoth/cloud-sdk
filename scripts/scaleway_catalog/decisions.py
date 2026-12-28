@@ -32,9 +32,12 @@ from .kube import REQUIRED as KUBE
 
 from .serverless import REQUIRED as SERVERLESS
 
+from .rdb import REQUIRED as RDB
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **RDB,
     **SERVERLESS,
     **KUBE,
     **APPLE,
