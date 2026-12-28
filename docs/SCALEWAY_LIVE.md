@@ -1,4 +1,4 @@
-# Scaleway C77: one optional read
+# Scaleway C77: optional catalog reads
 
 **Status: one blocking catalog read matched the fixture.** No other service,
 entitlement, account state or price was checked. This is a local, ignored
@@ -25,9 +25,9 @@ The source and contract pins below were checked before the request.
 This evidence is for that revision only. Async paths, other products and
 later changes use offline fixtures. Approval details stay outside Git.
 
-## Eligibility
+## Single-read eligibility
 
-Only [Edge Services ListNodes](https://www.scaleway.com/en/developers/api/edge-services/v1beta1/schema.yml)
+For the first profile only [Edge Services ListNodes](https://www.scaleway.com/en/developers/api/edge-services/v1beta1/schema.yml)
 is eligible. The [locked contract](../provider-drift/scaleway/contracts.jsonl)
 is `edge_services/v1beta1/Api/ListNodes` (owner 34), digest
 `c23824166bcedebd176e4754dbdd95c693a8225ffd1346c7412c1641b012b28a`.
@@ -70,6 +70,39 @@ No anonymous listing is admitted by this harness. Unlisted unauthenticated
 account or IAM flows are not public inventory probes. Public object or
 registry pulls and public workloads are external resource access, not
 substitutes. Do not try a second endpoint or downgrade after an auth error.
+
+## Separately approved public catalogs
+
+The optional second profile must have its **own** operator approval. Neither
+invocation can start the other. The checked-in [31 cases](../crates/cloud-sdk-scaleway/tests/scaleway_live/catalog/cases.tsv)
+pin each operation, contract digest and complete request target. This table
+is compiled into the test. It is not a list of URLs to pass to an HTTP tool.
+CI separately checks the table hash, ledger identities, official origin,
+public catalog effect, no required state, no sensitive read and no retries.
+The [typed constructors](../crates/cloud-sdk-scaleway/tests/scaleway_live/catalog/routes.rs)
+are checked against each target using a mock before the credential file opens.
+
+- Use only on the approved isolated project, under the same zero-spend
+  rule. [Permission sets](https://www.scaleway.com/en/docs/iam/policies-permissions/permission-sets/)
+  do not prove an operation is free. Check [current pricing](https://www.scaleway.com/en/pricing/)
+  before each run. These reads list public product metadata, not usage,
+  account inventory, workload execution or data transfers from resources.
+  No API with an unclear charge, ID, project or organization is eligible.
+- Global or Paris only. No account scope, proprietary data, IAM lookups,
+  search terms, dynamic targets, additional projects, pagination beyond
+  the initial page, or product activation. A request using `page_size` or
+  `per_page` asks for three entries. Never follow returned references.
+- At most 31 serial HTTPS GETs, at least one second between requests,
+  180 seconds overall. The same per-request timeouts and byte caps apply.
+  There is no fallback to another route version. A transport or HTTP
+  failure, retry advice, approval failure or output failure stops the walk.
+  A rejected typed success is reported as a fixed category, not an accepted
+  response. The remaining distinct entries may run, but the test must fail.
+  Output is limited to the static operation IDs and fixed status labels.
+- No live coverage for any product, location, operation or page not listed
+  in the evidence. In particular these profiles do not test IAM, secrets,
+  customer resources, subscriptions, database contents, AI calls, native
+  protocols, data planes or any mutations. No cloud cleanup is required.
 
 ## Offline verification
 
@@ -141,6 +174,9 @@ IAM, provider behavior, or anonymous access.
    The [test entry](../crates/cloud-sdk-scaleway/tests/scaleway_live/runner.rs)
    requires terminal stdin, stdout and stderr, those four arguments in
    order, and exactly those three environment names with the fixed opt-ins.
+   Only with separate approval for every pinned catalog entry, replace
+   `edge-nodes-once` with `public-catalogs-once` and `read_only_edge_nodes`
+   with `catalog::read_public_catalogs`. Do not execute both profiles together.
    No test filter expansion, ambient API configuration, token variable,
    proxy, logging flag, arbitrary credential filename or CI marker is accepted.
    These checks prevent accidents; a hostile same-user process can fake
@@ -169,13 +205,16 @@ The conservative accepted profile is two ASCII lines, in order:
    throughout, with at most one optional final terminator. Maximum 60 bytes
    plus a one-byte overflow probe. Other formats are not attempted.
 
-The reader guards its entire scratch area with `SecretBuffer` and passes
-only the second slice to `XAuthToken::from_mut_bytes`. Input and response
+The reader guards its entire scratch area with `SecretBuffer` and moves
+the second line into a protected allocation. The single-read client takes
+ownership using `XAuthToken::from_protected`. The catalog pass reads the
+file once and makes a separate protected copy for each service-bound
+client. No raw key bytes leave the private reader. Input and response
 scratch are cleared on normal and error returns. No guarantee covers copies
 inside OS caches, swap, TLS, the provider, pre-existing exposure or abrupt
 process termination. Never use a real file for the offline tests.
 
-## Limits and evidence
+## Single-read limits and evidence
 
 The typed [probe](../crates/cloud-sdk-scaleway/tests/scaleway_live/probe.rs)
 checks the official destination, operation identity, risk and prepared wire
@@ -201,9 +240,10 @@ the repository. Record only the reviewed revision, binary digest, pinned
 contract digest, date, static outcome and cleanup status here. Record
 `not run`, `rejected`, `failed`,
 `timeout` or `fixture shape matched`. The last claim requires exit zero,
-`test read_only_edge_nodes ... ok` and exactly one passed test, none ignored
-or failed. A list, filter matching zero tests or skipped test is not evidence.
-This covers only the one blocking read. Keep no raw traffic.
+the approved test name and exactly one passed test, none ignored
+or failed. The catalog pass additionally requires a `matched` line per
+pinned entry. A list, filter matching zero tests or skipped test is not
+evidence. Only the exact blocking reads qualify. Keep no raw traffic.
 Failure or interruption can mean delivery is unknown; stop and escalate
 contract or access drift for offline review. Do not retry or broaden access.
 

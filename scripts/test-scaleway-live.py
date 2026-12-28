@@ -13,6 +13,8 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 PINNED = ROOT / "provider-drift/scaleway"
 LIVE = "read_only_edge_nodes"
+CATALOG = "catalog::read_public_catalogs"
+CATALOG_HASH = "ffb743ad89cadc7fe05adb41f95b78fd51748bfc03896167b073d18ed166f32c"
 TEST = "scaleway_live"
 SCHEMA_HASH = "19ba53db0eab4d575b7b825d683408593c69b892020d576696b579e2bbfab2c8"
 EXPECTED = {
@@ -52,6 +54,11 @@ FIXTURES = {
     "gate::tests::outer_deadline_and_failure_are_terminal",
 }
 UNIX = {
+    "gate::tests::live_profiles_require_distinct_approval",
+    "catalog::finite_walk_stops_without_retrying_or_following_pages",
+    "catalog::public_catalog_requests_are_exact_unscoped_reads",
+    "catalog::invalid_catalog_inventories_do_not_authorize_requests",
+    "source::tests::catalog_tokens_are_independently_protected",
     "source::tests::exact_two_lines_and_redacted_token",
     "source::tests::malformed_input_is_cleared_even_on_failure",
     "source::tests::partial_reads_and_overflow_have_a_finite_budget",
@@ -103,6 +110,36 @@ def check_pins():
     require(not eligible([EXPECTED, dict(EXPECTED, id="alternative")]))
 
 
+def check_catalogs():
+    cases = (ROOT / "crates/cloud-sdk-scaleway/tests/scaleway_live/catalog/cases.tsv").read_bytes()
+    require(hashlib.sha256(cases).hexdigest() == CATALOG_HASH)
+    with (PINNED / "contracts.jsonl").open(encoding="utf-8") as lines:
+        rows = [json.loads(line, object_pairs_hook=unique) for line in lines]
+    operations = {row["id"]: row for row in rows}
+    require(len(operations) == len(rows))
+    expected = ("method", "authority", "auth", "responses", "deprecated", "disposition",
+                "required_modes", "effect")
+    seen = set()
+    for line in cases.decode("ascii").splitlines():
+        name, digest, target = line.split("\t")
+        entry = operations[name]
+        require(entry["contract_sha256"] == digest)
+        require(name.split("/")[-1].startswith("List") and name != EXPECTED["id"])
+        for key in expected:
+            require(json.dumps(entry[key], sort_keys=True) == json.dumps(EXPECTED[key], sort_keys=True))
+        path, _, query = target.partition("?")
+        zone = "fr-par-3" if name.startswith("apple_silicon/") else "fr-par-1"
+        require(path == entry["path"].replace("{zone}", zone).replace("{region}", "fr-par"))
+        require("{" not in path and path not in seen and path.startswith("/") and "//" not in path)
+        seen.add(path)
+        if query:
+            require(set(query.split("&")) <= {
+                "per_page=3", "page_size=3", "include_disabled_types=false",
+                "include_disabled=false", "include_beta=false", "include_deprecated=false",
+            })
+    require(len(seen) == 31)
+
+
 def check_target():
     manifest = tomllib.loads((ROOT / "crates/cloud-sdk-scaleway/Cargo.toml").read_text("utf-8"))
     tests = [entry for entry in manifest["test"] if entry["name"] == TEST]
@@ -147,9 +184,10 @@ def check_fixtures():
         env["SystemRoot"] = os.environ["SystemRoot"]
     binary = build("cloud-sdk-scaleway", TEST, "control,blocking-rustls", "--test", TEST)
     names = FIXTURES | (UNIX if os.name == "posix" else set())
-    require(LIVE not in names)
+    ignored = {LIVE, CATALOG} if os.name == "posix" else {LIVE}
+    require({LIVE, CATALOG}.isdisjoint(names))
     # Listing is the only use of --ignored. Never invoke the operator test, even to fail it.
-    for flags, expected in [(["--list", "--ignored"], {LIVE}), (["--list"], names | {LIVE})]:
+    for flags, expected in [(["--list", "--ignored"], ignored), (["--list"], names | ignored)]:
         lines = run([binary, *flags], env, 15)
         require(sorted(line for line in lines if line.endswith(": test"))
                 == sorted(f"{name}: test" for name in expected))
@@ -165,9 +203,10 @@ def check_fixtures():
 def main():
     require(len(sys.argv) == 1)
     check_pins()
+    check_catalogs()
     check_target()
     check_fixtures()
-    print("Scaleway C77: pinned read, offline fixtures and simulated DNS deadline passed; no live run.")
+    print("Scaleway C77: pinned catalog reads, offline fixtures and simulated DNS deadline passed; no live run.")
 
 
 if __name__ == "__main__":

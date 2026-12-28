@@ -1,6 +1,8 @@
-//! C77: one ignored, interactive, fixed-origin Scaleway read. All other tests are offline.
+//! C77: separate ignored, interactive, fixed-origin profiles. All other tests are offline.
 #![forbid(unsafe_code)]
 
+#[cfg(unix)]
+mod catalog;
 mod fixtures;
 mod gate;
 mod probe;
@@ -28,6 +30,7 @@ fn read_only_edge_nodes() -> Check {
             && std::io::stdout().is_terminal()
             && std::io::stderr().is_terminal();
         gate::admit(
+            gate::Profile::EdgeNodes,
             terminal,
             std::env::args_os().skip(1),
             std::env::vars_os(),
@@ -42,7 +45,7 @@ fn read_only_edge_nodes() -> Check {
                         let timeouts =
                             RequestTimeouts::new(Duration::from_secs(10), Duration::from_secs(3))
                                 .map_err(|_| probe::POLICY)?;
-                        let token = source::load(home)?;
+                        let token = source::load(home)?.into_token()?;
                         let client =
                             ControlClient::blocking(route, AccountScope::Unscoped, token, timeouts)
                                 .map_err(|_| "native adapter unavailable")?;

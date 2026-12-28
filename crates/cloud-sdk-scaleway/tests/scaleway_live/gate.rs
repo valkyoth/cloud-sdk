@@ -8,20 +8,26 @@ use std::time::{Duration, Instant};
 
 const DENIED: &str = "operator opt-in rejected";
 const DEADLINE: &str = "qualification deadline unavailable or expired";
-const ARGS: [&str; 4] = [
-    "--ignored",
-    "--exact",
-    "read_only_edge_nodes",
-    "--test-threads=1",
-];
+#[derive(Clone, Copy)]
+pub(super) enum Profile {
+    EdgeNodes,
+    #[cfg(unix)]
+    Catalogs,
+}
 
 pub(super) fn admit(
+    profile: Profile,
     terminal: bool,
     args: impl Iterator<Item = OsString>,
     vars: impl Iterator<Item = (OsString, OsString)>,
     run: impl FnOnce(&Path) -> Check,
 ) -> Check {
-    if !terminal || !args.eq(ARGS) {
+    let (name, opt_in) = match profile {
+        Profile::EdgeNodes => ("read_only_edge_nodes", "edge-nodes-once"),
+        #[cfg(unix)]
+        Profile::Catalogs => ("catalog::read_public_catalogs", "public-catalogs-once"),
+    };
+    if !terminal || !args.eq(["--ignored", "--exact", name, "--test-threads=1"]) {
         return Err(DENIED);
     }
     let mut home = None;
@@ -30,7 +36,7 @@ pub(super) fn admit(
     for (name, value) in vars {
         match name.to_str() {
             Some("HOME") if home.is_none() => home = Some(value),
-            Some("CLOUD_SDK_SCALEWAY_LIVE") if !enabled && value == "edge-nodes-once" => {
+            Some("CLOUD_SDK_SCALEWAY_LIVE") if !enabled && value == opt_in => {
                 enabled = true;
             }
             Some("CLOUD_SDK_SCALEWAY_ACK") if !ack && value == "isolated-read-only-zero-spend" => {

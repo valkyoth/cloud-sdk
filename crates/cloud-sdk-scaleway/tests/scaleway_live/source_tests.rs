@@ -22,7 +22,7 @@ fn validate(bytes: &[u8], expected: usize) -> Check<XAuthToken> {
     let mut scratch = [0x55; BUFFER];
     let result = read_bounded(&mut &*bytes, expected, &mut scratch);
     assert!(scratch.iter().all(|v| *v == 0));
-    result
+    result?.into_token()
 }
 
 #[test]
@@ -35,6 +35,19 @@ fn exact_two_lines_and_redacted_token() -> Check {
             assert!(!printed.contains(SAMPLE));
             assert!(!printed.contains(&access()));
         }
+    }
+    Ok(())
+}
+
+#[test]
+fn catalog_tokens_are_independently_protected() -> Check {
+    let mut bytes = sample().into_bytes();
+    let mut scratch = [0x55; BUFFER];
+    let key = read_bounded(&mut bytes.as_slice(), bytes.len(), &mut scratch)?;
+    bytes.fill(0);
+    assert!(scratch.iter().all(|v| *v == 0));
+    for token in [key.for_client()?, key.for_client()?, key.into_token()?] {
+        assert_eq!(format!("{token:?}"), "XAuthToken([redacted])");
     }
     Ok(())
 }
@@ -149,7 +162,7 @@ impl Fixture {
         descend(root, Path::new("fake-home"), geteuid().as_raw())
     }
 
-    fn read(&self) -> Check<XAuthToken> {
+    fn read(&self) -> Check<Key> {
         read_file(&self.directory()?, geteuid().as_raw())
     }
 

@@ -1,6 +1,13 @@
 use super::*;
 use std::cell::Cell;
 
+const ARGS: [&str; 4] = [
+    "--ignored",
+    "--exact",
+    "read_only_edge_nodes",
+    "--test-threads=1",
+];
+
 const ENV: [(&str, &str); 3] = [
     ("HOME", "/isolated/operator"),
     ("CLOUD_SDK_SCALEWAY_LIVE", "edge-nodes-once"),
@@ -8,8 +15,13 @@ const ENV: [(&str, &str); 3] = [
 ];
 
 fn check(terminal: bool, args: &[&str], vars: &[(&str, &str)]) -> bool {
+    check_profile(Profile::EdgeNodes, terminal, args, vars)
+}
+
+fn check_profile(profile: Profile, terminal: bool, args: &[&str], vars: &[(&str, &str)]) -> bool {
     let entered = Cell::new(false);
     let result = admit(
+        profile,
         terminal,
         args.iter().map(OsString::from),
         vars.iter()
@@ -73,6 +85,36 @@ fn explicit_invocation_only() {
         duplicate.push(*variable);
         assert!(!check(true, &args, &duplicate));
     }
+}
+
+#[cfg(unix)]
+#[test]
+fn live_profiles_require_distinct_approval() {
+    let args = [
+        "--ignored",
+        "--exact",
+        "catalog::read_public_catalogs",
+        "--test-threads=1",
+    ];
+    let vars = ENV.map(|(key, value)| {
+        (
+            key,
+            if key == "CLOUD_SDK_SCALEWAY_LIVE" {
+                "public-catalogs-once"
+            } else {
+                value
+            },
+        )
+    });
+    assert!(check_profile(Profile::Catalogs, true, &args, &vars));
+    assert!(!check_profile(Profile::Catalogs, false, &args, &vars));
+    assert!(!check_profile(Profile::Catalogs, true, &ARGS, &vars));
+    assert!(!check_profile(Profile::Catalogs, true, &args, &ENV));
+    assert!(!check(true, &ARGS, &vars));
+    assert!(!check(true, &args, &ENV));
+    let mut extra = vars.to_vec();
+    extra.push(("CI", "true"));
+    assert!(!check_profile(Profile::Catalogs, true, &args, &extra));
 }
 
 #[test]

@@ -1,7 +1,7 @@
 //! Unix-only, owner-checked, descriptor-relative input. Never resolve a configurable filename.
 
 use super::Check;
-use cloud_sdk_sanitization::SecretBuffer;
+use cloud_sdk_sanitization::{SecretBoxBytes, SecretBuffer};
 use cloud_sdk_scaleway::credentials::XAuthToken;
 use cloud_sdk_scaleway::identity::ResourceId;
 use rustix::fs::{AtFlags, FileType, Mode, OFlags, Stat, fstat, open, openat, statat};
@@ -23,7 +23,24 @@ fn operator(uid: u32, euid: u32, gid: u32, egid: u32) -> Check<u32> {
     Ok(uid)
 }
 
-pub(super) fn load(home: &Path) -> Check<XAuthToken> {
+// A multi-service run reads the file once. Each service-bound client takes
+// one protected copy; neither key bytes nor credentials are returned to CLI code.
+pub(super) struct Key(SecretBoxBytes);
+
+impl Key {
+    pub(super) fn into_token(self) -> Check<XAuthToken> {
+        XAuthToken::from_protected(self.0).map_err(|_| INVALID)
+    }
+
+    pub(super) fn for_client(&self) -> Check<XAuthToken> {
+        let protected = self
+            .0
+            .with_secret(|value| SecretBoxBytes::try_from_slice(value, 36));
+        XAuthToken::from_protected(protected.map_err(|_| INVALID)?).map_err(|_| INVALID)
+    }
+}
+
+pub(super) fn load(home: &Path) -> Check<Key> {
     let owner = operator(
         getuid().as_raw(),
         geteuid().as_raw(),
@@ -104,7 +121,7 @@ fn same(a: &Stat, b: &Stat) -> Check {
     Ok(())
 }
 
-fn read_file(dir: &File, owner: u32) -> Check<XAuthToken> {
+fn read_file(dir: &File, owner: u32) -> Check<Key> {
     private_home(dir, owner)?;
     let before = at_name(dir, owner)?;
     let fd = openat(dir, NAME, flags(), Mode::empty()).map_err(|_| INVALID)?;
@@ -133,11 +150,7 @@ fn read_file(dir: &File, owner: u32) -> Check<XAuthToken> {
     Ok(token)
 }
 
-fn read_bounded(
-    reader: &mut impl Read,
-    expected: usize,
-    bytes: &mut [u8; BUFFER],
-) -> Check<XAuthToken> {
+fn read_bounded(reader: &mut impl Read, expected: usize, bytes: &mut [u8; BUFFER]) -> Check<Key> {
     let mut scratch = SecretBuffer::new(bytes);
     let mut n = 0;
     loop {
@@ -157,7 +170,7 @@ fn read_bounded(
     parse(scratch.as_mut_slice().get_mut(..n).ok_or(INVALID)?)
 }
 
-fn parse(bytes: &mut [u8]) -> Check<XAuthToken> {
+fn parse(bytes: &mut [u8]) -> Check<Key> {
     let (access, rest) = bytes.split_at_mut_checked(20).ok_or(INVALID)?;
     if !access.starts_with(b"SCW")
         || !access
@@ -177,7 +190,9 @@ fn parse(bytes: &mut [u8]) -> Check<XAuthToken> {
     }
     // Reuse the canonical, non-nil UUID grammar without allocating a string.
     ResourceId::new(std::str::from_utf8(secret).map_err(|_| INVALID)?).map_err(|_| INVALID)?;
-    XAuthToken::from_mut_bytes(secret).map_err(|_| INVALID)
+    SecretBoxBytes::try_from_slice(secret, 36)
+        .map(Key)
+        .map_err(|_| INVALID)
 }
 
 #[cfg(test)]
