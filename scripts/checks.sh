@@ -49,6 +49,8 @@ python3 scripts/test-scaleway-risk.py
 python3 scripts/test-scaleway-control-drift.py
 python3 scripts/test-scaleway-control.py
 python3 scripts/test-scaleway-supplement-types.py
+python3 scripts/scaleway_supplement_evidence.py
+python3 scripts/test-scaleway-supplement-evidence.py
 python3 scripts/test-scaleway-required.py
 python3 scripts/test-scaleway-projections.py
 python3 scripts/scaleway_required_audit.py

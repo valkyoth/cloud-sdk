@@ -77,7 +77,9 @@ also checked against its regular Git blob's size and object ID using
 The generated Go subset is deliberately narrow: one request literal per
 method, static strings and `fmt.Sprint(req.Field)` path terms. Unrecognized
 expressions, unmatched requests, ambiguous normalized identities and
-unaccounted fields fail replay. This does not inspect handwritten helpers.
+unaccounted fields fail replay. A `*_sdk.go` filename does not prove that
+every method uses this generator. The route report counts `scw.ScalewayRequest`
+literals, not handwritten HTTP calls.
 
 ## Route accounting
 
@@ -105,7 +107,8 @@ See the [operation comparison](SCALEWAY_SCOPE_RESEARCH.md#beyond-family-matching
 - [Resource v1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/resource/v1/resource_sdk.go#L41)
   defines `ResourceType`, consumed by [Audit Trail](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/audit_trail/v1alpha1/audit_trail_sdk.go#L1784).
   It has no generated service. Standard models and Instance metadata also
-  have zero requests in their generated files.
+  have zero **generated** requests. The latter contains five
+  [handwritten guest operations](#guest-local-instance-metadata).
 - [Regional LB](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/lb/v1/lb_sdk.go#L7119)
   is deprecated in favor of the [zoned API](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/changelog/may2023/2023-05-22-load-balancers-deprecated-regional-api-is-deprecated.mdx).
   The separate [zoned `TransferToIpam`](SCALEWAY_LB.md#c36-mutations)
@@ -115,6 +118,53 @@ See the [operation comparison](SCALEWAY_SCOPE_RESEARCH.md#beyond-family-matching
   as successor. Replay checks all seven organization method, path and ID
   mappings. `ListConsumptions` has no Partner alias; review Billing v2beta1
   separately. A successor does not imply field equivalence or shutdown.
+
+## Guest-local Instance metadata
+
+The [pinned Go file](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go)
+contains a separate `MetadataAPI` using Go's HTTP client inside the running
+Instance. [Archived bytes](../provider-drift/scaleway/sdk/sources/eb650268790c50f04dc80e0db7b24c6d35c3b9cdd5a53bb681b18932c2b16f18.gz):
+14,633 uncompressed, SHA-256
+`eb650268790c50f04dc80e0db7b24c6d35c3b9cdd5a53bb681b18932c2b16f18`.
+These are **observed SDK contracts, not enabled cloud-sdk operations**.
+They add nothing to the 1,657 generated requests or the 208 SDK-only
+generated routes. See the [scope decision](SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
+
+| Go method (source line) | Guest-relative request | Go handling of HTTP 200 |
+| --- | --- | --- |
+| [`GetMetadataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L123) | `GET /conf?format=json` | Decode JSON into `Metadata`. |
+| [`ListUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L281) | `GET /user_data?format=json` | Decode `user_data` as an array of key names in a JSON object. |
+| [`GetUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L310) | `GET /user_data/{key}` | Return bytes, not a JSON envelope. |
+| [`SetUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L337) | `PATCH /user_data/{key}` with bytes | Discard the response body. |
+| [`DeleteUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L364) | `DELETE /user_data/{key}` | Discard the response body. |
+
+The [common user-data helper](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L391)
+sets `Content-Type: text/plain` and expects 200, including for writes.
+The three keyed methods reject empty keys. A discarded reply is not proof
+of an empty body or a 204. Neither the [internal address probe](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L90)
+nor the [five deprecated wrappers](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L446)
+constitutes another user-facing operation.
+
+The [offline supplement](../scripts/scaleway_supplement_evidence.py) checks
+this exact Go layout and the two control schemas against the existing
+source locks, Go comparison and coverage ledger. It does not execute Go,
+resolve an address, retrieve documentation or call a service. Run after
+the C1 YAML parser build:
+
+```sh
+python3 -B -W error scripts/scaleway_supplement_evidence.py
+python3 -B -W error scripts/scaleway_supplement_evidence.py --json
+python3 -B -W error scripts/test-scaleway-supplement-evidence.py
+```
+
+`--json` includes 108 field declarations local to this file: 99 in
+`Metadata` (34 top-level and 65 nested in anonymous structs),
+eight in `MetadataIP` and one in `UserData`. Named references are not
+expanded per use; [`Image` is declared separately](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_sdk.go#L1377).
+The inventory preserves the literal `publc` tag at line 216 and the
+untagged `FileSystems` field at line 258. These are Go declarations,
+not proof of actual server keys, nullability or requiredness. Re-review
+the wire fields before proposing a provider binding.
 
 ## C3 and C28
 
@@ -184,4 +234,4 @@ All path fields are nonempty. The table gives paths relative to that base.
   `DeleteArtifacts` has no response target; that does not prove a 204.
   Other deletes decode a resource. Wait helpers are not extra HTTP
   operations. Shared client behavior above is reviewed at the same pin;
-  the capture allowlist archives generated API files, not runtime helpers.
+  the capture archives `api/**/*_sdk.go`, not the shared `scw/` runtime.

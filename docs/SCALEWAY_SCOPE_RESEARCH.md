@@ -26,6 +26,10 @@ from the [operation comparison](#beyond-family-matching) within cataloged
 families. The 142 experimental contracts are not a promise of availability,
 account eligibility or provider support for direct HTTP clients.
 
+The [two additional HTTP surfaces](#additional-http-surfaces) have different
+callers and are outside both the generated-route comparison and the current
+executable denominator. They are not two more unresolved C1 candidates.
+
 ## September Follow-ups
 
 The [historical allowance](../provider-drift/scaleway/followups.json) names
@@ -345,28 +349,90 @@ records the move to v2.
 
 ## Additional HTTP Surfaces
 
-These examples are outside the approved control and
-[protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md). No additional
-operation or credential destination follows from this research.
+**C76 assessment, 2026-12-28.** Both interfaces are documented for specific
+callers. This review does not classify them as private, removed or unsupported.
+Neither has a binding, execution owner or route in the current
+[protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md). The [ledger](SCALEWAY_COVERAGE.md)
+counts 1,591 control and 171 data-plane operations; **zero** of those are
+guest-local requests or identity-provider provisioning requests. This
+research does not grant an exception to the [plan](scaleway-commit-plan.md#commit-76---completeness-and-freshness-audit).
+Before claiming completeness, the maintainer should explicitly limit the
+claim to the reviewed remote interfaces or assign separate checkpoints.
 
-- **IAM SCIM provisioning.** [Scaleway's supported features](https://www.scaleway.com/en/docs/iam/user-provisioning/manage-users-with-scim/)
-  include user creation, updates, locking, unlocking and deletion, groups
-  and membership changes, but not nested groups. The IdP uses a separate
-  base URL and token. This is different from the listed IAM operations
-  for configuring SCIM and managing tokens. [RFC 7644](https://www.rfc-editor.org/rfc/rfc7644)
-  describes the HTTP protocol; do not assume every standard operation or
-  arbitrary third-party client is supported. The [IAM client](SCALEWAY_IAM_SECURITY.md)
-  manages settings and tokens, not the IdP provisioning protocol.
-- **Instance-local Metadata API.** The [Instance user-data reference](https://www.scaleway.com/en/developers/api/instance/v1/schema.yml)
-  and [cloud-init guide](https://www.scaleway.com/en/docs/instances/how-to/use-cloud-init/)
-  document guest-local HTTP access distinct from remote control-plane
-  user-data operations. There is no guest-local metadata binding, implicit
-  discovery or credential fallback in this scope.
-- **Counterexample: PostgREST.** The [Serverless SQL guide](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/pages/serverless-sql-databases/api-cli/postgrest-row-level-security.mdx#L60)
-  directs the user to install PostgREST. That example is not evidence for a
-  Scaleway-operated REST query endpoint.
+### IAM SCIM provisioning
 
-For changes to these decisions, useful evidence would be a provider statement
-naming the audience, version and supported methods, any enrollment limits,
-and any replacement or retirement date. Preserve the distinction between
-SDK evidence, direct HTTP support and entitlement in any future review.
+**Disposition: documented identity-provider integration; no provisioning
+client.** The [Scaleway guide](https://www.scaleway.com/en/docs/iam/user-provisioning/manage-users-with-scim/)
+(page reviewed 2026-02-05) describes changes initiated by the identity
+provider (IdP) in a configured Organization. The IdP receives its own
+base URL and SCIM token. Ten documented capabilities do **not** imply ten
+distinct HTTP operations:
+
+| Subject | Documented capabilities | Boundary |
+| --- | --- | --- |
+| Users | Create, update, lock, unlock, delete | Matching uses usernames by default. Locking is not necessarily a separate route. |
+| Groups | Create, update, delete | No nested groups. |
+| Memberships | Add or remove users | No separate membership endpoint inferred. |
+
+The [pinned IAM v1alpha1 schema](https://www.scaleway.com/en/developers/api/iam/v1alpha1/schema.yml)
+(SHA-256 `6d680cf8cccad34dd869519db0855ce4c8ac5e993771b1132285522fb75f28d6`,
+lines 208-213, 473-484, 1771-1825, 3621-3670 and 4713-4864) and
+[Go management client](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/iam/v1alpha1/iam_sdk.go#L5227)
+support a different set of seven operations, already in [C16](SCALEWAY_IAM_SECURITY.md):
+`GetOrganizationScim`, `EnableOrganizationScim`, `DeleteScim`,
+`ListScimTokens`, `GetScimToken`, `CreateScimToken` and `DeleteScimToken`.
+The declared enable response is a `Scim` configuration.
+`CreateScimTokenResponse` declares `token` metadata and `bearer_token`;
+neither the configuration nor the token models specify a provisioning
+origin. Do not infer a combined API operation from the console workflow.
+
+**If admitted:** first pin a provider-specific client profile and supported
+version. Map each capability above to confirmed paths, verbs, identifiers,
+attributes, update semantics, success and error bodies. Resolve whether
+lookup, filtering, pagination, discovery and bulk requests are supported.
+[RFC 7643](https://www.rfc-editor.org/rfc/rfc7643) and
+[RFC 7644](https://www.rfc-editor.org/rfc/rfc7644) describe standards, not
+Scaleway's complete implementation or eligibility for a standalone SDK.
+Require explicit Organization and provisioning endpoint binding, separate
+authorization, and tests for partial changes and delayed synchronization.
+Do not derive an endpoint from an IAM ID or add a general IdP sync engine.
+
+### Instance-local Metadata API
+
+**Disposition: documented in-guest HTTP interface; no guest client.**
+The [Instance v1 schema](https://www.scaleway.com/en/developers/api/instance/v1/schema.yml)
+(SHA-256 `c4b9c551f20f3f800efc12f131f9ea72e938bc864a6e338077649509a838133a`,
+lines 172-184) distinguishes [guest and remote access](https://www.scaleway.com/en/developers/api/instance/user-data).
+The [cloud-init guide](https://www.scaleway.com/en/docs/instances/how-to/use-cloud-init/)
+places metadata access inside a running Instance. The
+[five handwritten Go operations](SCALEWAY_SDK_SUPPLEMENT.md#guest-local-instance-metadata)
+are evidence of a separate client surface, not additional methods on the
+zonal server endpoint.
+
+The existing [remote Instance v1 client](SCALEWAY_COMPUTE.md) addresses an
+explicit zone and server ID. `ListServerUserData` and `GetServerUserData`
+belong to C18; `SetServerUserData` and `DeleteServerUserData` to C19.
+The [Go comparison](../provider-drift/scaleway/sdk/routes.json) matches
+list and delete. Get and set are catalog-only **in that comparison**.
+All four have remote contracts. Remote writes declare 204; the guest
+helper expects 200. Neither the separate v2alpha1 contracts nor the guest
+operations are fallbacks for these calls.
+
+**If admitted:** inventory the five relative requests separately: read
+configuration, list keys, read bytes, replace bytes and delete a key.
+Review the IPv4/IPv6 guest-only destination rules, the provider's source
+port requirement for user data, exact key encoding, status codes, field
+shapes, formats and size limits. Use an opt-in guest transport, bounded
+responses, explicit write decisions and synthetic three-mode fixtures.
+Do not introduce implicit discovery, remote API credential fallback,
+automatic mutation retries or execution of user data.
+
+The [offline supplement](../scripts/scaleway_supplement_evidence.py)
+checks the pinned guest code and 11 related control operations. It does
+not verify mutable guides or grant access to either surface.
+
+### Counterexample: PostgREST
+
+The [Serverless SQL guide](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/pages/serverless-sql-databases/api-cli/postgrest-row-level-security.mdx#L60)
+directs the user to install PostgREST. That example is not evidence for a
+Scaleway-operated REST query endpoint.
