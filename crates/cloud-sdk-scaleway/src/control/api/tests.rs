@@ -44,6 +44,7 @@ mod mnq;
 mod mongodb;
 mod monitoring;
 mod opensearch;
+mod qaas;
 mod rabbitmq;
 mod rdb;
 mod redis;

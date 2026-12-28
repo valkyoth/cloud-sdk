@@ -75,6 +75,8 @@ pub mod mongodb;
 pub mod partner;
 /// product catalog contracts.
 pub mod product_catalog;
+/// qaas contracts.
+pub mod qaas;
 /// rdb contracts.
 pub mod rdb;
 /// redis contracts.

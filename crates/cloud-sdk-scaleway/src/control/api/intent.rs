@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod qaas;
+pub use qaas::{QaasBooking, QaasChange, QaasDimensions, QaasEvidence, QaasReview};
 mod audit;
 pub mod vault;
 pub use audit::{AuditChange, AuditReview};
@@ -115,6 +117,7 @@ contracts! {
     64 => monitoring,
     67 => audit,
     68..=69 => vault,
+    70 => qaas,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -153,6 +156,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Qaas(&'a QaasReview<'a>),
     Vault(vault::Review<'a>),
     Audit(&'a AuditReview<'a>),
     Monitoring(&'a monitoring::Review<'a>),

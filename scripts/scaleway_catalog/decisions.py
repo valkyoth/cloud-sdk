@@ -64,9 +64,12 @@ from .audit import REQUIRED as AUDIT
 
 from .vault import REQUIRED as VAULT
 
+from .qaas import REQUIRED as QAAS
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **QAAS,
     **VAULT,
     **AUDIT,
     **MONITORING,
