@@ -5,6 +5,7 @@ use crate::identity::{AccountScope, ProjectId};
 mod account;
 pub mod opensearch;
 mod sql;
+pub mod streams;
 pub use sql::SqlReview;
 mod mongodb;
 pub use mongodb::{MongoDbChange, MongoDbReview};
@@ -86,6 +87,7 @@ contracts! {
     49 => mongodb,
     50 => sql,
     51 => opensearch,
+    52 => streams,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -124,6 +126,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Streams(&'a streams::StreamReview<'a>),
     OpenSearch(&'a opensearch::OpenSearchReview<'a>),
     Sql(SqlReview<'a>),
     MongoDb(&'a MongoDbReview<'a>),

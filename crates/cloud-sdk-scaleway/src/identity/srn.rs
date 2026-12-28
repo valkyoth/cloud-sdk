@@ -281,6 +281,9 @@ fn validate_root(
             Regional(_),
             "acl-rules" | "clusters" | "cluster-types" | "nodes" | "pools" | "versions",
         ) => service_id!("k8s"),
+        ("kafka", Regional(_), "clusters" | "endpoints" | "node-types" | "versions") => {
+            service_id!("kafka")
+        }
         ("key-manager", Regional(_), "keys") => service_id!("key-manager"),
         (
             "lb",
@@ -367,6 +370,7 @@ fn validate_child(product: &str, parent: &str, kind: &str, id: &str) -> Result<(
             }
         }
         ("datawarehouse", "deployments", "users" | "databases")
+        | ("kafka", "clusters", "users")
         | ("dataviz" | "messageq" | "searchdb", "deployments", "users") => {
             ResourceName::new(id)?;
         }

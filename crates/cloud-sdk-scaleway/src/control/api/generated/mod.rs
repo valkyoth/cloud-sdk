@@ -37,10 +37,14 @@ pub mod interlink;
 pub mod ipam;
 /// k8s contracts.
 pub mod k8s;
+/// kafka contracts.
+pub mod kafka;
 /// lb contracts.
 pub mod lb;
 /// marketplace contracts.
 pub mod marketplace;
+/// mnq contracts.
+pub mod mnq;
 /// mongodb contracts.
 pub mod mongodb;
 /// partner contracts.

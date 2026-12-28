@@ -40,6 +40,7 @@ mod redis;
 mod serverless;
 mod sql;
 mod storage;
+mod streams;
 mod validation;
 mod vpc;
 
