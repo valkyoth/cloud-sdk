@@ -52,6 +52,7 @@ python3 scripts/test-scaleway-required.py
 python3 scripts/test-scaleway-projections.py
 python3 scripts/scaleway_required_audit.py
 python3 scripts/test-scaleway-drift.py
+python3 scripts/test-scaleway-live.py
 scripts/check_scaleway_features.sh
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin source-yaml-json
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin scaleway-projections

@@ -3,14 +3,19 @@
 ## Decision
 
 Admit exact `rustix 1.1.7` only as a Unix-target development dependency of
-`cloud-sdk-hetzner`, with default features disabled and only `fs`, `process`,
-and `std` enabled.
+`cloud-sdk-hetzner` and `cloud-sdk-scaleway`, with default features disabled
+and only `fs`, `process`, and `std` enabled.
 
-The dependency is used by the ignored Robot live-smoke integration test to:
+The dependency is used by the ignored Robot live smoke and Scaleway read-only
+qualification integration tests and their offline file-policy fixtures to:
 
 - open credential files once with `RDONLY`, `CLOEXEC`, and `NOFOLLOW`;
 - retain an owned descriptor for metadata validation and bounded reads; and
 - compare file and private-parent ownership with the effective user ID.
+
+The [Scaleway harness](SCALEWAY_LIVE.md) also uses descriptor-relative
+`openat` and `statat` for the fixed home-directory file. This reuses the
+same reviewed features and locked packages. No provider runtime uses it.
 
 It is not a normal dependency of any published crate, does not enter default or
 `no_std` graphs, and is not compiled for the non-Unix live-harness fallback.

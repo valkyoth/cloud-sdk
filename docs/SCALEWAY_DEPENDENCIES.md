@@ -65,10 +65,12 @@ the raw Snappy block length, bounds both compressed and expanded bytes
 and clears private buffers even on decoder failure. Ingestion uses
 caller-bounded encoders. Neither dependency reaches the default graph.
 
+The isolated C77 Unix integration test reuses [rustix](dependency-admission-rustix.md) only as a development dependency for descriptor-relative metadata checks. There is no credential discovery in the library or live test execution in CI.
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `e1f977aaf60b09f59b1f4ddb67e9837850311f52c537d3379ffea84033775aac` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `9455a997b70a6217bc14fb42b37ca996a46912b3378153fb0f962ed77b46c370` |
 | `Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
 | `Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
 | `Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |

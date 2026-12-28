@@ -1,0 +1,195 @@
+# Scaleway C77: one optional read
+
+**Status: offline fixtures only. No live result, account, entitlement, price
+or credential has been verified.** This is a local, ignored integration test,
+not a library feature or permission to run it. CI must never be given a key.
+If any prerequisite below is uncertain, skip the read and record **not run**.
+
+## Eligibility
+
+Only [Edge Services ListNodes](https://www.scaleway.com/en/developers/api/edge-services/v1beta1/schema.yml)
+is eligible. The [locked contract](../provider-drift/scaleway/contracts.jsonl)
+is `edge_services/v1beta1/Api/ListNodes` (owner 34), digest
+`c23824166bcedebd176e4754dbdd95c693a8225ffd1346c7412c1641b012b28a`.
+The schema SHA-256 is
+`19ba53db0eab4d575b7b825d683408593c69b892020d576696b579e2bbfab2c8`.
+It is a supported global public-catalog read, not sensitive, no precondition,
+no pagination, retry `Never`. This lists provider node IPs, not customer
+pipelines. The pinned API is v1beta1. No SDK-only experimental route is used.
+
+- Exactly one authorized request at most: `GET /edge-services/v1beta1/nodes`
+  on `https://api.scaleway.com:443`. No parameters, body or project.
+  [Edge](SCALEWAY_EDGE.md) requires `AccountScope::Unscoped`, not anonymous
+  authentication. Only the secret line becomes the protected `X-Auth-Token`.
+- Budget **zero** paid operations, **zero** provisioned resources. Nothing
+  in this read asks for activation, an order, data transfer from a resource,
+  or an admission step. The ledger's read classification is **not** a price
+  guarantee or a check on the account's plan. The operator must independently
+  confirm current terms, zero cost including network access, and authorization
+  for exactly this listing. No inferred eligibility from a working API key.
+- Use only a separately approved, isolated, short-lived, least-privileged
+  read-only application key. Never a production, user-wide, administrative
+  or write-capable key. This harness cannot inspect grants, prove key pairing
+  or enforce a server-side spending quota. If the necessary access cannot be
+  isolated or costs cannot be ruled out, do not run it.
+- Excluded and unqualified: every other Edge operation, every other product
+  and account, project or organization lookups, IAM, billing, secret reads,
+  one-time URLs, message consumption, models, registry and object downloads,
+  all data planes, provisioning, mutation and deletion. No resource needed.
+  No polling, second page, availability check, discovery, retry, fallback,
+  proxy, custom origin or redirects. Never connect to returned IPs.
+
+### Anonymous access
+
+The pinned [Marketplace v2](https://www.scaleway.com/en/developers/api/marketplace/v2/schema.yml)
+and [Product Catalog v2alpha1](https://www.scaleway.com/en/developers/api/product-catalog/public-catalog/v2alpha1/schema.yml)
+descriptions advertise unauthenticated access. Their operation security
+declarations, ledger and [typed control bindings](SCALEWAY_COMMERCIAL.md)
+still specify `X-Auth-Token`. The Edge operation itself requires that header.
+No anonymous listing is admitted by this harness. Unlisted unauthenticated
+account or IAM flows are not public inventory probes. Public object or
+registry pulls and public workloads are external resource access, not
+substitutes. Do not try a second endpoint or downgrade after an auth error.
+
+## Offline verification
+
+Run in a credential-free checkout with the reviewed toolchains and cached
+locked dependencies. No external provider CLI, SDK, curl or network probe.
+
+```sh
+python3 scripts/test-scaleway-live.py
+RUSTUP_TOOLCHAIN=1.92.0 python3 scripts/test-scaleway-live.py
+```
+
+The [guard](../scripts/test-scaleway-live.py) checks the source bytes,
+unique exact ledger row, target and dependency boundary. It builds with
+`--locked --offline --no-run`, lists ignored tests without executing them,
+and runs only named fixtures with closed stdin, a CI marker and no home or
+credential environment. It also runs the adapter's injected blocked-resolver
+fixture. The live test is **never** invoked by this guard, even negatively.
+Default test discovery skips it. CI must not use `--include-ignored`.
+
+The tests use synthetic files in disposable private directories beside the
+test binary, fake argument/environment vectors, a simulated stalled job,
+and a counted in-memory transport. They exercise strict modes and ownership,
+link substitution, malformed input, buffer clearing, exact request bytes,
+wrong scope and destination, redirects, failures, throttling, malformed or
+over-budget responses and count drift. They do not establish live DNS, TLS,
+IAM, provider behavior, or anonymous access.
+
+## Operator-only execution
+
+1. **Before making a credential available**, review this revision, pinned
+   evidence, test source and dependency graph. Run the offline guard. Build
+   the same isolated test executable, not an all-features bundle:
+
+   ```sh
+   cargo test --offline --locked --no-run -p cloud-sdk-scaleway \
+     --no-default-features --features control,blocking-rustls --test scaleway_live
+   ```
+
+   Prefer an administrator-verified, read-only installation outside the
+   checkout. On a trusted local workstation the operator may instead stage
+   that exact build in a fresh private directory under their `0700` runtime
+   directory. Use a regular `0500` executable, then set the staging directory
+   to `0500`. All ancestors must be trusted, not writable by other users, and
+   free of symlinks. Check the installed SHA-256 against the reviewed binary
+   and verify dynamic library resolution before use. Remove the staged copy
+   afterwards. This alternative trusts **all** processes of the operator;
+   modes alone do not defend against the owner. Never use on a shared login.
+   The test does not attest its own executable. No building, Cargo, mutable
+   checkout scripts or untrusted launchers in the credentialed execution.
+2. Only after independent approval, use a dedicated non-root Unix login,
+   matching real/effective UID and GID, a trusted platform TLS store and
+   resolver, no debugger, tracing, core dumps or surrounding log capture.
+   Use the login's actual private home, not a path override. Provision the
+   already authorized private file by an approved secure mechanism; never
+   paste values into a command, argument, shell history, log or environment.
+3. In that isolated **local interactive terminal only**, the following
+   illustrates the exact invocation for an administrator-installed binary.
+   It is not a CI command. Never strip CI indicators to bypass policy.
+   Do not run if the original environment includes CI, proxies, endpoint
+   overrides, untrusted loader settings or credentials.
+
+   ```sh
+   /usr/bin/prlimit --core=0:0 -- /usr/bin/env -i HOME="$HOME" \
+     CLOUD_SDK_SCALEWAY_LIVE=edge-nodes-once \
+     CLOUD_SDK_SCALEWAY_ACK=isolated-read-only-zero-spend \
+     /usr/local/libexec/scaleway-live --ignored --exact read_only_edge_nodes --test-threads=1
+   ```
+
+   The [test entry](../crates/cloud-sdk-scaleway/tests/scaleway_live/runner.rs)
+   requires terminal stdin, stdout and stderr, those four arguments in
+   order, and exactly those three environment names with the fixed opt-ins.
+   No test filter expansion, ambient API configuration, token variable,
+   proxy, logging flag, arbitrary credential filename or CI marker is accepted.
+   These checks prevent accidents; a hostile same-user process can fake
+   environment and terminal state. The clean launch context is a trust boundary.
+
+### Credential file
+
+Only the fixed file `$HOME/.scaleway`. No config directory, profile, stdin,
+discovery or fallback. Absolute UTF-8 home with no empty, dot, dot-dot or
+control components; ancestors must be root- or operator-owned and not group-
+or world-writable. The operator must own the home (`0700` preferred, or
+`0710` for group traversal only) and the file (regular, one link, `0400` or
+`0600`). A group granted traversal can look up known names and metadata
+but must not be able to list or replace entries or read the file. No
+symlinks. The [Unix reader](../crates/cloud-sdk-scaleway/tests/scaleway_live/source.rs)
+walks directories with no-follow descriptors and rechecks file identity,
+mode, size and timestamps across the bounded read. Non-Unix refuses live use.
+See the [rustix dev-only boundary](dependency-admission-rustix.md).
+
+The conservative accepted profile is two ASCII lines, in order:
+
+1. Access key: `SCW` then 17 uppercase letters or digits. Shape-checked
+   only; never transmitted, interpreted as account authority or printed.
+2. Secret key: canonical lowercase, non-nil, hyphenated UUID spelling.
+   No labels, quotes, BOM, whitespace or extra lines. LF or CRLF, consistent
+   throughout, with at most one optional final terminator. Maximum 60 bytes
+   plus a one-byte overflow probe. Other formats are not attempted.
+
+The reader guards its entire scratch area with `SecretBuffer` and passes
+only the second slice to `XAuthToken::from_mut_bytes`. Input and response
+scratch are cleared on normal and error returns. No guarantee covers copies
+inside OS caches, swap, TLS, the provider, pre-existing exposure or abrupt
+process termination. Never use a real file for the offline tests.
+
+## Limits and evidence
+
+The typed [probe](../crates/cloud-sdk-scaleway/tests/scaleway_live/probe.rs)
+checks the official destination, operation identity, risk and prepared wire
+before `Decision::Read`. It authorizes once and uses `ControlClient::blocking`
+with the bundled fixed-origin named-header adapter. Connect budget 3 s;
+total transport budget 10 s including DNS, TLS and response. An independent
+15 s process watchdog also covers credential I/O, setup and teardown after
+opt-in. Hard timeout exits 124 without relying on destructors. There is no
+replay after any timeout, 3xx, 401/403, 429, 5xx, adapter or decode failure.
+
+Body scratch is 524,288 bytes, retained headers 8,192 bytes. The native
+adapter also bounds upstream HTTP/1 heads (64 KiB, 100 fields) and the
+control policy bounds errors (65,536 bytes). Success must be HTTP 200 JSON,
+no retry advice, no pagination, exactly `nodes` and numeric `total_count`,
+one to 4,096 IP-only rows with an exact total and matching retained header
+count if present. Compare shape, not individual addresses or a hardcoded
+inventory size. No body, address, count, request ID, key, path from the
+environment or provider error is logged. Only static test labels and
+outcomes are exposed by the harness; the Rust runner supplies its own summary.
+
+For **each** independently approved run, record the reviewed revision,
+binary digest, pinned contract digest, date, approval reference and static
+outcome outside the repository. Record `not run`, `rejected`, `failed`,
+`timeout` or `fixture shape matched`. The last claim requires exit zero,
+`test read_only_edge_nodes ... ok` and exactly one passed test, none ignored
+or failed. A list, filter matching zero tests or skipped test is not evidence.
+This covers only the one blocking read. Keep no raw traffic.
+Failure or interruption can mean delivery is unknown; stop and escalate
+contract or access drift for offline review. Do not retry or broaden access.
+
+No cloud resource is created, changed or deleted. Resource cleanup and
+mutation reconciliation are **not applicable**, not tested. Remove the
+private mount and have the operator revoke the dedicated key through the
+separately approved lifecycle procedure on success, failure or interruption.
+Record credential cleanup as `confirmed`, `pending` or `failed`; escalate
+pending or failed cleanup and do not claim qualification until confirmed.
+The harness performs no revocation or follow-up API call.

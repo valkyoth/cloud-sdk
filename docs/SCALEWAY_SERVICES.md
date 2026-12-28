@@ -9,7 +9,7 @@ account simply because a request was constructed.
 The locked scope contains **1,762 executable contracts**. The qualification
 uses offline request and response fixtures in blocking, Send async and
 local async modes. It does **not** mean all products were exercised in a
-live account. See the live evidence notes in the [commit plan](scaleway-commit-plan.md) and
+live account. See the [live evidence boundary](SCALEWAY_LIVE.md) and
 [coverage ledger](SCALEWAY_COVERAGE.md) for the exact definitions and
 exclusions, including 74 unlisted-only operations without SDK bindings.
 
