@@ -76,6 +76,9 @@ and recovery route before lock, deletion, password, MFA or access changes.
   and a **new** decision, never replay. The API offers no client-side
   compare-and-swap guarantee. Do not retry lost one-time results.
 
+For policies, API keys, federation and security settings, see the
+[IAM security guide](SCALEWAY_IAM_SECURITY.md).
+
 ## Public keys
 
 Parse a single public line with `SshPublicKey::parse(line)?`, check

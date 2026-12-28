@@ -30,7 +30,7 @@ pub use fields::{
 };
 pub use generated::*;
 pub use input::Record;
-pub use intent::{IamChange, IamPrincipal, Intent, ProjectRemoval, SshAlgorithm, SshPublicKey};
+pub use intent::*;
 pub use output::{Entries, List, Observed, Presence, View};
 pub use response::{ControlResponse, Page};
 pub use special::Measurement;

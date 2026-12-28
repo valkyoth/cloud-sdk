@@ -4,7 +4,11 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod iam;
+mod iam_security;
 pub use iam::{IamChange, IamPrincipal, SshAlgorithm, SshPublicKey};
+pub use iam_security::{
+    IamSecurity, KeyLifetime, LoginMethod, PolicyPrincipal, PolicyRule, RuleScope,
+};
 
 // The same source-ledger owner selects both validators. Never silently
 // fall back to generic shape checks for newly admitted operations.
@@ -29,6 +33,7 @@ macro_rules! contracts {
 contracts! {
     14 => account,
     15 => iam,
+    16 => iam_security,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -69,6 +74,7 @@ enum Approval<'a> {
     Contract,
     Removal(ProjectRemoval<'a>),
     Iam(crate::identity::OrganizationId<'a>, IamChange<'a>),
+    IamSecurity(crate::identity::OrganizationId<'a>, IamSecurity<'a>, bool),
 }
 
 impl<'a> Intent<'a> {

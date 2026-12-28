@@ -338,3 +338,138 @@ sdk::define::operation! { ValidateUserMFAOTP => super::ValidateUserMFAOTPRespons
 sdk::define::model! { ValidateUserMFAOTPResponse, "scaleway.iam.v1alpha1.ValidateUserMFAOTPResponse", &[], &[], false;
     RECOVERY_CODES: sdk::Array<sdk::Text> = ("recovery_codes", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body recovery_codes. List of recovery codes usable for this OTP method.");
 }
+
+sdk::define::model! { ListAPIKeys, "List API keys (Read).", &[], &[&["application_id","user_id"]], false;
+    ORDER_BY: sdk::Text = ("order_by", Query, false, sdk::Rule { choices: &["created_at_asc","created_at_desc","updated_at_asc","updated_at_desc","expires_at_asc","expires_at_desc","access_key_asc","access_key_desc"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Query order_by. Criteria for sorting results.");
+    PAGE: i32 = ("page", Query, false, sdk::Rule::new(sdk::schema::Kind::I32), "Query page. Page number. Value must be greater or equal to 1.");
+    PAGE_SIZE: u32 = ("page_size", Query, false, sdk::Rule::new(sdk::schema::Kind::U32), "Query page_size. Number of results per page. Value must be between 1 and 100.");
+    ORGANIZATION_ID: sdk::Text = ("organization_id", Query, false, sdk::Rule::new(sdk::schema::Kind::Uuid), "Query organization_id. ID of Organization.");
+    EDITABLE: bool = ("editable", Query, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Query editable. Defines whether to filter out editable API keys or not.");
+    EXPIRED: bool = ("expired", Query, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Query expired. Defines whether to filter out expired API keys or not.");
+    ACCESS_KEY: sdk::Text = ("access_key", Query, false, sdk::Rule::new(sdk::schema::Kind::String), "Query access_key. Filter by access key (deprecated in favor of access_keys ).");
+    DESCRIPTION: sdk::Text = ("description", Query, false, sdk::Rule::new(sdk::schema::Kind::String), "Query description. Filter by description.");
+    BEARER_ID: sdk::Text = ("bearer_id", Query, false, sdk::Rule::new(sdk::schema::Kind::String), "Query bearer_id. Filter by bearer ID.");
+    BEARER_TYPE: sdk::Text = ("bearer_type", Query, false, sdk::Rule { choices: &["unknown_bearer_type","user","application"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Query bearer_type. Filter by type of bearer.");
+    ACCESS_KEYS: sdk::Array<sdk::Text> = ("access_keys", Query, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Query access_keys. Filter by a list of access keys.");
+    APPLICATION_ID: sdk::Text = ("application_id", Query, false, sdk::Rule::new(sdk::schema::Kind::String), "Query application_id. ID of application that bears the API key.");
+    USER_ID: sdk::Text = ("user_id", Query, false, sdk::Rule::new(sdk::schema::Kind::String), "Query user_id. ID of user that bears the API key.");
+}
+sdk::define::constructor! { ListAPIKeys, request;  }
+
+// iam/v1alpha1/Api/ListAPIKeys 0e48595a573b60155bb2eeca0ebacd37e1019fe722c36b9aa8bcdebe183fe5d5
+sdk::define::operation! { ListAPIKeys => super::ListAPIKeysResponse, sdk::schema::Spec {
+    key: "iam/v1alpha1/Api/ListAPIKeys", owner: 16, operation: cloud_sdk::operation_id!("iam_v1alpha1_api_list_api_keys"),
+    service: cloud_sdk::service_id!("iam"), version: sdk::ApiVersion::V1Alpha1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Get, template: "/iam/v1alpha1/api-keys",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
+    pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "api_keys", kind: sdk::schema::Collection::Array, header: false }),
+    risk: sdk::Risk::Read, precondition: false,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { ListAPIKeysResponse, "scaleway.iam.v1alpha1.ListAPIKeysResponse", &[], &[], false;
+    API_KEYS: sdk::Array<sdk::Object<super::APIKey>> = ("api_keys", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::APIKey as sdk::schema::Sealed>::definition)))), "Body api_keys. List of API keys.");
+    TOTAL_COUNT: u32 = ("total_count", Body, false, sdk::Rule::new(sdk::schema::Kind::U32), "Body total_count. Total count of API Keys.");
+}
+
+sdk::define::model! { APIKey, "scaleway.iam.v1alpha1.APIKey", &[], &[&["application_id","user_id"]], false;
+    ACCESS_KEY: sdk::Text = ("access_key", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body access_key. Access key of the API key.");
+    SECRET_KEY: sdk::Text = ("secret_key", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body secret_key. Secret key of the API Key.");
+    APPLICATION_ID: sdk::Text = ("application_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body application_id. ID of application that bears the API key.");
+    USER_ID: sdk::Text = ("user_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body user_id. ID of user that bears the API key.");
+    DESCRIPTION: sdk::Text = ("description", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body description. Description of API key.");
+    CREATED_AT: sdk::Text = ("created_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body created_at. Date and time of API key creation. (RFC 3339 format)");
+    UPDATED_AT: sdk::Text = ("updated_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body updated_at. Date and time of last API key update. (RFC 3339 format)");
+    EXPIRES_AT: sdk::Text = ("expires_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body expires_at. Date and time of API key expiration. (RFC 3339 format)");
+    DEFAULT_PROJECT_ID: sdk::Text = ("default_project_id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body default_project_id. Default Project ID specified for this API key.");
+    EDITABLE: bool = ("editable", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body editable. Defines whether or not the API key is editable.");
+    DELETABLE: bool = ("deletable", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body deletable. Defines whether or not the API key is deletable.");
+    MANAGED: bool = ("managed", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body managed. Defines whether or not the API key is managed.");
+    CREATION_IP: sdk::Text = ("creation_ip", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body creation_ip. IP address of the device that created the API key.");
+    SRN: sdk::Text = ("srn", Body, false, sdk::Rule { pattern: Some(include_bytes!("../../../patterns/151ee23513526982f93f6a95c3cf1c35ee6db2ba9de2c5897c08df25503fed8e.dfa")), ..sdk::Rule::new(sdk::schema::Kind::Srn) }, "Body srn. The SRN of the API key.");
+}
+
+sdk::define::model! { CreateAPIKey, "Create an API key (Mutation).", &[&["application_id","user_id"]], &[], false;
+    APPLICATION_ID: sdk::Text = ("application_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body application_id. ID of the application.");
+    USER_ID: sdk::Text = ("user_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body user_id. ID of the user.");
+    EXPIRES_AT: sdk::Text = ("expires_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body expires_at. Expiration date of the API key. (RFC 3339 format)");
+    DEFAULT_PROJECT_ID: sdk::Text = ("default_project_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body default_project_id. Default Project ID to use with Object Storage.");
+    DESCRIPTION: sdk::Text = ("description", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body description (required). Description of the API key (max length is 200 characters).");
+}
+sdk::define::constructor! { CreateAPIKey, request; description: sdk::Text = DESCRIPTION }
+
+// iam/v1alpha1/Api/CreateAPIKey 08f15c277e47c767091f775719cc7a9baea4930045388a9083b3def8f6e1cf47
+sdk::define::operation! { CreateAPIKey => super::APIKey, sdk::schema::Spec {
+    key: "iam/v1alpha1/Api/CreateAPIKey", owner: 16, operation: cloud_sdk::operation_id!("iam_v1alpha1_api_create_api_key"),
+    service: cloud_sdk::service_id!("iam"), version: sdk::ApiVersion::V1Alpha1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/iam/v1alpha1/api-keys",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { DeleteAPIKey, "Delete an API key (Destructive).", &[], &[], false;
+    ACCESS_KEY: sdk::Text = ("access_key", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path access_key (required). Access key to delete.");
+}
+sdk::define::constructor! { DeleteAPIKey, request; access_key: sdk::Text = ACCESS_KEY }
+
+// iam/v1alpha1/Api/DeleteAPIKey 98cf32730fef5fa2bb0c0726902e0024e41b0c9ca260d746ebb0032659f67c85
+sdk::define::operation! { DeleteAPIKey => super::Empty, sdk::schema::Spec {
+    key: "iam/v1alpha1/Api/DeleteAPIKey", owner: 16, operation: cloud_sdk::operation_id!("iam_v1alpha1_api_delete_api_key"),
+    service: cloud_sdk::service_id!("iam"), version: sdk::ApiVersion::V1Alpha1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Delete, template: "/iam/v1alpha1/api-keys/{access_key}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { GetAPIKey, "Get an API key (Read).", &[], &[], false;
+    ACCESS_KEY: sdk::Text = ("access_key", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path access_key (required). Access key to search for.");
+}
+sdk::define::constructor! { GetAPIKey, request; access_key: sdk::Text = ACCESS_KEY }
+
+// iam/v1alpha1/Api/GetAPIKey 0f32b6c19e8fda7b9ebd000234572fa7a43b380964052454bdc966ffaaf2de91
+sdk::define::operation! { GetAPIKey => super::APIKey, sdk::schema::Spec {
+    key: "iam/v1alpha1/Api/GetAPIKey", owner: 16, operation: cloud_sdk::operation_id!("iam_v1alpha1_api_get_api_key"),
+    service: cloud_sdk::service_id!("iam"), version: sdk::ApiVersion::V1Alpha1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Get, template: "/iam/v1alpha1/api-keys/{access_key}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Read, precondition: false,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { UpdateAPIKey, "Update an API key (Mutation).", &[], &[], false;
+    ACCESS_KEY: sdk::Text = ("access_key", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path access_key (required). Access key to update.");
+    DEFAULT_PROJECT_ID: sdk::Text = ("default_project_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body default_project_id. New default Project ID to set.");
+    DESCRIPTION: sdk::Text = ("description", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body description. New description to update.");
+    EXPIRES_AT: sdk::Text = ("expires_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body expires_at. New expiration date of the API key. (RFC 3339 format)");
+}
+sdk::define::constructor! { UpdateAPIKey, request; access_key: sdk::Text = ACCESS_KEY }
+
+// iam/v1alpha1/Api/UpdateAPIKey 0876bad3d348113061405a83b61111cc27742feca9a4d0356b7032d89ccc680a
+sdk::define::operation! { UpdateAPIKey => super::APIKey, sdk::schema::Spec {
+    key: "iam/v1alpha1/Api/UpdateAPIKey", owner: 16, operation: cloud_sdk::operation_id!("iam_v1alpha1_api_update_api_key"),
+    service: cloud_sdk::service_id!("iam"), version: sdk::ApiVersion::V1Alpha1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Patch, template: "/iam/v1alpha1/api-keys/{access_key}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { CheckPermissionsRequestPermission, "scaleway.iam.v1alpha1.CheckPermissionsRequest.Permission", &[&["project_id","organization_id"]], &[], false;
+    SERVICE: sdk::Text = ("service", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body service.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body name.");
+    ACTION: sdk::Text = ("action", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body action.");
+    PROJECT_ID: sdk::Text = ("project_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Uuid) }, "Body project_id. One of project_id, organization_id is required.");
+    ORGANIZATION_ID: sdk::Text = ("organization_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Uuid) }, "Body organization_id. One of project_id, organization_id is required.");
+}
+sdk::define::constructor! { CheckPermissionsRequestPermission, object;  }

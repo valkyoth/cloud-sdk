@@ -19,6 +19,7 @@ use core::task::{Context, Poll, Waker};
 
 mod account;
 mod iam;
+mod iam_security;
 mod validation;
 
 // Only report the static contract ID and test name after a checked decode and
