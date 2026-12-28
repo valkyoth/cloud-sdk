@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod iot;
+pub use iot::review as iot_review;
 mod mnq;
 pub mod rabbitmq;
 pub use mnq::{MessagingPermissions, MessagingProtocol, MessagingReview};
@@ -95,6 +97,7 @@ contracts! {
     53 => analytics,
     54 => mnq,
     57 => rabbitmq,
+    58 => iot,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -133,6 +136,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Iot(&'a iot_review::Review<'a>),
     RabbitMq(&'a rabbitmq::RabbitMqReview<'a>),
     Messaging(
         ProjectId<'a>,

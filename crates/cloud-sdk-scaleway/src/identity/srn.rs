@@ -277,6 +277,7 @@ fn validate_root(
             Regional(_),
             "dedicated-connections" | "links" | "partners" | "pops" | "routing-policies",
         ) => service_id!("interlink"),
+        ("iot-hub", Regional(_), "hubs" | "devices" | "routes" | "networks") => service_id!("iot"),
         ("ipam", Regional(_) | Zonal(_), "ips") => service_id!("ipam"),
         ("jobs", Regional(_), "job-definitions" | "job-runs" | "secrets" | "triggers") => {
             service_id!("serverless-jobs")

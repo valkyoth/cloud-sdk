@@ -48,9 +48,12 @@ from .mnq import REQUIRED as MNQ
 
 from .rabbitmq import REQUIRED as RABBITMQ
 
+from .iot import REQUIRED as IOT
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **IOT,
     **RABBITMQ,
     **MNQ,
     **ANALYTICS,

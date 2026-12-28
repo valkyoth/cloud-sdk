@@ -31,6 +31,7 @@ mod iam_security;
 mod images;
 mod instance_raw;
 mod interlink;
+mod iot;
 mod kube;
 mod lb;
 mod metal;

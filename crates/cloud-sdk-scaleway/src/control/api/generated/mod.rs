@@ -39,6 +39,8 @@ pub mod iam;
 pub mod instance;
 /// interlink contracts.
 pub mod interlink;
+/// iot contracts.
+pub mod iot;
 /// ipam contracts.
 pub mod ipam;
 /// k8s contracts.
