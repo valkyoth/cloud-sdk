@@ -4,6 +4,7 @@ use crate::control::datalab::v1beta1::api::Datalab;
 
 mod catalog;
 mod locations;
+pub use catalog::ReferenceStatus;
 
 /// Cluster lifecycle. Unknown and changing states do not authorize mutation.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

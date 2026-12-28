@@ -114,6 +114,17 @@ private network and `sbs_5k` volume explicitly. The local limits are
 1 through 256 workers and 1,000,000,000 through 64,000,000,000,000
 persistent bytes. Check `cluster_state()` before scaling.
 
+The optional `srn` on cluster versions, notebook versions and node types
+has a `reference_status()`. `Absent` means no reference was supplied.
+`Canonical` requires a matching [Scaleway SRN](https://www.scaleway.com/en/developers/api/).
+Only these three Paris catalogs may expose `UnrecognizedPartition`:
+the schema admits other partition strings, but the SDK accepts only a
+bounded lowercase DNS-style suffix, an explicit matching `fr-par` region
+and the exact service, row kind and name or version. This is inert text,
+not an SRN, destination, IAM target or authority to act. Never rewrite its
+partition. Provisioned clusters and all other routes remain strict.
+See [live check limitations](SCALEWAY_LIVE.md#diagnostic-and-verification).
+
 ```rust
 # use cloud_sdk::transport::BoundTransport;
 # use cloud_sdk_scaleway::control::{ControlClient, ContractError};

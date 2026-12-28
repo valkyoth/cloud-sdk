@@ -66,6 +66,16 @@ pub(super) fn resource(s: Subject<'_>, data: &Value, kind: &str, key: &Value) ->
             _ => None,
         };
         value.with_text(|v| {
+            if let Some((observed, id)) = validation::lab_reference(v) {
+                scope(
+                    s.destination.service().as_str() == "datalab"
+                        && locality(s)? == Region::FrPar
+                        && observed == kind
+                        && parent.is_none(),
+                )?;
+                equal(data.required("region")?, "fr-par")?;
+                return equal(key, id);
+            }
             let srn = Srn::parse(v).map_err(|_| ContractError::Value)?;
             srn.verify_scope(
                 s.destination.service(),

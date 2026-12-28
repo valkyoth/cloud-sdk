@@ -7,6 +7,7 @@ mod catalog;
 mod request;
 mod response;
 
+pub(super) use catalog::lab_reference;
 pub(super) use request::check as request;
 pub(super) use response::check as response;
 

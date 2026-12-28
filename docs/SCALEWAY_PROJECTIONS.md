@@ -203,4 +203,7 @@ service will accept every schema-valid value. Product validation, scope,
 sensitivity, size and effect policies can be stricter. Run the existing
 source, compatibility, execution, product and release checks separately.
 This audit neither observes fresh official sources nor evaluates data planes.
-It does not replace the remaining C76 release decisions.
+See [the catalog checks](SCALEWAY_LIVE.md#diagnostic-and-verification)
+for observed deployment differences. Response-only handling of null records,
+empty references and unrecognized Data Lab partitions is restricted by
+operation and field path; it does not change request types or SRN parsing.

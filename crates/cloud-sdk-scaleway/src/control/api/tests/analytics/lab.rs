@@ -178,6 +178,171 @@ fn spark_notebook_and_filtered_milan_offerings() -> Result<()> {
 }
 
 #[test]
+fn another_partition_is_only_catalog_metadata_on_the_exact_paris_route() -> Result<()> {
+    use crate::control::analytics::lab::ReferenceStatus;
+    for authority in ["datalab.example.invalid", "datalab.stage-1"] {
+        let item = |kind: &str| {
+            format!(
+                r#"{{"name":"Engine","versions":[{{"version":"5.0.0","region":"fr-par","srn":"srn://{authority}/regions/fr-par/{kind}/5.0.0"}}]}}"#
+            )
+        };
+        let clusters = page("clusters", &item("cluster-versions"));
+        let path = format!("{BASE}/cluster-versions");
+        let cluster_page = catalog().exchange(
+            ListClusterVersions::request()?,
+            Method::Get,
+            &path,
+            None,
+            &clusters,
+        );
+        let group = cluster_page
+            .data()?
+            .get(ListClusterVersionsResponse::CLUSTERS)?
+            .required()?
+            .iter()
+            .next()
+            .ok_or(ContractError::Missing)??;
+        let version = group
+            .get(Cluster::VERSIONS)?
+            .required()?
+            .iter()
+            .next()
+            .ok_or(ContractError::Missing)??;
+        assert_eq!(
+            version.reference_status()?,
+            ReferenceStatus::UnrecognizedPartition
+        );
+        let notebook_reply = catalog().exchange(
+            ListNotebookVersions::request()?,
+            Method::Get,
+            &format!("{BASE}/notebook-versions"),
+            None,
+            &page("notebooks", &item("notebook-versions")),
+        );
+        let notebooks = notebook_reply
+            .data()?
+            .get(ListNotebookVersionsResponse::NOTEBOOKS)?
+            .required()?;
+        let notebook = notebooks.iter().next().ok_or(ContractError::Missing)??;
+        let version = notebook
+            .get(Notebook::VERSIONS)?
+            .required()?
+            .iter()
+            .next()
+            .ok_or(ContractError::Missing)??;
+        assert_eq!(
+            version.reference_status()?,
+            ReferenceStatus::UnrecognizedPartition
+        );
+        let reference = format!("srn://{authority}/regions/fr-par/node-types/{WORKER}");
+        let node = format!(
+            r#"{{"name":"{WORKER}","stock_status":"available","region":"fr-par","vcpus":2,"memory_gigabytes":8,"vram_gigabytes":0,"gpus":0,"targets":["worker"],"srn":"{reference}"}}"#
+        );
+        let nodes = page("node_types", &node);
+        let reply = catalog().exchange(
+            ListNodeTypes::request()?,
+            Method::Get,
+            &format!("{BASE}/node-types"),
+            None,
+            &nodes,
+        );
+        let rows = reply
+            .data()?
+            .get(ListNodeTypesResponse::NODE_TYPES)?
+            .required()?;
+        let observed = rows.iter().next().ok_or(ContractError::Missing)??;
+        assert_eq!(
+            observed.reference_status()?,
+            ReferenceStatus::UnrecognizedPartition
+        );
+        assert!(
+            observed
+                .get(NodeType::SRN)?
+                .required()?
+                .inspect(|s| s == reference && crate::identity::Srn::parse(s).is_err())?
+        );
+        for (body, status) in [
+            (
+                nodes.replace(authority, "datalab.scw.eu"),
+                ReferenceStatus::Canonical,
+            ),
+            (
+                nodes.replace(&format!(r#","srn":"{reference}""#), ""),
+                ReferenceStatus::Absent,
+            ),
+        ] {
+            let response = catalog().exchange(
+                ListNodeTypes::request()?,
+                Method::Get,
+                &format!("{BASE}/node-types"),
+                None,
+                &body,
+            );
+            let row = response
+                .data()?
+                .get(ListNodeTypesResponse::NODE_TYPES)?
+                .required()?
+                .iter()
+                .next()
+                .ok_or(ContractError::Missing)??;
+            assert_eq!(row.reference_status()?, status);
+        }
+        for bad in [
+            clusters.replace("/fr-par/", "/it-mil/"),
+            clusters.replace(r#""region":"fr-par","#, ""),
+            clusters.replace(r#""region":"fr-par""#, r#""region":"nl-ams""#),
+            clusters.replace("/5.0.0", "/5.0.1"),
+            clusters.replace("cluster-versions", "notebook-versions"),
+            clusters.replace(authority, "datalab."),
+            clusters.replace(authority, "datalab"),
+            clusters.replace(authority, "datalab.-x"),
+            clusters.replace(authority, "datalab.x-"),
+            clusters.replace(authority, "datalab.A"),
+            clusters.replace(authority, "datalab.a..b"),
+            clusters.replace(authority, "datalab.a:8080"),
+            clusters.replace(authority, "datalab.a@scw.eu"),
+            clusters.replace(authority, "datalab.a%2Fb"),
+            clusters.replace(authority, &format!("datalab.{}", "a".repeat(64))),
+            clusters.replace(authority, "other"),
+            clusters.replace(
+                authority,
+                &format!(
+                    "datalab.{}",
+                    [
+                        "a".repeat(62),
+                        "b".repeat(62),
+                        "c".repeat(62),
+                        "d".repeat(62)
+                    ]
+                    .join(".")
+                ),
+            ),
+            clusters.replace("/5.0.0", "/5.0.0/extra"),
+            clusters.replace("/5.0.0", "/5.0.0?query"),
+            clusters.replace("/5.0.0", "/5.0.0#fragment"),
+            clusters.replace("/5.0.0", "/%35.0.0"),
+        ] {
+            catalog().rejects_body(&ListClusterVersions::request()?, &path, &bad);
+        }
+        let milan = Case {
+            locality: Locality::Regional(Region::ItMil),
+            ..catalog()
+        };
+        milan.rejects_body(
+            &ListNodeTypes::request()?,
+            "/datalab/v1beta1/regions/it-mil/node-types",
+            &nodes,
+        );
+        read().rejects_body(
+            &GetDatalab::request(ITEM)?,
+            &format!("{BASE}/datalabs/{ITEM}"),
+            &cluster().replace("datalab.scw.eu", authority),
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn precise_scope_untrusted_urls_and_bounded_resize() -> Result<()> {
     let out = cluster();
     for invalid_url in [

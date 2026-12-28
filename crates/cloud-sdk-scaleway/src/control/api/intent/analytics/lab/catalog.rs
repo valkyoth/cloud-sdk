@@ -1,4 +1,47 @@
 use super::*;
+use crate::control::datalab::v1beta1::api::{ClusterVersion, NodeType, NotebookVersion};
+
+/// Whether a Data Lab catalog row supplied a canonical Scaleway reference.
+/// A catalog observation proves neither ownership nor authority to act.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[non_exhaustive]
+pub enum ReferenceStatus {
+    /// No identifier was supplied.
+    Absent,
+    /// The reference has canonical syntax and matches the observed row.
+    Canonical,
+    /// The catalog partition is not recognized. Never use as an SRN,
+    /// request destination, IAM target or input to another operation.
+    UnrecognizedPartition,
+}
+
+macro_rules! reference_status {
+    ($model:ident) => {
+        impl View<'_, $model> {
+            /// Classify the catalog reference before interpreting its text.
+            /// Only a canonical reference can be parsed as a [`Srn`].
+            pub fn reference_status(&self) -> Result<ReferenceStatus> {
+                match self.get($model::SRN)? {
+                    Presence::Absent => Ok(ReferenceStatus::Absent),
+                    Presence::Null => Err(ContractError::Value),
+                    Presence::Value(name) => name.inspect(|value| {
+                        if Srn::parse(value).is_ok() {
+                            Ok(ReferenceStatus::Canonical)
+                        } else if validation::lab_reference(value).is_some() {
+                            Ok(ReferenceStatus::UnrecognizedPartition)
+                        } else {
+                            Err(ContractError::Value)
+                        }
+                    })?,
+                }
+            }
+        }
+    };
+}
+
+reference_status!(ClusterVersion);
+reference_status!(NotebookVersion);
+reference_status!(NodeType);
 
 pub(super) fn versions(s: Subject<'_>, data: &Value, key: &str, kind: &str) -> Result<()> {
     response::page(data, key, "name", |item| {

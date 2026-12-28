@@ -50,8 +50,38 @@ All 16 were attempted. The process correctly failed:
   successes failed value checks: Serverless SQL versions, the three
   Data Lab catalogs, transactional email offers, Block v1alpha1 volume
   types and Instance v2 server types.
-- The executable was removed. No resource was changed. The key remains
-  isolated pending the separately authorized diagnostic and verification.
+- The executable was removed. No resource was changed.
+
+### Diagnostic and verification
+
+The maintainer approved two additional passes over **only** the 15 typed
+rejections. Neither pass retried File Storage. The contract, operation and
+target table SHA-256 for the initial and diagnostic passes was
+`ffb743ad89cadc7fe05adb41f95b78fd51748bfc03896167b073d18ed166f32c`.
+Both passes used private instrumented builds with static classification
+labels, not release binaries. No raw fields or response values were retained.
+
+| Pass | Base revision | Staged executable SHA-256 | Result |
+| --- | --- | --- | --- |
+| Diagnostic | `c8deebd259493a8cc7ca16cf37551b7d2ffbcef7` | `dfd434616983602cda524b57eaa3d5a72c0c7bb344ee4c9cceb73f4bc0624a22` | 15 rejected, exit 101 |
+| Verification | `91a7be407727edecee627eb284552e6f19c60e28` | `d5262818d4bc2da9b074f862bd601f417ed1111420c64648f63c78c6826fd283` | 12 matched, 3 rejected, exit 101 |
+
+For verification, Load Balancer types and Apple OS used the provider's
+default page size under a bounded complete-page check. The revised table
+SHA-256 was `0cae77b4ecb56310386a764549d56479ae8d298d237a9da48e6e667b6626da2b`.
+The verification build also tested a missing-partition hypothesis for
+Data Lab. Instead, all three Data Lab lists contained an unfamiliar,
+nonempty partition. The exact spelling was not retained. The subsequent
+[inert metadata policy](SCALEWAY_ANALYTICS.md#data-lab) has **offline**
+regression coverage only; compatibility with these responses remains
+unconfirmed.
+
+Across revisions, 28 distinct routes had a matching observation out of 32
+(62 total GETs, including the separate Edge read). Neither combined group
+qualified. File Storage and the three Data Lab catalogs have no live success.
+All approved reads are exhausted. The staged executables were removed.
+No resource was created or changed. Operator confirmation of key revocation
+and removal of the local test copy is **pending**.
 
 Evidence applies only to the listed revisions and operations. Async paths,
 other products and later changes use offline fixtures. Approval details
