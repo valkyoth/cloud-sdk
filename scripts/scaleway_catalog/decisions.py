@@ -30,9 +30,12 @@ from .apple import REQUIRED as APPLE
 
 from .kube import REQUIRED as KUBE
 
+from .serverless import REQUIRED as SERVERLESS
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **SERVERLESS,
     **KUBE,
     **APPLE,
     **DEDICATED,

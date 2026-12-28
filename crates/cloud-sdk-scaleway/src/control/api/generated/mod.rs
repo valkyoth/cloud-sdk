@@ -23,6 +23,8 @@ pub mod edge_services;
 pub mod file;
 /// flexible ip contracts.
 pub mod flexible_ip;
+/// functions contracts.
+pub mod functions;
 /// iam contracts.
 pub mod iam;
 /// instance contracts.

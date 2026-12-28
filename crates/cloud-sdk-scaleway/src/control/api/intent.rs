@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod kube;
+pub mod serverless;
 pub use kube::{KubeAcl, KubePool, KubeReview, KubeState};
 mod apple;
 pub use apple::{AppleCommitment, AppleEffect, AppleLease, ApplePrice, AppleReview};
@@ -70,6 +71,7 @@ contracts! {
     39..=40 => dedicated,
     41 => apple,
     42 => kube,
+    43 => serverless,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -108,6 +110,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Serverless(serverless::ServerlessReview<'a>),
     Kube(&'a KubeReview<'a>),
     Apple(&'a AppleReview<'a>),
     Dedicated(&'a DedicatedReview<'a>),

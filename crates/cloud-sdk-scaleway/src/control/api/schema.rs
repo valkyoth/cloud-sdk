@@ -51,10 +51,6 @@ pub(super) enum Kind {
     Boolean,
     Binary,
     Point,
-    #[cfg_attr(
-        not(test),
-        expect(dead_code, reason = "First used by Serverless Functions")
-    )]
     Structured,
     Csv,
     Object(fn() -> &'static Definition),
