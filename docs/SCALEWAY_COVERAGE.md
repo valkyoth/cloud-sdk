@@ -78,9 +78,13 @@ evidence of access to a live customer account.
 
 `python3 scripts/check_scaleway_protocol_execution.py` replays the
 [Object Storage](SCALEWAY_STORAGE.md), [Registry](SCALEWAY_REGISTRY.md),
-[Queues](SCALEWAY_QUEUES.md), [Topics and Events](SCALEWAY_TOPICS.md)
-and [Cockpit](SCALEWAY_COCKPIT.md)
+[Queues](SCALEWAY_QUEUES.md), [Topics and Events](SCALEWAY_TOPICS.md),
+[Cockpit](SCALEWAY_COCKPIT.md) and [Generative APIs](SCALEWAY_GENERATIVE.md)
 exercises in independent test processes.
+The Registry checks bind the action to the reviewed method and path, not
+just to a set of names. The Generative fixtures verify the actual request's
+impact, cost, precondition and no-retry policy against the source review.
+None of these test descriptors grants runtime authorization.
 The inventory joins reviewed operation digests from the Rust descriptors
 to the source ledger. Each independent producer must account for its
 entire set. Duplicate contributions, mismatched versions and skipped

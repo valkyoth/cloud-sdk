@@ -20,6 +20,20 @@ REMOTE_READ = "cockpit/metrics/POST/prometheus/api/v1/read"
 LOG_TAIL = "cockpit/logs/GET/loki/api/v1/tail"
 DEDICATED = {REMOTE_READ, LOG_TAIL}
 
+# Method alone cannot distinguish e.g. getting a blob and a manifest.
+# Bind the executed Rust action to the independently pinned OCI path.
+REGISTRY = {
+    ("GET", "/v2/"): "registry_check",
+    ("GET", "/v2/<name>/blobs/<digest>"): "registry_get_blob",
+    ("GET", "/v2/<name>/manifests/<reference>"): "registry_get_manifest",
+    ("HEAD", "/v2/<name>/blobs/<digest>"): "registry_head_blob",
+    ("HEAD", "/v2/<name>/manifests/<reference>"): "registry_head_manifest",
+    ("POST", "/v2/<name>/blobs/uploads/"): "registry_start_upload",
+    ("PATCH", "/v2/<name>/blobs/uploads/<reference>"): "registry_append_chunk",
+    ("PUT", "/v2/<name>/blobs/uploads/<reference>?digest=<digest>"): "registry_finish_upload",
+    ("PUT", "/v2/<name>/manifests/<reference>"): "registry_put_manifest",
+}
+
 
 def dedicated(key: str, digest: str, ledger: Path = LEDGER) -> dict:
     """Single exact-wire typed exchange with its own transport or media type."""
@@ -34,17 +48,27 @@ def dedicated(key: str, digest: str, ledger: Path = LEDGER) -> dict:
 
 def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = LEDGER) -> dict:
     """Compare the exact table consumed by the Rust test with the reviewed source rows."""
-    if name in {"queues", "topics"}:
+    if name.startswith("generative_"):
+        path = tables / "generative/tests" / (name.removeprefix("generative_") + ".tsv")
+    elif name in {"queues", "topics"}:
         path = tables.parent / "tests/messaging_submit" / (name + ".tsv")
     elif name == "cockpit":
         path = tables.parent / "tests/cockpit/observed.tsv"
     else:
         path = tables / name / "tests/evidence.tsv"
     data = read_bounded_bytes(path, name, 128 * 1024)
-    observed, ids = {}, set()
+    observed, ids, operations, reviews = {}, set(), {}, {}
     for line in data.decode("ascii").splitlines():
-        key, method, operation, digest = line.split("\t")
+        if name.startswith("generative_"):
+            key, method, operation, digest, risk, precondition = line.split("\t")
+            reviews[key] = (risk, precondition)
+            action = key.removeprefix("generative_apis/v1/OpenaiApi/").replace("/", "_")
+            require(re.sub(r"[A-Z]", lambda m: "_" + m.group().lower(), action) == operation,
+                    "mismatched generative action")
+        else:
+            key, method, operation, digest = line.split("\t")
         require(key and key not in observed, f"{name} duplicate fixture key")
+        operations[key] = operation
         if name in {"queues", "topics"}:
             require(operation == key.rsplit("/", 1)[-1].lower(), f"{name} action mismatch")
         for label in operation.split(",") if name == "cockpit" else (operation,):
@@ -64,6 +88,15 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
         if name == "cockpit" and key in DEDICATED:
             continue
         require(key not in expected, f"{name} duplicate ledger identity")
+        if name.startswith("generative_"):
+            effect = row["effect"]
+            require(effect["retry"] == "Never" and isinstance(effect["precondition"], bool)
+                    and reviews.get(key) == (effect["risk"], str(effect["precondition"]).lower()),
+                    "generative cost, retry or observation policy drift")
+        if name == "registry":
+            require(key in operations and
+                    operations[key] == REGISTRY.get((row["method"], row["path"])),
+                    "registry action does not match the reviewed method and path")
         expected[key] = (row["method"], row["contract_sha256"])
     require(observed and expected == observed, f"{name} protocol evidence drift")
     return {key: {"owner": owner, "contract_sha256": digest, "modes": ["blocking", "send", "local"]}
@@ -71,6 +104,8 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
 
 # Accepted evidence cannot rely on another test populating the same counters.
 SUITES = (
+    ("generative", "generative::tests::all_json_exchanges",
+     5, partial(fixture_links, "generative_json", 72)),
     ("ingestion", "ingestion::tests::http::every_http_representation_on_all_three_drivers",
      7, partial(fixture_links, "ingestion", 66)),
     ("cockpit", "cockpit::tail::tests::log_tail_exact_wss_three_modes", 1,

@@ -37,7 +37,7 @@ FEATURES = {
     "cloud-sdk-testkit": {"default", "alloc", "std"},
     "cloud-sdk-hetzner": {"default", "alloc", "serde", "std"},
     "cloud-sdk-scaleway": {"default", "alloc", "serde", "std", "control", "sigv4", "xml", "aws-query",
-                           "multipart", "sse", "ingestion", "remote-read", "cockpit", "topics", "queues", "registry", "s3", "blocking-rustls", "async-rustls"},
+                           "multipart", "sse", "generative", "ingestion", "remote-read", "cockpit", "topics", "queues", "registry", "s3", "blocking-rustls", "async-rustls"},
     "cloud-sdk-cratesio": {
         "default",
         "alloc",

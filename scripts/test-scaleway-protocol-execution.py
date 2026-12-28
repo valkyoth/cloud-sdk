@@ -123,6 +123,41 @@ class ProtocolEvidence(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     check.fixture_links("registry", 29, tables=Path(work))
 
+    def test_swapping_two_valid_action_labels_cannot_rebind_an_exchange(self):
+        examples = [
+            ("registry/tests/evidence.tsv", "registry", 29),
+            ("generative/tests/json.tsv", "generative_json", 72),
+        ]
+        for relative, name, owner in examples:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as work:
+                root = Path(work)
+                path = root / relative
+                path.parent.mkdir(parents=True)
+                data = (check.TABLES / relative).read_bytes()
+                path.write_bytes(data)
+                self.assertTrue(check.fixture_links(name, owner, tables=root))
+                rows = [line.split(b"\t") for line in data.splitlines()]
+                self.assertEqual(rows[0][1], rows[1][1])
+                rows[0][2], rows[1][2] = rows[1][2], rows[0][2]
+                path.write_bytes(b"\n".join(b"\t".join(row) for row in rows))
+                with self.assertRaises(InventoryError):
+                    check.fixture_links(name, owner, tables=root)
+
+    def test_cost_and_preconditions_are_part_of_generative_execution(self):
+        relative = "generative/tests/json.tsv"
+        data = (check.TABLES / relative).read_bytes()
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            path = root / relative
+            path.parent.mkdir(parents=True)
+            for change in (data.replace(b"BillableMutation", b"Mutation"),
+                           data.replace(b"\tfalse", b"\ttrue"),
+                           data.replace(b"\tfalse", b"")):
+                self.assertNotEqual(data, change)
+                path.write_bytes(change)
+                with self.assertRaises(ValueError):
+                    check.fixture_links("generative_json", 72, tables=root)
+
     def test_real_s3_bindings_are_pinned_to_the_reviewed_contract(self):
         self.assertEqual(len(execution_links()), 57)
         rows = (INVENTORY.parent.parent / "contracts.jsonl").read_bytes().splitlines()

@@ -126,6 +126,8 @@ support without selecting a network client.
 for prepared S3, SQS and SNS requests without an implicit clock or credential
 lookup. Presigned URLs grant access and must be kept out of logs.
 
+For [Generative APIs](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_GENERATIVE.md), use `generative` and a service-scoped bearer token. Execution of a priced request needs a cost decision.
+
 Use `ingestion` for bounded [HTTP telemetry uploads](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_INGESTION.md). Authorization and the paid-write budget are explicit.
 
 Enable `remote-read` for [Cockpit Remote Read](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_REMOTE_READ.md) with bounded Snappy decoding and protobuf sample validation.

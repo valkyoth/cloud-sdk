@@ -13,6 +13,8 @@ pub mod control;
 #[cfg(feature = "alloc")]
 pub mod credentials;
 pub mod endpoint;
+#[cfg(feature = "generative")]
+pub mod generative;
 pub mod identity;
 #[cfg(feature = "ingestion")]
 pub mod ingestion;
@@ -33,7 +35,7 @@ pub mod topics;
 #[cfg(feature = "alloc")]
 pub mod transfer;
 pub mod wire;
-#[cfg(all(test, feature = "registry"))]
+#[cfg(all(test, any(feature = "registry", feature = "generative")))]
 mod witness;
 pub mod workflow;
 

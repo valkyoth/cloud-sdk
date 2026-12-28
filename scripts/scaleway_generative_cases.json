@@ -1,0 +1,42 @@
+[
+  {
+    "id": "generative_apis/v1/OpenaiApi/createChatCompletion",
+    "owner": 72,
+    "contract_sha256": "456b705473fbff64905b2c5b4522d3c5401d6cc5c4aae18056d59803d37328a8",
+    "method": "POST",
+    "path": "/{project_id}/v1/chat/completions",
+    "test": "generative::tests::create_chat_completion"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createEmbedding",
+    "owner": 72,
+    "contract_sha256": "6fd280e473ea8b3c7a6e75d4b54c1c60d11976aaa29c88c94003e83a88d32ab6",
+    "method": "POST",
+    "path": "/{project_id}/v1/embeddings",
+    "test": "generative::tests::create_embedding"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createRerank",
+    "owner": 72,
+    "contract_sha256": "ca0070fa36fd460d046f9ffebed95a73e84e34fecef0b2a96f683e88a87a331a",
+    "method": "POST",
+    "path": "/{project_id}/v1/rerank",
+    "test": "generative::tests::create_rerank"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createResponse",
+    "owner": 72,
+    "contract_sha256": "1c7e5f0b4e539f28193a3a77c81792f1e9984cd8b7398e8b351293845d690608",
+    "method": "POST",
+    "path": "/{project_id}/v1/responses",
+    "test": "generative::tests::create_response"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/listModels",
+    "owner": 72,
+    "contract_sha256": "2bf3d51c4e9d745ea8f42d1a3c9e523d43c494b4d41ee8d6729ddc31e0ec8570",
+    "method": "GET",
+    "path": "/v1/models",
+    "test": "generative::tests::list_models"
+  }
+]
