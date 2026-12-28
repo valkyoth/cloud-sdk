@@ -62,7 +62,9 @@ for sbom in \
     test -s "$sbom" || fail "missing or empty SBOM: ${sbom}"
 done
 
-if [ "$stage" != "internal" ] && [ "$stage" != "public" ]; then
+if [ "$stage" = "candidate" ]; then
+    fail "${tag} is an unpublished review candidate; tagging and publication require explicit promotion"
+elif [ "$stage" != "internal" ] && [ "$stage" != "public" ]; then
     fail "unknown release classification: stage=${stage} exceptional=${exceptional}"
 fi
 security_review="$(unique_field "$release_notes" Security-Review)"

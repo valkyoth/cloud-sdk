@@ -9,6 +9,8 @@ import tarfile
 import tempfile
 import tomllib
 
+from check_release_provenance import PACKAGE_PATCHES
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -46,8 +48,8 @@ def main():
                                AWS_LC_SYS_USE_SYSTEM="0")
             command = ["cargo", "package", "--locked", "--allow-dirty",
                        "--no-verify", "--all-features", "-p", "cloud-sdk-cratesio"]
-            for name in ("cloud-sdk", "cloud-sdk-reqwest", "cloud-sdk-sanitization"):
-                command += ["--config", f'patch.crates-io.{name}.path="crates/{name}"']
+            for patch in PACKAGE_PATCHES["cloud-sdk-cratesio"]:
+                command.extend(("--config", patch))
             subprocess.run(command, cwd=ROOT, env=environment, check=True)
             archive = target / "package" / f"{prefix}.crate"
             names = inspect(archive, prefix)

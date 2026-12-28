@@ -25,8 +25,11 @@ For `1.2.0` run `scripts/check_scaleway_candidate.sh` on a clean commit
 after installing the [release tools](SCALEWAY_QUALIFICATION.md). It checks
 the proposed seven-package order without selecting or uploading packages.
 For public promotion, refresh the repository and core READMEs together
-and replace the provider's branch-only instructions and links. Stage and
-selection changes require explicit approval. The final gate is
+and replace the provider's branch-only instructions and links. Keep both
+installation examples in the provider README: a local checkout (no specific
+branch required), then crates.io. Recheck the examples with
+`python3 scripts/check_scaleway_consumer.py --self-test`. Stage and selection
+changes require explicit approval. The final gate is
 `scripts/release_1_2_gate.sh`, not the pre-review check.
 
 ## Pentest
@@ -57,7 +60,7 @@ SemVer. Material security or compatibility needs may require an exceptional
 release, but it still receives the same controls. `v1.0.0` requires a
 full-project assessment against v0.100.0.
 
-Before pentest:
+For versions staged directly as public, before pentest:
 
 1. Confirm the release plan is `stage = "public"`, `review_baseline` names the
    preceding tag, and the milestone list includes every tag after the public

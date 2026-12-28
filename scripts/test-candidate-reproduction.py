@@ -7,6 +7,7 @@ import tempfile
 from unittest.mock import patch
 
 from check_candidate_reproduction import PACKAGES, check_sboms, package_command, reproduce
+from check_release_provenance import PACKAGE_PATCHES
 from release_crates import PUBLISH_ORDER
 
 
@@ -82,9 +83,15 @@ def main():
         for name in PACKAGES:
             command = package_command(name)
             assert command[:6] == ["cargo", "package", "--locked", "--offline", "--no-verify", "--all-features"]
+            assert command[6:8] == ["-p", name]
+            assert command[8:] == [
+                argument for override in PACKAGE_PATCHES[name] for argument in ("--config", override)
+            ], name
             assert "--allow-dirty" not in command
             assert "publish" not in command
-    print("8 candidate reproduction regression groups passed.")
+        assert not package_command("cloud-sdk-sanitization")[8:]
+        assert len(package_command("cloud-sdk-scaleway")[8:]) == 8
+    print("9 candidate reproduction regression groups passed.")
 
 
 if __name__ == "__main__":

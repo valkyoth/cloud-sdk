@@ -313,4 +313,13 @@ repo="$(make_fixture targeted 0.57.0 internal 0.55.0 true)"
     scripts/validate-release-readiness.sh v0.57.0
 )
 
-echo "19 staged release readiness tests passed."
+repo="$(make_fixture review 1.2.0 candidate 1.1.4)"
+(
+    cd "$repo"
+    # Even complete fixture metadata does not promote an unpublished candidate.
+    stage_candidate 1.2.0 1.1.4 public
+    assert_fails_with "v1.2.0 is an unpublished review candidate" \
+        scripts/validate-release-readiness.sh v1.2.0
+)
+
+echo "20 staged release readiness tests passed."

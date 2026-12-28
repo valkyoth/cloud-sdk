@@ -9,6 +9,7 @@ import tempfile
 import tomllib
 
 from check_cratesio_archives import inspect
+from check_release_provenance import PACKAGE_PATCHES
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES = ("cloud-sdk-sanitization", "cloud-sdk", "cloud-sdk-reqwest",
@@ -29,9 +30,10 @@ def clean_head(root):
 def package_command(name):
     command = ["cargo", "package", "--locked", "--offline", "--no-verify",
                "--all-features", "-p", name]
-    for dependency in PACKAGES:
-        if dependency != name:
-            command += ["--config", f'patch.crates-io.{dependency}.path="crates/{dependency}"']
+    # Unrelated overrides leave [[patch.unused]] in the archived lockfile
+    # and change the digest relative to the release provenance check.
+    for patch in PACKAGE_PATCHES[name]:
+        command.extend(("--config", patch))
     return command
 
 
