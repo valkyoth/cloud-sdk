@@ -221,6 +221,16 @@ def write_atomic(path: Path, document: dict[str, Any]) -> None:
                 pass
 
 
+def stabilize_root_name(metadata: dict[str, Any], document: dict[str, Any], checkout: Path) -> None:
+    # cargo-sbom names the workspace after its directory. Only a freshly
+    # generated root document may use that alias; never rewrite committed data.
+    if metadata.get("workspace_root") != str(checkout):
+        return
+    if document.get("name") not in ("cloud-sdk", checkout.name):
+        raise ValueError("SBOM completion: unexpected root document name")
+    document["name"] = "cloud-sdk"
+
+
 def main() -> int:
     if len(sys.argv) != 4:
         print(
@@ -230,9 +240,9 @@ def main() -> int:
         return 2
     metadata_path, sbom_path, output_path = map(Path, sys.argv[1:])
     try:
-        completed = complete_document(
-            load_object(metadata_path), load_object(sbom_path)
-        )
+        metadata = load_object(metadata_path)
+        completed = complete_document(metadata, load_object(sbom_path))
+        stabilize_root_name(metadata, completed, Path(__file__).resolve().parents[1])
         write_atomic(output_path, completed)
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(str(error), file=sys.stderr)

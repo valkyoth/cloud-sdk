@@ -144,6 +144,21 @@ def test_rejects_ambiguous_and_unresolved_graphs() -> None:
     )
 
 
+def test_root_name_is_independent_of_clone_directory() -> None:
+    for path in (ROOT / "clone-0", ROOT / "second checkout"):
+        root = {"workspace_root": str(path)}
+        doc = base_document() | {"name": path.name}
+        MODULE.stabilize_root_name(root, doc, path)
+        MODULE.stabilize_root_name(root, doc, path)
+        assert doc == base_document() | {"name": "cloud-sdk"}
+        for invalid in (None, "", "unrelated"):
+            assert_raises("root document name",
+                          lambda: MODULE.stabilize_root_name(root, {"name": invalid}, path))
+        auxiliary = {"name": "fuzz"}
+        MODULE.stabilize_root_name({"workspace_root": str(path / "fuzz")}, auxiliary, path)
+        assert auxiliary == {"name": "fuzz"}
+
+
 def test_sbom_commands_resolve_all_features() -> None:
     for relative in (
         "scripts/generate-sbom.sh",
@@ -159,6 +174,7 @@ def main() -> None:
         test_adds_build_package_and_complete_edges,
         test_completion_is_idempotent,
         test_rejects_ambiguous_and_unresolved_graphs,
+        test_root_name_is_independent_of_clone_directory,
         test_sbom_commands_resolve_all_features,
     )
     for test in tests:

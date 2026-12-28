@@ -49,6 +49,13 @@ if cmp -s "$tmp/committed.canonical.json" "$tmp/stale.canonical.json"; then
     exit 1
 fi
 
+jq '.name = "unrelated"' "$tmp/reordered.json" >"$tmp/wrong-name.json"
+jq -S -f scripts/canonicalize-sbom.jq "$tmp/wrong-name.json" >"$tmp/wrong-name.canonical.json"
+if cmp -s "$tmp/committed.canonical.json" "$tmp/wrong-name.canonical.json"; then
+    echo "SBOM freshness test: document name was ignored" >&2
+    exit 1
+fi
+
 scripts/check_sbom_completeness.sh fuzz/Cargo.toml sbom/fuzz.spdx.json fuzz \
     >"$tmp/completeness.stdout"
 jq 'del(.packages[] | select(.name == "cc"))' sbom/fuzz.spdx.json \
@@ -61,4 +68,4 @@ fi
 grep -q 'fuzz is missing locked packages' "$tmp/stderr"
 grep -q '^cc@' "$tmp/stderr"
 
-echo "4 SBOM freshness and completeness tests passed."
+echo "5 SBOM freshness and completeness tests passed."
