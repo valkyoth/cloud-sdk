@@ -16,6 +16,8 @@ pub mod progress;
 pub mod service;
 #[cfg(feature = "sigv4")]
 pub mod signing;
+#[cfg(feature = "alloc")]
+pub mod transfer;
 pub mod wire;
 pub mod workflow;
 
