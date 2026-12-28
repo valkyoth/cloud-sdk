@@ -31,11 +31,11 @@ combined branch. Record the exact reviewed hash only after acceptance.
   plane was authorized. The catalog budgets were consumed. Do not retry
   these reads or use the test key in a release check. The operator must
   confirm key revocation and local cleanup before live qualification closes.
-- The [additional HTTP surfaces](SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces)
-  distinguish remote Instance user data and IAM SCIM controls from the
-  in-guest metadata service and IdP synchronization. The latter interfaces
-  have no client in this candidate. Confirm the scope decision before
-  making any broader completeness claim.
+- On 2026-12-28 the maintainer approved the remote SDK scope. Remote
+  Instance user data and IAM SCIM configuration and token management are
+  included. The [in-VM metadata service](SCALEWAY_SCOPE_RESEARCH.md#instance-local-metadata-api)
+  and [IdP-managed synchronization](SCALEWAY_SCOPE_RESEARCH.md#iam-scim-provisioning)
+  are separate follow-ups, outside the `1.2.0` coverage claim.
 - The [protocol guides](SCALEWAY_SERVICES.md) specify supported subsets.
   A compatible upstream client, an API version string or a product name does
   not imply permission to use unlisted operations, arbitrary hosts or an

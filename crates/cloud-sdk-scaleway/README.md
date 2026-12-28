@@ -5,6 +5,10 @@ This crate is not yet published. See the [service index](https://github.com/valk
 for the supported versions, protocol features and limits. Execution counts
 refer to offline fixtures, not live access to every service.
 
+The remote SDK manages Instance user data and IAM SCIM configuration and
+tokens. In-VM metadata access and identity-provider synchronization are
+[separate integrations](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
+
 From a checkout of the `scaleway` branch, replace `/path/to/cloud-sdk`
 with its absolute path. The identity example imports the core traits
 directly, so it needs both dependencies:

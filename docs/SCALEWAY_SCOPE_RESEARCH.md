@@ -349,15 +349,16 @@ records the move to v2.
 
 ## Additional HTTP Surfaces
 
-**C76 assessment, 2026-12-28.** Both interfaces are documented for specific
-callers. This review does not classify them as private, removed or unsupported.
-Neither has a binding, execution owner or route in the current
-[protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md). The [ledger](SCALEWAY_COVERAGE.md)
-counts 1,591 control and 171 data-plane operations; **zero** of those are
-guest-local requests or identity-provider provisioning requests. This
-research does not grant an exception to the [plan](scaleway-commit-plan.md#commit-76---completeness-and-freshness-audit).
-Before claiming completeness, the maintainer should explicitly limit the
-claim to the reviewed remote interfaces or assign separate checkpoints.
+**Scope decision, 2026-12-28.** The maintainer approved the reviewed remote
+SDK interfaces for `1.2.0`. Track [IdP-managed provisioning](#iam-scim-provisioning)
+and [in-VM metadata](#instance-local-metadata-api) as two separate future
+integrations. Both are documented for specific callers. Neither is classified
+as private, removed or unsupported by Scaleway. Neither has a binding, route
+or execution owner in the [protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md).
+The [ledger](SCALEWAY_COVERAGE.md) counts 1,591 control and 171 data-plane
+contracts, including the related remote management operations but no
+guest-local requests or identity-provider provisioning requests. Each
+integration needs a separate scope and transport review before implementation.
 
 ### IAM SCIM provisioning
 

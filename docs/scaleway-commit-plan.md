@@ -12,8 +12,8 @@ historical version-based Scaleway sketch in RELEASE_PLAN.md.
 
 ## Decision And Completeness Claim
 
-The target is **full documented public Scaleway API coverage**, not a selected
-GA product subset. The working estimate is **80 numbered commit checkpoints**
+The target is **full coverage of the reviewed remote Scaleway API inventory**,
+not a selected GA product subset. The plan has **80 numbered commit checkpoints**
 followed by one qualified provider release. A checkpoint is a logical review
 unit, not one Git object: remediation commits do not advance the checkpoint.
 
@@ -35,7 +35,7 @@ Unknown public status blocks scope approval; unavailable credentials limit live
 evidence, not implementation coverage. A genuine reduction of the full target
 requires a maintainer-approved plan change and a narrower published claim.
 
-On 2026-12-28 the maintainer chose to include documented public APIs and
+On 2026-12-28 the maintainer chose to include documented public remote APIs and
 customer SDK-backed operations, the latter explicitly experimental. Retain
 the 74 unlisted-only operations in the drift inventory without enabling them.
 Do not infer eligibility for an entire product from one operation. See
@@ -1641,7 +1641,7 @@ and retest, then wait for green GitHub CI and CodeQL before continuing.
 
 ## Commit 80 - Full Provider Review And Release Candidate
 
-Goal: Freeze and qualify the complete documented public Scaleway implementation.
+Goal: Freeze and qualify the complete reviewed remote Scaleway implementation.
 
 Deliverables: Final source locks, exact operation/field counts, all checkpoint evidence,
 threat model, stability/deprecation/migration docs, release notes, selected package
@@ -1667,6 +1667,13 @@ Tagging and publication require explicit approval.
 
 These are boundaries, not omissions hidden by a GA-only policy:
 
+- [Instance-local metadata](SCALEWAY_SCOPE_RESEARCH.md#instance-local-metadata-api):
+  a separate guest client, not the four remote Instance user-data operations
+  in checkpoints 18 and 19.
+- [IdP-managed SCIM synchronization](SCALEWAY_SCOPE_RESEARCH.md#iam-scim-provisioning):
+  a separate provisioning integration, not the seven remote IAM configuration
+  and token operations in checkpoint 16. The maintainer approved tracking these
+  two integrations separately from `1.2.0` on 2026-12-28.
 - Private/internal/fake APIs and browser-session, signup, CAPTCHA, payment-card
   or console automation without a documented public programmatic contract.
 - Removed/deprecated interfaces selected as superseded, and AWS/OpenAI/OCI or

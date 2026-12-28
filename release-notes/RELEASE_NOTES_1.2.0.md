@@ -41,6 +41,11 @@ opt-in; 74 unlisted-only operations have no binding. See the
 [coverage ledger](../docs/SCALEWAY_COVERAGE.md) and
 [field audit](../docs/SCALEWAY_PROJECTIONS.md) for restrictions.
 
+The remote SDK includes Instance user data and IAM SCIM configuration and
+token management. The [guest-local Instance metadata service](../docs/SCALEWAY_SCOPE_RESEARCH.md#instance-local-metadata-api)
+and [identity-provider SCIM synchronization](../docs/SCALEWAY_SCOPE_RESEARCH.md#iam-scim-provisioning)
+are tracked separately and are not part of 1.2.0.
+
 ## Shared packages
 
 The core and optional Rustls adapter support observed response headers,

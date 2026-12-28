@@ -13,6 +13,11 @@ live account. See the [live evidence boundary](SCALEWAY_LIVE.md) and
 [coverage ledger](SCALEWAY_COVERAGE.md) for the exact definitions and
 exclusions, including 74 unlisted-only operations without SDK bindings.
 
+The remote SDK includes Instance user-data management and IAM SCIM settings
+and tokens. It does not access metadata from inside a VM or synchronize
+users and groups as an identity provider. These are
+[separate integrations](SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
+
 ## Control plane
 
 Enable `control` and start at `cloud_sdk_scaleway::control::`. The module
