@@ -249,6 +249,7 @@ fn validate_root(
         ("block", Zonal(_), "snapshots" | "volumes" | "volume-types") => service_id!("block"),
         ("datawarehouse", Regional(_), "deployments" | "endpoints") => service_id!("datawarehouse"),
         ("file", Regional(_), "attachments" | "file-systems" | "snapshots") => service_id!("file"),
+        ("registry", Regional(_), "images" | "namespaces" | "tags") => service_id!("registry"),
         ("flexible-ip", Zonal(_), "flexible-ips") => service_id!("flexible-ip"),
         (
             "instance",

@@ -3,6 +3,8 @@
 pub mod account;
 /// annotations contracts.
 pub mod annotations;
+/// artifactregistry contracts.
+pub mod artifactregistry;
 /// autoscaling contracts.
 pub mod autoscaling;
 /// billing contracts.
@@ -21,5 +23,7 @@ pub mod marketplace;
 pub mod partner;
 /// product catalog contracts.
 pub mod product_catalog;
+/// registry contracts.
+pub mod registry;
 /// search contracts.
 pub mod search;

@@ -23,6 +23,7 @@ mod compute;
 mod filesystems;
 mod iam;
 mod iam_security;
+mod images;
 mod instance_raw;
 mod storage;
 mod validation;

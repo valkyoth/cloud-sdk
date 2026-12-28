@@ -3,6 +3,7 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+pub mod images;
 mod storage;
 pub use storage::{StorageChange, StorageReview, StorageState};
 mod commercial;
@@ -42,6 +43,7 @@ contracts! {
     17 => commercial,
     18..=20 => compute,
     21..=22 => storage,
+    28 => images,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -80,6 +82,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Images(images::RegistryReview<'a>),
     Storage(&'a StorageReview<'a>),
     Removal(ProjectRemoval<'a>),
     Iam(crate::identity::OrganizationId<'a>, IamChange<'a>),
@@ -224,6 +227,32 @@ mod tests {
     use crate::control::account::v3::project::ListProjects;
     use crate::identity::OrganizationId;
     use schema::Source;
+
+    #[test]
+    fn registry_service_and_track_must_match_the_owner() -> Result<()> {
+        let subject = Subject {
+            destination: Destination::control(
+                ListProjects::SPEC.route(Locality::Global)?,
+                AccountScope::Organization(
+                    OrganizationId::new("22222222-2222-4222-8222-222222222222")
+                        .map_err(|_| ContractError::Value)?,
+                ),
+            )
+            .map_err(|_| ContractError::Route)?,
+            fields: &[],
+            intent: Intent::default().experimental(),
+        };
+        let mut wrong_service = ListProjects::SPEC;
+        wrong_service.owner = 28;
+        let mut wrong_track = registry::v1::api::ListNamespaces::SPEC;
+        wrong_track.version = ApiVersion::V1Alpha1;
+        let data = crate::wire::json::decode(b"{}", 10)?;
+        for spec in [wrong_service, wrong_track] {
+            assert_eq!(request(subject, &spec), Err(ContractError::Route));
+            assert_eq!(response(subject, &spec, &data), Err(ContractError::Route));
+        }
+        Ok(())
+    }
 
     #[test]
     fn unknown_ledger_owner_cannot_use_shape_only_validation() -> Result<()> {

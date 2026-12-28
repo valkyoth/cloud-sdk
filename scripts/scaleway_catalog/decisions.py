@@ -10,9 +10,12 @@ from .compute import REQUIRED as COMPUTE
 
 from .storage import REQUIRED as STORAGE
 
+from .images import REQUIRED as IMAGES
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **IMAGES,
     **STORAGE,
     **COMPUTE,
     **COMMERCIAL,
