@@ -49,6 +49,36 @@ fn balancer_and_type_inventory() -> Result<()> {
 }
 
 #[test]
+fn type_catalog_retains_requested_item_caps_when_server_ignores_page_size() -> Result<()> {
+    let c = Case {
+        account: AccountScope::Unscoped,
+        locality: zonal().locality,
+        ..Case::default()
+    };
+    let path = format!("{BASE}/lb-types");
+    let item =
+        r#"{"name":"LB-S","stock_status":"available","bandwidth":"1000000000","zone":"fr-par-1"}"#;
+    let next = item.replace("LB-S", "LB-M");
+    let body = format!(r#"{{"lb_types":[{item},{next}],"total_count":2}}"#);
+    let response = c.exchange(ListLbTypes::request()?, Method::Get, &path, None, &body);
+    assert_eq!(response.page().and_then(Page::total), Some(2));
+    assert_eq!(response.page().map(Page::count), Some(2));
+    c.rejects_body(
+        &ListLbTypes::request()?.with(ListLbTypes::PAGE_SIZE, 1)?,
+        &format!("{path}?page_size=1"),
+        &body,
+    );
+    for bad in [
+        body.replace("LB-M", "LB-S"),
+        body.replace("fr-par-1", "fr-par-2"),
+        body.replace("count\":2", "count\":1"),
+    ] {
+        c.rejects_body(&ListLbTypes::request()?, &path, &bad);
+    }
+    Ok(())
+}
+
+#[test]
 fn abbreviated_relations_tcp_and_organization_filter() -> Result<()> {
     let tcp = backend().replace(r#""http""#, r#""tcp""#).replace(
         r#""pool""#,

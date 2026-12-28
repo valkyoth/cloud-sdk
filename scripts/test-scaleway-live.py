@@ -16,7 +16,7 @@ LIVE = "read_only_edge_nodes"
 CATALOG = "catalog::read_public_catalogs"
 EXTENDED = "catalog::read_extended_catalogs"
 RECHECK = "catalog::recheck_public_schemas"
-CATALOG_HASH = "ffb743ad89cadc7fe05adb41f95b78fd51748bfc03896167b073d18ed166f32c"
+CATALOG_HASH = "0cae77b4ecb56310386a764549d56479ae8d298d237a9da48e6e667b6626da2b"
 TEST = "scaleway_live"
 SCHEMA_HASH = "19ba53db0eab4d575b7b825d683408593c69b892020d576696b579e2bbfab2c8"
 EXPECTED = {
@@ -60,6 +60,7 @@ UNIX = {
     "catalog::finite_walk_stops_without_retrying_or_following_pages",
     "catalog::primary_and_extended_are_disjoint_and_complete",
     "catalog::recheck_only_visits_previous_typed_rejections",
+    "catalog::default_size_catalogs_require_bounded_complete_evidence",
     "catalog::public_catalog_requests_are_exact_unscoped_reads",
     "catalog::invalid_catalog_inventories_do_not_authorize_requests",
     "source::tests::catalog_tokens_are_independently_protected",

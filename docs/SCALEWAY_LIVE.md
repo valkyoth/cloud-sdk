@@ -124,6 +124,11 @@ are checked against each target using a mock before the credential file opens.
   search terms, dynamic targets, additional projects, pagination beyond
   the initial page, or product activation. A request using `page_size` or
   `per_page` asks for three entries. Never follow returned references.
+  The first runs requested `page_size=3` for `ListLbTypes` and `ListOS`.
+  Both returned a complete catalog exceeding that size. The revised table
+  omits the optional size on these two routes only. It retains the strict
+  100-item and byte ceilings and requires actual length to equal the total;
+  the runner never changes a query on failure.
 - Two disjoint groups: primary (rows 1-15) and extended (rows 16-31).
   An independently gated schema recheck covers **only** the 15 typed
   rejections (rows 3, 4, 6-8, 10, 16-21 and 28-30, one-based). It is

@@ -161,7 +161,12 @@ fn inspect<O: Operation>(
                 && response.metadata().retry_after.is_none()
                 && response.data().is_ok() =>
         {
-            Ok(Observation::Matched)
+            let counts = response.page().map(|p| (p.count(), p.total()));
+            if complete_if_unpaged(O::ID, counts) {
+                Ok(Observation::Matched)
+            } else {
+                Ok(Observation::Rejected("limit"))
+            }
         }
         Err(CallError::Decode(ContractError::Allocation)) => Err(FAILED),
         Err(CallError::Decode(reason)) => Ok(Observation::Rejected(static_error(reason))),
@@ -176,6 +181,35 @@ fn inspect<O: Operation>(
             },
         )),
         _ => Err(FAILED),
+    }
+}
+
+fn complete_if_unpaged(id: &str, counts: Option<(usize, Option<u64>)>) -> bool {
+    if matches!(
+        id,
+        "lb/v1/ZonedApi/ListLbTypes" | "apple_silicon/v1alpha1/Api/ListOS"
+    ) {
+        return counts.is_some_and(|(len, total)| len <= 100 && u64::try_from(len).ok() == total);
+    }
+    true
+}
+
+#[test]
+fn default_size_catalogs_require_bounded_complete_evidence() {
+    for id in [
+        "lb/v1/ZonedApi/ListLbTypes",
+        "apple_silicon/v1alpha1/Api/ListOS",
+    ] {
+        assert!(complete_if_unpaged(id, Some((4, Some(4)))));
+        assert!(complete_if_unpaged(id, Some((100, Some(100)))));
+        for invalid in [
+            None,
+            Some((2, None)),
+            Some((3, Some(4))),
+            Some((101, Some(101))),
+        ] {
+            assert!(!complete_if_unpaged(id, invalid));
+        }
     }
 }
 

@@ -5,7 +5,7 @@ instance/v1/Api/ListVolumesTypes	b1c1c7b0d68a141c776aca39d59ae434af3b095921315af
 block/v1/Api/ListVolumeTypes	e03c53de9453cae01f923d5fa4263ff5fd3c33679f00cf9fafad55859ebdfc41	/block/v1/zones/fr-par-1/volume-types?page_size=3
 k8s/v1/Api/ListVersions	4fdb8103f8574c478df35896cea24803a7e86f2e1db396fcbf211ead1d6cbc6b	/k8s/v1/regions/fr-par/versions
 k8s/v1/Api/ListClusterTypes	a24af77a6a301a9ad80c9996a3a25207f176198d67b6009664f976410d411806	/k8s/v1/regions/fr-par/cluster-types?page_size=3
-lb/v1/ZonedApi/ListLbTypes	18710f99060b5394b997b188aefc5b47acee55ce7cf675a5f31f1373ed1c99a5	/lb/v1/zones/fr-par-1/lb-types?page_size=3
+lb/v1/ZonedApi/ListLbTypes	18710f99060b5394b997b188aefc5b47acee55ce7cf675a5f31f1373ed1c99a5	/lb/v1/zones/fr-par-1/lb-types
 rdb/v1/Api/ListDatabaseEngines	02e3c0129c3f596fe008c82ecf1f4118915903853dafd967550e18ae2067aa02	/rdb/v1/regions/fr-par/database-engines?page_size=3
 rdb/v1/Api/ListNodeTypes	b80463d7db6f5f73c7cc90a453af0992f177b9800e7a297a749c48c0c15e0a12	/rdb/v1/regions/fr-par/node-types?include_disabled_types=false&page_size=3
 functions/v1beta1/Api/ListFunctionRuntimes	f328c3f21e8d3101af8218777e53cbcd9f0712e903c2d81ce40cb9edbbf673cd	/functions/v1beta1/regions/fr-par/runtimes
@@ -13,7 +13,7 @@ vpc_gw/v2/Api/ListGatewayTypes	62ac7a1bce528406743a9da94df1399764db5686bcf4be218
 redis/v1/Api/ListClusterVersions	314c0289f08c167e9ae9d27e0698f7e6099cf745b5002d901ff7b4fa8df2963f	/redis/v1/zones/fr-par-1/cluster-versions?include_disabled=false&include_beta=false&include_deprecated=false&page_size=3
 redis/v1/Api/ListNodeTypes	e0397be40825520a281a5da475608485f693c4c96ac0721715742e6469a64b7a	/redis/v1/zones/fr-par-1/node-types?include_disabled_types=false&page_size=3
 file/v1alpha1/Api/ListFileSystemTypes	6f149249d1d9c79755845e3f855e71169bccff840a8938cc2c2b0f09ff5477e8	/file/v1alpha1/regions/fr-par/filesystem-types?page_size=3
-apple_silicon/v1alpha1/Api/ListOS	78537cf2020d7aadba07822a29589b2ea72073b4af75c0b6db76d3becdd51a8c	/apple-silicon/v1alpha1/zones/fr-par-3/os?page_size=3
+apple_silicon/v1alpha1/Api/ListOS	78537cf2020d7aadba07822a29589b2ea72073b4af75c0b6db76d3becdd51a8c	/apple-silicon/v1alpha1/zones/fr-par-3/os
 apple_silicon/v1alpha1/Api/ListServerTypes	dfabfb882749679c1fbc4790c2b72eadfced5ff48854b16a76b561bd760bceab	/apple-silicon/v1alpha1/zones/fr-par-3/server-types
 serverless_sqldb/v1alpha1/Api/ListVersions	b649079bb595a68da997b9e0fe9524648c764875b07662e04453e60b17003066	/serverless-sqldb/v1alpha1/regions/fr-par/versions?page_size=3
 datalab/v1beta1/Api/ListClusterVersions	b07fe43cb250e598512288a691be3482fe7445c4e51c42a684fbf3c41207a1df	/datalab/v1beta1/regions/fr-par/cluster-versions?page_size=3

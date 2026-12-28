@@ -8,6 +8,12 @@ construct records only; no transport or credentials are needed.
 
 ## C35: observations
 
+The zonal `ListLbTypes` catalog can ignore `page_size`. Use
+`ListLbTypes::request()?` without that option to read the default page
+and check the observed count against `total_count`. A response exceeding
+the requested size or the 100-item ceiling is rejected, never truncated.
+The SDK does not retry, follow a provider URL or fetch another page here.
+
 All 21 reads are GET without a body. For example:
 
 ```rust

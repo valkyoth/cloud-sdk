@@ -40,7 +40,7 @@ pub(super) const READS: &[Read] = &[
     entry!(
         lb::v1::zoned::ListLbTypes,
         Locality::Zonal(Zone::FrPar1),
-        Op::request()?.with(Op::PAGE_SIZE, 3)?
+        Op::request()?
     ),
     entry!(
         rdb::v1::api::ListDatabaseEngines,
@@ -80,7 +80,7 @@ pub(super) const READS: &[Read] = &[
     entry!(
         apple_silicon::v1alpha1::api::ListOS,
         Locality::Zonal(Zone::FrPar3),
-        Op::request()?.with(Op::PAGE_SIZE, 3)?
+        Op::request()?
     ),
     entry!(
         apple_silicon::v1alpha1::api::ListServerTypes,

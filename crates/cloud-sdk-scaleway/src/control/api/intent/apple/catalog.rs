@@ -5,13 +5,13 @@ pub(super) fn response(s: Subject<'_>, action: &str, data: &Value) -> Result<()>
     match action {
         "GetServerType" => {
             equal(data.required("name")?, text(s, "server_type")?)?;
-            offer(s, data)
+            offer(s, data, false)
         }
         "ListServerTypes" => {
             let entries = data.required("server_types")?.array()?;
             unique(entries, Some("name"), 512)?;
             for item in entries {
-                offer(s, item)?;
+                offer(s, item, true)?;
             }
             Ok(())
         }
@@ -23,7 +23,7 @@ pub(super) fn response(s: Subject<'_>, action: &str, data: &Value) -> Result<()>
             let entries = data.required("os")?.array()?;
             unique(entries, Some("id"), 100)?;
             for item in entries {
-                image(s, item, true)?;
+                listed_image(s, item)?;
                 if let Some(typ) = s.query("server_type") {
                     supports(&View::new(item)?, typ.text()?)?;
                 }
@@ -47,20 +47,56 @@ fn positive(v: &Value) -> Result<u64> {
     Ok(n)
 }
 
-fn offer(s: Subject<'_>, v: &Value) -> Result<()> {
-    equal(v.required("zone")?, zone(s)?.as_str())?;
-    v.required("name")?.with_text(sku)??;
+// The list routes are bound to fr-par-3. An optional zone echo may be
+// omitted or empty; neither is evidence for a lease or installation.
+fn listed_zone(s: Subject<'_>, item: &Value) -> Result<()> {
+    let expected = zone(s)?.as_str();
+    if let Some(echo) = item.get("zone")?
+        && !echo.with_text(|z| z.is_empty() || z == expected)?
+    {
+        return Err(ContractError::Scope);
+    }
+    Ok(())
+}
+
+fn listed_image(s: Subject<'_>, item: &Value) -> Result<()> {
+    item.required("id")?.with_text(id)??;
+    listed_zone(s, item)?;
+    image_fields(item)
+}
+
+fn offer(s: Subject<'_>, v: &Value, listed: bool) -> Result<()> {
+    if listed {
+        listed_zone(s, v)?;
+    } else {
+        equal(v.required("zone")?, zone(s)?.as_str())?;
+    }
+    let name = v.required("name")?;
+    name.with_text(sku)??;
     if let Some(term) = optional(v, "minimum_lease_duration")? {
-        let term = term.with_text(Duration::parse)??;
-        if term <= Duration::new(0, 0)? {
+        // The CLI's ListServerTypes cassette reports exactly 0s for Asahi.
+        // This is discovery metadata, never a shorter lease approval.
+        let asahi_zero =
+            listed && term.with_text(|s| s == "0s")? && name.with_text(|s| s == "M2-L-ASAHI")?;
+        if !asahi_zero && term.with_text(Duration::parse)?? <= Duration::new(0, 0)? {
             return Err(ContractError::Value);
         }
     }
     if let Some(os) = v.get("default_os")? {
-        image(s, os, false)?;
-        if os.get("supported_server_types")?.is_some() {
-            v.required("name")?
-                .with_text(|typ| supports(&View::new(os)?, typ))??;
+        if listed {
+            listed_image(s, os)?;
+        } else {
+            image(s, os, false)?;
+        }
+        if let Some(types) = os.get("supported_server_types")? {
+            let image = View::new(os)?;
+            // CLI v2.69.0 lists default images with an empty support array
+            // but an exact SKU in the legacy compatibility array.
+            if listed && types.array()?.is_empty() {
+                name.with_text(|typ| compatible(&image, typ))??;
+            } else {
+                name.with_text(|typ| supports(&image, typ))??;
+            }
         }
     }
     for field in ["memory", "disk"] {
@@ -108,6 +144,10 @@ pub(super) fn image(s: Subject<'_>, item: &Value, full: bool) -> Result<()> {
     if full || item.get("zone")?.is_some() {
         equal(item.required("zone")?, zone(s)?.as_str())?;
     }
+    image_fields(item)
+}
+
+fn image_fields(item: &Value) -> Result<()> {
     if let Some(typ) = item.get("name")? {
         typ.with_text(name)??;
     }
@@ -129,7 +169,8 @@ pub(super) fn image(s: Subject<'_>, item: &Value, full: bool) -> Result<()> {
 }
 
 fn supports(os: &View<'_, OS>, typ: &str) -> Result<()> {
-    // When present the new list is authoritative, even if it is empty.
+    // Explicit filters and installation evidence still require the new
+    // list when present, even if it is empty.
     if let Presence::Value(list) = os.get(OS::SUPPORTED_SERVER_TYPES)? {
         for entry in list.iter() {
             if entry?
@@ -140,7 +181,13 @@ fn supports(os: &View<'_, OS>, typ: &str) -> Result<()> {
                 return Ok(());
             }
         }
-    } else if let Presence::Value(old) = os.get(OS::COMPATIBLE_SERVER_TYPES)? {
+        return Err(ContractError::Combination);
+    }
+    compatible(os, typ)
+}
+
+fn compatible(os: &View<'_, OS>, typ: &str) -> Result<()> {
+    if let Presence::Value(old) = os.get(OS::COMPATIBLE_SERVER_TYPES)? {
         for entry in old.iter() {
             if entry?.inspect(|s| s == typ)? {
                 return Ok(());

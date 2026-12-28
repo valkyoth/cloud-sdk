@@ -19,6 +19,17 @@ offer; an explicit OS requires its own compatible observation. The current
 Fast delivery is a hint, not a guarantee. A nondefault OS can delay delivery.
 Never treat an image URL or release-notes URL as authority for another request.
 
+On the public lists only, a missing or empty zone is unavailable metadata.
+A nonempty zone must match. A listed default image with an empty support
+array must match its offer through the deprecated compatibility list. The
+zero-second minimum on listed Asahi offers is not authorization for a
+zero-length lease. These exceptions never authorize an installation.
+
+For a small OS catalog use `ListOS::request()?` without a requested page
+size, compare the actual count with `total_count`, and keep a byte limit.
+This listing can ignore `page_size`. An explicit size remains a hard cap;
+the SDK rejects oversized pages instead of truncating or retrying them.
+
 `ListServers`, `ListRunners` and `ListServerPrivateNetworks` require the
 bound `project_id`, or an explicit `organization_id` under organization-only
 scope. These lists and `ListOS` use `page` starting at 1, `page_size` from
