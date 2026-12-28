@@ -85,3 +85,5 @@ pub mod vpc;
 pub mod vpc_gw;
 /// vps contracts.
 pub mod vps;
+/// webhosting contracts.
+pub mod webhosting;

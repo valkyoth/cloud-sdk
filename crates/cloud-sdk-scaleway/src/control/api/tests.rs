@@ -27,6 +27,7 @@ mod dns;
 mod edge;
 mod filesystems;
 mod gateways;
+mod hosting;
 mod iam;
 mod iam_security;
 mod images;
