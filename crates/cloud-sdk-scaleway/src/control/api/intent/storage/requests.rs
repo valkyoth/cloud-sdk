@@ -3,6 +3,9 @@ use super::*;
 const MAX: u64 = 10_000_000_000_000;
 
 pub(in super::super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
+    if spec.service.as_str() == "file" {
+        return file::request(s, spec, intent);
+    }
     let op = action(spec)?;
     let Locality::Zonal(zone) = s.destination.locality() else {
         return Err(ContractError::Route);

@@ -9,6 +9,8 @@ pub mod autoscaling;
 pub mod billing;
 /// block contracts.
 pub mod block;
+/// file contracts.
+pub mod file;
 /// iam contracts.
 pub mod iam;
 /// instance contracts.

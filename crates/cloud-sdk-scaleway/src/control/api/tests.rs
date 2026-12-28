@@ -20,6 +20,7 @@ use core::task::{Context, Poll, Waker};
 mod account;
 mod commercial;
 mod compute;
+mod filesystems;
 mod iam;
 mod iam_security;
 mod instance_raw;

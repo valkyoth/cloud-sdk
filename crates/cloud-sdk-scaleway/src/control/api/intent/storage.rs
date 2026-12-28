@@ -1,9 +1,10 @@
-//! Block Storage operations. Never follow a returned object location.
+//! Block and File Storage operations. Never follow a returned object location.
 
 use super::*;
 use crate::identity::{BucketName, Region, ResourceId, Srn};
 use crate::wire::json::Kind;
 
+mod file;
 mod requests;
 mod responses;
 
@@ -58,7 +59,7 @@ impl<'a> StorageReview<'a> {
         locality: Locality,
         change: StorageChange<'a>,
     ) -> Result<Self> {
-        if O::SPEC.service.as_str() != "block" || O::SPEC.method == Method::Get {
+        if !matches!(O::SPEC.service.as_str(), "block" | "file") || O::SPEC.method == Method::Get {
             return Err(ContractError::Route);
         }
         O::route(locality)?;
@@ -112,9 +113,8 @@ impl StorageState {
         match status {
             "available" => Self::Available,
             "in_use" => Self::InUse,
-            "creating" | "deleting" | "resizing" | "snapshotting" | "updating" | "exporting" => {
-                Self::Pending
-            }
+            "creating" | "deleting" | "resizing" | "snapshotting" | "updating" | "exporting"
+            | "cloning" => Self::Pending,
             "deleted" => Self::Deleted,
             "error" => Self::Error,
             _ => Self::Indeterminate,

@@ -1,6 +1,9 @@
 use super::*;
 
 pub(in super::super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
+    if spec.service.as_str() == "file" {
+        return file::response(s, spec, data);
+    }
     let kind = match action(spec)? {
         "ListVolumeTypes" => {
             for row in data.required("volume_types")?.array()? {
@@ -38,7 +41,7 @@ pub(super) fn local(s: Subject<'_>, row: &Value) -> Result<()> {
     }
 }
 
-fn nonempty(v: &Value) -> Result<()> {
+pub(super) fn nonempty(v: &Value) -> Result<()> {
     guard(
         v.with_text(|t| !t.trim().is_empty() && !t.contains(char::is_control))?,
         ContractError::Value,
@@ -81,8 +84,14 @@ pub(super) fn identity(s: Subject<'_>, spec: &Spec, row: &Value, kind: &str) -> 
 pub(super) fn resource(s: Subject<'_>, spec: &Spec, row: &Value, kind: &str) -> Result<()> {
     check_account(s.account(), row)?;
     identity(s, spec, row, kind)?;
-    let account = s.account().project().ok_or(ContractError::Scope)?;
-    equal(row.required("project_id")?, account.as_str())?;
+    let project = row.required("project_id")?;
+    if let Some(account) = s.account().project() {
+        equal(project, account.as_str())?;
+    } else {
+        let org = s.account().organization().ok_or(ContractError::Scope)?;
+        equal(row.required("organization_id")?, org.as_str())?;
+        project.with_text(id)??;
+    }
     let (field, ids) = match kind {
         "volumes" => ("volume_id", "volume_ids"),
         "snapshots" => ("snapshot_id", "snapshot_ids"),
@@ -104,8 +113,16 @@ pub(super) fn resource(s: Subject<'_>, spec: &Spec, row: &Value, kind: &str) -> 
     if matches!(s.query("include_deleted"), Some(Part::Bool(false))) {
         guard(!status.with_text(|v| v == "deleted")?, ContractError::Value)?;
     }
-    let n = validation::unsigned(row.required("size")?)?;
-    guard(n > 0 && n.is_multiple_of(GB), ContractError::Value)?;
+    let size = row.required("size")?;
+    if size.kind() == Kind::Null {
+        guard(
+            spec.service.as_str() == "file" && kind == "snapshots",
+            ContractError::Value,
+        )?;
+    } else {
+        let n = validation::unsigned(size)?;
+        guard(n > 0 && n.is_multiple_of(GB), ContractError::Value)?;
+    }
     if let Some(Part::Bool(public)) = s.get("public") {
         guard(
             row.required("public")?.boolean()? == *public,
