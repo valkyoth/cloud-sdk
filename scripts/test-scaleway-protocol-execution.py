@@ -40,6 +40,32 @@ class ProtocolEvidence(unittest.TestCase):
         with self.assertRaises(InventoryError):
             self.execute(ok + summary, 1)
 
+    def test_isolated_integration_target(self):
+        summary = b"test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out\n"
+        with patch.object(check.subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess([], 0, stdout=b"test queues::one ... ok\n" + summary)
+            check.exercise("queues", ("messaging_submit", "queues::one"))
+            command, = run.call_args.args
+            self.assertEqual(command[8:12], ["queues", "--test", "messaging_submit", "queues::one"])
+            with self.assertRaises(InventoryError):
+                check.exercise("queues", ("messaging_submit", "queues::other"))
+
+    def test_queue_action_binding(self):
+        reference = check.TABLES.parent / "tests/messaging_submit/queues.tsv"
+        rows = reference.read_bytes().splitlines()
+        self.assertEqual(len(check.fixture_links("queues", 55)), 14)
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            path = root / "tests/messaging_submit/queues.tsv"
+            path.parent.mkdir(parents=True)
+            fields = rows[0].split(b"\t")
+            for index in range(4):
+                changed = fields.copy()
+                changed[index] += b"x"
+                path.write_bytes(b"\n".join([b"\t".join(changed), *rows[1:]]))
+                with self.assertRaises(InventoryError):
+                    check.fixture_links("queues", 55, tables=root / "src")
+
     def test_sources_are_complete_and_disjoint(self):
         row = {"s3/op": {"owner": 24}}
         suite = ("s3", "storage::one", 1, lambda: row)

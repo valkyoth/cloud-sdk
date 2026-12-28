@@ -202,6 +202,20 @@ macro_rules! exercise {
             let mut storage=[0;MAX_SCOPE_VALUE_BYTES];
             let trusted=ok(ok(ok(Destination::$service(project,REGION)).authentication(&mut storage)).credential_scope());
             let snapshot=ok(credentials.snapshot(trusted,now));
+            #[cfg(feature = "queues")]
+            {
+                use crate::{messaging, wire::aws_query::Service};
+                let scope=ok(messaging::Scope::new(messaging::Region::FrPar,PROJECT));
+                let (correct,other)=match $kind {
+                    Sqs => (Service::Sqs,Service::Sns),
+                    Sns => (Service::Sns,Service::Sqs),
+                };
+                assert!(messaging::Session::new(scope,other,permissions,&credentials,now,0).is_err());
+                let session=ok(messaging::Session::new(scope,correct,permissions,&credentials,now,0));
+                assert_eq!(session.generation(),snapshot.generation());
+                let elsewhere=ok(messaging::Scope::new(messaging::Region::NlAms,PROJECT));
+                assert!(messaging::Session::new(elsewhere,correct,permissions,&credentials,now,0).is_err());
+            }
             let _=review($kind,Change{id:ID,permissions:PUBLISH}).exchange(
                 <$update>::request(ID)?.with(<$update>::NAME,"producer")?,
                 Method::Patch,&item,Some(r#"{"name":"producer"}"#),&row(false));

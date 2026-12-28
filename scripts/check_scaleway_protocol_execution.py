@@ -18,11 +18,17 @@ LEDGER = ROOT / "provider-drift/scaleway/contracts.jsonl"
 
 def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = LEDGER) -> dict:
     """Compare the exact table consumed by the Rust test with the reviewed source rows."""
-    data = read_bounded_bytes(tables / name / "tests/evidence.tsv", name, 128 * 1024)
+    if name in {"queues", "topics"}:
+        path = tables.parent / "tests/messaging_submit" / (name + ".tsv")
+    else:
+        path = tables / name / "tests/evidence.tsv"
+    data = read_bounded_bytes(path, name, 128 * 1024)
     observed, ids = {}, set()
     for line in data.decode("ascii").splitlines():
         key, method, operation, digest = line.split("\t")
         require(key and key not in observed, f"{name} duplicate fixture key")
+        if name in {"queues", "topics"}:
+            require(operation == key.rsplit("/", 1)[-1].lower(), f"{name} action mismatch")
         require(operation not in ids and re.fullmatch(r"[a-z0-9_]+", operation),
                 f"{name} duplicate or malformed operation ID")
         require(re.fullmatch(r"[0-9a-f]{64}", digest), f"{name} malformed digest")
@@ -44,12 +50,19 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
 SUITES = (
     ("s3", "storage::tests::coverage::every_supported_contract_executes", 57, s3_links),
     ("registry", "registry::tests::all_routes_execute", 9, partial(fixture_links, "registry", 29)),
+    ("queues", ("messaging_submit", "queues::every_queue_action_signed_and_submitted_in_three_modes"),
+     14, partial(fixture_links, "queues", 55)),
 )
 
 
-def exercise(feature: str, test: str) -> None:
+def exercise(feature: str, test: str | tuple[str, str]) -> None:
+    if isinstance(test, tuple):
+        target, test = test
+        selector = ["--test", target]
+    else:
+        selector = ["--lib"]
     command = ["cargo", "test", "--offline", "--locked", "-p", "cloud-sdk-scaleway",
-               "--no-default-features", "--features", feature, "--lib", test,
+               "--no-default-features", "--features", feature, *selector, test,
                "--", "--exact", "--format=pretty", "--color=never", "--test-threads=1"]
     result = subprocess.run(command, cwd=ROOT, timeout=1800, stdout=subprocess.PIPE)
     require(result.returncode == 0, f"{feature} fixtures failed")

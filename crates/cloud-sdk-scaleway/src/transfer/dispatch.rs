@@ -42,7 +42,18 @@ impl<'a> DataTransfer<'a> {
         if direction != self.direction {
             return Err(DataError::Stream);
         }
-        let destination = self.bound.destination();
+        self.auth.reserve_at(self.bound, transport, now)
+    }
+}
+
+impl<'a> super::TransferAuth<'a> {
+    pub(super) fn reserve_at(
+        &self,
+        bound: crate::endpoint::BoundTarget<'_>,
+        transport: &(impl BoundTransport + ?Sized),
+        now: CredentialTimestamp,
+    ) -> Result<Admission<'a>, DataError> {
+        let destination = bound.destination();
         destination
             .verify_transport(transport)
             .map_err(DataError::Endpoint)?;
@@ -52,7 +63,7 @@ impl<'a> DataTransfer<'a> {
             .map_err(DataError::Endpoint)?
             .credential_scope()
             .map_err(DataError::Credential)?;
-        match self.auth.0 {
+        match self.0 {
             Family::RegistryBearer(token) | Family::Generative(token) => {
                 token.reserve_dispatch(scope, now).map(Admission::Bearer)
             }

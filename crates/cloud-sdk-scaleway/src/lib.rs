@@ -12,7 +12,11 @@ pub mod control;
 pub mod credentials;
 pub mod endpoint;
 pub mod identity;
+#[cfg(feature = "queues")]
+pub mod messaging;
 pub mod progress;
+#[cfg(feature = "queues")]
+pub mod queues;
 #[cfg(feature = "registry")]
 pub mod registry;
 pub mod service;

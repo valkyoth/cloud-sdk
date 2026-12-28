@@ -78,6 +78,8 @@ use cloud_sdk::{
 use core::fmt;
 
 mod auth;
+#[cfg(feature = "queues")]
+pub(crate) mod buffered;
 mod dispatch;
 mod error;
 mod execution;
@@ -115,6 +117,22 @@ impl<'a> DataTransfer<'a> {
         policy: StreamPolicy,
         auth: TransferAuth<'a>,
     ) -> Result<Self, DataError> {
+        Self::check_request(bound, request, &auth)?;
+        let direction = check_policy(request, policy, auth.is_signed())?;
+        Ok(Self {
+            bound,
+            request,
+            policy,
+            direction,
+            auth,
+        })
+    }
+
+    fn check_request(
+        bound: BoundTarget<'a>,
+        request: PreparedRequest<'a>,
+        auth: &TransferAuth<'_>,
+    ) -> Result<(), DataError> {
         let destination = bound.destination();
         let mut audience = [0; MAX_SCOPE_VALUE_BYTES];
         let expected = destination
@@ -136,15 +154,7 @@ impl<'a> DataTransfer<'a> {
             return Err(DataError::Operation);
         }
         auth.check(destination.audience(), request.transport_request().method())?;
-        check_fields(request)?;
-        let direction = check_policy(request, policy, auth.is_signed())?;
-        Ok(Self {
-            bound,
-            request,
-            policy,
-            direction,
-            auth,
-        })
+        check_fields(request)
     }
 
     /// Returns the checked, non-authorizing route and target.

@@ -103,6 +103,14 @@ impl<'a> MediaType<'a> {
         value: "application/octet-stream",
     };
 
+    /// `application/xml`.
+    pub const APPLICATION_XML: Self = Self {
+        value: "application/xml",
+    };
+
+    /// `text/xml`.
+    pub const TEXT_XML: Self = Self { value: "text/xml" };
+
     /// `application/x-www-form-urlencoded`.
     pub const FORM_URLENCODED: Self = Self {
         value: "application/x-www-form-urlencoded",
@@ -334,6 +342,31 @@ mod tests {
             assert!(!response.matches(MediaType::new("text/plain").unwrap_or(MediaType::JSON)));
         } else {
             unreachable!("response content-type fixture construction failed");
+        }
+    }
+
+    #[test]
+    fn xml_policies_distinguish_exact_essences_from_suffixes() {
+        for (essence, expected) in [
+            ("application/xml", MediaType::APPLICATION_XML),
+            ("text/xml", MediaType::TEXT_XML),
+        ] {
+            assert_eq!(MediaType::new(essence), Ok(expected));
+            for (wire, accepted) in [
+                (
+                    "Application/XML; charset=utf-8",
+                    expected == MediaType::APPLICATION_XML,
+                ),
+                ("TEXT/xml", expected == MediaType::TEXT_XML),
+                ("application/example+xml", false),
+                ("text/xml-extra", false),
+                ("application/json", false),
+            ] {
+                assert_eq!(
+                    ResponseContentType::new(wire).map(|media| media.matches(expected)),
+                    Ok(accepted)
+                );
+            }
         }
     }
 
