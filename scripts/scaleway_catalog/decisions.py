@@ -66,9 +66,12 @@ from .vault import REQUIRED as VAULT
 
 from .qaas import REQUIRED as QAAS
 
+from .inference import REQUIRED as INFERENCE
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **INFERENCE,
     **QAAS,
     **VAULT,
     **AUDIT,

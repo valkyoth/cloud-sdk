@@ -33,6 +33,7 @@ mod hosting;
 mod iam;
 mod iam_security;
 mod images;
+mod inference;
 mod instance_raw;
 mod interlink;
 mod iot;

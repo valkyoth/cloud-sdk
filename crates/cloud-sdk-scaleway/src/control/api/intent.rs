@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+#[path = "intent/inference.rs"]
+pub mod dedicated_ai;
 mod qaas;
 pub use qaas::{QaasBooking, QaasChange, QaasDimensions, QaasEvidence, QaasReview};
 mod audit;
@@ -118,6 +120,7 @@ contracts! {
     67 => audit,
     68..=69 => vault,
     70 => qaas,
+    71 => dedicated_ai,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -156,6 +159,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Inference(&'a dedicated_ai::InferenceReview<'a>),
     Qaas(&'a QaasReview<'a>),
     Vault(vault::Review<'a>),
     Audit(&'a AuditReview<'a>),

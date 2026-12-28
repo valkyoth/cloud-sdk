@@ -43,8 +43,12 @@ pub mod file;
 pub mod flexible_ip;
 /// functions contracts.
 pub mod functions;
+/// generative apis contracts.
+pub mod generative_apis;
 /// iam contracts.
 pub mod iam;
+/// inference contracts.
+pub mod inference;
 /// instance contracts.
 pub mod instance;
 /// interlink contracts.

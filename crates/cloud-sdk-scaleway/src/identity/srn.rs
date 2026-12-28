@@ -62,6 +62,14 @@ impl<'a> Srn<'a> {
         };
         let service = validate_root(product, locality, kind, id)?;
         let (parent, kind, id) = match child {
+            Some(child) if product == "generative-apis" => {
+                let model = child
+                    .strip_prefix("models/")
+                    .and_then(|v| v.strip_suffix("/consumption-limit"))
+                    .ok_or(IdentityError::InvalidSrn)?;
+                ResourceName::new(model)?;
+                (Some((kind, id)), "consumption-limit", model)
+            }
             Some(child)
                 if matches!(
                     (product, locality, kind, child),
@@ -82,7 +90,7 @@ impl<'a> Srn<'a> {
                 validate_child(product, kind, subkind, subid)?;
                 (Some((kind, id)), subkind, subid)
             }
-            None if product == "cockpit" && kind == "projects" => {
+            None if matches!(product, "cockpit" | "generative-apis") && kind == "projects" => {
                 return Err(IdentityError::InvalidSrn);
             }
             None => (None, kind, id),
@@ -202,6 +210,10 @@ fn validate_root(
             service_id!("baremetal")
         }
         ("object", Global, "buckets") => service_id!("s3"),
+        ("inference", Regional(Region::FrPar), "deployments" | "models") => {
+            service_id!("inference")
+        }
+        ("generative-apis", Global, "projects") => service_id!("generative-apis"),
         (
             "account",
             Global,
