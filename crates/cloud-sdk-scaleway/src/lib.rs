@@ -13,5 +13,7 @@ pub mod credentials;
 pub mod endpoint;
 pub mod identity;
 pub mod service;
+#[cfg(feature = "sigv4")]
+pub mod signing;
 
 pub use identity::{SCALEWAY_PROVIDER_ID, Scaleway};

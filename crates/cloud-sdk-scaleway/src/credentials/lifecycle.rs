@@ -8,6 +8,9 @@ use core::fmt;
 use super::validity::Validity;
 use super::{CredentialError, CredentialMaterial, CredentialScope};
 
+#[cfg(feature = "sigv4")]
+mod signing;
+
 struct Generation<'a, M> {
     scope: CredentialScope<'a>,
     material: M,
@@ -226,6 +229,8 @@ impl<M: CredentialMaterial> CredentialSnapshot<'_, M> {
         version.validate(request, now)?;
         let guard = version.state.reserve_dispatch(&version.proof)?;
         Ok(CredentialDispatch {
+            #[cfg(feature = "sigv4")]
+            scope: version.scope,
             guard,
             validity: &version.validity,
             material: Some(&version.material),
@@ -237,6 +242,8 @@ impl<M: CredentialMaterial> CredentialSnapshot<'_, M> {
 /// rejects this generation, including when a future is cancelled.
 #[must_use]
 pub struct CredentialDispatch<'a, M: CredentialMaterial> {
+    #[cfg(feature = "sigv4")]
+    scope: CredentialScope<'a>,
     guard: CredentialDispatchGuard<'a>,
     validity: &'a Validity,
     material: Option<&'a M>,

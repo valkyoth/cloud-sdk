@@ -75,5 +75,9 @@ client requirement. `alloc` enables allocation-backed SDK facilities. `serde`
 adds exact wire-version serialization; `std` enables standard-library
 support without selecting a network client.
 
+`sigv4` enables [Signature Version 4](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_SIGNING.md)
+for prepared S3, SQS and SNS requests without an implicit clock or credential
+lookup. Presigned URLs grant access and must be kept out of logs.
+
 [Project roadmap](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/scaleway-commit-plan.md)
 and [coverage policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md).

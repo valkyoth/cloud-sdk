@@ -20,10 +20,14 @@ default = []
 alloc = ["cloud-sdk/alloc", "dep:cloud-sdk-sanitization", "cloud-sdk-sanitization/alloc"]
 serde = ["alloc", "dep:serde"]
 std = ["alloc", "cloud-sdk/std"]
+sigv4 = ["alloc", "dep:base64-ng", "dep:hmac", "dep:sha2"]
 blocking-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/blocking-rustls"]
 async-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/async-rustls"]
 
 [dependencies]
+base64-ng = { workspace = true, optional = true }
+hmac = { workspace = true, optional = true, features = ["zeroize"] }
+sha2 = { workspace = true, optional = true, features = ["zeroize"] }
 cloud-sdk.workspace = true
 cloud-sdk-reqwest = { workspace = true, optional = true }
 cloud-sdk-sanitization = { workspace = true, optional = true }

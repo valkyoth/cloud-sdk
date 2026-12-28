@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T08:37:53Z",
+    "created": "2026-12-28T08:40:42Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-ead3ca55-18bb-424c-ad61-cd88be839674",
+  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-bda11b77-3085-45af-9b5e-61eb20b00257",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud_sdk",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
+          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -434,6 +434,22 @@
       ]
     },
     {
+      "SPDXID": "SPDXRef-Package-cmov-0.5.4",
+      "description": "Conditional move CPU intrinsics which are guaranteed on major platforms (ARM32/ARM64, x86/x86_64,\nRISC-V) to execute in constant-time and not be rewritten as branches by the compiler. Provides\nwrappers for the CMOV family of instructions on x86/x86_64 and CSEL on AArch64, along with a\nportable \"best-effort\" pure Rust fallback implementation.\n",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/cmov@0.5.4",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "name": "cmov",
+      "versionInfo": "0.5.4"
+    },
+    {
       "SPDXID": "SPDXRef-Package-core-foundation-0.10.1",
       "description": "Bindings to Core Foundation for macOS",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
@@ -497,6 +513,22 @@
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "crypto-common",
       "versionInfo": "0.2.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ctutils-0.4.9",
+      "description": "Constant-time utility library with selection and equality testing support targeting cryptographic\napplications. Supports `const fn` where appropriate. Built on the `cmov` crate which provides\narchitecture-specific predication intrinsics. Heavily inspired by the `subtle` crate.\n",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/ctutils@0.4.9",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "Apache-2.0 OR MIT",
+      "licenseDeclared": "Apache-2.0 OR MIT",
+      "name": "ctutils",
+      "versionInfo": "0.4.9"
     },
     {
       "SPDXID": "SPDXRef-Package-digest-0.11.3",
@@ -729,6 +761,22 @@
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "getrandom",
       "versionInfo": "0.4.4"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-hmac-0.13.0",
+      "description": "Generic implementation of Hash-based Message Authentication Code (HMAC)",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/hmac@0.13.0",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "hmac",
+      "versionInfo": "0.13.0"
     },
     {
       "SPDXID": "SPDXRef-Package-http-1.6.0",
@@ -3123,6 +3171,11 @@
       "relatedSpdxElement": "SPDXRef-Package-hybrid-array-0.4.16"
     },
     {
+      "spdxElementId": "SPDXRef-Package-block-buffer-0.12.3",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-zeroize-1.9.2"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-cc-1.16.0",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "relatedSpdxElement": "SPDXRef-Package-aws-lc-sys-0.48.0"
@@ -3380,6 +3433,11 @@
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
       "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-base64-ng-2.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
     },
     {
@@ -3400,12 +3458,22 @@
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
       "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-hmac-0.13.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde--json-1.0.157"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde-1.0.230"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-sha2-0.11.3"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",
@@ -3443,6 +3511,11 @@
       "relatedSpdxElement": "SPDXRef-Package-hybrid-array-0.4.16"
     },
     {
+      "spdxElementId": "SPDXRef-Package-ctutils-0.4.9",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cmov-0.5.4"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-digest-0.11.3",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-block-buffer-0.12.3"
@@ -3451,6 +3524,16 @@
       "spdxElementId": "SPDXRef-Package-digest-0.11.3",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-crypto-common-0.2.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-digest-0.11.3",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-ctutils-0.4.9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-digest-0.11.3",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-zeroize-1.9.2"
     },
     {
       "spdxElementId": "SPDXRef-Package-displaydoc-0.2.7",
@@ -3586,6 +3669,11 @@
       "spdxElementId": "SPDXRef-Package-getrandom-0.4.4",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-wasm-bindgen-0.2.131"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-hmac-0.13.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-digest-0.11.3"
     },
     {
       "spdxElementId": "SPDXRef-Package-http-1.6.0",

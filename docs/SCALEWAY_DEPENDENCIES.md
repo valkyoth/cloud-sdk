@@ -22,6 +22,19 @@ on supported systems. Only these features require networking. The existing
 [X-Auth-Token adapter](SCALEWAY_NAMED_HEADER.md) admits a single protected
 extension field after endpoint and credential verification.
 
+The opt-in `sigv4` feature uses RustCrypto `hmac 0.13.0` with the existing
+`sha2 0.11.3` and `base64-ng 2.1.4` pins. The new transitive crates are
+`ctutils 0.4.9` and `cmov 0.5.4` via `digest`. No SDK code imports `zeroize`;
+RustCrypto's private state cleanup uses the existing transitive dependency
+via `digest` and `block-buffer`. SDK buffers use `cloud-sdk-sanitization`.
+[Signing evidence](SCALEWAY_SIGNING.md) includes published test vectors
+and an independent Python implementation for synthetic requests.
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `73efe2c3f800ab263c0f44a6903813d7d32cccc742b18cb39a23c282e39fcc1c` |
+| `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `ecb5a3d073a9fb3059c24a7ce1d3a4260a60e3228bb7eb0f6fa0a3c2997ade3a` |
+| `Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
+| `Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
+| `Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |
+| `Cargo.lock` | `hmac` | `-` | `7298628d34e7a552fe324acf6f6acfc9ca617d4b889abb5f839b3ccdc7140c6c` |
