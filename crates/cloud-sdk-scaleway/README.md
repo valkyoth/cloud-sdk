@@ -31,6 +31,11 @@ Use the [endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/do
 to bind a location, resource and project to a destination. A URL returned
 by an API is metadata, not permission to send a credential there.
 
+With `alloc`, [credentials](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CREDENTIALS.md)
+support ingestion from mutable storage, account and origin bindings,
+explicit rotation and revocation. Select the credential family required by
+the operation. Rotating a local credential does not revoke a remote key.
+
 ## Features
 
 The default build uses `no_std` and has no allocator, runtime or network

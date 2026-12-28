@@ -1,6 +1,43 @@
 use super::*;
 use cloud_sdk::authentication::{AuthenticationScope, ScopeField, ScopeValue};
 
+#[cfg(feature = "alloc")]
+#[test]
+fn endpoint_and_credential_policy_bind_the_same_account_axes() {
+    use crate::identity::OrganizationId;
+    let organization = valid(OrganizationId::new(OTHER));
+    let project = project();
+    assert_ne!(organization.as_str(), project.as_str());
+    let route = valid(ControlPlane::new(
+        service_id!("account"),
+        ApiVersion::V3,
+        Locality::Global,
+        LocalityPolicy::Global,
+    ));
+    let dst = valid(Destination::control(
+        route,
+        AccountScope::OrganizationProject {
+            organization,
+            project,
+        },
+    ));
+    let mut scratch = [0; 512];
+    let binding = valid(dst.authentication(&mut scratch));
+    let stored = valid(binding.credential_scope());
+    assert_eq!(stored.authentication_policy(), binding.policy());
+    valid(binding.policy().validate(stored.authentication_scope()));
+    valid(stored.authentication_policy().validate(binding.scope()));
+    let reversed = stored
+        .with_project(valid(ScopeValue::new(organization.as_str())))
+        .with_organization(valid(ScopeValue::new(project.as_str())));
+    assert!(
+        binding
+            .policy()
+            .validate(reversed.authentication_scope())
+            .is_err()
+    );
+}
+
 #[test]
 fn transport_identity_is_checked_in_full() {
     let dst = control(Zone::FrPar1);

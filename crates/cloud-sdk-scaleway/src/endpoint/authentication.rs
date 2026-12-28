@@ -22,6 +22,26 @@ pub struct AuthenticationBinding<'a> {
 }
 
 impl<'a> AuthenticationBinding<'a> {
+    /// Admits the exact destination, audience and account for credential storage.
+    /// Derive this independently from trusted configuration, not a received URL.
+    #[cfg(feature = "alloc")]
+    pub fn credential_scope(
+        self,
+    ) -> Result<crate::credentials::CredentialScope<'a>, crate::credentials::CredentialError> {
+        let mut scope = crate::credentials::CredentialScope::new(
+            self.destination.service(),
+            self.destination.identity(),
+            self.audience,
+        )?;
+        if let Some(org) = self.organization {
+            scope = scope.with_organization(org);
+        }
+        if let Some(project) = self.project {
+            scope = scope.with_project(project);
+        }
+        Ok(scope)
+    }
+
     /// Returns the neutral scope to retain with the selected credential.
     #[must_use]
     pub fn scope(self) -> AuthenticationScope<'a> {
