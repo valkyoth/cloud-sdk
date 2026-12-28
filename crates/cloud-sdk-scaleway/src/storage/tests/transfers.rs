@@ -1,6 +1,8 @@
 use super::*;
 use object::*;
 
+mod cancellation;
+
 #[derive(Default)]
 struct Sink {
     tentative: alloc::vec::Vec<u8>,
@@ -42,27 +44,29 @@ impl AsyncStreamSink for Sink {
     }
 }
 
-#[test]
-fn transactional_commit_only_after_verification() {
-    let mut buffer = EndpointStorage::new();
-    let c = storage(&mut buffer);
+fn buffered(c: Storage<'_>) -> Downloaded {
     let id = ok(Object::current("report"));
     let h = [
         ("etag", "v1"),
         ("content-length", "3"),
         ("content-type", "application/octet-stream"),
     ];
-    let fetch = || {
-        ok(exchange(
-            || c.get_object(id, Read::default(), 3),
-            Action::GetObject,
-            Intent::Read,
-            200,
-            &h,
-            b"abc",
-        ))
-        .value
-    };
+    ok(exchange(
+        || c.get_object(id, Read::default(), 3),
+        Action::GetObject,
+        Intent::Read,
+        200,
+        &h,
+        b"abc",
+    ))
+    .value
+}
+
+#[test]
+fn transactional_commit_only_after_verification() {
+    let mut buffer = EndpointStorage::new();
+    let c = storage(&mut buffer);
+    let fetch = || buffered(c);
     let good = Checksum::of(b"abc");
     for mode in 0..3 {
         for expected in [&good, &Checksum::of(b"abd")] {

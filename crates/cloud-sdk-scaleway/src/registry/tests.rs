@@ -147,6 +147,8 @@ impl<'a> Step<'a> {
 struct Fixture<'a> {
     steps: &'a [Step<'a>],
     sent: AtomicUsize,
+    transfers: AtomicUsize,
+    wait_before_download: bool,
     destination: crate::endpoint::Destination<'static>,
 }
 
@@ -155,6 +157,8 @@ impl<'a> Fixture<'a> {
         Self {
             steps,
             sent: AtomicUsize::new(0),
+            transfers: AtomicUsize::new(0),
+            wait_before_download: false,
             destination: repository().destination(),
         }
     }

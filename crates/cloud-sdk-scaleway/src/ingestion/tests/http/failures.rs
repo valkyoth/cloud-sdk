@@ -243,7 +243,7 @@ fn dropping_before_or_during_dispatch() {
     let credentials = owner(source, &mut audience);
     let token = valid(credentials.snapshot(credentials.scope(), clock().0));
     let mut fixture = Fixture::new(source, LOG, LOGS);
-    fixture.pending = true;
+    fixture.pause = Some(Pause::BeforeBody);
     let mut scratch = [7; 32];
     drop(fixture.call().execute_async(&token, clock, &mut scratch));
     assert_eq!(scratch, [0; 32]);

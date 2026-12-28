@@ -1,12 +1,14 @@
 use super::*;
 
 mod binding;
+mod cancellation;
 mod executor;
 mod failures;
 use crate::{
     credentials::{CredentialSnapshot, Credentials, ProductToken},
     identity::{ProjectId, Region, ResourceId},
 };
+use cancellation::Pause;
 use cloud_sdk::{
     Method,
     authentication::{CredentialLifetime, CredentialTimestamp},
@@ -16,7 +18,7 @@ use cloud_sdk::{
 use core::{
     future::Future,
     pin::pin,
-    sync::atomic::{AtomicUsize, Ordering},
+    sync::atomic::{AtomicBool, AtomicUsize, Ordering},
     task::{Context, Poll, Waker},
 };
 
@@ -64,7 +66,8 @@ struct Fixture<'a> {
     headers: &'a [(&'a str, &'a str)],
     response: &'a [u8],
     failure: Option<TransportFailure<()>>,
-    pending: bool,
+    pause: Option<Pause>,
+    paused: AtomicBool,
     skip: bool,
     sent: AtomicUsize,
 }
@@ -79,7 +82,8 @@ impl<'a> Fixture<'a> {
             headers: &[],
             response: &[],
             failure: None,
-            pending: false,
+            pause: None,
+            paused: AtomicBool::new(false),
             skip: false,
             sent: AtomicUsize::new(0),
         }

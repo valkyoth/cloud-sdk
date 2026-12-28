@@ -11,6 +11,7 @@ impl Fixture<'_> {
     }
 
     fn check_transfer(&self, transfer: &PreparedTransfer<'_>) {
+        self.transfers.fetch_add(1, Ordering::Relaxed);
         let TransferAuthorization::Authorization(value) = transfer.authorization() else {
             unreachable!("unexpected credential field")
         };
@@ -134,6 +135,9 @@ impl AsyncTransferExecutor for Fixture<'_> {
         outcome: &'a mut StreamOutcome,
     ) -> Result<StreamCompletion, DownloadFailure<Self::Error, D::Error>> {
         self.check_transfer(&transfer);
+        if self.wait_before_download {
+            core::future::pending::<()>().await;
+        }
         let mut source = Source(Some(b"abc"));
         drive_async_stream(transfer.policy(), &mut source, sink, scratch, outcome)
             .await
@@ -174,6 +178,9 @@ impl LocalTransferExecutor for Fixture<'_> {
         outcome: &'a mut StreamOutcome,
     ) -> Result<StreamCompletion, DownloadFailure<Self::Error, D::Error>> {
         self.check_transfer(&transfer);
+        if self.wait_before_download {
+            core::future::pending::<()>().await;
+        }
         let mut source = Source(Some(b"abc"));
         drive_local_stream(transfer.policy(), &mut source, sink, scratch, outcome)
             .await

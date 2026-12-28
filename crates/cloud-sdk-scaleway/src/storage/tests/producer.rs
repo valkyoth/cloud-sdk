@@ -139,11 +139,21 @@ macro_rules! asynchronous {
                 scratch:&'a mut [u8],writer:&'a mut ResponseWriter<'b>,
             )->core::result::Result<(),TransportFailure<()>>{
                 if self.pending{
-                    let _=source.$read(scratch).await;
+                    inspect(self, &call);
+                    let StreamRead::Chunk(n) = ok(source.$read(scratch).await.map_err(|_| ())) else {
+                        unreachable!()
+                    };
+                    assert!(n > 0);
+                    assert!(matches!(call.policy().framing(), StreamFraming::Declared(length) if ok(u64::try_from(n)) < length));
                     self.calls.fetch_add(1,Ordering::SeqCst);
                     core::future::pending::<()>().await;
                 }
-                consume!(self,call,raw,source,scratch,writer,source.$read(scratch).await)
+                let result = consume!(self,call,raw,source,scratch,writer,source.$read(scratch).await);
+                if self.pending_on == Some(self.calls.load(Ordering::SeqCst)) {
+                    assert!(result.is_ok());
+                    core::future::pending::<()>().await;
+                }
+                result
             }
             async fn $download<'a,D:$sink $(+$send)? +'a>(
                 &'a self,call:PreparedTransfer<'a>,sink:&'a mut D,scratch:&'a mut [u8],outcome:&'a mut StreamOutcome,
@@ -335,11 +345,42 @@ fn credential_scope_and_preflight() {
 
 #[test]
 fn cancellation_clears_scratch_and_closes_an_uncertain_generation() {
+    for local in [false, true] {
+        for encoding in [
+            UploadEncoding::Identity,
+            UploadEncoding::Chunked {
+                variant: StreamingVariant::Signed,
+                chunk_size: 8192,
+            },
+            UploadEncoding::Chunked {
+                variant: StreamingVariant::SignedSha256Trailer,
+                chunk_size: 8192,
+            },
+        ] {
+            cancel_upload(local, encoding);
+        }
+    }
+}
+
+fn cancel_upload(local: bool, encoding: UploadEncoding) {
+    fn suspend(future: impl Future, poll: bool) {
+        if poll {
+            assert!(
+                pin!(future)
+                    .poll(&mut Context::from_waker(Waker::noop()))
+                    .is_pending()
+            );
+        }
+    }
     let mut buffer = EndpointStorage::new();
     let c = storage(&mut buffer);
-    let mut mock = Mock::new(c, 200, &[], b"");
-    mock.pending = true;
-    for poll in [false, true] {
+    let payload = [0xff; 128];
+    let expected = ok(Checksum::of(&payload).base64());
+    let head = [("etag", "ok"), ("x-amz-checksum-sha256", expected.as_str())];
+    for (poll, partial) in [(false, false), (true, true), (true, false)] {
+        let mut mock = Mock::new(c, 200, &head, b"");
+        mock.pending = partial;
+        mock.pending_on = (!partial).then_some(1);
         let creds = snapshot(c);
         let mut stream = [1; 64];
         let mut body = [1; ERROR_LIMIT];
@@ -347,36 +388,42 @@ fn cancellation_clears_scratch_and_closes_an_uncertain_generation() {
         {
             let args = UploadStream {
                 access: access(&creds),
-                encoding: UploadEncoding::Identity,
+                encoding,
                 scratch: &mut stream,
             };
             let scratch = Scratch {
                 body: &mut body,
                 headers: &mut headers,
             };
-            let mut future = pin!(approved(c, b"abc").upload_async(&mock, args, scratch));
-            if poll {
-                assert!(
-                    future
-                        .as_mut()
-                        .poll(&mut Context::from_waker(Waker::noop()))
-                        .is_pending()
-                );
+            let q = ok(c.put_object(
+                ok(ObjectKey::new("upload")),
+                &payload,
+                Upload {
+                    sha256: true,
+                    ..Default::default()
+                },
+            ));
+            let op = ok(q.approve(Action::PutObject, Intent::Write, budget()));
+            if local {
+                suspend(op.upload_local_async(&mock, args, scratch), poll);
+            } else {
+                suspend(op.upload_async(&mock, args, scratch), poll);
             }
         }
+        assert_eq!(mock.calls.load(Ordering::SeqCst), usize::from(poll));
         assert!(
             body.iter()
                 .chain(headers.iter())
                 .chain(stream.iter())
                 .all(|b| *b == 0)
         );
+        let result = creds.reserve_dispatch(ok(c.credential_scope()), OBSERVED);
+        let rejected = crate::credentials::CredentialError::Attempt(
+            cloud_sdk::authentication::CredentialAttemptError::GenerationRejected,
+        );
         assert_eq!(
-            creds
-                .reserve_dispatch(ok(c.credential_scope()), OBSERVED)
-                .map(|lease| lease.complete())
-                .is_err(),
-            poll
+            result.map(|lease| lease.complete()).err(),
+            poll.then_some(rejected)
         );
     }
-    assert_eq!(mock.calls.load(Ordering::SeqCst), 1);
 }

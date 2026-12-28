@@ -22,6 +22,7 @@ use core::{
     task::{Context, Poll, Waker},
 };
 
+mod cancellation;
 mod lifecycle;
 mod local;
 mod policy;

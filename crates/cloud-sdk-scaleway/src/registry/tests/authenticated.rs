@@ -2,6 +2,8 @@ use super::stream::{Sink, Source};
 use super::*;
 use cloud_sdk_sanitization::SecretBuffer;
 
+mod cancellation;
+
 fn access<'a>(audience: &'a mut [u8], field: &'a mut [u8]) -> Access<'a> {
     let scope = valid(repository().destination().authentication(audience)).scope();
     Access::staged(scope, SecretBuffer::new(field))

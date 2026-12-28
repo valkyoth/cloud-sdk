@@ -74,6 +74,7 @@ struct Mock<'a> {
     body: &'a [u8],
     calls: AtomicUsize,
     pending: bool,
+    pending_on: Option<usize>,
     early: bool,
     ranges: bool,
 }
@@ -92,6 +93,7 @@ impl<'a> Mock<'a> {
             body,
             calls: AtomicUsize::new(0),
             pending: false,
+            pending_on: None,
             early: false,
             ranges: false,
         }
@@ -205,7 +207,7 @@ impl AsyncRawHttpExecutor for Mock<'_> {
             .get_mut(..self.body.len())
             .ok_or(())?
             .copy_from_slice(self.body);
-        if self.pending {
+        if self.pending || self.pending_on == Some(self.calls.load(Ordering::SeqCst)) {
             core::future::pending::<()>().await;
         }
         Ok(ResponseCompletion::new(

@@ -1,13 +1,35 @@
 use super::*;
 
-#[derive(Default)]
-struct Collect(alloc::vec::Vec<u8>);
+struct Collect<'a> {
+    body: alloc::vec::Vec<u8>,
+    fixture: &'a Fixture<'a>,
+}
 
-impl BlockingStreamSink for Collect {
+impl<'a> Collect<'a> {
+    fn new(fixture: &'a Fixture<'a>) -> Self {
+        Self {
+            body: vec![],
+            fixture,
+        }
+    }
+
+    async fn respond(
+        &self,
+        transfer: PreparedTransfer<'_>,
+        response: &mut ResponseWriter<'_>,
+    ) -> Result<(), TransportFailure<()>> {
+        self.fixture.pause_at(Pause::Eof, &self.body).await;
+        self.fixture.respond(transfer, &self.body, response)?;
+        self.fixture.pause_at(Pause::StagedReply, &self.body).await;
+        Ok(())
+    }
+}
+
+impl BlockingStreamSink for Collect<'_> {
     type Error = ();
 
     fn write_chunk(&mut self, input: &[u8]) -> Result<usize, ()> {
-        self.0.extend_from_slice(input);
+        self.body.extend_from_slice(input);
         Ok(input.len())
     }
 
@@ -16,20 +38,22 @@ impl BlockingStreamSink for Collect {
     }
 
     fn abort(&mut self, _: StreamPartialState) {
-        self.0.clear();
+        self.body.clear();
     }
 }
 
-impl AsyncStreamSink for Collect {
+impl AsyncStreamSink for Collect<'_> {
     type Error = ();
     async fn write_chunk<'a>(&'a mut self, input: &'a [u8]) -> Result<usize, ()> {
-        BlockingStreamSink::write_chunk(self, input)
+        let accepted = BlockingStreamSink::write_chunk(self, input)?;
+        self.fixture.pause_at(Pause::FirstChunk, &self.body).await;
+        Ok(accepted)
     }
     async fn commit(&mut self) -> Result<(), ()> {
         Ok(())
     }
     fn abort(&mut self, _: StreamPartialState) {
-        self.0.clear();
+        self.body.clear();
     }
 }
 
@@ -45,13 +69,13 @@ impl BlockingTransferExecutor for Fixture<'_> {
         response: &mut ResponseWriter<'_>,
     ) -> Result<(), TransportFailure<Self::Error>> {
         self.check(&transfer, policy);
-        let mut bytes = Collect::default();
+        let mut bytes = Collect::new(self);
         if !self.skip {
             let mut outcome = StreamOutcome::new();
             drive_blocking_stream(transfer.policy(), source, &mut bytes, scratch, &mut outcome)
                 .map_err(|_| TransportFailure::possibly_sent(()))?;
         }
-        self.respond(transfer, &bytes.0, response)
+        self.respond(transfer, &bytes.body, response)
     }
 
     fn download_prepared<D: BlockingStreamSink>(
@@ -78,17 +102,15 @@ impl AsyncTransferExecutor for Fixture<'_> {
         response: &'a mut ResponseWriter<'b>,
     ) -> Result<(), TransportFailure<Self::Error>> {
         self.check(&transfer, policy);
-        let mut bytes = Collect::default();
+        let mut bytes = Collect::new(self);
         if !self.skip {
-            if self.pending {
-                core::future::pending::<()>().await;
-            }
+            self.pause_at(Pause::BeforeBody, &bytes.body).await;
             let mut outcome = StreamOutcome::new();
             drive_async_stream(transfer.policy(), source, &mut bytes, scratch, &mut outcome)
                 .await
                 .map_err(|_| TransportFailure::possibly_sent(()))?;
         }
-        self.respond(transfer, &bytes.0, response)
+        bytes.respond(transfer, response).await
     }
 
     async fn download_prepared<'a, D: AsyncStreamSink + Send + 'a>(
@@ -115,17 +137,15 @@ impl LocalTransferExecutor for Fixture<'_> {
         response: &'a mut ResponseWriter<'b>,
     ) -> Result<(), TransportFailure<Self::Error>> {
         self.check(&transfer, policy);
-        let mut bytes = Collect::default();
+        let mut bytes = Collect::new(self);
         if !self.skip {
-            if self.pending {
-                core::future::pending::<()>().await;
-            }
+            self.pause_at(Pause::BeforeBody, &bytes.body).await;
             let mut outcome = StreamOutcome::new();
             drive_local_stream(transfer.policy(), source, &mut bytes, scratch, &mut outcome)
                 .await
                 .map_err(|_| TransportFailure::possibly_sent(()))?;
         }
-        self.respond(transfer, &bytes.0, response)
+        bytes.respond(transfer, response).await
     }
 
     async fn download_prepared_local<'a, D: LocalAsyncStreamSink + 'a>(

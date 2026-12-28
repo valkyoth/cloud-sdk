@@ -170,6 +170,7 @@ fn different_services_do_not_share_dispatch_on_the_same_host() {
 #[test]
 fn official_clients_install_one_named_credential_with_shared_rotation() {
     use crate::credentials::XAuthToken;
+    use crate::std as test_std;
     use core::time::Duration;
     let timeouts = ok(RequestTimeouts::new(
         Duration::from_secs(3),
@@ -197,12 +198,33 @@ fn official_clients_install_one_named_credential_with_shared_rotation() {
                     .as_str()
                     .eq_ignore_ascii_case("x-auth-token")
             );
-            assert_eq!(ok(credential.snapshot()).generation().get(), 1);
+            let held = ok(credential.snapshot());
+            assert_eq!(held.generation().get(), 1);
             assert_eq!(client.destination().identity().host(), "api.scaleway.com");
             let mut value = *b"local-fixture-b";
             let replacement = ok(XAuthToken::from_mut_bytes(&mut value));
-            assert_eq!(ok(client.rotate_token(replacement)).get(), 2);
-            assert_eq!(ok(credential.snapshot()).generation().get(), 2);
+            let mut other = *b"local-fixture-c";
+            let concurrent = ok(XAuthToken::from_mut_bytes(&mut other));
+            let start = test_std::sync::Barrier::new(2);
+            test_std::thread::scope(|threads| {
+                let writer = threads.spawn(|| {
+                    start.wait();
+                    ok(clone.rotate_token(concurrent)).get()
+                });
+                start.wait();
+                let generation = ok(client.rotate_token(replacement)).get();
+                let mut updates = [generation, ok(writer.join())];
+                updates.sort_unstable();
+                assert_eq!(updates, [2, 3]);
+            });
+            assert_eq!(held.generation().get(), 1);
+            assert_eq!(ok(credential.snapshot()).generation().get(), 3);
+            assert_eq!(
+                ok(client.transport.credential().snapshot())
+                    .generation()
+                    .get(),
+                3
+            );
             assert!(!format!("{clone:?} {credential:?}").contains("fixture"));
         }};
     }

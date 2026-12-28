@@ -61,7 +61,7 @@ fn explicit_policy_rejects_mismatched_effects_and_observations() {
     );
 }
 
-fn pair() -> AccessKeyPair {
+pub(super) fn pair() -> AccessKeyPair {
     let mut name = *b"TESTACCESS";
     let mut secret = *b"synthetic-only";
     ok(AccessKeyPair::from_mut_bytes(&mut name, &mut secret))
