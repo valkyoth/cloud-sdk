@@ -21,6 +21,8 @@ def main():
         (FILES[5], "4ae9ccbe", "00000000"),
         (FILES[5], "0f11167c", "00000000"),
         (FILES[5], "8af5472a", "00000000"),
+        (FILES[5], "41d60ef0", "00000000"),
+        (FILES[2], '"dfa-build", "syntax"', '"dfa-build", "hybrid", "syntax"'),
         (FILES[5], "| `saphyr`", "| `other`"),
         (FILES[0], 'version = "=1.1.7"', 'version = "=1.1.4"'),
         (FILES[2], 'version = "=3.0.10"', 'version = "=3.0.4"'),

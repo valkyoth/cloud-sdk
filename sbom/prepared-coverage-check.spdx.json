@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T07:36:54Z",
+    "created": "2026-12-28T09:16:09Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-9ca5f10e-5fbf-4ee4-b107-ffed18c00f4b",
+  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-e2d69f70-cf31-4d62-aace-4f858afd55a7",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud-sdk-prepared-coverage-check",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c5af567619bf37b7b5faad681589d6d50658be9a"
+          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,21 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c5af567619bf37b7b5faad681589d6d50658be9a"
+          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway-patterns",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c5af567619bf37b7b5faad681589d6d50658be9a"
+          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c5af567619bf37b7b5faad681589d6d50658be9a"
+          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -224,6 +238,40 @@
       "versionInfo": "1.0.47"
     },
     {
+      "SPDXID": "SPDXRef-Package-regex-automata-0.4.19",
+      "description": "Automata construction and matching using regular expressions.",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/regex-automata@0.4.19",
+          "referenceType": "purl"
+        }
+      ],
+      "homepage": "https://github.com/rust-lang/regex/tree/master/regex-automata",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "regex-automata",
+      "versionInfo": "0.4.19"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-regex-syntax-0.8.12",
+      "description": "A regular expression parser.",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/regex-syntax@0.8.12",
+          "referenceType": "purl"
+        }
+      ],
+      "homepage": "https://github.com/rust-lang/regex/tree/master/regex-syntax",
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "regex-syntax",
+      "versionInfo": "0.8.12"
+    },
+    {
       "SPDXID": "SPDXRef-Package-saphyr-0.4.1",
       "description": "A fully YAML 1.2 compliant YAML library",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
@@ -334,6 +382,11 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway-patterns"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-File-source-yaml-json"
     },
     {
@@ -352,6 +405,11 @@
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0"
     },
     {
+      "spdxElementId": "SPDXRef-File-scaleway-patterns",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0"
+    },
+    {
       "spdxElementId": "SPDXRef-File-source-yaml-json",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0"
@@ -365,6 +423,11 @@
       "spdxElementId": "SPDXRef-Package-autocfg-1.5.2",
       "relationshipType": "BUILD_DEPENDENCY_OF",
       "relatedSpdxElement": "SPDXRef-Package-num-traits-0.2.19"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-regex-automata-0.4.19"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
@@ -410,6 +473,11 @@
       "spdxElementId": "SPDXRef-Package-quote-1.0.47",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-proc-macro2-1.0.107"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-regex-automata-0.4.19",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-regex-syntax-0.8.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",

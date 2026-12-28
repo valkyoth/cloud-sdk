@@ -8,6 +8,7 @@ license = "MIT OR Apache-2.0"
 default-run = "cloud-sdk-prepared-coverage-check"
 
 [dependencies]
+regex-automata = { version = "=0.4.19", default-features = false, features = ["dfa-build", "syntax", "unicode-gencat"] }
 saphyr = { version = "=0.4.1", default-features = false }
 saphyr-parser = { version = "=0.4.1", default-features = false }
 syn = { version = "=3.0.10", default-features = false, features = ["full", "parsing", "visit"] }

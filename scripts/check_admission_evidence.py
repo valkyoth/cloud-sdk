@@ -80,12 +80,17 @@ def validate(root):
         raise ValueError("rustix admission is stale")
     tool = root / "tools/prepared-coverage-check"
     dependencies = read_toml(tool / "Cargo.toml")["dependencies"]
-    if set(dependencies) != {"syn", "saphyr", "saphyr-parser"}:
+    allowed_features = {
+        "syn": ["full", "parsing", "visit"],
+        "saphyr": [], "saphyr-parser": [],
+        "regex-automata": ["dfa-build", "syntax", "unicode-gencat"],
+    }
+    if dependencies.keys() != allowed_features.keys():
         raise ValueError("unreviewed checker dependency")
     lock = read_toml(tool / "Cargo.lock")
     document = (root / "docs/dependency-admission-prepared-coverage.md").read_text(encoding="ascii")
     for name, dependency in dependencies.items():
-        features(dependency, ["full", "parsing", "visit"] if name == "syn" else [])
+        features(dependency, allowed_features[name])
         version, checksum = artifact(lock, name, dependency["version"])
         if f"| `{name}` | `{version}` | `{checksum}` |" not in document.splitlines():
             raise ValueError(f"{name}: admission artifact is stale")

@@ -41,6 +41,8 @@ custom entities. Regression cases cover malformed and truncated inputs,
 oversized fields, external entities and mismatched tags. See
 [wire formats](SCALEWAY_WIRE.md).
 
+The isolated `scaleway-patterns` tool compiles reviewed schema patterns for offline generation. `regex-automata` and `regex-syntax` are not dependencies of any published crate. See [the checker admission](dependency-admission-prepared-coverage.md).
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
@@ -50,3 +52,6 @@ oversized fields, external entities and mismatched tags. See
 | `Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |
 | `Cargo.lock` | `hmac` | `-` | `7298628d34e7a552fe324acf6f6acfc9ca617d4b889abb5f839b3ccdc7140c6c` |
 | `Cargo.lock` | `xmlparser` | `-` | `5cff5d26e8f35a396ba47cc345d819f6b91be8ca7b3a53d41245a53c4840538b` |
+| `tools/prepared-coverage-check/Cargo.lock` | `cloud-sdk-prepared-coverage-check` | `7f8e0e55c47f30ac3f7d9a7cf2d753e04c62239a97ead769cb6286b1f93fba40` | `d50d8671f1bc1c5df0a2d433c6bbfbf635e75dfb67324ec02539dfa81e0715c3` |
+| `tools/prepared-coverage-check/Cargo.lock` | `regex-automata` | `-` | `14ee55e6d1ceff6cf3aead85996495dde5b955093259c428953213c5e4755b46` |
+| `tools/prepared-coverage-check/Cargo.lock` | `regex-syntax` | `-` | `92b673328c1ab928f9d8ba7d4b4a8be2b309ad925dd57f547503fdf758c9441b` |
