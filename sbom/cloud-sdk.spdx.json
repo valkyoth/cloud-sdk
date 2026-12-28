@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T08:40:42Z",
+    "created": "2026-12-28T08:58:29Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-bda11b77-3085-45af-9b5e-61eb20b00257",
+  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-5fa8bc74-d7b7-4374-86be-1aeed77ebd40",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud_sdk",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0b325017d13be0fba42a7f874cc871d2b10c5dea"
+          "checksumValue": "7b956779c2f54070f2f6d49210fda1f39661be9d"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -2904,6 +2904,22 @@
       "versionInfo": "0.6.4"
     },
     {
+      "SPDXID": "SPDXRef-Package-xmlparser-0.13.6",
+      "description": "Pull-based, zero-allocation XML parser.",
+      "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:cargo/xmlparser@0.13.6",
+          "referenceType": "purl"
+        }
+      ],
+      "licenseConcluded": "MIT OR Apache-2.0",
+      "licenseDeclared": "MIT OR Apache-2.0",
+      "name": "xmlparser",
+      "versionInfo": "0.13.6"
+    },
+    {
       "SPDXID": "SPDXRef-Package-yoke-0.8.4",
       "description": "Abstraction allowing borrowed data to be carried along with the backing data it borrows from",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
@@ -3474,6 +3490,11 @@
       "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sha2-0.11.3"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-xmlparser-0.13.6"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",

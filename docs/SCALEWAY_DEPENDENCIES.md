@@ -11,8 +11,9 @@ optional Serde. Serde JSON is test-only. No new registry package, TLS stack,
 runtime or build dependency is in its default graph. Source parsing uses the
 existing isolated tooling workspace, not a provider build script.
 
-The `alloc` facility admits the workspace's existing sanitization wrapper
-for protected token storage. Its default features remain off. Scoped access,
+The provider uses the existing sanitization wrapper already in the core
+graph for scratch buffers; `alloc` adds protected token and JSON storage.
+Its default features remain off. Scoped access,
 rotation and last-reference cleanup are covered in the
 [credential policy](SCALEWAY_CREDENTIALS.md).
 
@@ -30,11 +31,22 @@ via `digest` and `block-buffer`. SDK buffers use `cloud-sdk-sanitization`.
 [Signing evidence](SCALEWAY_SIGNING.md) includes published test vectors
 and an independent Python implementation for synthetic requests.
 
+Checkpoint 10 enables the existing exact `base64-ng` dependency under
+`alloc` to encode registry Basic credentials. The no-feature provider graph
+does not include it. Checkpoint 11 uses `xmlparser` 0.13.6 as a tokenizer
+only, no default features, no transitive dependencies and no I/O. It
+does not validate matching tags or namespaces. Our bounded reader enforces
+the root, tag stack, names, attributes and namespaces and rejects DTDs and
+custom entities. Regression cases cover malformed and truncated inputs,
+oversized fields, external entities and mismatched tags. See
+[wire formats](SCALEWAY_WIRE.md).
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `ecb5a3d073a9fb3059c24a7ce1d3a4260a60e3228bb7eb0f6fa0a3c2997ade3a` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `4d6861357fb279655a254d11e19de70896dcbfa3bfddbdd40bb5c684bd7eb307` |
 | `Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
 | `Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
 | `Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |
 | `Cargo.lock` | `hmac` | `-` | `7298628d34e7a552fe324acf6f6acfc9ca617d4b889abb5f839b3ccdc7140c6c` |
+| `Cargo.lock` | `xmlparser` | `-` | `5cff5d26e8f35a396ba47cc345d819f6b91be8ca7b3a53d41245a53c4840538b` |

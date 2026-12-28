@@ -17,10 +17,14 @@ all-features = true
 
 [features]
 default = []
-alloc = ["cloud-sdk/alloc", "dep:cloud-sdk-sanitization", "cloud-sdk-sanitization/alloc"]
+alloc = ["cloud-sdk/alloc", "cloud-sdk-sanitization/alloc", "dep:base64-ng"]
 serde = ["alloc", "dep:serde"]
 std = ["alloc", "cloud-sdk/std"]
-sigv4 = ["alloc", "dep:base64-ng", "dep:hmac", "dep:sha2"]
+sigv4 = ["alloc", "dep:hmac", "dep:sha2"]
+xml = ["dep:xmlparser"]
+aws-query = []
+multipart = []
+sse = []
 blocking-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/blocking-rustls"]
 async-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/async-rustls"]
 
@@ -30,8 +34,9 @@ hmac = { workspace = true, optional = true, features = ["zeroize"] }
 sha2 = { workspace = true, optional = true, features = ["zeroize"] }
 cloud-sdk.workspace = true
 cloud-sdk-reqwest = { workspace = true, optional = true }
-cloud-sdk-sanitization = { workspace = true, optional = true }
+cloud-sdk-sanitization.workspace = true
 serde = { workspace = true, optional = true }
+xmlparser = { workspace = true, optional = true }
 
 [dev-dependencies]
 cloud-sdk-testkit.workspace = true

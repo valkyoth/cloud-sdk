@@ -36,7 +36,8 @@ FEATURES = {
     "cloud-sdk-sanitization": {"default", "alloc", "std"},
     "cloud-sdk-testkit": {"default", "alloc", "std"},
     "cloud-sdk-hetzner": {"default", "alloc", "serde", "std"},
-    "cloud-sdk-scaleway": {"default", "alloc", "serde", "std", "sigv4", "blocking-rustls", "async-rustls"},
+    "cloud-sdk-scaleway": {"default", "alloc", "serde", "std", "sigv4", "xml", "aws-query",
+                           "multipart", "sse", "blocking-rustls", "async-rustls"},
     "cloud-sdk-cratesio": {
         "default",
         "alloc",

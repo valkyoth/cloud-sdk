@@ -79,5 +79,10 @@ support without selecting a network client.
 for prepared S3, SQS and SNS requests without an implicit clock or credential
 lookup. Presigned URLs grant access and must be kept out of logs.
 
+`alloc` also enables bounded response inspection in `wire::json`. Use
+`with_text` or `with_number` to inspect protected values in a callback.
+`xml`, `aws-query`, `multipart` and `sse` are independent, allocation-free
+protocol codecs. Parsing a response does not itself establish success.
+
 [Project roadmap](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/scaleway-commit-plan.md)
 and [coverage policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md).
