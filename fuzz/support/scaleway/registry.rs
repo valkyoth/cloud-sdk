@@ -7,18 +7,20 @@ use cloud_sdk_scaleway::{
     },
 };
 
-fn documents(data: &[u8]) -> bool {
-    let mut matched = false;
-    for kind in [
-        ManifestType::Oci,
-        ManifestType::Docker,
-        ManifestType::OciIndex,
-        ManifestType::DockerList,
-    ] {
+const KINDS: [ManifestType; 4] = [
+    ManifestType::Oci,
+    ManifestType::Docker,
+    ManifestType::OciIndex,
+    ManifestType::DockerList,
+];
+
+fn documents(data: &[u8]) -> [bool; 4] {
+    let mut matched = [false; 4];
+    for (kind, accepted) in KINDS.into_iter().zip(&mut matched) {
         let Ok(m) = Manifest::parse(kind, data) else {
             continue;
         };
-        matched = true;
+        *accepted = true;
         assert_eq!(m.kind(), kind);
         assert!(m.as_bytes() == data);
         assert_eq!(m.content(), Blob::of(data).expect("exact representation"));
@@ -46,11 +48,29 @@ fn documents(data: &[u8]) -> bool {
         trailing.extend_from_slice(b"{}");
         assert!(Manifest::parse(kind, &trailing).is_err());
     }
+    // A missing root mediaType allows both formats of the same shape.
+    // A descriptor's mediaType never selects the document format.
+    if matched.contains(&true) {
+        match serde_json::from_slice::<serde_json::Value>(data) {
+            Ok(root) => {
+                let index = root.get("manifests").is_some();
+                let expected = KINDS.map(|kind| {
+                    kind.is_index() == index
+                        && root
+                            .get("mediaType")
+                            .is_none_or(|media| media == kind.as_str())
+                });
+                assert_eq!(matched, expected);
+            }
+            // Uninterpreted extension numbers can exceed the reference range.
+            Err(error) => assert!(error.to_string().starts_with("number out of range")),
+        }
+    }
     matched
 }
 
 pub fn exercise(data: &[u8]) -> bool {
-    let mut valid = documents(data);
+    let mut valid = documents(data).contains(&true);
     let Ok(s) = core::str::from_utf8(data) else {
         return false;
     };
@@ -68,7 +88,13 @@ pub fn exercise(data: &[u8]) -> bool {
         assert_eq!(Reference::from(digest).digest(), Some(digest));
         valid = true;
     }
-    if let Ok(tag) = Reference::tag(s) {
+    let tag = Reference::tag(s);
+    let tag_shape = (1..=128).contains(&s.len())
+        && s.starts_with(|c: char| c == '_' || c.is_ascii_alphanumeric())
+        && s.bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b));
+    assert_eq!(tag.is_ok(), tag_shape);
+    if let Ok(tag) = tag {
         assert_eq!(tag.to_string(), s);
         assert_eq!(tag.digest(), None);
         assert!((1..=128).contains(&s.len()));
@@ -84,4 +110,58 @@ pub fn exercise(data: &[u8]) -> bool {
         assert!(s.contains("https://rg.fr-par.scw.cloud/"));
     }
     valid || write.is_ok()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ManifestType::{Docker, DockerList, Oci, OciIndex};
+
+    macro_rules! seed {
+        ($name:literal) => {
+            include_str!(concat!("../../seeds/scaleway_registry/", $name, ".seed"))
+                .strip_suffix('\n')
+                .expect("text fixture")
+        };
+    }
+
+    #[test]
+    fn declared_and_omitted_media_types_select_exact_formats() {
+        let cases: &[(&str, &[ManifestType])] = &[
+            (seed!("oci_image"), &[Oci]),
+            (seed!("oci_index"), &[OciIndex]),
+            (seed!("docker_image"), &[Docker]),
+            (seed!("docker_list"), &[DockerList]),
+            (seed!("image"), &[Oci, Docker]),
+            (seed!("index"), &[OciIndex, DockerList]),
+            (seed!("mismatched"), &[]),
+            (seed!("duplicate"), &[]),
+        ];
+        for &(data, kinds) in cases {
+            let expected = KINDS.map(|kind| kinds.contains(&kind));
+            assert_eq!(documents(data.as_bytes()), expected);
+        }
+    }
+
+    #[test]
+    fn tags_and_challenge_modes_are_independent() {
+        let tag = Reference::tag(seed!("tag")).expect("standalone tag");
+        assert_eq!(tag.to_string(), "_Build-1.0");
+        assert!(Reference::tag(seed!("bad_tag")).is_err());
+        assert!(Reference::tag(&"v".repeat(128)).is_ok());
+        assert!(Reference::tag(&"v".repeat(129)).is_err());
+        let project = ProjectId::new("11111111-1111-4111-8111-111111111111").expect("project");
+        let repo = Repository::new(project, Region::FrPar, "team/app").expect("repository");
+        let basic = Some(Challenge::Basic);
+        let bearer = Some(Challenge::Bearer);
+        for (text, read, write) in [
+            (seed!("basic"), basic, basic),
+            (seed!("challenge"), bearer, bearer),
+            (seed!("push"), None, bearer),
+            (seed!("different"), None, None),
+        ] {
+            assert_eq!(Challenge::validate(repo, text, false).ok(), read);
+            assert_eq!(Challenge::validate(repo, text, true).ok(), write);
+        }
+    }
 }

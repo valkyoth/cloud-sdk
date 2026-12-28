@@ -97,11 +97,9 @@ fn telemetry_source_line_and_item_limits() {
     let result = Batch::from_uncompressed(Format::RemoteWrite, &mut input);
     assert_eq!(result.err(), Some(Error::Limit));
     assert!(input.iter().all(|&v| v == 0));
-    let mut line = vec![b'x'; MAX_LINE_BYTES + 1];
-    line[0] = b's';
-    assert!(ingestion::exercise(&line));
-    line.push(b'x');
-    assert!(!ingestion::exercise(&line));
+    let line = "x".repeat(MAX_LINE_BYTES + 1);
+    assert!(ingestion::log_line(&line[..MAX_LINE_BYTES]));
+    assert!(!ingestion::log_line(&line));
     let samples = (0..=MAX_ITEMS)
         .map(|n| Sample {
             timestamp_ms: i64::try_from(n).expect("bounded"),

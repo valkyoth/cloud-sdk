@@ -1,8 +1,8 @@
 //! Uncompressed batches only. HTTP content coding is always SDK-selected.
 use crate::binary;
 use cloud_sdk_scaleway::ingestion::{
-    Batch, Compression, Encoding, Entry, Format, LogStream, MAX_BATCH_BYTES, MAX_ITEMS, Sample,
-    Series, Signal,
+    Batch, Compression, Encoding, Entry, Error, Format, LogStream, MAX_BATCH_BYTES, MAX_ITEMS,
+    MAX_LINE_BYTES, Sample, Series, Signal,
 };
 
 fn parse(format: Format, data: &[u8]) -> Option<usize> {
@@ -21,7 +21,7 @@ fn parse(format: Format, data: &[u8]) -> Option<usize> {
     Some(batch.items())
 }
 
-fn typed(text: &str) -> bool {
+fn metric(text: &str) -> bool {
     let samples = [
         Sample {
             timestamp_ms: 1,
@@ -33,21 +33,36 @@ fn typed(text: &str) -> bool {
         },
     ];
     let labels = [("__name__", text)];
-    if let Ok(batch) = Batch::remote_write(&[Series {
+    let result = Batch::remote_write(&[Series {
         labels: &labels,
         samples: &samples,
-    }]) {
-        assert_eq!(batch.format(), Format::RemoteWrite);
-        assert_eq!(batch.items(), 2);
-        let repeated = [samples[0], samples[0]];
-        assert!(
-            Batch::remote_write(&[Series {
-                labels: &labels,
-                samples: &repeated
-            }])
-            .is_err()
-        );
+    }]);
+    // The Prometheus metric grammar is narrower than a UTF-8 Loki line.
+    let valid = (1..=1024).contains(&text.len())
+        && !text.starts_with(|c: char| c.is_ascii_digit())
+        && text
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b':'));
+    if !valid {
+        assert_eq!(result.err(), Some(Error::Label));
+        return false;
     }
+    let batch = result.expect("valid metric");
+    assert_eq!(batch.format(), Format::RemoteWrite);
+    assert_eq!(batch.items(), 2);
+    let repeated = [samples[0], samples[0]];
+    assert_eq!(
+        Batch::remote_write(&[Series {
+            labels: &labels,
+            samples: &repeated
+        }])
+        .err(),
+        Some(Error::Time)
+    );
+    true
+}
+
+pub(super) fn log_line(text: &str) -> bool {
     let stream = LogStream {
         labels: &[("job", "api")],
         entries: &[Entry {
@@ -56,9 +71,12 @@ fn typed(text: &str) -> bool {
             metadata: &[],
         }],
     };
-    let Ok(batch) = Batch::loki(&[stream]) else {
+    let result = Batch::loki(&[stream]);
+    if text.len() > MAX_LINE_BYTES {
+        assert_eq!(result.err(), Some(Error::Limit));
         return false;
-    };
+    }
+    let batch = result.expect("bounded log line");
     assert_eq!(batch.items(), 1);
     assert_eq!(batch.format(), Format::LokiProtobuf);
     true
@@ -87,7 +105,11 @@ pub fn exercise(data: &[u8]) -> bool {
         b'P' => parse(Format::RemoteWrite, &input).is_some(),
         b'K' => parse(Format::LokiProtobuf, &input).is_some(),
         b'J' => parse(Format::Jaeger, &input).is_some(),
-        b's' => core::str::from_utf8(&input).is_ok_and(typed),
+        b's' => core::str::from_utf8(&input).is_ok_and(|text| {
+            let metric_ok = metric(text);
+            let log_ok = log_line(text);
+            metric_ok && log_ok
+        }),
         b'm' | b'l' | b't' | b'z' | b'k' | b'M' | b'L' | b'T' | b'Z' => {
             let plain = parse(format(Compression::Identity), &input);
             let zipped = parse(format(Compression::Gzip), &input);
@@ -95,5 +117,23 @@ pub fn exercise(data: &[u8]) -> bool {
             plain.is_some()
         }
         _ => false,
+    }
+}
+
+#[test]
+fn typed_metric_and_log_have_independent_limits() {
+    for (name, valid) in [
+        ("", false),
+        (":api_2", true),
+        ("2api", false),
+        ("a b", false),
+    ] {
+        assert_eq!(metric(name), valid);
+        assert!(log_line(name));
+    }
+    for len in [1024, 1025] {
+        let name = "m".repeat(len);
+        assert_eq!(metric(&name), len == 1024);
+        assert!(log_line(&name));
     }
 }

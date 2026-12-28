@@ -28,7 +28,7 @@ export CARGO_PROFILE_TEST_DEBUG=0 CARGO_PROFILE_DEV_DEBUG=0 CARGO_INCREMENTAL=0
 export CARGO_NET_OFFLINE=true CARGO_BUILD_JOBS=4
 scripts/check_fuzz_harness.sh --metadata
 python3 scripts/test-fuzz-inventory.py
-cargo test --manifest-path fuzz/Cargo.toml --locked --test scaleway_seeds
+cargo test --manifest-path fuzz/Cargo.toml --locked --offline --test scaleway_seeds
 ```
 
 ```sh
@@ -65,30 +65,50 @@ An optional `hex:` prefix represents bytes for Remote Read or the ingestion
 payload after its selector. Invalid hex does not fall back to raw bytes.
 No declared length, sample count or chunk size controls an unbounded allocation.
 
-The tests pin an outcome for each checked-in seed, plus empty and non-UTF-8
-probes. A positive means the specified branch completed, not that an operation
-is authorized. For example, a valid provider error is a positive error-codec
-case, not an HTTP success. A negative may still exercise a secondary branch,
-such as treating invalid XML as text to escape.
+The 40 Scaleway tests include 16 family replays with 175 named seeds (116
+positive and 59 negative) and 24 focused checks. Each replay also asserts
+the primary outcome for empty input and a single 0xff byte: 32 probes in
+addition to the files. Only the forms target accepts those two inputs: an
+empty Query value is valid, and multipart permits empty or binary file bytes.
+
+A positive means the specified branch completed, not that an operation is
+authorized. For example, a valid provider error is a positive error-codec case,
+not an HTTP success. A negative can still exercise a secondary branch, such
+as treating invalid XML as text to escape.
 
 | Target | Input, checks and fixtures |
 | --- | --- |
-| `scaleway_json` | One bounded document; compare types, decoded keys, strings, array order and cardinality with serde_json. Check numeric spans with exact integer conversions, redacted debug, duplicate decoded keys, trailing input and one-byte-short budgets. The neutral reader rejects non-finite numbers; allow reference range errors at the finite rounding boundary. |
+| `scaleway_json` | Compare types, decoded keys, strings, array order, cardinality and exact integer values with serde_json. Independently compare every number spelling with the original input, skipping quoted text and escapes. Check redacted debug, duplicate decoded keys, trailing input and one-byte-short budgets. |
 | `scaleway_scalar` | ProtoJSON signed/unsigned integer narrowing, decimal exponents, timestamps with offsets, durations and `currency,units,nanos` money. Check canonical reparse and signed fractions without a floating-point integer oracle. |
 | `scaleway_xml` | S3-namespaced list schema, repeated records, entities and CDATA. Check singleton requirements, decoded lengths, exact and insufficient slots, text writer/reader agreement and cleanup. |
 | `scaleway_forms` | `name=value` or raw message body and the same bytes as a multipart upload. Independently construct AWS Query and multipart bytes; reject reserved/repeated fields, unsafe filenames, boundary collisions and insufficient output. |
 | `scaleway_sse` | Strict UTF-8 SSE framing. Compare whole, irregular and small bytewise chunks, progress, event contents, ID persistence, retry, closed state and cleared scratch. Unfinished fields are not dispatched as final events. |
 | `scaleway_routes` | Project/resource IDs, names, buckets, SRNs, messaging ARNs, locality/version, control targets and returned URL comparison. Check byte-exact construction, account filters, other-zone rejection and atomic capacity failure. |
-| `scaleway_pages` | Opaque cursor transfer, repeated-token detection, numbered totals, cancellation and scratch erasure. Also checks Retry-After, reset grammar, request/token triplets, longest wait, terminal schedule errors and non-mutation. The primary boolean is cursor acceptance. |
-| `scaleway_storage` | S3 checksum spelling, object and version escaping in both addressing styles, conditional PUT headers, `length,part_size` plans and inclusive ranges. `tags:` exercises tag XML; `policy:permission prefix` exercises the restricted bucket-policy encoder and resource binding. |
+| `scaleway_pages` | Exact numbered progression and rejection, opaque cursor transfer, repeated-token detection, cancellation and scratch erasure. Also checks Retry-After seconds and HTTP date, reset grammar, request/token triplets, longest wait, terminal schedule errors and non-mutation. |
+| `scaleway_storage` | S3 object and version escaping in both addressing styles, conditional PUT headers, `length,part_size` plans and inclusive ranges. `checksum:` selects only the canonical padded digest, never an object key. `tags:` exercises tag XML; `policy:permission prefix` exercises the restricted bucket-policy encoder and resource binding. |
 | `scaleway_signing` | Exact body, host, date, service headers, endpoint and expiry checks on signed S3 and messaging requests. Compare aws-chunked lengths and bytes across read widths, including trailers and partial drop. A GET target exercises presigning. Two C9 fixtures pin the full presigned target and SNS header. |
-| `scaleway_registry` | OCI and Docker schema-2 images and indexes: descriptor roles, exact content identity and trailing rejection. Also repository names, tags, pinned digests and scoped Basic/Bearer challenges. No token exchange or reference following. |
+| `scaleway_registry` | Pin the exact set of accepted OCI and Docker image/index formats, descriptor roles, content identity and trailing rejection. Also repository names, standalone tags, pinned digests and Basic/Bearer challenges in read and write modes. No token exchange or reference following. |
 | `scaleway_messages` | SQS and SNS typed Query bodies, list/error XML, exact project-prefixed QueueUrls, ARNs, nested redrive JSON, FIFO receipt/attribute handling and scoped subscription identities and endpoints. Provider digest reports are not authentication evidence. |
 | `scaleway_cockpit` | C65 buffered HTTP response shapes including telemetry, federation text and inert configuration exports. Verify action/result correlation, media and throttled status rejection. Also GET vs form query bytes and C65b WSS tenant, authority and target preparation. |
 | `scaleway_remote_read` | C65a `metric:` preflight or a raw Snappy block for a single `up` SAMPLES query over 1..=2 ms. Check complete decode, label sorting and selector correlation, sample bounds/order, query count, redaction and storage cleanup. No streamed XOR profile. |
 | `scaleway_ingestion` | C66 uncompressed JSON, protobuf and binary Thrift. Check admitted item counts, identity/gzip agreement where supported, bounded wire size, typed Loki and Remote Write construction, and source erasure on both paths. Compression is SDK-owned. |
 | `scaleway_generative` | C72-C74 preflight only. Check explicit project prefix, method, media, escaped inputs, nested schema shape, streaming flags, multipart file bytes, exact batch input object, short budgets and clean buffers. |
 | `scaleway_control` | Generated Account v3 bindings. Default: ListProjects response with trusted project filter; `e`: HTTP 429 error envelope and details; `n`: CreateProject body review and read-only decision rejection. Compare blocking, Send async and local async observations. Check redaction and drop an unpolled reserved attempt, then require cleared buffers and no reuse. |
+
+### Independent expectations
+
+* JSON: integers never pass through a float comparison. The source span check
+  covers signed zero, fraction and exponent spelling and values beyond u64.
+  It still runs if serde_json reports a number out of range at the finite
+  rounding boundary. It is not a second JSON grammar.
+* Pages: a single digit from 0 through 8 selects that total and must complete a traversal
+  of two-item pages. Other inputs retain the cursor verdict and separately
+  exercise numbered counts. The fixed matrix checks 45 first-page and 30
+  second-page count/total pairs plus six second-page total changes, with
+  exact errors, unchanged progress on failure and no request after completion.
+* Registry: a declared root media type must select exactly the matching
+  shape and format. Omitting it allows both formats of the correct shape.
+  A nested descriptor media type cannot select the document type.
 
 ### Selector bytes
 
@@ -100,7 +120,8 @@ such as treating invalid XML as text to escape.
   notifications, silences, one silence and a silence ID.
 * Ingestion: `m/l/t` OTLP metrics/logs/traces, `z` Zipkin and `k` Loki JSON;
   uppercase equivalents for protobuf. `P` Remote Write, `J` Jaeger binary
-  Thrift, `s` typed metric name and log line.
+  Thrift, `s` typed metric name and log line. The latter runs both checks and
+  requires both to succeed. The larger Loki line limit is tested separately.
 * Generative: `q/c/s` chat, streaming chat and schema; `r/i/f` streaming
   Responses text, image and opaque file data; `e/k` embedding and rerank;
   `a` streaming audio upload and `b` batch URL. References are never resolved.

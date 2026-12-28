@@ -138,6 +138,12 @@ fn policy(storage: Storage<'_>, text: &str) -> bool {
     true
 }
 
+fn checksum(text: &str) -> Option<Checksum> {
+    let value = Checksum::from_base64(text).ok()?;
+    assert_eq!(value.base64().expect("canonical digest").as_str(), text);
+    Some(value)
+}
+
 pub fn exercise(data: &[u8]) -> bool {
     let sum = Checksum::of(data);
     let encoded = sum.base64().expect("checksum");
@@ -155,9 +161,12 @@ pub fn exercise(data: &[u8]) -> bool {
         );
         return geometry(first, last);
     }
-    if let Ok(value) = Checksum::from_base64(text) {
-        assert_eq!(value.base64().expect("canonical digest").as_str(), text);
+    // A checksum spelling is also a valid object key. Pin the selected
+    // branch without losing the raw key and digest probes for other inputs.
+    if let Some(payload) = text.strip_prefix("checksum:") {
+        return checksum(payload).is_some();
     }
+    let _ = checksum(text);
     let project = ProjectId::new("11111111-1111-4111-8111-111111111111").expect("fixture");
     let bucket = BucketName::new("fixture-bucket").expect("fixture");
     if let Some((tag, payload)) = text.split_once(':')
@@ -220,4 +229,14 @@ pub fn exercise(data: &[u8]) -> bool {
         prepared = true;
     }
     prepared
+}
+
+#[test]
+fn checksum_seed_pins_the_abc_digest() {
+    let seed = include_str!("../../seeds/scaleway_storage/checksum.seed");
+    let value = seed
+        .trim_end()
+        .strip_prefix("checksum:")
+        .expect("digest selector");
+    assert_eq!(checksum(value), Some(Checksum::of(b"abc")));
 }

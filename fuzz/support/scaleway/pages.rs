@@ -3,7 +3,7 @@ use cloud_sdk::{
     authentication::ScopeValue,
     operation_id,
     pagination::{CursorDigest, PaginationError, PaginationLimits},
-    rate_limit::WallClockTimestamp,
+    rate_limit::{DelaySeconds, RetryAfter, WallClockTimestamp},
     retry::{MonotonicDuration, MonotonicInstant},
     service_id,
     transport::{EndpointIdentity, EndpointScheme, HeaderSensitivity, ResponseHeaders},
@@ -88,7 +88,9 @@ fn cursor(data: &[u8]) -> bool {
     true
 }
 
-fn numbered(data: &[u8]) {
+// Totals 0..=8 always fit the four-request budget. Independently predict
+// each boundary, including the empty first page and a full terminal page.
+fn numbered(total: u8, counts: &[u8], drift: bool) -> bool {
     let s = scope("ordered");
     let mut pager = NumberedPager::new(
         s,
@@ -98,34 +100,73 @@ fn numbered(data: &[u8]) {
         limits(),
     )
     .expect("pager");
+    let mut supplied = counts.iter().copied();
+    let pages = u32::from(total).div_ceil(2).max(1);
+    for number in 1..=pages {
+        let before = pager.progress();
+        let pending = pager
+            .next_request(s)
+            .expect("advance")
+            .expect("numbered page");
+        assert_eq!(pending.page().get(), u64::from(number));
+        assert_eq!(pending.size(), ("page_size", 2));
+        assert_eq!(pending.remaining_bytes(), 512 - before.body_bytes);
+
+        let expected = (u64::from(total) - u64::from(number - 1) * 2).min(2);
+        let count = supplied.next().map_or(expected, u64::from);
+        let changed = number == 2 && drift;
+        let observed = u64::from(total) + u64::from(changed);
+        let page = PageObservation::new(
+            s,
+            usize::try_from(count).expect("bounded count"),
+            16,
+            Some(observed),
+            &ResponseHeaders::new(&mut []),
+        )
+        .expect("observation");
+        let result = pending.accept(page);
+        if changed || count != expected {
+            let reason = if changed {
+                PaginationError::TraversalChanged
+            } else {
+                PaginationError::InvalidEntryCount
+            };
+            assert_eq!(result, Err(ProgressError::Pagination(reason)));
+            assert_eq!(pager.progress(), before);
+            assert!(matches!(
+                pager.next_request(s),
+                Err(ProgressError::Cancelled)
+            ));
+            return false;
+        }
+        let committed = PageProgress {
+            pages: number,
+            items: (u64::from(number) * 2).min(u64::from(total)),
+            body_bytes: u64::from(number) * 16,
+            total: Some(u64::from(total)),
+            complete: number == pages,
+        };
+        assert_eq!(result, Ok(committed));
+        assert_eq!(pager.progress(), committed);
+    }
+    assert!(pager.next_request(s).expect("completed").is_none());
+    true
+}
+
+fn totals(data: &[u8]) {
     let mut bytes = [0; 512];
     let mut headers = ResponseHeaders::new(&mut bytes);
     if headers
         .try_push("x-total-count", data, HeaderSensitivity::Public)
         .is_ok()
     {
-        let ok = PageObservation::new(s, 2, 12, Some(3), &headers).is_ok();
+        let ok = PageObservation::new(scope("ordered"), 2, 12, Some(3), &headers).is_ok();
         let valid = data.iter().all(u8::is_ascii_digit)
             && core::str::from_utf8(data)
                 .ok()
                 .and_then(|v| v.parse::<u64>().ok())
                 == Some(3);
         assert_eq!(ok, valid);
-    }
-    let entries = usize::from(data.first().copied().unwrap_or_default() % 4);
-    let total = u64::from(data.last().copied().unwrap_or_default() % 9);
-    let page = PageObservation::new(s, entries, 16, Some(total), &ResponseHeaders::new(&mut []))
-        .expect("observation");
-    let start = pager.progress();
-    let first = pager.next_request(s).expect("start").expect("first");
-    match first.accept(page) {
-        Ok(p) => {
-            assert!(entries <= 2 && p.items <= total);
-            assert_eq!(p.pages, 1);
-            assert_eq!(p.body_bytes, 16);
-            assert_eq!(p.complete, p.items == total);
-        }
-        Err(_) => assert_eq!(pager.progress(), start),
     }
 }
 
@@ -190,26 +231,101 @@ fn quota(data: &[u8]) {
     }
 }
 
-pub fn exercise(data: &[u8]) -> bool {
-    numbered(data);
-    quota(data);
+fn retry_after(data: &[u8]) -> Option<RetryAfter> {
     let mut buffer = [0; 512];
     let mut headers = ResponseHeaders::new(&mut buffer);
-    if headers
+    headers
         .try_push("retry-after", data, HeaderSensitivity::Public)
-        .is_ok()
-        && let Ok(meta) = RateMetadata::from_headers(
-            scope("ordered").rate_scope(),
-            RateHeaders::RetryAfterOnly,
-            &headers,
-            WallClockTimestamp::new(0),
-        )
-    {
-        assert!(meta.requests().is_none() && meta.tokens().is_none());
+        .ok()?;
+    let result = RateMetadata::from_headers(
+        scope("ordered").rate_scope(),
+        RateHeaders::RetryAfterOnly,
+        &headers,
+        WallClockTimestamp::new(0),
+    );
+    if data.iter().all(u8::is_ascii_digit) {
+        let seconds = core::str::from_utf8(data)
+            .ok()
+            .and_then(|v| v.parse::<u64>().ok());
+        assert_eq!(result.is_ok(), seconds.is_some());
+        assert_eq!(
+            result.as_ref().ok().and_then(RateMetadata::retry_after),
+            seconds.map(|n| RetryAfter::Delay(DelaySeconds::new(n)))
+        );
     }
+    result.ok().and_then(|meta| {
+        assert!(meta.requests().is_none() && meta.tokens().is_none());
+        meta.retry_after()
+    })
+}
+
+pub fn exercise(data: &[u8]) -> bool {
+    totals(data);
+    quota(data);
+    retry_after(data);
     if let Ok(reset) = ResetDuration::parse(data) {
         let canonical = format!("{}ms", reset.milliseconds());
         assert_eq!(ResetDuration::parse(canonical.as_bytes()), Ok(reset));
     }
-    cursor(data)
+    let accepted = cursor(data);
+    if let [digit @ b'0'..=b'8'] = data {
+        let total = digit - b'0';
+        assert!(accepted);
+        return numbered(total, &[], false);
+    }
+    let first = data.first().copied().unwrap_or_default();
+    let total = data.last().copied().unwrap_or_default() % 9;
+    // Two-bit counts for pages one and two, with a separate total-drift bit.
+    let counts = [first % 4, (first >> 3) % 4];
+    numbered(total, &counts, first & 4 != 0);
+    accepted
+}
+
+#[test]
+fn numbered_outcomes_and_progress_are_exact() {
+    for total in 0..=8 {
+        for entries in 0..=4 {
+            assert_eq!(numbered(total, &[entries], false), entries == total.min(2));
+        }
+        if total > 2 {
+            assert!(!numbered(total, &[2], true));
+            for entries in 0..=4 {
+                assert_eq!(
+                    numbered(total, &[2, entries], false),
+                    entries == (total - 2).min(2)
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn named_headers_are_not_cursor_verdicts() {
+    let seconds = include_bytes!("../../seeds/scaleway_pages/numbered.seed");
+    let date = include_bytes!("../../seeds/scaleway_pages/retry.seed");
+    let seconds = seconds.strip_suffix(b"\n").expect("text fixture");
+    assert_eq!(seconds, b"3");
+    assert_eq!(
+        retry_after(seconds),
+        Some(RetryAfter::Delay(DelaySeconds::new(3)))
+    );
+    assert!(matches!(
+        retry_after(date.strip_suffix(b"\n").expect("text fixture")),
+        Some(RetryAfter::HttpDate(date)) if date.epoch_seconds() == 784_111_777
+    ));
+    let reset = include_str!("../../seeds/scaleway_pages/reset.seed");
+    let deadline = include_str!("../../seeds/scaleway_pages/deadline.seed");
+    let overflow = include_str!("../../seeds/scaleway_pages/overflow.seed");
+    for (input, expected) in [
+        (reset, Some(1007)),
+        (deadline, Some(60001)),
+        (overflow, None),
+    ] {
+        assert_eq!(
+            ResetDuration::parse(input.trim_end().as_bytes())
+                .ok()
+                .map(ResetDuration::milliseconds),
+            expected
+        );
+    }
 }
