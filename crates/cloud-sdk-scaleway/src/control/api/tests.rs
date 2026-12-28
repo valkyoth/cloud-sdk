@@ -25,6 +25,7 @@ mod compute;
 mod dedicated;
 mod dns;
 mod edge;
+mod email;
 mod filesystems;
 mod gateways;
 mod hosting;

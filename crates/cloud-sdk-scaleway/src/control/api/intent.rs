@@ -4,6 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod dns;
+pub mod email;
 pub mod hosting;
 pub use dns::{DnsChange, DnsEvidence, DnsOffer, DnsReview};
 mod iot;
@@ -103,6 +104,7 @@ contracts! {
     58 => iot,
     59 => dns,
     60..=61 => hosting,
+    62 => email,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -141,6 +143,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Email(&'a email::EmailReview<'a>),
     Hosting(&'a hosting::HostingReview<'a>),
     Dns(&'a DnsReview<'a>),
     Iot(&'a iot_review::Review<'a>),

@@ -79,6 +79,8 @@ pub mod searchdb;
 pub mod serverless_jobs;
 /// serverless sqldb contracts.
 pub mod serverless_sqldb;
+/// transactional email contracts.
+pub mod transactional_email;
 /// vpc contracts.
 pub mod vpc;
 /// vpc gw contracts.
