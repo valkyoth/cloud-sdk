@@ -7,6 +7,9 @@ and [Scaleway's compatibility notes](https://www.scaleway.com/en/developers/api/
 rather than assuming arbitrary OpenAI parameters are supported. This API
 does not manage consumption limits or deployments.
 
+See [audio and batch operations](SCALEWAY_GENERATIVE_BATCH.md) for multipart,
+Object Storage references, cancellation and paginated reads.
+
 ## Setup
 
 Prepare the expected serverless destination and credential scope independently

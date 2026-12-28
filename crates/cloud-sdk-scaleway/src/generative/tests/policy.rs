@@ -184,10 +184,13 @@ fn quota_success_malformed_metadata_and_origin_fail_closed() {
 
 #[test]
 fn cancelled_billable_attempt_never_rearms_and_clears_every_buffer() {
-    let input = chat();
+    cancelled(Request::Chat(&chat()), "/v1/chat/completions", CHAT_REPLY);
+}
+
+pub(super) fn cancelled(request: Request<'_>, path: &str, reply: &[u8]) {
     let mut work = Workspace::default();
     let mut storage = [0; 1024];
-    let prepared = ok(Request::Chat(&input).prepare(
+    let prepared = ok(request.prepare(
         project(),
         GenerativePath::DefaultProject,
         LIMITS,
@@ -206,7 +209,7 @@ fn cancelled_billable_attempt_never_rearms_and_clears_every_buffer() {
         let mut assignment = [0; 512];
         let owner = owner(destination(), &mut assignment);
         let held = snapshot(&owner, destination());
-        let mut client = Wire::new(Method::Post, "/v1/chat/completions", CHAT_REPLY);
+        let mut client = Wire::new(Method::Post, path, reply);
         client.pending = true;
         let mut limiter = gate();
         let mut body = [0xa5; 4096];

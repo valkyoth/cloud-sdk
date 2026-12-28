@@ -21,6 +21,7 @@ use core::{
     task::{Context, Poll, Waker},
 };
 
+mod batch;
 mod policy;
 mod schemas;
 mod wire;
@@ -139,7 +140,10 @@ fn confirm(dst: Destination<'_>, approval: Approval) -> Confirmation<'_> {
     )
 }
 fn cost() -> Approval {
-    Approval::BillableMutation(ok(PlanCost::new(ok(CurrencyCode::new("EUR")), 2, 125, 150)))
+    Approval::BillableMutation(price())
+}
+fn price() -> PlanCost {
+    ok(PlanCost::new(ok(CurrencyCode::new("EUR")), 2, 125, 150))
 }
 
 fn gate() -> RateGate<'static> {
@@ -213,6 +217,7 @@ fn exercise(req: Request<'_>, client: &Wire<'_>, risk: Risk, check: impl Fn(Repl
             let mut digest = [0xa5; 32];
             let approval = match risk {
                 Risk::BillableMutation => cost(),
+                Risk::BillableDestructive => Approval::BillableDestructive(price()),
                 Risk::Destructive => Approval::Destructive,
                 _ => unreachable!(),
             };

@@ -7,7 +7,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "provider-drift/scaleway/contracts.jsonl"
 CASES = ROOT / "scripts/scaleway_generative_cases.json"
-CHECKPOINT = 72
+CHECKPOINT = 73
 MODES = ["blocking", "send", "local"]
 
 

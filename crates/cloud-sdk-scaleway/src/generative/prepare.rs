@@ -1,8 +1,14 @@
-use super::{Chat, EmbeddingRequest, Error, Limits, RerankRequest, ResponseRequest};
+mod payload;
+use payload::Payload;
+mod permit;
+use super::{
+    Audio, Chat, CreateBatch, EmbeddingRequest, Error, Limits, ListBatch, RerankRequest,
+    ResponseRequest,
+};
 use crate::{
     SCALEWAY_PROVIDER_ID,
     endpoint::{BoundTarget, Destination, GenerativePath},
-    identity::ProjectId,
+    identity::{ProjectId, ResourceId},
     progress::{RateHeaders, RateScope},
     workflow::{self, Confirmation, OperationPolicy},
 };
@@ -22,6 +28,8 @@ use cloud_sdk::{
     },
 };
 use cloud_sdk_sanitization::{SecretBuffer, sanitize_bytes};
+pub(super) use permit::Authority;
+pub use permit::{Call, Permit, Plan};
 
 /// Closed service operations. No arbitrary path or compatibility parameter.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -36,6 +44,18 @@ pub enum Operation {
     CreateEmbedding,
     /// Document relevance ranking.
     CreateRerank,
+    /// Multipart audio transcription.
+    CreateAudioTranscription,
+    /// Submit an existing JSONL file.
+    CreateBatch,
+    /// List one page of batches.
+    ListBatch,
+    /// Observe one batch.
+    GetBatch,
+    /// Stop further processing, retaining partial results.
+    CancelBatch,
+    /// Remove a batch record but never its underlying files.
+    DeleteBatch,
 }
 
 /// Reviewed input. Request variants select both operation and decoder.
@@ -51,6 +71,18 @@ pub enum Request<'a> {
     Embedding(&'a EmbeddingRequest<'a>),
     /// Rank documents.
     Rerank(&'a RerankRequest<'a>),
+    /// Transcribe a bounded audio upload.
+    Audio(&'a Audio<'a>),
+    /// Submit a reviewed file.
+    CreateBatch(&'a CreateBatch<'a>),
+    /// Request one after/limit page.
+    ListBatch(ListBatch<'a>),
+    /// Retrieve a batch by UUID.
+    GetBatch(ResourceId<'a>),
+    /// Cancel processing, requiring destructive confirmation and a cost ceiling.
+    CancelBatch(ResourceId<'a>),
+    /// Delete the record, requiring destructive confirmation.
+    DeleteBatch(ResourceId<'a>),
 }
 
 impl Operation {
@@ -65,13 +97,33 @@ impl Operation {
             ),
             Self::CreateEmbedding => ("create_embedding", "/v1/embeddings", Method::Post),
             Self::CreateRerank => ("create_rerank", "/v1/rerank", Method::Post),
+            Self::CreateAudioTranscription => (
+                "create_audio_transcription",
+                "/v1/audio/transcriptions",
+                Method::Post,
+            ),
+            Self::CreateBatch => ("create_batch", "/v1/batches", Method::Post),
+            Self::ListBatch => ("list_batch", "/v1/batches", Method::Get),
+            Self::GetBatch => ("get_batch", "/v1/batches/", Method::Get),
+            Self::CancelBatch => ("cancel_batch", "/v1/batches/", Method::Post),
+            Self::DeleteBatch => ("delete_batch", "/v1/batches/", Method::Delete),
         }
     }
 
     fn policy(self, destination: Destination<'_>) -> Result<OperationPolicy, Error> {
         let (id, _, method) = self.route();
         let (impact, semantics, cost) = match self {
-            Self::ListModels => (
+            Self::CancelBatch => (
+                OperationImpact::Destructive,
+                RequestSemantics::NonIdempotent,
+                CostIntent::MayIncurCost,
+            ),
+            Self::DeleteBatch => (
+                OperationImpact::Destructive,
+                RequestSemantics::NonIdempotent,
+                CostIntent::NoKnownCost,
+            ),
+            Self::ListModels | Self::GetBatch | Self::ListBatch => (
                 OperationImpact::ReadOnly,
                 RequestSemantics::Safe,
                 CostIntent::NoKnownCost,
@@ -90,12 +142,19 @@ impl Operation {
             RequestIdPolicy::Discard,
         )
         .map_err(|_| Error::Binding)?;
-        Ok(OperationPolicy::new(
+        let policy = OperationPolicy::new(
             destination.service(),
             OperationId::new(id).map_err(|_| Error::Binding)?,
             method,
             metadata,
-        ))
+        );
+        Ok(
+            if impact == OperationImpact::Destructive || self == Self::CreateBatch {
+                policy.require_remote_check()
+            } else {
+                policy
+            },
+        )
     }
 }
 
@@ -112,6 +171,7 @@ pub fn rate_scope(project: ProjectId<'_>) -> Result<RateScope<'_>, Error> {
 /// Reusable, cleared metadata storage for preparation. The body is separate.
 pub struct Workspace {
     target: [u8; 512],
+    media: [u8; 100],
     audience: [u8; MAX_SCOPE_VALUE_BYTES],
 }
 
@@ -119,6 +179,7 @@ impl Default for Workspace {
     fn default() -> Self {
         Self {
             target: [0; 512],
+            media: [0; 100],
             audience: [0; MAX_SCOPE_VALUE_BYTES],
         }
     }
@@ -126,6 +187,7 @@ impl Default for Workspace {
 impl Drop for Workspace {
     fn drop(&mut self) {
         sanitize_bytes(&mut self.target);
+        sanitize_bytes(&mut self.media);
         sanitize_bytes(&mut self.audience);
     }
 }
@@ -140,6 +202,12 @@ impl<'a> Request<'a> {
             Self::Chat(_) => Operation::CreateChatCompletion,
             Self::Embedding(_) => Operation::CreateEmbedding,
             Self::Rerank(_) => Operation::CreateRerank,
+            Self::Audio(_) => Operation::CreateAudioTranscription,
+            Self::CreateBatch(_) => Operation::CreateBatch,
+            Self::ListBatch(_) => Operation::ListBatch,
+            Self::GetBatch(_) => Operation::GetBatch,
+            Self::CancelBatch(_) => Operation::CancelBatch,
+            Self::DeleteBatch(_) => Operation::DeleteBatch,
         }
     }
 
@@ -153,7 +221,7 @@ impl<'a> Request<'a> {
         work: &'a mut Workspace,
         body: &'a mut [u8],
     ) -> Result<Prepared<'a>, Error> {
-        let mut body = SecretBuffer::new(body);
+        sanitize_bytes(body);
         limits.check()?;
         let destination = Destination::generative(project, mode).map_err(|_| Error::Binding)?;
         let policy = self.operation().policy(destination)?;
@@ -166,7 +234,16 @@ impl<'a> Request<'a> {
                     w.byte(b'/')?;
                     w.string(id.as_str())?;
                 }
-                w.string(request.operation().route().1)
+                w.string(request.operation().route().1)?;
+                match request {
+                    Self::GetBatch(id) | Self::DeleteBatch(id) => w.string(id.as_str()),
+                    Self::CancelBatch(id) => {
+                        w.string(id.as_str())?;
+                        w.string("/cancel")
+                    }
+                    Self::ListBatch(options) => options.query(w),
+                    _ => Ok(()),
+                }
             },
         )?;
         let path = core::str::from_utf8(work.target.get(..len).ok_or(Error::Limit)?)
@@ -177,34 +254,22 @@ impl<'a> Request<'a> {
             .authentication(&mut work.audience)
             .map_err(|_| Error::Binding)?
             .policy();
-        let size = encode_snapshot_bounded(
-            (self, limits),
-            body.as_mut_slice(),
-            limits.request.min(8_388_608),
-            Error::Limit,
-            |(req, budget), out| match req {
-                Self::ListModels => Ok(()),
-                Self::Chat(req) => req.encode(out, budget, false),
-                Self::Response(req) => req.encode(out, budget, false),
-                Self::Embedding(req) => req.encode(out),
-                Self::Rerank(req) => req.encode(out),
-            },
-        )?;
+        let (body, media) = self.payload(project, body, &mut work.media, limits)?;
         let fields = [
             RequestHeader::new("accept", "application/json").map_err(|_| Error::Binding)?,
-            RequestHeader::new("content-type", "application/json").map_err(|_| Error::Binding)?,
+            RequestHeader::new("content-type", media).map_err(|_| Error::Binding)?,
         ];
         let rate = rate_scope(project)?;
         Ok(Prepared {
             context: Context {
                 request: self,
+                mode,
                 limits,
                 bound,
                 auth,
                 rate,
             },
             body,
-            size,
             fields,
             policy,
         })
@@ -214,6 +279,7 @@ impl<'a> Request<'a> {
 #[derive(Clone, Copy)]
 pub(super) struct Context<'a> {
     pub(super) request: Request<'a>,
+    pub(super) mode: GenerativePath,
     pub(super) limits: Limits,
     pub(super) bound: BoundTarget<'a>,
     pub(super) auth: AuthenticationScopePolicy<'a>,
@@ -224,8 +290,7 @@ pub(super) struct Context<'a> {
 #[must_use]
 pub struct Prepared<'a> {
     context: Context<'a>,
-    body: SecretBuffer<'a>,
-    size: usize,
+    body: Payload<'a>,
     fields: [RequestHeader<'a>; 2],
     policy: OperationPolicy,
 }
@@ -252,12 +317,12 @@ impl Prepared<'_> {
     fn wire(&self) -> Result<TransportRequest<'_>, Error> {
         let headers = self
             .fields
-            .get(..if self.size == 0 { 1 } else { 2 })
+            .get(..if self.body.bytes().is_empty() { 1 } else { 2 })
             .ok_or(Error::Binding)?;
         Ok(
             TransportRequest::new(self.policy.method(), self.context.bound.target())
                 .with_headers(RequestHeaders::new(headers).map_err(|_| Error::Binding)?)
-                .with_body(self.body.as_slice().get(..self.size).ok_or(Error::Limit)?),
+                .with_body(self.body.bytes()),
         )
     }
 
@@ -280,11 +345,16 @@ impl Prepared<'_> {
         let names = RateHeaders::Generative.names();
         let mut retained = alloc::vec::Vec::new();
         retained
-            .try_reserve_exact(names.len().saturating_add(1))
+            .try_reserve_exact(names.len().saturating_add(4))
             .map_err(|_| Error::Limit)?;
         retained.push(HeaderName::new("content-type").map_err(|_| Error::Binding)?);
         for name in names {
             retained.push(HeaderName::new(name).map_err(|_| Error::Binding)?);
+        }
+        if self.context.request.operation() == Operation::ListBatch {
+            for name in crate::progress::PageObservation::HEADER_NAMES {
+                retained.push(HeaderName::new(name).map_err(|_| Error::Binding)?);
+            }
         }
         let raw = RawResponsePolicy::new(
             limit,
@@ -337,60 +407,4 @@ impl Prepared<'_> {
             context: self.context,
         })
     }
-}
-
-/// A single-use confirmed plan.
-#[must_use]
-pub struct Plan<'a> {
-    inner: workflow::ConfirmedPlan<'a>,
-    context: Context<'a>,
-}
-impl Plan<'_> {
-    /// Mint exactly one permit. Time is checked again at reservation and send.
-    pub fn authorize(&mut self, now: PermitTimestamp) -> Result<Permit<'_>, Error> {
-        Ok(Permit {
-            inner: self.inner.authorize(now).map_err(Error::Permit)?,
-            context: self.context,
-        })
-    }
-}
-
-/// Retain this owner across cancellation and reconciliation.
-#[must_use]
-pub struct Permit<'a> {
-    inner: workflow::Permit<'a>,
-    context: Context<'a>,
-}
-impl<'a> Permit<'a> {
-    /// Reserve the exact original bytes before constructing a future.
-    pub fn begin(&mut self, now: PermitTimestamp) -> Result<Call<'_, 'a>, Error> {
-        Ok(Call {
-            context: self.context,
-            authority: Authority::Approved(self.inner.begin(now).map_err(Error::Permit)?),
-        })
-    }
-    /// HTTP delivery state, independent of successful application-level decoding.
-    #[must_use]
-    pub const fn delivery(&self) -> workflow::Delivery {
-        self.inner.delivery()
-    }
-    /// Reconcile a possible effect after independent observation.
-    pub fn reconciliation(&mut self) -> Result<workflow::Reconciliation<'_, 'a>, Error> {
-        self.inner.reconciliation().map_err(Error::Permit)
-    }
-}
-
-// Reading needs the inline, bounded raw response policy. Avoid a fallible
-// heap allocation just to hold the larger variant for one dispatch.
-#[allow(clippy::large_enum_variant)]
-pub(super) enum Authority<'p, 'a> {
-    Read(workflow::ReadRequest<'a>),
-    Approved(workflow::Attempt<'p, 'a>),
-}
-
-/// A single authorized call, inseparable from its originally selected decoder.
-#[must_use]
-pub struct Call<'p, 'a> {
-    pub(super) context: Context<'a>,
-    pub(super) authority: Authority<'p, 'a>,
 }

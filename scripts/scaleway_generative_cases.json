@@ -38,5 +38,53 @@
     "method": "GET",
     "path": "/v1/models",
     "test": "generative::tests::list_models"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/cancelBatch",
+    "owner": 73,
+    "contract_sha256": "57e78fe5e32f68f972d88d94aa2e25c456e5f79f83274dd83db00d513bb3d9d2",
+    "method": "POST",
+    "path": "/{project_id}/v1/batches/{batch_id}/cancel",
+    "test": "generative::tests::batch::cancel_batch"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createAudioTranscription",
+    "owner": 73,
+    "contract_sha256": "3bdf8454ae1e9053d8ab31deec446af59c5bf62d8a8b39b105b68098d10e735e",
+    "method": "POST",
+    "path": "/{project_id}/v1/audio/transcriptions",
+    "test": "generative::tests::batch::create_audio_transcription"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createBatch",
+    "owner": 73,
+    "contract_sha256": "d3aa905a5d1f1d93501c744ae2d15e807aadd4885608c95fce5a3436d1f11316",
+    "method": "POST",
+    "path": "/{project_id}/v1/batches",
+    "test": "generative::tests::batch::create_batch"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/deleteBatch",
+    "owner": 73,
+    "contract_sha256": "c6ca9d6e4eb9a84de7992b62d8810f183edebb6ec3f5b61739260dbd17d98051",
+    "method": "DELETE",
+    "path": "/{project_id}/v1/batches/{batch_id}",
+    "test": "generative::tests::batch::delete_batch"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/getBatch",
+    "owner": 73,
+    "contract_sha256": "8c39d4e170b084567af8ff5dd19568acd623a62fe95ad8d91314ee1c5ebc225c",
+    "method": "GET",
+    "path": "/{project_id}/v1/batches/{batch_id}",
+    "test": "generative::tests::batch::get_batch"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/listBatch",
+    "owner": 73,
+    "contract_sha256": "190c0269d2ba0a2874f52d2686f6ddb1673fce59ac1a2b53aec81c50d609c6d7",
+    "method": "GET",
+    "path": "/{project_id}/v1/batches",
+    "test": "generative::tests::batch::list_batch"
   }
 ]

@@ -194,7 +194,17 @@ fn finish(
     let status = checked.status();
     let started = |e| Failure::response_started_with_status(status, e);
     checked
-        .with_headers(|h| quota(context, gate, clock, h))
+        .with_headers(|h| {
+            quota(context, gate, clock, h)?;
+            if matches!(context.request, super::Request::ListBatch(_))
+                && crate::progress::PageObservation::HEADER_NAMES
+                    .iter()
+                    .any(|name| h.get(name).is_some())
+            {
+                return Err(Error::Response);
+            }
+            Ok(())
+        })
         .map_err(started)?;
     checked
         .decode_owned(|response| reply::decode(context, response.body()))

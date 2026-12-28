@@ -17,6 +17,11 @@ impl Text {
     fn matches(&self, other: &str) -> bool {
         self.inspect(|s| s == other)
     }
+    fn copy_from(s: &str) -> Result<Self, Error> {
+        let mut text = SecretString::empty();
+        try_append_secret_string(&mut text, s, 1_048_576).map_err(|_| Error::Limit)?;
+        Ok(Self(text))
+    }
 }
 
 impl fmt::Debug for Text {
@@ -34,11 +39,7 @@ pub(super) trait Parse: Sized {
 
 impl Parse for Text {
     fn parse(value: &Value) -> Result<Self, Error> {
-        let mut text = SecretString::empty();
-        value
-            .with_text(|s| try_append_secret_string(&mut text, s, 1_048_576))?
-            .map_err(|_| Error::Limit)?;
-        Ok(Self(text))
+        value.with_text(Self::copy_from)?
     }
 }
 impl Parse for u64 {
@@ -143,9 +144,13 @@ macro_rules! tag {
     };
 }
 
+mod batch;
 mod language;
+mod page;
 mod vectors;
+pub use batch::*;
 pub use language::*;
+pub use page::*;
 pub use vectors::*;
 
 tag!(ListKind,"API list discriminator.",List=>"list");
@@ -158,6 +163,8 @@ record!(Model,"One model from the discovery endpoint.",
 /// A typed result, decoded only after a checked HTTP 200 response.
 #[derive(Debug)]
 #[non_exhaustive]
+// A fallible parser must not need an infallible heap allocation for a large result.
+#[allow(clippy::large_enum_variant)]
 pub enum Reply {
     /// Model discovery.
     Models(Models),
@@ -169,6 +176,12 @@ pub enum Reply {
     Embeddings(Embeddings),
     /// Ranked documents.
     Rankings(Rankings),
+    /// Multipart transcription.
+    Audio(Transcription),
+    /// Batch returned by create, get, cancellation or deletion.
+    Batch(Batch),
+    /// One verified page. The caller decides whether to continue.
+    Batches(BatchPage),
 }
 
 pub(super) fn decode(context: Context<'_>, bytes: &[u8]) -> Result<Reply, Error> {
@@ -188,5 +201,13 @@ pub(super) fn decode(context: Context<'_>, bytes: &[u8]) -> Result<Reply, Error>
         Request::Chat(req) => language::chat(&value, req).map(Reply::Chat),
         Request::Embedding(req) => vectors::embeddings(&value, req).map(Reply::Embeddings),
         Request::Rerank(req) => vectors::rankings(&value, req).map(Reply::Rankings),
+        Request::Audio(_) => batch::audio(&value).map(Reply::Audio),
+        Request::CreateBatch(req) => batch::single(&value, Some(req), None).map(Reply::Batch),
+        Request::GetBatch(id) | Request::CancelBatch(id) | Request::DeleteBatch(id) => {
+            batch::single(&value, None, Some(id)).map(Reply::Batch)
+        }
+        Request::ListBatch(req) => {
+            page::list(&value, context, req, bytes.len()).map(Reply::Batches)
+        }
     }
 }

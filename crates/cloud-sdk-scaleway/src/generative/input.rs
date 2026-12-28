@@ -12,17 +12,26 @@ macro_rules! spelling {
         pub enum $name {
             $(#[doc = concat!("Wire value: `", $text, "`.")] $variant,)+
         }
+        impl $name {
+            pub(in crate::generative) const fn wire(self)->&'static str {
+                match self {$(Self::$variant => $text,)+}
+            }
+        }
         impl Encode for $name {
             fn write(&self,out:&mut Writer<'_>)->Result<(), Error>{
-                out.json_string(match self {$(Self::$variant => $text,)+})
+                out.json_string(self.wire())
             }
         }
     };
 }
 
+mod audio;
+mod batch;
 mod chat;
 mod response;
 mod vectors;
+pub use audio::*;
+pub use batch::*;
 pub use chat::*;
 pub use response::*;
 pub use vectors::*;
