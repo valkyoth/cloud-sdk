@@ -7,6 +7,10 @@ use crate::endpoint::S3Address;
 pub enum Track {
     /// Functions v1beta1.
     FunctionsBeta1,
+    /// Containers v1beta1.
+    ContainersBeta1,
+    /// Containers v1.
+    ContainersV1,
 }
 
 /// Borrowed evidence; the default permits no changes.
@@ -39,6 +43,8 @@ pub enum SecretEdit<'a> {
     Set(&'a str),
     /// Remove by key only. Null and empty values are not removals.
     Remove(&'a str),
+    /// Explicit empty protected map replacement (Containers v1 only).
+    ClearMap,
 }
 
 /// Exact environment key evidence. Review all values privately on the prepared request.
@@ -115,6 +121,8 @@ pub enum Events<'a> {
 #[derive(Clone, Copy)]
 #[non_exhaustive]
 pub enum Change<'a> {
+    /// Container deployment or GA routing policy.
+    Container(ContainerChange<'a>),
     /// Create a namespace with these shared environment keys.
     CreateNamespace(&'a str, Environment<'a>),
     /// Update the shared configuration of an independently verified namespace.

@@ -101,3 +101,80 @@ Verify scale changes against the prior setting if patching only one side.
   verify authority and ownership separately. Legacy invocation tokens
   require an exact recipient and future expiry, and are deprecated in
   favor of IAM. Never treat an invocation token as a control credential.
+
+## Containers
+
+Use `control::containers::v1::api` ([22 GA operations](https://www.scaleway.com/en/developers/api/serverless-containers/v1/schema.yml))
+or `control::containers::v1beta1::api` ([29 beta operations](https://www.scaleway.com/en/developers/api/serverless-containers/v1beta1/schema.yml)).
+Use `Change::Container` for deployment and GA routing changes. Namespace
+and domain decisions are shared, but every decision is track-specific.
+
+```rust
+# use cloud_sdk::transport::BoundTransport;
+# use cloud_sdk_scaleway::control::{ContractError, ControlClient};
+# use cloud_sdk_scaleway::identity::{ProjectId, Region, ResourceId};
+# fn create<T: BoundTransport>(
+#     client: &ControlClient<'_, T>, project: ProjectId<'_>, region: Region,
+#     namespace: &str, approved_namespace: ResourceId<'_>, image: &str,
+# ) -> Result<(), ContractError> {
+use cloud_sdk_scaleway::control::{Intent, containers::v1::api::CreateContainer};
+use cloud_sdk_scaleway::control::serverless::{
+    Change, ContainerChange, ContainerPolicy, Policy, Track,
+};
+
+let request = CreateContainer::request(namespace, "worker", "private", image)?
+    .with(CreateContainer::MEMORY_LIMIT_BYTES, 268_435_456)?
+    .with(CreateContainer::ENABLE_DEFAULT_PUBLIC_ENDPOINT, false)?;
+let policy = ContainerPolicy {
+    image: Some(image), memory_bytes: Some(268_435_456),
+    default_public: Some(false),
+    settings: Policy { privacy: Some("private"), ..Policy::default() },
+    ..ContainerPolicy::default()
+};
+let review = Change::Container(ContainerChange::Create(approved_namespace, "worker", &policy));
+let intent = Intent::default().sensitive()
+    .serverless(project, region, Track::ContainersV1, &review);
+let prepared = client.prepare(&request, intent)?;
+# let _ = prepared;
+# Ok(())
+# }
+```
+
+Review the independently trusted registry namespace and repository, project,
+digest and permissions. This profile requires the same-region Scaleway
+registry with an explicit tag or lower-case SHA-256 digest. Tags can move.
+Embedded credentials, arbitrary registries and implicit tags are rejected.
+No registry credential lookup, image transfer or command execution occurs.
+`Rollout` binds the reviewed image and checks the returned reference, but
+the action itself sends only `{}`; a concurrent replacement can still deploy.
+Use `deployment()` on the returned resource and reconcile asynchronously.
+
+- GA uses `image`, bytes for memory and storage and `mvcpu_limit`. Creation
+  uses `https_connections_only`, updates `https_connection_only`. A private
+  endpoint requires the network in the review and request. Separately
+  consider VPC-wide access, the default public endpoint, custom domains
+  and application privacy. GA protected environment maps are replacements;
+  review every key or authorize empty replacement via `SecretEdit::ClearMap`.
+  Never log the returned map. Update liveness uses `ContainerProbeInput`
+  and startup uses `UpdateContainerRequestProbe`.
+- Beta uses `registry_image`, MB limits, `cpu_limit`, `http_option`, health
+  checks, per-key secret edits and legacy cron, token and Messaging routes.
+  The deprecated `redeploy: false` does not guarantee staging, so it is
+  rejected. Treat every update as a rollout. Beta uses `DeployContainer`;
+  GA uses `RedeployContainer`. The deprecated beta namespace VPC switch
+  is not evidence of isolation.
+- GA `CreateTrigger::request(container_id, name, &destination)` requires
+  a relative HTTP path and lower-case method plus one source. Review
+  `Target` and `TriggerSource`. Supply complete routing fields when changing
+  a source or destination. Review existing settings even on metadata edits.
+  For cron, use a numeric schedule and a reviewed timezone (syntax only).
+  Headers are limited to Accept and Content-Type with simple media types.
+  For SQS use the exact regional endpoint and project queue URL. NATS
+  accepts one regional Messaging server with a literal subject. Treat
+  supplied service-specific authentication material as private, never
+  reuse control credentials, and check its ownership and permissions
+  separately. No messaging, token exchange or invocation is performed.
+- `GetPrivateEndpointCertificateAuthority` uses a JSON `File` with bounded
+  base64 PEM content. It is not a raw download. Only framing is checked;
+  authenticate the certificate independently before trusting it. No trust
+  store changes, URL following or file writes occur.

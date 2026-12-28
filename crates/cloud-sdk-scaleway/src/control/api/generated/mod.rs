@@ -15,6 +15,8 @@ pub mod baremetal;
 pub mod billing;
 /// block contracts.
 pub mod block;
+/// containers contracts.
+pub mod containers;
 /// dedibox contracts.
 pub mod dedibox;
 /// edge services contracts.

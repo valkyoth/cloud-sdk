@@ -2,6 +2,7 @@ use super::*;
 
 mod events;
 mod schedule;
+pub(super) use events::{queue, subject};
 pub(super) use schedule::cron;
 
 pub(super) fn namespace(s: Subject<'_>, track: Track, op: &str) -> Result<()> {
@@ -45,12 +46,9 @@ pub(super) fn namespace_result(s: Subject<'_>, data: &Value) -> Result<()> {
             }
             text(v, 512)?;
             let rest = v.strip_prefix("https://").unwrap_or(v);
-            let mut pieces = rest.split('/');
-            host(pieces.next().ok_or(ContractError::Value)?)?;
-            for segment in pieces {
-                name(segment)?;
-            }
-            Ok(())
+            let (registry, namespace) = rest.split_once('/').unwrap_or((rest, "default"));
+            name(namespace)?;
+            image::origin(s, registry, namespace)
         })??;
     }
     environment::response(s, data)

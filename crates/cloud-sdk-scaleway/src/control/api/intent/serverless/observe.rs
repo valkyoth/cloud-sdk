@@ -1,4 +1,5 @@
 use super::*;
+use crate::control::containers::{v1::api as ga, v1beta1::api as beta};
 use crate::control::functions::v1beta1::api as functions;
 
 /// Reported lifecycle, not a local lock or a promise of eventual success.
@@ -25,8 +26,8 @@ pub(super) fn state(raw: &str) -> Deployment {
     match raw {
         "ready" => Deployment::Ready,
         "created" => Deployment::Created,
-        "creating" | "pending" => Deployment::Pending,
-        "locked" => Deployment::Locked,
+        "creating" | "pending" | "updating" | "upgrading" | "rebalancing" => Deployment::Pending,
+        "locked" | "locking" => Deployment::Locked,
         "deleting" => Deployment::Deleting,
         "error" => Deployment::Failed,
         _ => Deployment::Unknown,
@@ -44,6 +45,16 @@ macro_rules! observations {
     };
 }
 observations!(
+    ga::Container,
+    ga::Namespace,
+    ga::Domain,
+    ga::Trigger,
+    beta::Container,
+    beta::Namespace,
+    beta::Cron,
+    beta::Domain,
+    beta::Trigger,
+    beta::Token,
     functions::Function,
     functions::Namespace,
     functions::Cron,

@@ -6,4 +6,11 @@ REQUIRED = {
     "functions/v1beta1/Api/CreateNamespace": "name project_id",
     "functions/v1beta1/Api/CreateFunction": "privacy",
     "functions/v1beta1/Api/CreateToken": "expires_at",
+    # C44. Image provenance and exposure are explicit. The beta API uses
+    # registry_image, while v1 already requires image in its public schema.
+    "containers/v1beta1/Api/CreateNamespace": "name project_id",
+    "containers/v1beta1/Api/CreateContainer": "registry_image privacy",
+    "containers/v1beta1/Api/CreateToken": "expires_at",
+    "containers/v1/Api/CreateContainer": "privacy",
+    "containers/v1/Api/CreateTrigger": "destination_config",
 }

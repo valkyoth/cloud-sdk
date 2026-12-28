@@ -4,6 +4,7 @@ use crate::identity::{Region, ResourceId};
 use crate::wire::scalar::Timestamp;
 use alloc::{format, string::String};
 
+mod containers;
 mod functions;
 
 const NS: &str = "33333333-3333-4333-8333-333333333333";

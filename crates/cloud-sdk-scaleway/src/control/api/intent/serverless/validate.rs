@@ -87,6 +87,7 @@ pub(super) fn fields(s: Subject<'_>) -> Result<()> {
         let field = pair.field.name;
         match &pair.part {
             Part::Null => return Err(ContractError::Value),
+            Part::Text(v) if field == "access_key_id" => text(v, 128)?,
             Part::Text(v) if field == "id" || field.ends_with("_id") => id(v)?,
             Part::Text(v) if field == "name" => name(v)?,
             Part::Text(v) if field == "description" && !v.is_empty() => text(v, 4096)?,
@@ -156,4 +157,22 @@ pub(super) fn choice(s: Subject<'_>, keys: &[&str]) -> Result<()> {
     } else {
         Err(ContractError::Combination)
     }
+}
+
+pub(super) fn timezone(v: &str) -> Result<()> {
+    text(v, 64)?;
+    valid(
+        v == "UTC"
+            || v == "GMT"
+            || v.contains('/')
+                && v.split('/').all(|field| {
+                    field
+                        .as_bytes()
+                        .first()
+                        .is_some_and(u8::is_ascii_alphabetic)
+                        && field
+                            .bytes()
+                            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'+' | b'-'))
+                }),
+    )
 }

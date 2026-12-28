@@ -8,13 +8,16 @@ use crate::wire::{
 use cloud_sdk::transport::{EndpointIdentity, EndpointScheme};
 
 mod archive;
+mod containers;
 mod environment;
 mod functions;
 mod hooks;
+mod image;
 mod observe;
 mod result;
 mod review;
 mod validate;
+pub use containers::{ContainerChange, ContainerPolicy, Target, TriggerSource};
 pub use observe::Deployment;
 pub use review::{
     Change, Environment, Events, Policy, Recipient, Redeploy, SecretEdit, ServerlessReview, Track,
@@ -25,6 +28,10 @@ use validate::*;
 fn action(spec: &Spec) -> Result<(Track, &'static str)> {
     let (track, prefix) = match (spec.owner, spec.service.as_str(), spec.version) {
         (43, "functions", ApiVersion::V1Beta1) => (Track::FunctionsBeta1, "functions/v1beta1/Api/"),
+        (44, "containers", ApiVersion::V1) => (Track::ContainersV1, "containers/v1/Api/"),
+        (44, "containers", ApiVersion::V1Beta1) => {
+            (Track::ContainersBeta1, "containers/v1beta1/Api/")
+        }
         _ => return Err(ContractError::Route),
     };
     Ok((
@@ -57,6 +64,7 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _intent: Intent<'_>) -> Resul
     }
     match track {
         Track::FunctionsBeta1 => functions::request(s, track, op),
+        Track::ContainersV1 | Track::ContainersBeta1 => containers::request(s, track, op),
     }
 }
 
@@ -64,5 +72,6 @@ pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> 
     let (track, op) = action(spec)?;
     match track {
         Track::FunctionsBeta1 => functions::response(s, track, op, data),
+        Track::ContainersV1 | Track::ContainersBeta1 => containers::response(s, track, op, data),
     }
 }

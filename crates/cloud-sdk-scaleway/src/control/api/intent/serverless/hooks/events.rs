@@ -25,7 +25,7 @@ pub(super) fn check(s: Subject<'_>, review: Events<'_>) -> Result<()> {
     confirm(required(row, "mnq_region")? == location.as_str())
 }
 
-fn queue(value: &str) -> Result<()> {
+pub(in super::super) fn queue(value: &str) -> Result<()> {
     text(value, 80)?;
     let stem = value.strip_suffix(".fifo").unwrap_or(value);
     valid(
@@ -35,7 +35,7 @@ fn queue(value: &str) -> Result<()> {
                 .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_')),
     )
 }
-fn subject(value: &str) -> Result<()> {
+pub(in super::super) fn subject(value: &str) -> Result<()> {
     text(value, 255)?;
     valid(value.split('.').all(|segment| {
         !segment.is_empty()

@@ -48,6 +48,24 @@ pub(super) fn plain(s: Subject<'_>, review: Option<&[&str]>) -> Result<()> {
 
 pub(super) fn request(s: Subject<'_>, review: Environment<'_>, create: bool) -> Result<()> {
     plain(s, review.plain)?;
+    if let Some(Part::Map(entries)) = s.get("secret_environment_variables") {
+        bound(entries.len(), 128)?;
+        if entries.is_empty() {
+            return confirm(!create && matches!(review.secrets, [SecretEdit::ClearMap]));
+        }
+        confirm(entries.len() == review.secrets.len())?;
+        let mut total = 0;
+        for ((key, part), edit) in entries.iter().zip(review.secrets) {
+            confirm(matches!(edit,SecretEdit::Set(name) if name==key))?;
+            if review.plain.is_some_and(|names| names.contains(key)) {
+                return Err(ContractError::Duplicate);
+            }
+            let value = part.text()?;
+            valid(!value.is_empty())?;
+            count(&mut total, key, value)?;
+        }
+        return Ok(());
+    }
     if s.get("secret_environment_variables").is_none() {
         return confirm(review.secrets.is_empty());
     }
@@ -65,11 +83,13 @@ pub(super) fn request(s: Subject<'_>, review: Environment<'_>, create: bool) -> 
         if review.plain.is_some_and(|names| names.contains(&name))
             || review.secrets.iter().take(i).any(|e| match e {
                 SecretEdit::Set(k) | SecretEdit::Remove(k) => *k == name,
+                SecretEdit::ClearMap => false,
             })
         {
             return Err(ContractError::Duplicate);
         }
         match edit {
+            SecretEdit::ClearMap => return Err(ContractError::Intent),
             SecretEdit::Set(expected) => {
                 confirm(name == *expected)?;
                 let v = required(row, "value")?;
@@ -110,6 +130,9 @@ pub(super) fn response(s: Subject<'_>, data: &Value) -> Result<()> {
     let Some(observed) = result::present(data, "secret_environment_variables")? else {
         return scope(!supplied);
     };
+    if observed.kind() == Json::Object {
+        return map_result(s, data, observed);
+    }
     let rows = observed.array()?;
     bound(rows.len(), 128)?;
     let plain = result::present(data, "environment_variables")?;
@@ -139,6 +162,27 @@ pub(super) fn response(s: Subject<'_>, data: &Value) -> Result<()> {
                 found |= row.required("key")?.with_text(|v| v == k)?;
             }
             scope(found == item.get("value").is_some())?;
+        }
+    }
+    Ok(())
+}
+
+fn map_result(s: Subject<'_>, data: &Value, map: &Value) -> Result<()> {
+    let mut size = 0usize;
+    let mut total = 0;
+    let plain = result::present(data, "environment_variables")?;
+    output::visit(map, |key, v| {
+        if let Some(plain) = plain {
+            scope(plain.get(key)?.is_none())?;
+        }
+        size = size.checked_add(1).ok_or(ContractError::Limit)?;
+        bound(size, 128)?;
+        v.with_text(|v| count(&mut total, key, v))?
+    })?;
+    if let Some(Part::Map(requested)) = s.get("secret_environment_variables") {
+        scope(requested.len() == size)?;
+        for (key, _) in requested {
+            map.required(key)?;
         }
     }
     Ok(())
