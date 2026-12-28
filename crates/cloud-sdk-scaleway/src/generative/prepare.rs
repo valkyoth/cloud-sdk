@@ -56,6 +56,12 @@ pub enum Operation {
     CancelBatch,
     /// Remove a batch record but never its underlying files.
     DeleteBatch,
+    /// Incremental multipart transcription.
+    CreateAudioTranscriptionSse,
+    /// Incremental chat completion.
+    CreateChatCompletionSse,
+    /// Incremental Responses output.
+    CreateResponseSse,
 }
 
 /// Reviewed input. Request variants select both operation and decoder.
@@ -83,9 +89,26 @@ pub enum Request<'a> {
     CancelBatch(ResourceId<'a>),
     /// Delete the record, requiring destructive confirmation.
     DeleteBatch(ResourceId<'a>),
+    /// Transcribe into events, using a distinct single-use permit.
+    AudioStream(&'a Audio<'a>),
+    /// Generate chat events.
+    ChatStream(&'a Chat<'a>),
+    /// Generate Responses events.
+    ResponseStream(&'a ResponseRequest<'a>),
 }
 
 impl Operation {
+    /// True only for requests requiring a live event exchange.
+    #[must_use]
+    pub const fn streaming(self) -> bool {
+        matches!(
+            self,
+            Self::CreateAudioTranscriptionSse
+                | Self::CreateChatCompletionSse
+                | Self::CreateResponseSse
+        )
+    }
+
     fn route(self) -> (&'static str, &'static str, Method) {
         match self {
             Self::ListModels => ("list_models", "/v1/models", Method::Get),
@@ -107,6 +130,17 @@ impl Operation {
             Self::GetBatch => ("get_batch", "/v1/batches/", Method::Get),
             Self::CancelBatch => ("cancel_batch", "/v1/batches/", Method::Post),
             Self::DeleteBatch => ("delete_batch", "/v1/batches/", Method::Delete),
+            Self::CreateAudioTranscriptionSse => (
+                "create_audio_transcription_sse",
+                "/v1/audio/transcriptions",
+                Method::Post,
+            ),
+            Self::CreateChatCompletionSse => (
+                "create_chat_completion_sse",
+                "/v1/chat/completions",
+                Method::Post,
+            ),
+            Self::CreateResponseSse => ("create_response_sse", "/v1/responses", Method::Post),
         }
     }
 
@@ -208,6 +242,9 @@ impl<'a> Request<'a> {
             Self::GetBatch(_) => Operation::GetBatch,
             Self::CancelBatch(_) => Operation::CancelBatch,
             Self::DeleteBatch(_) => Operation::DeleteBatch,
+            Self::ChatStream(_) => Operation::CreateChatCompletionSse,
+            Self::ResponseStream(_) => Operation::CreateResponseSse,
+            Self::AudioStream(_) => Operation::CreateAudioTranscriptionSse,
         }
     }
 
@@ -256,7 +293,11 @@ impl<'a> Request<'a> {
             .policy();
         let (body, media) = self.payload(project, body, &mut work.media, limits)?;
         let fields = [
-            RequestHeader::new("accept", "application/json").map_err(|_| Error::Binding)?,
+            RequestHeader::accept(if self.operation().streaming() {
+                MediaType::EVENT_STREAM
+            } else {
+                MediaType::JSON
+            }),
             RequestHeader::new("content-type", media).map_err(|_| Error::Binding)?,
         ];
         let rate = rate_scope(project)?;
@@ -334,12 +375,21 @@ impl Prepared<'_> {
             destination.policy(),
         );
         let limit = self.context.limits.response;
-        let media = &[MediaType::JSON];
+        let streaming = self.context.request.operation().streaming();
+        let media = if streaming {
+            &[MediaType::EVENT_STREAM]
+        } else {
+            &[MediaType::JSON]
+        };
         let success = ResponsePolicy::new(
             &[StatusCode::OK],
             ContentTypePolicy::Required(media),
-            ResponseBodyPolicy::Required,
-            limit,
+            if streaming {
+                ResponseBodyPolicy::Optional
+            } else {
+                ResponseBodyPolicy::Required
+            },
+            if streaming { 0 } else { limit },
         )
         .map_err(|_| Error::Binding)?;
         let names = RateHeaders::Generative.names();
@@ -358,9 +408,9 @@ impl Prepared<'_> {
         }
         let raw = RawResponsePolicy::new(
             limit,
-            limit.min(65_536),
+            limit.min(if streaming { 4096 } else { 65_536 }),
             ResponseMediaPolicy::Required(media),
-            ResponseMediaPolicy::Optional(media),
+            ResponseMediaPolicy::Optional(&[MediaType::JSON]),
             &retained,
             0,
         )

@@ -8,7 +8,9 @@ rather than assuming arbitrary OpenAI parameters are supported. This API
 does not manage consumption limits or deployments.
 
 See [audio and batch operations](SCALEWAY_GENERATIVE_BATCH.md) for multipart,
-Object Storage references, cancellation and paginated reads.
+Object Storage references, cancellation and paginated reads. See
+[event streams](SCALEWAY_GENERATIVE_STREAMS.md) for incremental chat,
+Responses and transcription.
 
 ## Setup
 
@@ -185,7 +187,8 @@ phase are available on `Failure`. Do not infer permission from a cooldown.
 ## Offline evidence
 
 Run `python3 scripts/scaleway_generative_gate.py`. The JSON report pairs
-pinned contract hashes with passing, three-mode fixtures. Ledger risk fields
+the 14 exact owner 72 through 74 contract IDs, methods, paths and SHA-256
+hashes with passing, three-mode fixtures. Ledger risk fields
 are intentionally not used as authorization. Run
 `cargo test --locked --offline -p cloud-sdk-scaleway --features generative`
 for the complete suite. No live model or Object Storage access is needed.

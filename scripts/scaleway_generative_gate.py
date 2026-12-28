@@ -1,14 +1,17 @@
 """Offline contract/test association for the serverless data plane."""
 
+from collections import Counter
 import json
 from pathlib import Path
+import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "provider-drift/scaleway/contracts.jsonl"
 CASES = ROOT / "scripts/scaleway_generative_cases.json"
-CHECKPOINT = 73
+CHECKPOINT = 74
 MODES = ["blocking", "send", "local"]
+MODULE = {72: "", 73: "batch::", 74: "events::"}
 
 
 def index(records):
@@ -24,6 +27,8 @@ def index(records):
 def verify(cases, ledger):
     if set(cases) != set(ledger):
         raise SystemExit(f"operation drift: {sorted(set(cases) ^ set(ledger))}")
+    if Counter(row["owner"] for row in ledger.values()) != {72: 5, 73: 6, 74: 3}:
+        raise SystemExit("expected 5 JSON, 6 audio/batch and 3 streaming rows")
     tests = set()
     for name, contract in ledger.items():
         expected = cases[name]
@@ -40,7 +45,13 @@ def verify(cases, ledger):
         ):
             raise SystemExit(f"{name}: policy drift")
         test = expected["test"]
-        if test in tests or not test.startswith("generative::tests::"):
+        owner = contract["owner"]
+        match = re.fullmatch(r"generative_apis/v1/OpenaiApi/([a-zA-Z]+)(/sse)?", name)
+        if not match or bool(match.group(2)) != (owner == 74):
+            raise SystemExit(f"{name}: invalid operation name")
+        rust = re.sub(r"([A-Z])", r"_\1", match.group(1)).lower()
+        suffix = "_sse" if owner == 74 else ""
+        if test in tests or test != f"generative::tests::{MODULE[owner]}{rust}{suffix}":
             raise SystemExit(f"{name}: invalid test binding")
         tests.add(test)
     return tests

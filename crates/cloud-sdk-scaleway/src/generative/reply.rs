@@ -145,10 +145,13 @@ macro_rules! tag {
 }
 
 mod batch;
+mod events;
 mod language;
 mod page;
 mod vectors;
 pub use batch::*;
+pub(super) use events::Protocol;
+pub use events::*;
 pub use language::*;
 pub use page::*;
 pub use vectors::*;
@@ -190,6 +193,9 @@ pub(super) fn decode(context: Context<'_>, bytes: &[u8]) -> Result<Reply, Error>
         return Err(Error::Response);
     }
     match context.request {
+        Request::ChatStream(_) | Request::ResponseStream(_) | Request::AudioStream(_) => {
+            Err(Error::Binding)
+        }
         Request::ListModels => {
             let models = Models::parse(&value)?;
             for m in &models.data {

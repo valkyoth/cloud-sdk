@@ -84,7 +84,12 @@ fn reserve<'a>(
     now: MonotonicInstant,
     capacity: usize,
 ) -> Result<CredentialDispatch<'a, BearerToken>, Error> {
-    if capacity < context.limits.response {
+    let required = if context.request.operation().streaming() {
+        context.limits.response.min(4096)
+    } else {
+        context.limits.response
+    };
+    if capacity < required {
         return Err(Error::Limit);
     }
     if !matches!(
@@ -180,13 +185,14 @@ fn classify(
     Ok(())
 }
 
-fn finish(
+fn finish<R>(
     context: Context<'_>,
     clock: &impl Clock,
     gate: &mut RateGate<'_>,
     result: Result<CheckedResponseGuard<'_>, Failure>,
     observed: Result<(), Error>,
-) -> Result<Reply, Failure> {
+    decode: impl FnOnce(Context<'_>, &[u8]) -> Result<R, Error>,
+) -> Result<R, Failure> {
     let checked = result.map_err(|f| match observed {
         Ok(()) => f,
         Err(cause) => f.map(|_| cause),
@@ -207,7 +213,7 @@ fn finish(
         })
         .map_err(started)?;
     checked
-        .decode_owned(|response| reply::decode(context, response.body()))
+        .decode_owned(|response| decode(context, response.body()))
         .map_err(started)
 }
 
@@ -215,9 +221,13 @@ fn finish(
 // the permit records NotSent instead of looking like an abandoned attempt.
 macro_rules! run {
     ($call:ident,$client:ident,$snapshot:ident,$clock:ident,$gate:ident,$buffers:ident,$local:literal,$execute:ident $(,$await:ident)?)=>{{
+        let checked=if $call.context.request.operation().streaming(){Err(Error::Binding)}else{Ok(())};
+        run!(@checked checked,reply::decode,$call,$client,$snapshot,$clock,$gate,$buffers,$local,$execute $(,$await)?)
+    }};
+    (@checked $preflight:ident,$decode:expr,$call:ident,$client:ident,$snapshot:ident,$clock:ident,$gate:ident,$buffers:ident,$local:literal,$execute:ident $(,$await:ident)?)=>{{
         let context=$call.context;
         let mut buffers=$buffers;
-        let mut guard=reserve(context,$client,$snapshot,$gate,$clock.monotonic(),buffers.body.as_slice().len());
+        let mut guard=$preflight.and_then(|_|reserve(context,$client,$snapshot,$gate,$clock.monotonic(),buffers.body.as_slice().len()));
         let mut observed=Ok(());
         let result={
             let mut field=[0;MAX_HEADER_VALUE_BYTES];
@@ -233,9 +243,12 @@ macro_rules! run {
             }
         };
         classify(guard,&result)?;
-        finish(context,$clock,$gate,result,observed)
+        finish(context,$clock,$gate,result,observed,$decode)
     }};
 }
+
+mod events;
+pub use events::{Events, StreamBuffers};
 
 impl<'p, 'a> Call<'p, 'a> {
     /// Execute once on a trusted blocking authorized raw client.

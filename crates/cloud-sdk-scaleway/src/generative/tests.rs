@@ -22,6 +22,7 @@ use core::{
 };
 
 mod batch;
+mod events;
 mod policy;
 mod schemas;
 mod wire;

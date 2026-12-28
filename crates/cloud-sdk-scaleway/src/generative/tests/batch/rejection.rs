@@ -237,8 +237,8 @@ fn wrong_ids_impossible_counts_and_unsafe_continuations_fail_closed() {
         );
     }
     for name in crate::progress::PageObservation::HEADER_NAMES {
-        let mut wire = Wire::new(Method::Get, "/v1/batches", LAST);
         let headers = [(*name, b"1".as_slice())];
+        let mut wire = Wire::new(Method::Get, "/v1/batches", LAST);
         wire.headers = &headers;
         assert!(run(request, &wire).is_err());
     }

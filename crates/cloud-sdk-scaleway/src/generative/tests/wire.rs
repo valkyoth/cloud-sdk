@@ -10,6 +10,7 @@ pub(super) struct Wire<'a> {
     pub origin: EndpointIdentity<'static>,
     pub pending: bool,
     pub calls: AtomicUsize,
+    pub(super) stream: Option<events::Source<'a>>,
 }
 
 impl<'a> Wire<'a> {
@@ -23,6 +24,7 @@ impl<'a> Wire<'a> {
             origin: destination().identity(),
             pending: false,
             calls: AtomicUsize::new(0),
+            stream: None,
         }
     }
     fn check(
@@ -41,6 +43,20 @@ impl<'a> Wire<'a> {
             assert!(policy.admits_header(key));
         }
         assert!(policy.admits_header("content-type"));
+        if self.stream.is_some() {
+            assert_eq!(
+                request.headers().get("accept").map(|h| h.value().as_str()),
+                Some("text/event-stream")
+            );
+            assert_eq!(
+                policy.media_policy(StatusCode::OK),
+                ResponseMediaPolicy::Required(&[MediaType::EVENT_STREAM])
+            );
+            let body = ok(core::str::from_utf8(request.body()));
+            assert!(
+                body.contains("\"stream\":true") || body.contains("name=\"stream\"\r\n\r\ntrue")
+            );
+        }
         self.calls.fetch_add(1, Ordering::SeqCst);
     }
     fn output(&self, output: &mut [u8]) {
@@ -52,7 +68,11 @@ impl<'a> Wire<'a> {
     fn retain(&self, headers: &mut ResponseHeaders<'_>) {
         ok(headers.try_push(
             "content-type",
-            b"application/json",
+            if self.stream.is_some() && self.status == StatusCode::OK {
+                b"text/event-stream; charset=utf-8"
+            } else {
+                b"application/json"
+            },
             HeaderSensitivity::Public,
         ));
         for (k, v) in self.headers {

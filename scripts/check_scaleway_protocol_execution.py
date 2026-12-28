@@ -104,6 +104,8 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
 
 # Accepted evidence cannot rely on another test populating the same counters.
 SUITES = (
+    ("generative", "generative::tests::events::all_events_exchanges",
+     3, partial(fixture_links, "generative_events", 74)),
     ("generative", "generative::tests::batch::all_batch_exchanges",
      6, partial(fixture_links, "generative_batch", 73)),
     ("generative", "generative::tests::all_json_exchanges",

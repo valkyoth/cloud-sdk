@@ -20,7 +20,7 @@ mod reply;
 #[cfg(test)]
 mod tests;
 
-pub use dispatch::{Buffers, Clock, Failure};
+pub use dispatch::{Buffers, Clock, Events, Failure, StreamBuffers};
 pub use input::*;
 #[cfg(any(feature = "blocking-rustls", feature = "async-rustls"))]
 pub use native::*;
@@ -57,6 +57,12 @@ pub enum Error {
     Transport,
     /// A response was rejected before typed decoding.
     Response,
+    /// A remote in-band error, even after HTTP success.
+    StreamError,
+    /// EOF or a terminal marker arrived before required completion evidence.
+    Incomplete,
+    /// This stream was already interrupted, cancelled or rejected.
+    Closed,
 }
 
 impl fmt::Display for Error {
@@ -82,7 +88,7 @@ impl From<crate::wire::CodecError> for Error {
 pub struct Limits {
     /// Encoded request bytes, not including HTTP headers.
     pub request: usize,
-    /// Maximum buffered success and error body size.
+    /// Maximum buffered response or aggregate stream size.
     pub response: usize,
     /// Maximum sum of reviewed generated tokens across choices.
     pub output_tokens: u32,

@@ -86,5 +86,29 @@
     "method": "GET",
     "path": "/{project_id}/v1/batches",
     "test": "generative::tests::batch::list_batch"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createAudioTranscription/sse",
+    "owner": 74,
+    "contract_sha256": "fec3069346d41ece0b65ff83e86256421d1017fdbb5f345cc8c38bc022a310a1",
+    "method": "POST",
+    "path": "/{project_id}/v1/audio/transcriptions",
+    "test": "generative::tests::events::create_audio_transcription_sse"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createChatCompletion/sse",
+    "owner": 74,
+    "contract_sha256": "d7a32a6bb85f74a45df23673240cdbd35730df1329c2cd34b835b7781411f7b2",
+    "method": "POST",
+    "path": "/{project_id}/v1/chat/completions",
+    "test": "generative::tests::events::create_chat_completion_sse"
+  },
+  {
+    "id": "generative_apis/v1/OpenaiApi/createResponse/sse",
+    "owner": 74,
+    "contract_sha256": "3badf75920b479ab8ed8286eb18a21a9e23c55f61a102a5f8f333fc682d91e70",
+    "method": "POST",
+    "path": "/{project_id}/v1/responses",
+    "test": "generative::tests::events::create_response_sse"
   }
 ]

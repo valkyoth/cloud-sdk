@@ -26,8 +26,8 @@ impl<'a> Request<'a> {
         limits: Limits,
     ) -> Result<(Payload<'a>, &'a str), Error> {
         let max = limits.request.min(cloud_sdk::operation::LARGE_BODY_BYTES);
-        if let Self::Audio(audio) = self {
-            let (body, media) = audio.encode(body, header, max, false)?;
+        if let Self::Audio(audio) | Self::AudioStream(audio) = self {
+            let (body, media) = audio.encode(body, header, max, self.operation().streaming())?;
             return Ok((Payload::Multipart(body), media));
         }
         let mut body = SecretBuffer::new(body);
@@ -44,10 +44,12 @@ impl<'a> Request<'a> {
                 | Self::DeleteBatch(_) => Ok(()),
                 Self::Chat(req) => req.encode(out, budget, false),
                 Self::Response(req) => req.encode(out, budget, false),
+                Self::ChatStream(req) => req.encode(out, budget, true),
+                Self::ResponseStream(req) => req.encode(out, budget, true),
                 Self::Embedding(req) => req.encode(out),
                 Self::Rerank(req) => req.encode(out),
                 Self::CreateBatch(req) => req.encode(out, project),
-                Self::Audio(_) => Err(Error::Binding),
+                Self::Audio(_) | Self::AudioStream(_) => Err(Error::Binding),
             },
         )?;
         Ok((Payload::Json(body, size), "application/json"))
