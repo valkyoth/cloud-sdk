@@ -94,7 +94,8 @@ def descriptor(model: Model, patterns: set[str]) -> str:
             required.append(f"{field.prop.lower()}: {typ} = {field.prop}")
     lines.append("}")
     if model.builder:
-        lines.append(f"sdk::define::constructor! {{ {model.name}, {model.builder}; {', '.join(required)} }}")
+        named = f", {model.name}Fields" if len(required) > 7 else ""
+        lines.append(f"sdk::define::constructor! {{ {model.name}, {model.builder}{named}; {', '.join(required)} }}")
     return "\n".join(lines)+"\n\n"
 
 

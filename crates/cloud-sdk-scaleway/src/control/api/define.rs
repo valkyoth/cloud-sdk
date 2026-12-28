@@ -28,6 +28,25 @@ macro_rules! model {
 }
 
 macro_rules! constructor {
+    ($name:ident, $build:ident, $required:ident; $($arg:ident : $tag:ty = $prop:ident),+) => {
+        #[doc=concat!("Mandatory fields for [`",stringify!($name),"`].")]
+        pub struct $required<'a> {
+            $(
+                #[doc=concat!("See [`",stringify!($name),"::",stringify!($prop),"`].")]
+                pub $arg: <$tag as $crate::control::api::DataType>::Input<'a>,
+            )+
+        }
+        impl $name {
+            /// Supply named mandatory fields, then use `with` for optional values.
+            pub fn $build<'a>(required: $required<'a>)
+                -> core::result::Result<$crate::control::api::Record<'a, Self>, $crate::control::api::ContractError>
+            {
+                let record = $crate::control::api::Record::empty();
+                $(let record = record.with(Self::$prop, required.$arg)?;)+
+                Ok(record)
+            }
+        }
+    };
     ($name:ident, $build:ident; $($arg:ident : $tag:ty = $prop:ident),*) => {
         impl $name {
             /// Supply the mandatory fields, then use `with` for optional values.

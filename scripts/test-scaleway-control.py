@@ -116,6 +116,14 @@ class ProjectionTests(unittest.TestCase):
         with self.assertRaises(InventoryError):
             quote('wire\nname')
 
+    def test_many_required_values_use_named_fields(self):
+        model = Model("Ports","example",builder="object")
+        for index in range(7):
+            model.append(Property(f"port_{index}","Body",Type("U32"),True,""))
+        self.assertNotIn("PortsFields", descriptor(model,set()))
+        model.append(Property("port_7","Body",Type("U32"),True,""))
+        self.assertIn("Ports, object, PortsFields;", descriptor(model,set()))
+
     def test_invalid_pattern_machine_rejected(self):
         self.assertEqual(len(table([0]*256,[0],[0])),260)
         for args in [([0]*255,[0],[0]),([0]*256,[1],[0]),([0]*256,[0],[]),
