@@ -282,3 +282,191 @@ sdk::define::operation! { GetSubscriber => super::Subscriber, sdk::schema::Spec 
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
+
+sdk::define::model! { DeleteAcl, "Delete an ACL (Destructive).", &[], &[], false;
+    ACL_ID: sdk::Text = ("acl_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path acl_id (required). ACL ID.");
+}
+sdk::define::constructor! { DeleteAcl, request; acl_id: sdk::Text = ACL_ID }
+
+// lb/v1/ZonedApi/DeleteAcl 75c4fe1fb2bd3efde6b54c0832a2b44348aa331c113daa03e0898ca3ec7d3c94
+sdk::define::operation! { DeleteAcl => super::Empty, sdk::schema::Spec {
+    key: "lb/v1/ZonedApi/DeleteAcl", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_delete_acl"),
+    service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3]),
+    method: sdk::Method::Delete, template: "/lb/v1/zones/{zone}/acls/{acl_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { AclActionInput, "scaleway.lb.v1.AclAction", &[], &[], false;
+    TYPE_: sdk::Text = ("type", Body, false, sdk::Rule { choices: &["allow","deny","redirect"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type. Action to take when incoming traffic matches an ACL filter.");
+    REDIRECT: sdk::Object<super::AclActionRedirectInput> = ("redirect", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::AclActionRedirectInput as sdk::schema::Sealed>::definition)), "Body redirect. Redirection parameters when using an ACL with a redirect action.");
+}
+sdk::define::constructor! { AclActionInput, object;  }
+
+sdk::define::model! { AclActionRedirectInput, "scaleway.lb.v1.AclActionRedirect", &[], &[], false;
+    TYPE_: sdk::Text = ("type", Body, false, sdk::Rule { choices: &["location","scheme"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type. Redirect type.");
+    TARGET: sdk::Text = ("target", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body target.");
+    CODE: i32 = ("code", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::I32) }, "Body code. HTTP redirect code to use. Valid values are 301, 302, 303, 307 and 308. Default value is 302.");
+}
+sdk::define::constructor! { AclActionRedirectInput, object;  }
+
+sdk::define::model! { AclMatchInput, "scaleway.lb.v1.AclMatch", &[], &[], false;
+    IP_SUBNET: sdk::Array<sdk::Item<sdk::Text>> = ("ip_subnet", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) })), "Body ip_subnet. List of IPs or CIDR v4/v6 addresses to filter for from the client side.");
+    IPS_EDGE_SERVICES: bool = ("ips_edge_services", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body ips_edge_services. Defines whether Edge Services IPs should be matched. If set to true , restricts all connections except for Edge Services.");
+    HTTP_FILTER: sdk::Text = ("http_filter", Body, false, sdk::Rule { choices: &["acl_http_filter_none","path_begin","path_end","regex","http_header_match"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body http_filter.");
+    HTTP_FILTER_VALUE: sdk::Array<sdk::Item<sdk::Text>> = ("http_filter_value", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) })), "Body http_filter_value. List of values to filter for.");
+    HTTP_FILTER_OPTION: sdk::Text = ("http_filter_option", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body http_filter_option. Name of the HTTP header to filter on if http_header_match was selected in http_filter .");
+    INVERT: bool = ("invert", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body invert. Defines whether to invert the match condition. If set to true , the ACL carries out its action when the condition DOES NOT match.");
+}
+sdk::define::constructor! { AclMatchInput, object;  }
+
+sdk::define::model! { UpdateAcl, "Update an ACL (Destructive).", &[], &[], false;
+    ACL_ID: sdk::Text = ("acl_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path acl_id (required). ACL ID.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). ACL name.");
+    ACTION: sdk::Object<super::AclActionInput> = ("action", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::AclActionInput as sdk::schema::Sealed>::definition)), "Body action (required). Action to take when incoming traffic matches an ACL filter.");
+    MATCH_: sdk::Object<super::AclMatchInput> = ("match", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::AclMatchInput as sdk::schema::Sealed>::definition)), "Body match (required). ACL match filter object. One of ip_subnet , ips_edge_services or http_filter http_filter_value are required.");
+    INDEX: i32 = ("index", Body, true, sdk::Rule::new(sdk::schema::Kind::I32), "Body index (required). Priority of this ACL (ACLs are applied in ascending order, 0 is the first ACL executed).");
+    DESCRIPTION: sdk::Text = ("description", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body description. ACL description.");
+}
+sdk::define::constructor! { UpdateAcl, request; acl_id: sdk::Text = ACL_ID, name: sdk::Text = NAME, action: sdk::Object<super::AclActionInput> = ACTION, match_: sdk::Object<super::AclMatchInput> = MATCH_, index: i32 = INDEX }
+
+// lb/v1/ZonedApi/UpdateAcl aff3a94476a395e673d38c7b288fbf88b3ac9feb8f1af6d01d205a974eaef419
+sdk::define::operation! { UpdateAcl => super::Acl, sdk::schema::Spec {
+    key: "lb/v1/ZonedApi/UpdateAcl", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_acl"),
+    service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3]),
+    method: sdk::Method::Put, template: "/lb/v1/zones/{zone}/acls/{acl_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { DeleteBackend, "Delete a backend of a given Load Balancer (Destructive).", &[], &[], false;
+    BACKEND_ID: sdk::Text = ("backend_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path backend_id (required). ID of the backend to delete.");
+}
+sdk::define::constructor! { DeleteBackend, request; backend_id: sdk::Text = BACKEND_ID }
+
+// lb/v1/ZonedApi/DeleteBackend 2840ceafaa582f7c087299e704b6c590a093ec11e4cd9a9d60c2b569271e173c
+sdk::define::operation! { DeleteBackend => super::Empty, sdk::schema::Spec {
+    key: "lb/v1/ZonedApi/DeleteBackend", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_delete_backend"),
+    service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3]),
+    method: sdk::Method::Delete, template: "/lb/v1/zones/{zone}/backends/{backend_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdateBackend, "Update a backend of a given Load Balancer (Destructive).", &[], &[], false;
+    BACKEND_ID: sdk::Text = ("backend_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path backend_id (required). Backend ID.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Backend name.");
+    FORWARD_PROTOCOL: sdk::Text = ("forward_protocol", Body, true, sdk::Rule { choices: &["tcp","http"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body forward_protocol (required). Protocol to be used by the backend when forwarding traffic to backend servers.");
+    FORWARD_PORT: i32 = ("forward_port", Body, true, sdk::Rule::new(sdk::schema::Kind::I32), "Body forward_port (required). Port to be used by the backend when forwarding traffic to backend servers.");
+    FORWARD_PORT_ALGORITHM: sdk::Text = ("forward_port_algorithm", Body, true, sdk::Rule { choices: &["roundrobin","leastconn","first"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body forward_port_algorithm (required). Load balancing algorithm to be used when determining which backend server to forward new traffic to.");
+    STICKY_SESSIONS: sdk::Text = ("sticky_sessions", Body, true, sdk::Rule { choices: &["none","cookie","table"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body sticky_sessions (required).");
+    STICKY_SESSIONS_COOKIE_NAME: sdk::Text = ("sticky_sessions_cookie_name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body sticky_sessions_cookie_name. Cookie name for cookie-based sticky sessions.");
+    SEND_PROXY_V2: bool = ("send_proxy_v2", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body send_proxy_v2. Deprecated in favor of proxy_protocol field.");
+    TIMEOUT_SERVER: sdk::Decimal = ("timeout_server", Body, false, sdk::Rule::new(sdk::schema::Kind::F64), "Body timeout_server. Maximum allowed time for a backend server to process a request. (in milliseconds)");
+    TIMEOUT_CONNECT: sdk::Decimal = ("timeout_connect", Body, false, sdk::Rule::new(sdk::schema::Kind::F64), "Body timeout_connect. Maximum allowed time for establishing a connection to a backend server. (in milliseconds)");
+    TIMEOUT_TUNNEL: sdk::Decimal = ("timeout_tunnel", Body, false, sdk::Rule::new(sdk::schema::Kind::F64), "Body timeout_tunnel. Maximum allowed tunnel inactivity time after Websocket is established (takes precedence over client and server timeout). (in milliseconds)");
+    ON_MARKED_DOWN_ACTION: sdk::Text = ("on_marked_down_action", Body, false, sdk::Rule { choices: &["on_marked_down_action_none","shutdown_sessions"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body on_marked_down_action. Action to take when a backend server is marked as down.");
+    PROXY_PROTOCOL: sdk::Text = ("proxy_protocol", Body, false, sdk::Rule { choices: &["proxy_protocol_unknown","proxy_protocol_none","proxy_protocol_v1","proxy_protocol_v2","proxy_protocol_v2_ssl","proxy_protocol_v2_ssl_cn"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body proxy_protocol.");
+    FAILOVER_HOST: sdk::Text = ("failover_host", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body failover_host. Scaleway Object Storage bucket website to be served as failover if all backend servers are down, e.g. failover-website.s3-website.fr-par.scw.cloud.");
+    SSL_BRIDGING: bool = ("ssl_bridging", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body ssl_bridging. Defines whether to enable SSL bridging between the Load Balancer and backend servers.");
+    IGNORE_SSL_SERVER_VERIFY: bool = ("ignore_ssl_server_verify", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body ignore_ssl_server_verify. Defines whether the server certificate verification should be ignored.");
+    REDISPATCH_ATTEMPT_COUNT: i32 = ("redispatch_attempt_count", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::I32) }, "Body redispatch_attempt_count. Whether to use another backend server on each attempt.");
+    MAX_RETRIES: i32 = ("max_retries", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::I32) }, "Body max_retries. Number of retries when a backend server connection failed.");
+    MAX_CONNECTIONS: i32 = ("max_connections", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::I32) }, "Body max_connections. Maximum number of connections allowed per backend server.");
+    TIMEOUT_QUEUE: sdk::Text = ("timeout_queue", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body timeout_queue. Maximum time for a request to be left pending in queue when max_connections is reached. (in seconds)");
+    HOST: sdk::Text = ("host", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body host. Host value to use when connecting to backend servers.");
+}
+sdk::define::constructor! { UpdateBackend, request; backend_id: sdk::Text = BACKEND_ID, name: sdk::Text = NAME, forward_protocol: sdk::Text = FORWARD_PROTOCOL, forward_port: i32 = FORWARD_PORT, forward_port_algorithm: sdk::Text = FORWARD_PORT_ALGORITHM, sticky_sessions: sdk::Text = STICKY_SESSIONS }
+
+// lb/v1/ZonedApi/UpdateBackend c21a3458986915cde5c7427217a478d8eec3debae65bc839d2d55fa6b5b295aa
+sdk::define::operation! { UpdateBackend => super::Backend, sdk::schema::Spec {
+    key: "lb/v1/ZonedApi/UpdateBackend", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_backend"),
+    service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3]),
+    method: sdk::Method::Put, template: "/lb/v1/zones/{zone}/backends/{backend_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { HealthCheckTcpConfigInput, "scaleway.lb.v1.HealthCheck.TcpConfig", &[], &[], false;
+}
+sdk::define::constructor! { HealthCheckTcpConfigInput, object;  }
+
+sdk::define::model! { HealthCheckMysqlConfigInput, "scaleway.lb.v1.HealthCheck.MysqlConfig", &[], &[], false;
+    USER: sdk::Text = ("user", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body user. MySQL user to use for the health check.");
+}
+sdk::define::constructor! { HealthCheckMysqlConfigInput, object;  }
+
+sdk::define::model! { HealthCheckPgsqlConfigInput, "scaleway.lb.v1.HealthCheck.PgsqlConfig", &[], &[], false;
+    USER: sdk::Text = ("user", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body user. PostgreSQL user to use for the health check.");
+}
+sdk::define::constructor! { HealthCheckPgsqlConfigInput, object;  }
+
+sdk::define::model! { HealthCheckLdapConfigInput, "scaleway.lb.v1.HealthCheck.LdapConfig", &[], &[], false;
+}
+sdk::define::constructor! { HealthCheckLdapConfigInput, object;  }
+
+sdk::define::model! { HealthCheckRedisConfigInput, "scaleway.lb.v1.HealthCheck.RedisConfig", &[], &[], false;
+}
+sdk::define::constructor! { HealthCheckRedisConfigInput, object;  }
+
+sdk::define::model! { HealthCheckHttpConfigInput, "scaleway.lb.v1.HealthCheck.HttpConfig", &[], &[], false;
+    URI: sdk::Text = ("uri", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body uri. HTTP path used for the health check.");
+    METHOD: sdk::Text = ("method", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body method. HTTP method used for the health check.");
+    CODE: i32 = ("code", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::I32) }, "Body code. HTTP response code expected for a successful health check.");
+    HOST_HEADER: sdk::Text = ("host_header", Body, false, sdk::Rule { pattern: Some(include_bytes!("../../../patterns/f0e7ca9fd520440aa25390552cc5b1746556c1cbd84b514ae7f7c23a427594ea.dfa")), ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body host_header. HTTP host header used for the health check.");
+}
+sdk::define::constructor! { HealthCheckHttpConfigInput, object;  }
+
+sdk::define::model! { HealthCheckHttpsConfigInput, "scaleway.lb.v1.HealthCheck.HttpsConfig", &[], &[], false;
+    URI: sdk::Text = ("uri", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body uri. HTTP path used for the health check.");
+    METHOD: sdk::Text = ("method", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body method. HTTP method used for the health check.");
+    CODE: i32 = ("code", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::I32) }, "Body code. HTTP response code expected for a successful health check.");
+    HOST_HEADER: sdk::Text = ("host_header", Body, false, sdk::Rule { pattern: Some(include_bytes!("../../../patterns/f0e7ca9fd520440aa25390552cc5b1746556c1cbd84b514ae7f7c23a427594ea.dfa")), ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body host_header. HTTP host header used for the health check.");
+    SNI: sdk::Text = ("sni", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body sni. SNI used for SSL health checks.");
+}
+sdk::define::constructor! { HealthCheckHttpsConfigInput, object;  }
+
+sdk::define::model! { UpdateHealthCheck, "Update a health check for a given backend (Destructive).", &[], &[&["tcp_config","mysql_config","pgsql_config","ldap_config","redis_config","http_config","https_config"]], false;
+    BACKEND_ID: sdk::Text = ("backend_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path backend_id (required). Backend ID.");
+    PORT: i32 = ("port", Body, true, sdk::Rule::new(sdk::schema::Kind::I32), "Body port (required). Port to use for the backend server health check.");
+    CHECK_DELAY: sdk::Decimal = ("check_delay", Body, true, sdk::Rule::new(sdk::schema::Kind::F64), "Body check_delay (required). Time to wait between two consecutive health checks. (in milliseconds)");
+    CHECK_TIMEOUT: sdk::Decimal = ("check_timeout", Body, true, sdk::Rule::new(sdk::schema::Kind::F64), "Body check_timeout (required). Maximum time a backend server has to reply to the health check. (in milliseconds)");
+    CHECK_MAX_RETRIES: i32 = ("check_max_retries", Body, true, sdk::Rule::new(sdk::schema::Kind::I32), "Body check_max_retries (required). Number of consecutive unsuccessful health checks after which the server will be considered dead.");
+    CHECK_SEND_PROXY: bool = ("check_send_proxy", Body, true, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body check_send_proxy (required). Defines whether proxy protocol should be activated for the health check.");
+    TCP_CONFIG: sdk::Object<super::HealthCheckTcpConfigInput> = ("tcp_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::HealthCheckTcpConfigInput as sdk::schema::Sealed>::definition)) }, "Body tcp_config. Object to configure a basic TCP health check.");
+    MYSQL_CONFIG: sdk::Object<super::HealthCheckMysqlConfigInput> = ("mysql_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::HealthCheckMysqlConfigInput as sdk::schema::Sealed>::definition)) }, "Body mysql_config. Object to configure a MySQL health check. The check requires MySQL =3.22 or 9.0. For older or newer versions, use a TCP health check.");
+    PGSQL_CONFIG: sdk::Object<super::HealthCheckPgsqlConfigInput> = ("pgsql_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::HealthCheckPgsqlConfigInput as sdk::schema::Sealed>::definition)) }, "Body pgsql_config. Object to configure a PostgreSQL health check.");
+    LDAP_CONFIG: sdk::Object<super::HealthCheckLdapConfigInput> = ("ldap_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::HealthCheckLdapConfigInput as sdk::schema::Sealed>::definition)) }, "Body ldap_config. Object to configure an LDAP health check. The response is analyzed to find the LDAPv3 response message.");
+    REDIS_CONFIG: sdk::Object<super::HealthCheckRedisConfigInput> = ("redis_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::HealthCheckRedisConfigInput as sdk::schema::Sealed>::definition)) }, "Body redis_config. Object to configure a Redis health check. The response is analyzed to find the +PONG response message.");
+    HTTP_CONFIG: sdk::Object<super::HealthCheckHttpConfigInput> = ("http_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::HealthCheckHttpConfigInput as sdk::schema::Sealed>::definition)) }, "Body http_config. Object to configure an HTTP health check.");
+    HTTPS_CONFIG: sdk::Object<super::HealthCheckHttpsConfigInput> = ("https_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::HealthCheckHttpsConfigInput as sdk::schema::Sealed>::definition)) }, "Body https_config. Object to configure an HTTPS health check.");
+    TRANSIENT_CHECK_DELAY: sdk::Text = ("transient_check_delay", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body transient_check_delay. Time to wait between two consecutive health checks when a backend server is in a transient state (going UP or DOWN). (in seconds)");
+}
+sdk::define::constructor! { UpdateHealthCheck, request; backend_id: sdk::Text = BACKEND_ID, port: i32 = PORT, check_delay: sdk::Decimal = CHECK_DELAY, check_timeout: sdk::Decimal = CHECK_TIMEOUT, check_max_retries: i32 = CHECK_MAX_RETRIES, check_send_proxy: bool = CHECK_SEND_PROXY }
+
+// lb/v1/ZonedApi/UpdateHealthCheck bf494206815119d0e399f30651552543c8ac19452fbe1fd6d473c36721f2d79e
+sdk::define::operation! { UpdateHealthCheck => super::HealthCheck, sdk::schema::Spec {
+    key: "lb/v1/ZonedApi/UpdateHealthCheck", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_health_check"),
+    service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3]),
+    method: sdk::Method::Put, template: "/lb/v1/zones/{zone}/backends/{backend_id}/healthcheck",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }

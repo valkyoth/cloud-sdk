@@ -4,8 +4,14 @@ use super::*;
 use crate::identity::Zone;
 use alloc::{format, string::String};
 
+mod approval;
+mod delivery;
 mod invalid;
+mod material;
+mod policy;
+mod pool;
 mod reads;
+mod resources;
 
 const BASE: &str = "/lb/v1/zones/fr-par-1";
 const LB: &str = "33333333-3333-4333-8333-333333333333";
@@ -25,6 +31,42 @@ fn zonal() -> Case<'static> {
         locality: Locality::Zonal(Zone::FrPar1),
         intent: Intent::default().sensitive(),
     }
+}
+
+fn review<'a, O: Operation>(request: &'a Record<'a, O>, change: LbChange) -> LbReview<'a> {
+    LbReview::new(project(), Zone::FrPar1, change, request).traffic_change()
+}
+
+fn approved(evidence: LbReview<'_>) -> Case<'_> {
+    Case {
+        intent: Intent::default().sensitive().review_lb(evidence),
+        ..zonal()
+    }
+}
+
+fn refused<O: Operation>(request: Record<'_, O>, effect: LbChange, error: ContractError) {
+    approved(review(&request, effect)).rejects(&request, error);
+}
+
+fn write<'a, O: Operation>(
+    effect: LbChange,
+    build: impl Fn() -> Result<Record<'a, O>>,
+    method: Method,
+    path: &str,
+    body: Option<&str>,
+    output: &str,
+) -> Result<()> {
+    let reviewed = build()?;
+    let request = build()?;
+    assert_ne!(O::RISK, Risk::Read);
+    zonal().rejects(&request, ContractError::Intent);
+    let mut cx = approved(review(&reviewed, effect));
+    if O::EXPERIMENTAL {
+        cx.rejects(&request, ContractError::Intent);
+        cx.intent = cx.intent.experimental();
+    }
+    let _ = cx.exchange(request, method, &format!("{BASE}/{path}"), body, output);
+    Ok(())
 }
 
 fn lb() -> String {

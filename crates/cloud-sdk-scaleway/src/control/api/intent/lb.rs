@@ -4,9 +4,18 @@ use crate::identity::{ResourceId, Srn, Zone};
 use crate::wire::json::Kind as Json;
 use core::net::IpAddr;
 
+mod material;
+mod policy;
+mod pool;
 mod resources;
+mod results;
+mod review;
 mod syntax;
 mod traffic;
+mod writes;
+
+pub use review::{LbChange, LbReview, LbRoutes};
+use writes::Fields;
 
 type Check = fn(Subject<'_>, &Value) -> Result<()>;
 
@@ -27,7 +36,15 @@ fn zone(s: Subject<'_>) -> Result<Zone> {
 }
 
 fn read(name: &str, spec: &Spec) -> Result<(Option<&'static str>, Check)> {
-    if spec.owner != 35 || spec.method != Method::Get {
+    let sensitive = !matches!(name, "ListLbTypes" | "GetIp" | "ListIPs");
+    if spec.owner != 35
+        || spec.method != Method::Get
+        || spec.risk != Risk::Read
+        || spec.experimental
+        || spec.precondition
+        || spec.sensitive_read != sensitive
+        || !matches!(spec.reply, schema::Reply::Json200)
+    {
         return Err(ContractError::Route);
     }
     use resources::*;
@@ -57,7 +74,7 @@ fn read(name: &str, spec: &Spec) -> Result<(Option<&'static str>, Check)> {
     })
 }
 
-pub(super) fn request(s: Subject<'_>, spec: &Spec, _: Intent<'_>) -> Result<()> {
+pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
     let name = operation(spec)?;
     if s.destination.service() != spec.service || !spec.locations.admits(Locality::Zonal(zone(s)?))
     {
@@ -70,6 +87,9 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _: Intent<'_>) -> Result<()> 
         if field.field.location == Location::Path {
             uuid(field.part.text()?)?;
         }
+    }
+    if spec.owner == 36 {
+        return writes::check(s, spec, intent, name);
     }
     read(name, spec)?;
     if matches!(name, "ListLbs" | "ListIPs" | "ListSubscriber") {
@@ -105,8 +125,12 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _: Intent<'_>) -> Result<()> 
 }
 
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
-    let (list, check) = read(operation(spec)?, spec)?;
+    let op = operation(spec)?;
     traffic::metadata(data)?;
+    if spec.owner == 36 {
+        return results::check(s, spec, op, data);
+    }
+    let (list, check) = read(op, spec)?;
     let Some(name) = list else {
         return check(s, data);
     };

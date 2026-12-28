@@ -13,7 +13,7 @@ All 21 reads are GET without a body. For example:
 ```rust
 use cloud_sdk_scaleway::control::{ContractError, Intent, lb::v1::zoned::ListLbs};
 
-fn inventory() -> Result<(), ContractError> {
+fn main() -> Result<(), ContractError> {
     let project = "11111111-1111-4111-8111-111111111111";
     let request = ListLbs::request()?
         .with(ListLbs::PROJECT_ID, project)?
@@ -61,6 +61,142 @@ at 255 bytes and URI-like values at 2,048 bytes, in addition to shared codec,
 schema and page limits. URLs never become request destinations. PEM markers
 and key-bearing members, even in nested extensions, are rejected; observations
 are protected views, not safe to log or reuse as public configuration.
+
+## C36: mutations
+
+Start with the exact request independently reviewed by the operator. Bind
+the account, zone, generated operation and consequence with `LbReview::new`,
+then `Intent::review_lb`. A later product setter replaces the earlier
+approval. Review is checked against *all* assigned fields, including query
+flags, array order, nested settings and explicit null versus omission.
+
+```rust
+use cloud_sdk_scaleway::{
+    control::{ContractError, Intent, LbChange, LbReview, lb::v1::zoned::CreateLb},
+    identity::{AccountScope, ProjectId, Zone},
+};
+
+fn main() -> Result<(), ContractError> {
+    let id = "11111111-1111-4111-8111-111111111111";
+    let project = ProjectId::new(id).map_err(|_| ContractError::Scope)?;
+    let expected = CreateLb::request("edge", false, "LB-S")?
+        .with(CreateLb::PROJECT_ID, id)?;
+    let review = LbReview::new(AccountScope::Project(project), Zone::FrPar1,
+        LbChange::Provision, &expected).traffic_change();
+    let intent = Intent::default().sensitive().review_lb(review);
+    let request = CreateLb::request("edge", false, "LB-S")?
+        .with(CreateLb::PROJECT_ID, id)?;
+    // Prepare with the matching client and inspect the exact wire plan privately.
+    let _ = (request, intent);
+    Ok(())
+}
+```
+
+In the table, T requires `LbReview::traffic_change()` (possible exposure,
+interruption or redirection); S requires `Intent::sensitive()` for protected
+output. Neither replaces a separate, exact risk decision and single-use permit.
+
+| Operation | `LbChange` | T | S |
+| --- | --- | --- | --- |
+| `CreateLb` | `Provision` | yes | yes |
+| `CreateIp` | `Provision` | no | no |
+| `MigrateLb` | `Resize` | yes | yes |
+| `UpdateLb` | `Replace` | yes | yes |
+| `UpdateIp` | `Replace` | yes | no |
+| `DeleteLb` | `DeleteKeepingIps` or `DeleteReleasingIps` (explicit `release_ip`) | yes | no |
+| `ReleaseIp` | `ReleaseIp` | yes | no |
+| `TransferToIpam` | `Transfer` plus `Intent::experimental()` | yes | no |
+| `MoveRegionalIpamIP` | `Failover` | yes | no |
+| `AttachIpamIP`, `AttachPrivateNetwork` | `Add` | yes | yes |
+| `DetachPrivateNetwork` | `Remove` | yes | no |
+| `CreateFrontend`, `CreateBackend`, `AddBackendServers`, `CreateAcl` | `Add` | yes | yes |
+| `UpdateFrontend`, `UpdateBackend`, `UpdateHealthCheck`, `UpdateAcl` | `Replace` | yes | yes |
+| `SetBackendServers`, `SetAcls` | `Replace` for a nonempty set; `Clear` for an empty one | yes | yes |
+| `RemoveBackendServers` | `Remove` | yes | yes |
+| `DeleteBackend`, `DeleteFrontend`, `DeleteAcl`, `DeleteCertificate`, `DeleteRoute` | `Remove` | yes | no |
+| `CreateRoute` | `Add` and route evidence | yes | no |
+| `UpdateRoute` | `Replace` and route evidence | yes | no |
+| `CreateCertificate` | `Issue` (managed) or `Import` (custom) | no | yes |
+| `UpdateCertificate` | `Configure` (rename only) | no | yes |
+| `CreateSubscriber`, `UpdateSubscriber`, `SubscribeToLb` | `Notify` | no | yes |
+| `UnsubscribeFromLb` | `Remove` | no | yes |
+| `DeleteSubscriber` | `Remove` | no | no |
+
+The reviewed catalog adds `match` to `CreateRoute`, `UpdateRoute` and
+`UpdateAcl`, and requires `assign_flexible_ip` and `type` on `CreateLb`.
+This explicitly accepts or declines the documented default allocation of
+a public IPv4. The SDK supplement already adds `CreateAcl.match`, both
+create-route IDs, the target ID on route update, `UpdateFrontend.enable_http3`
+and `UpdateHealthCheck.check_send_proxy`. These are local safety decisions
+where the public schema is incomplete, not assertions about server defaults.
+
+### What to review
+
+- Read the current resource and dependencies first. Use a matching project
+  for creation when one is bound. Verify commercial availability and a
+  monetary bound for `CreateIp` and `CreateLb` (billable mutations) and
+  `MigrateLb` (billable destructive). All mutations except `CreateSubscriber`
+  require a satisfied remote-state check. This is caller evidence, not an
+  atomic lock against concurrent changes.
+- A flexible address, an IPAM address and a private-network attachment are
+  different resources. Choose one existing address source for creation or
+  explicitly allocate. A pre-reserved private address is limited to one
+  IPv4 ID; confirm eligibility separately. Deleting a balancer only detaches
+  IPAM addresses. `TransferToIpam` is SDK-only, POST with `{}` and a JSON
+  2xx reply. Compare its new ID and IP with the independent pre-transfer
+  observation. The deprecated regional LB methods are not enabled.
+- Treat PUT as replacement, including omitted settings. Check the effect of
+  old listeners, certificates, server pools, rate limits and logging.
+  Lists are capped at 256. HTTP/3 needs TLS. Origin certificate verification
+  cannot be disabled without SSL bridging; that override or legacy client
+  TLS also requires `LbReview::weaker_tls()`. Do not mix obsolete and
+  current proxy or certificate selectors. `RemoveBackendServers` is DELETE
+  **with** a body. `UpdateIp` is PATCH with at least one explicit change.
+- A backend probe requires positive timing, a port, a retry count and
+  exactly one protocol configuration. HTTP(S) probes accept only GET,
+  HEAD or OPTIONS with an origin-form path. Queue and transient delays use
+  positive protobuf seconds; other timeouts are milliseconds. Review all
+  origin addresses, DNS ownership and network reachability independently.
+  Configured destinations are never contacted by this SDK.
+- Review ACL priorities and exact match/action combinations. Reject empty
+  predicates, invalid redirects, null subnet/filter entries and duplicate
+  replacement indices. Regular expressions remain inert, bounded data,
+  not locally evaluated patterns. For route creation and replacement pass
+  `.routes(&snapshot)` with `LbRoutes`: current frontend and backend IDs,
+  each observed parent LB, the frontend protocol and all observed route
+  IDs with their generated `RouteMatchInput` records. Include the old row
+  on update. This conservative policy rejects mixed host/path selectors
+  on the same frontend, overlapping prefixes or domain rules, ambiguous
+  escaped prefixes and snapshots above 256 routes. Re-read all pages after
+  changes; update responses cannot prove the frontend association on their
+  own because only the route ID is in the request path.
+- Review notification recipient ownership before subscribing. Writes accept
+  a single email or HTTPS webhook with a DNS name. This is a syntax check,
+  not verification of DNS resolution, ownership or callback delivery.
+- A custom upload borrows the same caller-controlled PEM input for review
+  and submission. At most 256 KiB, 1-16 certificate blocks, exactly one
+  unencrypted PKCS#8, RSA or EC private-key block, quartet-aligned Base64
+  lines up to 128 bytes. Validate trust, key pairing, names and validity
+  separately. No DER is decoded or copied here. Prepared wire storage is
+  sanitized on drop; the caller must clear its source, any inspection
+  copies and independently held material. Never log the body or webhook.
+
+### Delivery and reconciliation
+
+Check `Operation::RISK` and prepare the corresponding explicit `Decision`.
+After authorization, use one of the blocking, Send async or local async
+execution methods. Public JSON successes use 200. Resource deletions,
+`ReleaseIp`, `MoveRegionalIpamIP` and `DetachPrivateNetwork` return empty
+204; `RemoveBackendServers` and `UnsubscribeFromLb` return JSON instead.
+A checked response is not proof of convergence. Confirm pending state,
+addresses, membership, listener routes and certificate status via fresh reads.
+
+Retain the dispatch on cancellation. A possibly sent change needs independent
+observation before `reconcile`; record partial application explicitly.
+A successful HTTP response rejected by the product decoder is still a
+received response, not evidence of non-delivery. Inspect remote state even
+when the dispatch already records checked delivery. Do not replay a spent
+dispatch. Any further change requires a fresh review and permit.
 
 ## Offline verification
 

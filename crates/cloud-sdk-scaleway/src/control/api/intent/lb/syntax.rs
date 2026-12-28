@@ -68,9 +68,21 @@ pub(super) fn header_host(text: &str) -> Result<()> {
         }
         _ => (text, 443),
     };
-    EndpointIdentity::new(EndpointScheme::Https, host, number, "/")
-        .map(|_| ())
-        .map_err(|_| ContractError::Value)
+    // Host header values, unlike transport identities, need not arrive in
+    // lowercase. Normalize in bounded scratch space for validation only.
+    let mut buffer = [0; 253];
+    let bytes = buffer.get_mut(..host.len()).ok_or(ContractError::Limit)?;
+    for (out, byte) in bytes.iter_mut().zip(host.bytes()) {
+        *out = byte.to_ascii_lowercase();
+    }
+    let valid = core::str::from_utf8(bytes).is_ok_and(|lower| {
+        EndpointIdentity::new(EndpointScheme::Https, lower, number, "/").is_ok()
+    });
+    cloud_sdk_sanitization::sanitize_bytes(bytes);
+    if !valid {
+        return Err(ContractError::Value);
+    }
+    Ok(())
 }
 
 fn visible(text: &str) -> Result<()> {
@@ -98,6 +110,9 @@ fn visible(text: &str) -> Result<()> {
 
 pub(super) fn path(text: &str) -> Result<()> {
     visible(text)?;
+    if text.starts_with("//") || text.contains('#') {
+        return Err(ContractError::Value);
+    }
     RequestTarget::new(text)
         .map(|_| ())
         .map_err(|_| ContractError::Value)

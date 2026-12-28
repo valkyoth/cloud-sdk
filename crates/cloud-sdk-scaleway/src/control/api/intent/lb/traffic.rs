@@ -144,6 +144,12 @@ fn frontend_fields(s: Subject<'_>, v: &Value) -> Result<()> {
     if let Some(ids) = v.get("certificate_ids")? {
         let ids = ids.array()?;
         limit(ids.len(), 256)?;
+        if let Some(cert) = present(v, "certificate")? {
+            let id = cert.required("id")?;
+            if !ids.iter().any(|observed| same(observed, id).is_ok()) {
+                return Err(ContractError::Scope);
+            }
+        }
         for (i, id) in ids.iter().enumerate() {
             checked(id, uuid)?;
             if prior(ids, i)?
@@ -194,6 +200,9 @@ pub(super) fn acl(s: Subject<'_>, v: &Value) -> Result<()> {
     let kind = action.required("type")?;
     checked(kind, syntax::label)?;
     if let Some(redirect) = action.get("redirect")? {
+        if kind.with_text(|t| matches!(t, "allow" | "deny"))? {
+            return Err(ContractError::Combination);
+        }
         let scheme = redirect.required("type")?.with_text(|v| v == "scheme")?;
         redirect
             .required("target")?

@@ -6,6 +6,7 @@ mod account;
 mod edge;
 mod lb;
 pub use edge::*;
+pub use lb::{LbChange, LbReview, LbRoutes};
 mod interlink;
 pub use interlink::InterlinkReview;
 mod gateways;
@@ -57,7 +58,7 @@ contracts! {
     32 => gateways,
     33 => interlink,
     34 => edge,
-    35 => lb,
+    35..=36 => lb,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -96,6 +97,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Lb(lb::LbReview<'a>),
     Edge(EdgeReview<'a>),
     Interlink(&'a InterlinkReview<'a>),
     Gateways(GatewayReview<'a>),
