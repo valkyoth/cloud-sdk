@@ -5,7 +5,7 @@ by the selected transport and operating environment.
 
 ## Scope Of The Claim
 
-`cloud-sdk`, `cloud-sdk-cratesio`, `cloud-sdk-hetzner`,
+`cloud-sdk`, `cloud-sdk-cratesio`, `cloud-sdk-hetzner`, `cloud-sdk-scaleway`,
 `cloud-sdk-sanitization`, and `cloud-sdk-testkit` are portable no_std-first
 crates. Their default features do not require an allocator, network client,
 TLS implementation, async runtime, filesystem, clock, socket API, or
@@ -23,6 +23,13 @@ select this same neutral native transport boundary. Its independent
 `artifact-sha256` feature remains no_std; default, alloc and Serde selections
 do not enable an operating-system transport. Enabling every provider feature
 is therefore a native build, not a portable-target claim.
+
+The [Scaleway client](SCALEWAY_CLIENT.md) has the same opt-in native
+transport boundary. The `control` and protocol features (including S3,
+messaging, remote read and generative streams) use `alloc` but no networking
+stack. Compile coverage for these features assumes support for the required
+atomics and a caller allocator. Real execution also requires a reviewed
+transport and the appropriate time, admission, and storage policies.
 
 ## Support Terms
 
@@ -69,11 +76,13 @@ scripts/check_platform_matrix.sh --portable TARGET
 
 The command checks:
 
-- all five portable crates with `--no-default-features`;
+- all six portable crates with `--no-default-features`;
 - `cloud-sdk/alloc`;
 - `cloud-sdk-cratesio/alloc` and `cloud-sdk-cratesio/serde` independently;
 - `cloud-sdk-sanitization/alloc`;
-- `cloud-sdk-hetzner/alloc` and `cloud-sdk-hetzner/serde` independently; and
+- `cloud-sdk-hetzner/alloc` and `cloud-sdk-hetzner/serde` independently;
+- `cloud-sdk-scaleway/alloc`, `cloud-sdk-scaleway/serde` and the complete
+  portable Scaleway control and protocol feature combination separately; and
 - `cloud-sdk-testkit/alloc`.
 
 Native Linux, Windows, macOS ARM64, and macOS x86-64 jobs run:
@@ -108,8 +117,9 @@ scripts/check_platform_matrix.sh --default-boundary
 ```
 
 It inspects the normal default-feature workspace graph for all target-specific
-dependency branches. Only the six first-party workspace crates and the
-admitted `sanitization` package are allowed; every other package fails closed.
+dependency branches. Only the seven SDK packages, the private OVHcloud
+probe and the admitted `sanitization` and `subtle` packages are allowed;
+every other package fails closed.
 Regression tests bind validation to the exact all-target Cargo command and
 prove that unknown targets, missing target libraries, extra arguments, and
 unlisted dependencies fail closed before a platform claim is accepted.

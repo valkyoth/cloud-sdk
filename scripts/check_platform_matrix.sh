@@ -89,6 +89,8 @@ check_portable_target() {
         -p cloud-sdk-scaleway --features alloc
     cargo check --locked --target "$target" --no-default-features \
         -p cloud-sdk-scaleway --features serde
+    cargo check --locked --target "$target" --no-default-features \
+        -p cloud-sdk-scaleway --features alloc,serde,control,sigv4,xml,aws-query,multipart,sse,generative,ingestion,remote-read,cockpit,topics,queues,registry,s3
 
     case "$target" in
     aarch64-linux-android|aarch64-apple-ios|wasm32-unknown-unknown|thumbv7em-none-eabihf)

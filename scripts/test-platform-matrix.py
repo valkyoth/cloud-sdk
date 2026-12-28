@@ -89,7 +89,7 @@ def test_portable_target() -> None:
         result = run(["--portable", "x86_64-unknown-linux-gnu"], environment)
         assert result.returncode == 0, result
         commands = log.read_text(encoding="ascii").splitlines()
-        assert len(commands) == 10, commands
+        assert len(commands) == 11, commands
         assert all("--locked --target x86_64-unknown-linux-gnu" in item for item in commands)
         assert "--no-default-features" in commands[0]
         assert "-p cloud-sdk-scaleway " in commands[0]
@@ -102,6 +102,11 @@ def test_portable_target() -> None:
         assert commands[7].endswith("-p cloud-sdk-testkit --features alloc")
         assert commands[8].endswith("-p cloud-sdk-scaleway --features alloc")
         assert commands[9].endswith("-p cloud-sdk-scaleway --features serde")
+        assert commands[10] == (
+            "check --locked --target x86_64-unknown-linux-gnu "
+            "--no-default-features -p cloud-sdk-scaleway --features "
+            "alloc,serde,control,sigv4,xml,aws-query,multipart,sse,generative,ingestion,remote-read,cockpit,topics,queues,registry,s3"
+        )
 
 
 def test_rejected_and_missing_targets() -> None:
@@ -218,7 +223,7 @@ def test_every_transport_feature_fails_on_unsupported_targets() -> None:
         result = run(["--portable", "aarch64-linux-android"], environment)
         assert result.returncode == 0, result
         commands = log.read_text(encoding="ascii").splitlines()
-        assert len(commands) == 13, commands
+        assert len(commands) == 14, commands
         assert commands[-3:] == [
             "check --locked --target aarch64-linux-android "
             "--no-default-features -p cloud-sdk-reqwest --features blocking-rustls",

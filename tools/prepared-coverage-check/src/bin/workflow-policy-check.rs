@@ -45,8 +45,12 @@ cargo deny --manifest-path tools/prepared-coverage-check/Cargo.toml \
     "scripts/check_sbom_freshness.sh",
     "scripts/check_hetzner_api_surface.sh --fetch",
 ];
-const ALLOWED_ENVIRONMENT: [(&str, &str); 5] = [
+const ALLOWED_ENVIRONMENT: [(&str, &str); 9] = [
     ("CARGO_TERM_COLOR", "always"),
+    ("CARGO_INCREMENTAL", "0"),
+    ("CARGO_PROFILE_DEV_DEBUG", "0"),
+    ("CARGO_PROFILE_TEST_DEBUG", "0"),
+    ("CARGO_PROFILE_RELEASE_DEBUG", "0"),
     ("RUSTDOCFLAGS", "-D warnings"),
     ("RUST_VERSION", "${{ matrix.rust }}"),
     ("TARGET", "${{ matrix.target }}"),

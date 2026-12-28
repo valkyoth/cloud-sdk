@@ -175,6 +175,22 @@ def test_publish_command_fails() -> None:
     assert_fails("not explicitly approved", lambda: checker.check_workflow(path))
 
 
+def test_ci_build_options_are_exact_strings() -> None:
+    for name in ("CARGO_INCREMENTAL", "CARGO_PROFILE_DEV_DEBUG",
+                 "CARGO_PROFILE_TEST_DEBUG", "CARGO_PROFILE_RELEASE_DEBUG"):
+        for value in ('"0"', '"1"', '"false"', '0'):
+            path = workflow(
+                "name: Test\npermissions: {contents: read}\n"
+                f"env: {{{name}: {value}}}\n"
+                "jobs:\n  test:\n    runs-on: ubuntu-latest\n"
+                "    steps:\n      - run: scripts/checks.sh\n"
+            )
+            if value == '"0"':
+                checker.check_workflow(path)
+            else:
+                assert_fails("environment", lambda: checker.check_workflow(path))
+
+
 def test_environment_constructed_publish_command_fails() -> None:
     path = workflow(
         "name: Test\npermissions: {contents: read}\njobs:\n  test:\n"
@@ -475,6 +491,7 @@ def main() -> None:
         test_excessive_yaml_events_fail_before_dom_construction,
         test_unlisted_yaml_workflow_fails_inventory,
         test_publish_command_fails,
+        test_ci_build_options_are_exact_strings,
         test_environment_constructed_publish_command_fails,
         test_execution_modifiers_fail,
         test_secret_context_fails,
