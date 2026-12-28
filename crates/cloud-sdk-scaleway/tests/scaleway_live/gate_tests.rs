@@ -137,6 +137,43 @@ fn live_profiles_require_distinct_approval() {
         &vars
     ));
     assert!(!check_profile(Profile::Catalogs, true, &args, &alt));
+    let mut recheck = args;
+    recheck[2] = "catalog::recheck_public_schemas";
+    let reviewed = vars.map(|(key, value)| {
+        (
+            key,
+            if key == "CLOUD_SDK_SCALEWAY_LIVE" {
+                "recheck-schemas-once"
+            } else {
+                value
+            },
+        )
+    });
+    assert!(check_profile(
+        Profile::RecheckCatalogs,
+        true,
+        &recheck,
+        &reviewed
+    ));
+    for (profile, name, environment) in [
+        (Profile::EdgeNodes, ARGS, ENV),
+        (Profile::Catalogs, args, vars),
+        (Profile::ExtendedCatalogs, other, alt),
+    ] {
+        assert!(!check_profile(profile, true, &name, &reviewed));
+        assert!(!check_profile(
+            Profile::RecheckCatalogs,
+            true,
+            &recheck,
+            &environment
+        ));
+        assert!(!check_profile(
+            Profile::RecheckCatalogs,
+            true,
+            &name,
+            &reviewed
+        ));
+    }
     let mut extra = vars.to_vec();
     extra.push(("CI", "true"));
     assert!(!check_profile(Profile::Catalogs, true, &args, &extra));

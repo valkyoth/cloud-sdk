@@ -15,6 +15,8 @@ pub(super) enum Profile {
     Catalogs,
     #[cfg(unix)]
     ExtendedCatalogs,
+    #[cfg(unix)]
+    RecheckCatalogs,
 }
 
 pub(super) fn admit(
@@ -30,6 +32,8 @@ pub(super) fn admit(
         Profile::Catalogs => ("catalog::read_public_catalogs", "public-catalogs-once"),
         #[cfg(unix)]
         Profile::ExtendedCatalogs => ("catalog::read_extended_catalogs", "extended-catalogs-once"),
+        #[cfg(unix)]
+        Profile::RecheckCatalogs => ("catalog::recheck_public_schemas", "recheck-schemas-once"),
     };
     if !terminal || !args.eq(["--ignored", "--exact", name, "--test-threads=1"]) {
         return Err(DENIED);

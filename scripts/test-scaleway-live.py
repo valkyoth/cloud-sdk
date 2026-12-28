@@ -15,6 +15,7 @@ PINNED = ROOT / "provider-drift/scaleway"
 LIVE = "read_only_edge_nodes"
 CATALOG = "catalog::read_public_catalogs"
 EXTENDED = "catalog::read_extended_catalogs"
+RECHECK = "catalog::recheck_public_schemas"
 CATALOG_HASH = "ffb743ad89cadc7fe05adb41f95b78fd51748bfc03896167b073d18ed166f32c"
 TEST = "scaleway_live"
 SCHEMA_HASH = "19ba53db0eab4d575b7b825d683408593c69b892020d576696b579e2bbfab2c8"
@@ -58,6 +59,7 @@ UNIX = {
     "gate::tests::live_profiles_require_distinct_approval",
     "catalog::finite_walk_stops_without_retrying_or_following_pages",
     "catalog::primary_and_extended_are_disjoint_and_complete",
+    "catalog::recheck_only_visits_previous_typed_rejections",
     "catalog::public_catalog_requests_are_exact_unscoped_reads",
     "catalog::invalid_catalog_inventories_do_not_authorize_requests",
     "source::tests::catalog_tokens_are_independently_protected",
@@ -186,8 +188,8 @@ def check_fixtures():
         env["SystemRoot"] = os.environ["SystemRoot"]
     binary = build("cloud-sdk-scaleway", TEST, "control,blocking-rustls", "--test", TEST)
     names = FIXTURES | (UNIX if os.name == "posix" else set())
-    ignored = {LIVE, CATALOG, EXTENDED} if os.name == "posix" else {LIVE}
-    require({LIVE, CATALOG, EXTENDED}.isdisjoint(names))
+    ignored = {LIVE, CATALOG, EXTENDED, RECHECK} if os.name == "posix" else {LIVE}
+    require({LIVE, CATALOG, EXTENDED, RECHECK}.isdisjoint(names))
     # Listing is the only use of --ignored. Never invoke the operator test, even to fail it.
     for flags, expected in [(["--list", "--ignored"], ignored), (["--list"], names | ignored)]:
         lines = run([binary, *flags], env, 15)

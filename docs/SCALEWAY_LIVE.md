@@ -39,6 +39,20 @@ the first 15 entries were attempted once each. The process correctly failed:
   The remaining 16 entries were not attempted by this binary. The staged
   executable was removed. No remote resource cleanup was needed.
 
+The disjoint second group ran once at
+`50bcd5dc53f9223880cc6ae22ae4e1278eea6edd`
+(executable SHA-256 `82e507defa69ce804d7a5d8ab64e42795abb008c4307f980a603911610b6428a`).
+All 16 were attempted. The process correctly failed:
+
+- Seven matched: Data Warehouse presets and versions, Kafka node types
+  and versions, InterLink PoPs, VPN gateway types and Instance v2 volume types.
+- The two Apple Silicon listings failed scope checks. Seven other HTTP
+  successes failed value checks: Serverless SQL versions, the three
+  Data Lab catalogs, transactional email offers, Block v1alpha1 volume
+  types and Instance v2 server types.
+- The executable was removed. No resource was changed. The key remains
+  isolated pending the separately authorized diagnostic and verification.
+
 Evidence applies only to the listed revisions and operations. Async paths,
 other products and later changes use offline fixtures. Approval details
 stay outside Git.
@@ -111,6 +125,10 @@ are checked against each target using a mock before the credential file opens.
   the initial page, or product activation. A request using `page_size` or
   `per_page` asks for three entries. Never follow returned references.
 - Two disjoint groups: primary (rows 1-15) and extended (rows 16-31).
+  An independently gated schema recheck covers **only** the 15 typed
+  rejections (rows 3, 4, 6-8, 10, 16-21 and 28-30, one-based). It is
+  never selected automatically. It excludes File Storage and every
+  previously accepted response. Its membership is checked before key I/O.
   At least one second between serial HTTPS GETs, 180 seconds per group.
   The same per-request timeouts and byte caps apply.
   There is no fallback to another route version. A transport or HTTP
@@ -197,6 +215,8 @@ IAM, provider behavior, or anonymous access.
    `edge-nodes-once` with `public-catalogs-once` and `read_only_edge_nodes`
    with `catalog::read_public_catalogs` for the first group. For the second,
    use `extended-catalogs-once` and `catalog::read_extended_catalogs` instead.
+   The separate recheck requires `recheck-schemas-once` and
+   `catalog::recheck_public_schemas`, with explicit fresh authorization.
    Do not execute profiles together.
    No test filter expansion, ambient API configuration, token variable,
    proxy, logging flag, arbitrary credential filename or CI marker is accepted.

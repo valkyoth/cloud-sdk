@@ -21,6 +21,25 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 const PINS: &str = include_str!("catalog/cases.tsv");
 const CAP: usize = 31;
 const PRIMARY: usize = 15;
+// Only the typed HTTP successes rejected on 2026-12-28. Never infer a
+// follow-up from runtime results or include the File Storage server error.
+const RECHECK: [&str; 15] = [
+    "instance/v1/Api/ListServersTypes",
+    "instance/v1/Api/ListVolumesTypes",
+    "k8s/v1/Api/ListVersions",
+    "k8s/v1/Api/ListClusterTypes",
+    "lb/v1/ZonedApi/ListLbTypes",
+    "rdb/v1/Api/ListNodeTypes",
+    "apple_silicon/v1alpha1/Api/ListOS",
+    "apple_silicon/v1alpha1/Api/ListServerTypes",
+    "serverless_sqldb/v1alpha1/Api/ListVersions",
+    "datalab/v1beta1/Api/ListClusterVersions",
+    "datalab/v1beta1/Api/ListNodeTypes",
+    "datalab/v1beta1/Api/ListNotebookVersions",
+    "transactional_email/v1alpha1/Api/ListOffers",
+    "block/v1alpha1/Api/ListVolumeTypes",
+    "instance/v2alpha1/Api/ListServerTypes",
+];
 const FAILED: &str = "catalog check failed; no retry";
 
 struct Read {
@@ -217,6 +236,24 @@ fn read_extended_catalogs() -> Check {
     live(gate::Profile::ExtendedCatalogs)
 }
 
+#[test]
+#[ignore = "operator only: separately approved schema recheck"]
+fn recheck_public_schemas() -> Check {
+    live(gate::Profile::RecheckCatalogs)
+}
+
+fn check_selection(reads: &[Read], selected: &[&str]) -> Check {
+    let mut matched = reads
+        .iter()
+        .map(|read| read.id)
+        .filter(|id| selected.contains(id));
+    if matched.by_ref().eq(selected.iter().copied()) && !selected.is_empty() {
+        Ok(())
+    } else {
+        Err(POLICY)
+    }
+}
+
 fn live(profile: gate::Profile) -> Check {
     let terminal = std::io::stdin().is_terminal()
         && std::io::stdout().is_terminal()
@@ -233,6 +270,7 @@ fn live(profile: gate::Profile) -> Check {
                 || std::process::exit(124),
                 || {
                     phase(READS, PINS, preflight)?;
+                    check_selection(READS, &RECHECK)?;
                     let key = source::load(home)?;
                     walk(
                         profile,
@@ -256,14 +294,14 @@ fn walk(
 ) -> Check {
     let mut first = true;
     let mut index = 0usize;
-    let group = match profile {
-        gate::Profile::Catalogs => 0..PRIMARY,
-        gate::Profile::ExtendedCatalogs => PRIMARY..CAP,
-        gate::Profile::EdgeNodes => return Err(POLICY),
-    };
     let mut rejected = false;
     phase(READS, PINS, |read, target| {
-        let included = group.contains(&index);
+        let included = match profile {
+            gate::Profile::Catalogs => index < PRIMARY,
+            gate::Profile::ExtendedCatalogs => index >= PRIMARY,
+            gate::Profile::RecheckCatalogs => RECHECK.contains(&read.id),
+            gate::Profile::EdgeNodes => return Err(POLICY),
+        };
         index = index.checked_add(1).ok_or(POLICY)?;
         if !included {
             return Ok(());
@@ -319,6 +357,36 @@ fn primary_and_extended_are_disjoint_and_complete() -> Check {
         }
     }
     assert_eq!(seen.len(), CAP);
+    Ok(())
+}
+
+#[test]
+fn recheck_only_visits_previous_typed_rejections() -> Check {
+    check_selection(READS, &RECHECK)?;
+    let mut invalid = RECHECK;
+    invalid.swap(0, 1);
+    assert!(check_selection(READS, &invalid).is_err());
+    assert!(check_selection(READS, &[]).is_err());
+    assert!(check_selection(READS, &["unknown"]).is_err());
+    assert!(check_selection(READS, &[RECHECK[0], RECHECK[0]]).is_err());
+    let mut seen = Vec::new();
+    walk(
+        gate::Profile::RecheckCatalogs,
+        |read, _| {
+            seen.push(read.id);
+            Ok(Observation::Matched)
+        },
+        || {},
+        |_, _| Ok(()),
+    )?;
+    let expected: Vec<_> = READS
+        .iter()
+        .enumerate()
+        .filter(|(index, _)| matches!(index, 2 | 3 | 5..=7 | 9 | 15..=20 | 27..=29))
+        .map(|(_, read)| read.id)
+        .collect();
+    assert_eq!(seen, expected);
+    assert_eq!(seen, RECHECK);
     Ok(())
 }
 
