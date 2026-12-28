@@ -43,6 +43,8 @@ impl core::error::Error for CredentialScopeError {
 pub type BearerCredentialScopeError = CredentialScopeError;
 /// Basic-scope construction failure.
 pub type BasicCredentialScopeError = CredentialScopeError;
+/// Named-header scope construction failure.
+pub type NamedHeaderCredentialScopeError = CredentialScopeError;
 
 struct OwnedCredentialScope {
     provider: ProviderId,
@@ -250,6 +252,7 @@ macro_rules! define_scope {
 
 define_scope!(BearerCredentialScope, "BearerCredentialScope");
 define_scope!(BasicCredentialScope, "BasicCredentialScope");
+define_scope!(NamedHeaderCredentialScope, "NamedHeaderCredentialScope");
 
 /// Initial bearer token and its immutable authentication scope.
 pub struct BearerCredential {

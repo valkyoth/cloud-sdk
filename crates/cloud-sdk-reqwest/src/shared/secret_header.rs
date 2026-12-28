@@ -29,14 +29,14 @@ fn into_header_value(owner: SanitizedHeaderValue) -> Result<HeaderValue, ()> {
     Ok(value)
 }
 
-struct SanitizedHeaderValue {
+pub(super) struct SanitizedHeaderValue {
     bytes: Vec<u8>,
     #[cfg(test)]
     drop_probe: Option<Arc<AtomicUsize>>,
 }
 
 impl SanitizedHeaderValue {
-    fn copy_from(source: &[u8]) -> Result<Self, ()> {
+    pub(super) fn copy_from(source: &[u8]) -> Result<Self, ()> {
         let mut bytes = Vec::new();
         bytes.try_reserve_exact(source.len()).map_err(|_| ())?;
         bytes.extend_from_slice(source);
@@ -45,6 +45,11 @@ impl SanitizedHeaderValue {
             #[cfg(test)]
             drop_probe: None,
         })
+    }
+
+    #[cfg(test)]
+    pub(super) fn observe_drop(&mut self, probe: Arc<AtomicUsize>) {
+        self.drop_probe = Some(probe);
     }
 }
 
@@ -59,6 +64,7 @@ impl Drop for SanitizedHeaderValue {
         sanitize_bytes(&mut self.bytes);
         #[cfg(test)]
         if let Some(probe) = &self.drop_probe {
+            assert!(self.bytes.iter().all(|byte| *byte == 0));
             probe.fetch_add(1, Ordering::SeqCst);
         }
     }

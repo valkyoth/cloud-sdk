@@ -47,7 +47,7 @@ pub(crate) fn validate_basic_authentication<'a>(
     validate_authentication(endpoint, scope, policy, allow_insecure_loopback)
 }
 
-fn validate_authentication<'a, S: CredentialScopeView>(
+pub(super) fn validate_authentication<'a, S: CredentialScopeView>(
     endpoint: EndpointIdentity<'a>,
     scope: &'a S,
     policy: AuthenticationScopePolicy<'a>,

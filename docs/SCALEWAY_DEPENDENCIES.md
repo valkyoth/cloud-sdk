@@ -16,6 +16,12 @@ for protected token storage. Its default features remain off. Scoped access,
 rotation and last-reference cleanup are covered in the
 [credential policy](SCALEWAY_CREDENTIALS.md).
 
+The two optional native adapters select existing `cloud-sdk-reqwest` features
+on supported systems. Only these features require networking. The existing
+`cloud-sdk-testkit` is used in tests, not as a runtime dependency. The
+[X-Auth-Token adapter](SCALEWAY_NAMED_HEADER.md) admits a single protected
+extension field after endpoint and credential verification.
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `e9883d463f368dbdbf7f11175dcc8a762ce01555104ac70e83b4d84f6d058496` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `73efe2c3f800ab263c0f44a6903813d7d32cccc742b18cb39a23c282e39fcc1c` |

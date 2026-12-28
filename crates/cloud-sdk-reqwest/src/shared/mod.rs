@@ -23,6 +23,7 @@ mod endpoint;
 mod error;
 #[cfg(test)]
 mod headers;
+mod named_header;
 mod raw;
 #[cfg(feature = "fuzzing")]
 mod raw_fuzz;
@@ -52,6 +53,10 @@ pub use endpoint::{
     EndpointError, HttpsEndpoint, LinkLocalHttpEndpoint, MAX_CONFIGURED_ENDPOINT_BYTES,
 };
 pub use error::{BuildError, TransportError};
+pub use named_header::{
+    MAX_NAMED_HEADER_TOKEN_BYTES, NamedHeaderCredential, NamedHeaderCredentialError,
+    NamedHeaderCredentialSnapshot, NamedHeaderToken, NamedHeaderTokenError,
+};
 pub(crate) use raw::inspect_response_head;
 pub use raw::{
     AuthenticatedTransportFailure, MAX_RAW_REQUEST_BODY_BYTES, MAX_UPSTREAM_HTTP1_HEAD_BYTES,
@@ -74,7 +79,7 @@ pub use raw_wire_fuzz::fuzz_raw_http1_wire;
 pub(crate) use scope::CredentialScopeView;
 pub use scope::{
     BasicCredentialScope, BasicCredentialScopeError, BearerCredential, BearerCredentialScope,
-    BearerCredentialScopeError,
+    BearerCredentialScopeError, NamedHeaderCredentialScope, NamedHeaderCredentialScopeError,
 };
 pub(crate) use secret_header::sensitive_header_value;
 #[cfg(test)]

@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T08:32:18Z",
+    "created": "2026-12-28T08:37:53Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-7f12f5fa-93eb-4f84-a16c-1076a340a3be",
+  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-ead3ca55-18bb-424c-ad61-cd88be839674",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud_sdk",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "a43ae0c1b9aca349c759040a392993f54b2ea37a"
+          "checksumValue": "02eae30a6c93c9227582912275d4ed8a83f1478b"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -3385,7 +3385,17 @@
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
       "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.1.4"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",

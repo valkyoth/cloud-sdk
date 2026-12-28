@@ -9,7 +9,7 @@ pub enum BuildError {
     WebPkiRootsProtocolConfigurationFailed,
     /// Reqwest rejected the fixed hardened client configuration.
     ClientBuildFailed,
-    /// The bearer credential is bound to a different transport endpoint.
+    /// The credential is bound to a different transport endpoint.
     CredentialEndpointMismatch,
 }
 
@@ -74,7 +74,7 @@ impl_static_error!(TransportError,
     Self::CredentialStateUnavailable => "credential state is unavailable",
     Self::InsecureAuthenticationEndpoint => "authenticated transport endpoint is not HTTPS",
     Self::AuthenticationEndpointMismatch => "authentication endpoint differs from transport endpoint",
-    Self::AuthenticationScopeRejected => "bearer credential scope was rejected",
+    Self::AuthenticationScopeRejected => "credential scope was rejected",
     Self::TargetRejected => "request target was rejected",
     Self::MethodRejected => "request method was rejected",
     Self::MissingContentType => "request body content type is missing",

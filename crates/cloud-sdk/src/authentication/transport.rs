@@ -175,13 +175,22 @@ where
     let mut attempt = response
         .begin_attempt()
         .map_err(AsyncExecutionError::Response)?;
-    let completion = transport
-        .send_authenticated(request, attempt.staging())
+    let completion = send_attempt(transport, request, attempt.staging())
         .await
         .map_err(AsyncExecutionError::Transport)?;
     attempt
         .commit_completion(completion)
         .map_err(AsyncExecutionError::Response)
+}
+
+// Keep the trait's independently bounded lifetimes out of the driver's async
+// state so stable Rust can prove Send for shared transports (rust-lang/rust#100013).
+fn send_attempt<'a, T: AsyncAuthenticatedTransport + ?Sized>(
+    transport: &'a T,
+    request: AuthenticatedRequest<'a, 'a>,
+    response: AsyncResponseStaging<'a, '_>,
+) -> impl Future<Output = Result<ResponseCompletion, T::Error>> + Send + 'a {
+    transport.send_authenticated(request, response)
 }
 
 impl<T> LocalAsyncAuthenticatedTransport for T

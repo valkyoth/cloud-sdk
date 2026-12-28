@@ -36,6 +36,38 @@ support ingestion from mutable storage, account and origin bindings,
 explicit rotation and revocation. Select the credential family required by
 the operation. Rotating a local credential does not revoke a remote key.
 
+## Read Edge Services nodes
+
+The `blocking-rustls` feature enables this global, unpaginated read. The
+SDK binds the service, beta version and origin before injecting a single
+`X-Auth-Token`. Pass the secret key, not the access key or a header string.
+
+```no_run
+# #[cfg(feature = "blocking-rustls")]
+fn nodes(key: &mut [u8]) -> Result<(), Box<dyn core::error::Error>> {
+    use cloud_sdk_scaleway::{
+        control::{ControlClient, RequestTimeouts, edge_route},
+        credentials::XAuthToken,
+        identity::AccountScope,
+    };
+    use core::time::Duration;
+
+    let token = XAuthToken::from_mut_bytes(key)?; // clears the input
+    let timeouts = RequestTimeouts::new(Duration::from_secs(15), Duration::from_secs(5))?;
+    let client = ControlClient::blocking(edge_route()?, AccountScope::Unscoped, token, timeouts)?;
+    let mut body = vec![0; 524_288];
+    let nodes = client.list_edge_nodes(&mut body, &mut [0; 8192])?;
+    println!("{} edge addresses", nodes.addresses().len());
+    Ok(())
+}
+```
+
+With `async-rustls` and a running Tokio runtime, use
+`ControlClient::asynchronous` and await `list_edge_nodes_async` or
+`list_edge_nodes_local`. The built-in clients share rotation through
+`rotate_token`. They take ownership of an explicit token; an independent
+`Credentials` owner cannot revoke that token. Neither client retries.
+
 ## Features
 
 The default build uses `no_std` and has no allocator, runtime or network

@@ -6,6 +6,7 @@ mod basic_config;
 mod body;
 mod client;
 mod config;
+mod named_header;
 mod raw;
 mod runtime;
 mod streaming;
@@ -26,12 +27,18 @@ pub use crate::shared::{
     RequestTimeouts, TimeoutError, TokenRefreshError, TokenRotationError, TransportError,
     UserAgent, UserAgentError,
 };
+pub use crate::shared::{
+    MAX_NAMED_HEADER_TOKEN_BYTES, NamedHeaderCredential, NamedHeaderCredentialError,
+    NamedHeaderCredentialScope, NamedHeaderCredentialScopeError, NamedHeaderCredentialSnapshot,
+    NamedHeaderToken, NamedHeaderTokenError,
+};
 pub use basic_client::BlockingBasicClient;
 pub use basic_config::BlockingBasicClientBuilder;
 pub use client::BlockingClient;
 pub use config::{
     BlockingClientBuilder, RawBlockingClientBuilder, RawLinkLocalBlockingClientBuilder,
 };
+pub use named_header::{BlockingNamedHeaderClient, BlockingNamedHeaderClientBuilder};
 pub use raw::RawBlockingClient;
 
 #[cfg(test)]

@@ -43,6 +43,8 @@ fn async_send_future_stays_within_explicit_state_budget() {
     let mut headers = [0_u8; 8192];
     let request = prepared(&client, TransportRequest::new(Method::Get, target));
     let future = request.execute_async(&client, &mut output, &mut headers);
+    fn assert_send<T: Send>(_: &T) {}
+    assert_send(&future);
     let future_bytes = core::mem::size_of_val(&future);
     assert!(
         future_bytes <= 8_192,

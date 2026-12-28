@@ -4,6 +4,7 @@ mod basic_client;
 mod basic_config;
 mod client;
 mod config;
+mod named_header;
 mod raw;
 mod upload;
 
@@ -20,11 +21,17 @@ pub use crate::shared::{
     RequestTimeouts, TimeoutError, TokenRefreshError, TokenRotationError, TransportError,
     UserAgent, UserAgentError,
 };
+pub use crate::shared::{
+    MAX_NAMED_HEADER_TOKEN_BYTES, NamedHeaderCredential, NamedHeaderCredentialError,
+    NamedHeaderCredentialScope, NamedHeaderCredentialScopeError, NamedHeaderCredentialSnapshot,
+    NamedHeaderToken, NamedHeaderTokenError,
+};
 pub use crate::shared::{RawUpload, StreamingResponse};
 pub use basic_client::AsyncBasicClient;
 pub use basic_config::AsyncBasicClientBuilder;
 pub use client::AsyncClient;
 pub use config::{AsyncClientBuilder, RawAsyncClientBuilder, RawLinkLocalAsyncClientBuilder};
+pub use named_header::{AsyncNamedHeaderClient, AsyncNamedHeaderClientBuilder};
 pub use raw::RawAsyncClient;
 
 #[cfg(test)]

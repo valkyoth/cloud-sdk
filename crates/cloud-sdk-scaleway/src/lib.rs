@@ -7,6 +7,8 @@ extern crate alloc;
 extern crate std;
 
 #[cfg(feature = "alloc")]
+pub mod control;
+#[cfg(feature = "alloc")]
 pub mod credentials;
 pub mod endpoint;
 pub mod identity;

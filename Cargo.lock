@@ -188,7 +188,9 @@ name = "cloud-sdk-scaleway"
 version = "0.0.0"
 dependencies = [
  "cloud-sdk",
+ "cloud-sdk-reqwest",
  "cloud-sdk-sanitization",
+ "cloud-sdk-testkit",
  "serde",
  "serde_json",
 ]

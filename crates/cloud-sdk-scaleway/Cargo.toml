@@ -20,13 +20,17 @@ default = []
 alloc = ["cloud-sdk/alloc", "dep:cloud-sdk-sanitization", "cloud-sdk-sanitization/alloc"]
 serde = ["alloc", "dep:serde"]
 std = ["alloc", "cloud-sdk/std"]
+blocking-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/blocking-rustls"]
+async-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/async-rustls"]
 
 [dependencies]
 cloud-sdk.workspace = true
+cloud-sdk-reqwest = { workspace = true, optional = true }
 cloud-sdk-sanitization = { workspace = true, optional = true }
 serde = { workspace = true, optional = true }
 
 [dev-dependencies]
+cloud-sdk-testkit.workspace = true
 serde_json.workspace = true
 
 [lints]
