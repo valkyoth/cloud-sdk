@@ -75,6 +75,12 @@ impl<'a> PageScope<'a> {
     pub const fn rate_scope(self) -> RateScope<'a> {
         self.rate
     }
+
+    /// The exact operation assigned to this traversal.
+    #[must_use]
+    pub const fn operation(self) -> OperationId {
+        self.operation
+    }
 }
 
 impl fmt::Debug for PageScope<'_> {

@@ -1,4 +1,6 @@
 use super::*;
+#[cfg(feature = "std")]
+use crate::std as test_std;
 use core::cell::Cell;
 
 const AT: fn(u64) -> PermitTimestamp = PermitTimestamp::from_seconds;
@@ -317,7 +319,7 @@ fn queued_observed_attempts_sample_the_clock_at_first_poll() {
 #[cfg(feature = "std")]
 #[test]
 fn unwinding_decoder_clears_storage_and_preserves_uncertainty() {
-    use std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
+    use test_std::panic::{AssertUnwindSafe, catch_unwind, resume_unwind};
     let mut storage = [3; 2048];
     let plan = plan(&mut storage);
     let mut permit = ok(DestructivePermit::new(plan.subject(), AT(1)));
@@ -328,7 +330,7 @@ fn unwinding_decoder_clears_storage_and_preserves_uncertainty() {
     let failed = catch_unwind(AssertUnwindSafe(|| {
         let _ =
             attempt.execute_blocking_observed(&|| AT(3), &wire, &mut body, &mut headers, |_| {
-                resume_unwind(std::boxed::Box::new("decoder stopped"))
+                resume_unwind(test_std::boxed::Box::new("decoder stopped"))
             });
     }));
     assert!(failed.is_err());

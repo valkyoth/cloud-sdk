@@ -1,0 +1,14 @@
+"""Reviewed constraints not fully expressed by the public OpenAPI documents."""
+
+# Required payload fields for typed constructors. OpenAPI "required" and
+# required method/path/query parameters remain additive and never relaxed.
+REQUIRED = {
+    "account/v3/ContractApi/CheckContractSignature": "organization_id contract_type contract_name",
+    "account/v3/ContractApi/CreateContractSignature": "organization_id contract_type contract_name validated",
+    "account/v3/ProjectApi/CreateProject": "organization_id name",
+    "account/v3/ProjectApi/DeleteProjectWithResources": "project_name",
+    "account/v3/ProjectApi/SetProjectQualification": "qualification",
+    "annotations/v1/Api/CreateBinding": "target_srn value_id",
+    "annotations/v1/Api/CreateKey": "organization_id name",
+    "annotations/v1/Api/CreateValue": "key_id name",
+}

@@ -118,6 +118,16 @@ impl<'a> PageObservation<'a> {
             .get("x-total-count")
             .map(|h| decimal(h.value()))
             .transpose()?;
+        Self::from_checked(scope, entries, body_bytes, total_count, header_total)
+    }
+
+    pub(crate) fn from_checked(
+        scope: PageScope<'a>,
+        entries: usize,
+        body_bytes: u64,
+        total_count: Option<u64>,
+        header_total: Option<u64>,
+    ) -> Result<Self, ProgressError> {
         if let (Some(body), Some(header)) = (total_count, header_total)
             && body != header
         {

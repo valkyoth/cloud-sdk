@@ -52,3 +52,14 @@ association is an error even in development. Source generation never writes
 implementation evidence. The final gate must also exercise request and response
 fixtures, permit, retry, delivery, error and workflow policy, not just compare
 the ledger.
+
+The [control execution report](../provider-drift/scaleway/control-execution.jsonl)
+records each generated control contract's exact digest and the names of its
+successful tests. `python3 scripts/check_scaleway_control_execution.py` runs
+the transport fixtures and compares all three modes separately to that report.
+The test harness records a hit only after checking the exact exchange, decoding
+the typed response and consuming the expected request. A negative fixture
+alone never counts. After reviewing a change, use `--write` to record passing
+fixtures. Only static test names and schema IDs are emitted; no credentials,
+paths, bodies or provider data are included. These are offline tests, not
+evidence of access to a live customer account.

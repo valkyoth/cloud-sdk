@@ -269,11 +269,17 @@ class ArtifactRegistry(unittest.TestCase):
                         CreateArtifactTag=("POST", tags), DeleteArtifactTags=("DELETE", tags))
         self.assertEqual(expected, {r["operation_id"]: (r["method"], r["path"]) for r in entry["operations"]})
         with patch.object(coverage, "schemas", return_value=[(entry, schema)]):
+            with self.assertRaisesRegex(InventoryError, "stale risk review"):
+                coverage.summarize(coverage.control_contracts(control))
+        # The approved scope adds this flag to the raw SDK projection. Losing
+        # the flag must never silently turn it into a listed public contract.
+        with patch.object(coverage, "schemas", return_value=[(entry | {"experimental": True}, schema)]):
             ledger = coverage.summarize(coverage.control_contracts(control))
         self.assertEqual(len(ledger), 18)
         self.assertEqual(sum(r["fields"] for r in ledger.values()), 428)
         for key, row in ledger.items():
             self.assertTrue(key.startswith("artifactregistry/v1alpha1/Api/"))
+            self.assertEqual(row["stability"], "experimental")
             self.assertEqual((row["owner"], row["locality"], row["responses"]), (28, "region", ["2XX"]))
             self.assertEqual((row["authority"], row["auth"]), ("api.scaleway.com", "X-Auth-Token"))
             self.assertEqual(row["source"], s.RAW + s.ART)

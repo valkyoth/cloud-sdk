@@ -4,6 +4,13 @@ Scaleway provider for [cloud-sdk](https://github.com/valkyoth/cloud-sdk).
 This branch is under development. The crate is not published. Source
 inventories describe provider contracts, not completed SDK coverage.
 
+From a checkout of the `scaleway` branch, replace the path with the
+absolute location of the provider in that checkout:
+
+```sh
+cargo add cloud-sdk-scaleway --path /path/to/cloud-sdk/crates/cloud-sdk-scaleway --features control,blocking-rustls
+```
+
 > **Costs:** A Scaleway request can create charges, change access or delete
 > data. Check the account, product, region, resource, cost and operation
 > before authorizing a request. Access keys do not provide a spending limit.
@@ -35,6 +42,46 @@ With `alloc`, [credentials](https://github.com/valkyoth/cloud-sdk/blob/scaleway/
 support ingestion from mutable storage, account and origin bindings,
 explicit rotation and revocation. Select the credential family required by
 the operation. Rotating a local credential does not revoke a remote key.
+
+## List projects
+
+Enable `control` and `blocking-rustls` for this example. The caller supplies
+the current Unix time and one organization's ID. The SDK will not guess
+an account, switch regions or silently fetch more pages.
+
+```no_run
+# #[cfg(all(feature = "control", feature = "blocking-rustls"))]
+fn count_projects(organization: &str, key: &mut [u8], now: u64)
+    -> Result<usize, Box<dyn core::error::Error>>
+{
+    use cloud_sdk_scaleway::{
+        control::{ControlClient, Intent, Operation, RequestTimeouts,
+            account::v3::project::{ListProjects, ListProjectsResponse},
+            execute::WallClockTimestamp},
+        credentials::XAuthToken,
+        identity::{AccountScope, Locality, OrganizationId},
+    };
+    use core::time::Duration;
+
+    let token = XAuthToken::from_mut_bytes(key)?;
+    let scope = AccountScope::Organization(OrganizationId::new(organization)?);
+    let bounds = RequestTimeouts::new(Duration::from_secs(15), Duration::from_secs(5))?;
+    let client = ControlClient::blocking(ListProjects::route(Locality::Global)?, scope, token, bounds)?;
+    let request = ListProjects::request(organization)?.with(ListProjects::PAGE_SIZE, 25)?;
+    let page = client.read_blocking(
+        &request, Intent::default(), WallClockTimestamp::new(now),
+        &mut vec![0; 524_288], &mut [0; 8192],
+    )?;
+    let projects = page.data()?.get(ListProjectsResponse::PROJECTS)?.required()?;
+    Ok(projects.iter().len())
+}
+```
+
+With `control` and `async-rustls`, use `asynchronous` with `read_async`
+or `read_local_async`. Neither read helper can send a mutation or a billable
+read. See [control operations](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CONTROL.md)
+and [account policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_ACCOUNT.md)
+for approval, scope, field handling and success validation.
 
 ## Read Edge Services nodes
 

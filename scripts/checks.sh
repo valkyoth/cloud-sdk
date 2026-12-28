@@ -43,6 +43,7 @@ python3 scripts/check_scaleway_drift.py
 python3 scripts/test-scaleway-coverage.py
 python3 scripts/test-scaleway-risk.py
 python3 scripts/test-scaleway-control-drift.py
+python3 scripts/test-scaleway-control.py
 python3 scripts/test-scaleway-drift.py
 scripts/check_scaleway_features.sh
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin source-yaml-json

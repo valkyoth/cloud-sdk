@@ -184,7 +184,11 @@ def verify(*, write: bool = False, complete: bool = False, show: str | None = No
         require(LEDGER.stat().st_size == len(expected) and LEDGER.read_bytes() == expected,
                 "Scaleway source ledger is stale; review --show and regenerate explicitly")
     # Implementation evidence must come from checked code, never the source ledger itself.
-    verify_links(entries, {}, complete=complete)
+    if not write:
+        from generate_scaleway_control import generate
+        from check_scaleway_control_execution import verified
+        evidence = verified(generate(entries))
+        verify_links(entries, evidence, complete=complete)
     return entries
 
 

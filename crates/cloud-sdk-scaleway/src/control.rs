@@ -9,6 +9,13 @@ use cloud_sdk::operation::PreparedExecutionError;
 use cloud_sdk::transport::BoundTransport;
 use core::fmt;
 
+#[cfg(feature = "control")]
+mod api;
+#[cfg(feature = "control")]
+pub use api::*;
+#[cfg(feature = "control")]
+pub mod execute;
+
 mod nodes;
 pub use nodes::{EdgeNodes, edge_route};
 #[cfg(any(feature = "blocking-rustls", feature = "async-rustls"))]

@@ -61,6 +61,8 @@ fi
 for source in \
     crates/cloud-sdk/src/authentication/signing/tests.rs \
     crates/cloud-sdk/src/authentication/signing/tests/output.rs \
+    crates/cloud-sdk/src/operation/observed/tests/permit.rs \
+    crates/cloud-sdk-scaleway/src/control/api/tests.rs \
     crates/cloud-sdk-cratesio/src/credentials/tests.rs \
     crates/cloud-sdk-cratesio/src/wire/policy_tests.rs
 do

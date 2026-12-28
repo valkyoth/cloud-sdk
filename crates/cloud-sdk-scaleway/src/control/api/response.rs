@@ -1,0 +1,205 @@
+use super::intent::Subject;
+use super::schema::{Collection, Pages, Paging, Reply};
+use super::*;
+use crate::control::execute::{MAX_BODY_BYTES, Metadata, Response};
+use crate::progress::{PageObservation, PageScope, ProgressError};
+use crate::wire::json;
+use core::marker::PhantomData;
+
+/// A schema-, scope- and HTTP-checked response. A success can still describe a
+/// pending task: always inspect the operation's state and per-item outcomes.
+#[must_use]
+pub struct ControlResponse<O: Operation> {
+    data: Option<Value>,
+    metadata: Metadata,
+    page: Option<Page>,
+    marker: PhantomData<O>,
+}
+
+impl<O: Operation> fmt::Debug for ControlResponse<O> {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        out.write_str("ControlResponse([redacted])")
+    }
+}
+
+impl<O: Operation> ControlResponse<O> {
+    /// Access the operation's typed JSON object. No-content successes have none.
+    pub fn data(&self) -> Result<View<'_, O::Output>> {
+        View::new(self.data.as_ref().ok_or(ContractError::Missing)?)
+    }
+
+    /// The actual HTTP status and retained rate/total evidence.
+    #[must_use]
+    pub const fn metadata(&self) -> Metadata {
+        self.metadata
+    }
+
+    /// Traversal evidence when the operation has countable pages.
+    #[must_use]
+    pub const fn page(&self) -> Option<Page> {
+        self.page
+    }
+}
+
+/// Validated observations for exactly one page. No URL is followed.
+#[derive(Clone, Copy, Debug)]
+pub struct Page {
+    operation: OperationId,
+    count: usize,
+    bytes: u64,
+    body_total: Option<u64>,
+    header_total: Option<u64>,
+}
+
+impl Page {
+    /// Actual item count, not the requested page size.
+    #[must_use]
+    pub const fn count(self) -> usize {
+        self.count
+    }
+
+    /// Validated count, if reported by this traversal style.
+    #[must_use]
+    pub fn total(self) -> Option<u64> {
+        self.body_total.or(self.header_total)
+    }
+
+    /// Combine with the traversal's original filter, locality and account identity.
+    /// The caller must ensure the selection still represents that exact request.
+    pub fn observation(
+        self,
+        scope: PageScope<'_>,
+    ) -> core::result::Result<PageObservation<'_>, ProgressError> {
+        if self.operation != scope.operation() {
+            return Err(ProgressError::ScopeMismatch);
+        }
+        PageObservation::from_checked(
+            scope,
+            self.count,
+            self.bytes,
+            self.body_total,
+            self.header_total,
+        )
+    }
+}
+
+pub(super) fn decode<O: Operation>(
+    subject: Subject<'_>,
+    response: Response<'_>,
+) -> Result<ControlResponse<O>> {
+    let metadata = response.metadata();
+    let spec = &O::SPEC;
+    if spec.pages.is_some()
+        && response
+            .checked()
+            .with_headers(|h| h.get("link").is_some() || h.get("location").is_some())
+    {
+        return Err(ContractError::Value);
+    }
+    response.into_checked().decode_owned(|observed| {
+        let bytes = observed.body();
+        let data = match spec.reply {
+            Reply::Empty204 | Reply::Empty2xx if bytes.is_empty() => None,
+            Reply::Json200 | Reply::Json201 | Reply::Json2xx => {
+                let value = json::decode(bytes, MAX_BODY_BYTES)?;
+                validation::response(<O::Output as schema::Sealed>::definition(), &value)?;
+                subject.check_result(spec, &value)?;
+                Some(value)
+            }
+            _ => return Err(ContractError::Value),
+        };
+        let page = match spec.pages {
+            Some(profile) => pagination(
+                profile,
+                spec.operation,
+                subject,
+                metadata,
+                bytes.len(),
+                data.as_ref().ok_or(ContractError::Missing)?,
+            )?,
+            None => None,
+        };
+        Ok(ControlResponse {
+            data,
+            metadata,
+            page,
+            marker: PhantomData,
+        })
+    })
+}
+
+fn pagination(
+    profile: Pages,
+    operation: OperationId,
+    subject: Subject<'_>,
+    metadata: Metadata,
+    bytes: usize,
+    value: &Value,
+) -> Result<Option<Page>> {
+    let collection = value.required(profile.name)?;
+    let count = match profile.kind {
+        Collection::Array => collection.array()?.len(),
+        Collection::Map => {
+            let mut n = 0usize;
+            output::visit(collection, |_, _| {
+                n = n.checked_add(1).ok_or(ContractError::Limit)?;
+                Ok(())
+            })?;
+            n
+        }
+        Collection::File => return Ok(None),
+    };
+    let requested = match profile.style {
+        Paging::PageSize | Paging::PageToken => subject.query("page_size"),
+        Paging::PerPage => subject.query("per_page"),
+    };
+    let max = requested
+        .map(Part::integer)
+        .transpose()?
+        .unwrap_or(i128::from(profile.maximum));
+    if i128::try_from(count).map_err(|_| ContractError::Limit)? > max {
+        return Err(ContractError::Limit);
+    }
+    let body_total = value
+        .get("total_count")?
+        .map(validation::unsigned)
+        .transpose()?;
+    let header_total = metadata.total_count;
+    let total = body_total.or(header_total);
+    if let (Some(a), Some(b)) = (body_total, header_total)
+        && a != b
+    {
+        return Err(ContractError::Value);
+    }
+    if profile.style == Paging::PageToken {
+        if total.is_some() {
+            return Err(ContractError::Value);
+        }
+        if let Some(cursor) = value.get("next_page_token")? {
+            cursor.with_text(|token| {
+                if !token.is_empty()
+                    && (count == 0
+                        || token.contains(char::is_control)
+                        || subject.query("page_token").map(Part::text).transpose()? == Some(token))
+                {
+                    return Err(ContractError::Value);
+                }
+                Ok(())
+            })??;
+        }
+    } else if (profile.header && header_total.is_none())
+        || (!profile.header && body_total.is_none())
+    {
+        return Err(ContractError::Missing);
+    }
+    if total.is_some_and(|n| u64::try_from(count).map_or(true, |c| c > n)) {
+        return Err(ContractError::Value);
+    }
+    Ok(Some(Page {
+        operation,
+        count,
+        bytes: u64::try_from(bytes).map_err(|_| ContractError::Limit)?,
+        body_total,
+        header_total,
+    }))
+}
