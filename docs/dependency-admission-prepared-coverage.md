@@ -5,17 +5,21 @@ Status: admitted only in the excluded, non-published
 
 Checked: 2026-12-28.
 
-The 0.2.2 YAML refresh rejects raw NUL input and duplicate mapping keys by
-default. Existing bounded event preflight and workflow rejection regressions
-remain enabled; duplicate-key permissive loading is not selected.
+The 0.5.0 YAML refresh retains raw NUL and duplicate-key rejection. Both
+tools cap block depth at 64 in the scanner and count all nested collections
+at the event layer, including flow and indentless sequences. Explicit tags
+are rejected before scalar resolution, including the additional core-tag
+forms recognized by this release. Permissive duplicate handling and alias
+expansion are not enabled. The locked source schemas produce byte-identical
+JSON with 0.4.1 and 0.5.0.
 
 ## Packages
 
 | Component | Version | Role | License | Rust |
 | --- | --- | --- | --- | --- |
-| `syn` | `3.0.10` | Rust source and macro-input parser | MIT OR Apache-2.0 | 1.71 |
-| `saphyr` | `0.4.1` | bounded YAML document parser | MIT OR Apache-2.0 | 1.85.0 |
-| `saphyr-parser` | `0.4.1` | pre-DOM YAML event validation | MIT OR Apache-2.0 | 1.85.0 |
+| `syn` | `3.0.12` | Rust source and macro-input parser | MIT OR Apache-2.0 | 1.71 |
+| `saphyr` | `0.5.0` | bounded YAML document parser | MIT OR Apache-2.0 | 1.85.0 |
+| `saphyr-parser` | `0.5.0` | pre-DOM YAML event validation | MIT OR Apache-2.0 | 1.85.0 |
 | `regex-automata` | `0.4.19` | offline schema-pattern compiler | MIT OR Apache-2.0 | 1.65 |
 | `proc-macro2` | `1.0.107` | transitive token representation | MIT OR Apache-2.0 | 1.68 |
 | `unicode-ident` | `1.0.27` | transitive identifier tables | Unicode-3.0 | 1.71 |
@@ -29,9 +33,9 @@ capability is intentionally provided by this tool.
 
 | Direct package | Version | Registry checksum |
 | --- | --- | --- |
-| `syn` | `3.0.10` | `4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79` |
-| `saphyr` | `0.4.1` | `0f11167c67bce89a26f450f8621bcc6faff72d463a717db7c4f30d9c94a23b55` |
-| `saphyr-parser` | `0.4.1` | `8af5472a0fd13242ab1e30a2ae6290d5b875a095dd17b21c26d01d556cf766bd` |
+| `syn` | `3.0.12` | `b72eeaa69e2cd64084ba427a92c2838858189ee7942021345e2e5cedf20f3ae5` |
+| `saphyr` | `0.5.0` | `35b405fdd7a612cc06aa2bf9821016662d94f952f18498dcc3f616595f56fd44` |
+| `saphyr-parser` | `0.5.0` | `27fbff2b37a9ac0b496eff9046f702203a77d64c5364f7ada7191ed0d02d9b07` |
 | `regex-automata` | `0.4.19` | `41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158` |
 
 `python3 scripts/check_admission_evidence.py` verifies these exact direct
@@ -40,9 +44,10 @@ pins, feature selections and checksums against the manifest and isolated lock.
 ## Isolation
 
 The checker has `publish = false`, an independent lockfile, and its own empty
-workspace. The root workspace explicitly excludes it. No published crate,
-default feature, provider, transport, example, or build script depends on the
-checker or its dependencies.
+workspace. The root workspace explicitly excludes it. No published crate
+depends on the checker or either YAML crate. The SDK's existing derive
+dependencies resolve Syn separately as a compile-time tool; the checker
+does not unify their features or add Syn to a runtime graph.
 
 Repository gates invoke its prepared-operation, fail-closed test, and workflow
 policy checkers. They parse bounded local Rust and YAML sources, not credentials

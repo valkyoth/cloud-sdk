@@ -40,7 +40,7 @@ targets="$(python3 scripts/check_fuzz_inventory.py)"
 for target in $targets; do
     case "$target" in scaleway_*) ;; *) continue ;; esac
     cp -R "fuzz/seeds/$target" "$corpus/$target"
-    cargo +nightly-2026-12-25 fuzz run --sanitizer address --codegen-units 16 \
+    cargo +nightly-2026-12-28 fuzz run --sanitizer address --codegen-units 16 \
         "$target" "$corpus/$target" -- \
         -runs=64 -max_len=16384 -timeout=10 -seed=78
 done

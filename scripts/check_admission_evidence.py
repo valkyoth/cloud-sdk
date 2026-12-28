@@ -66,12 +66,28 @@ def validate_version_tables(root, lock):
             raise ValueError(f"{path.name}: admitted package inventory changed")
 
 
+def validate_tokio(root, dependency, lock):
+    features(dependency, [])
+    version, checksum = artifact(lock, "tokio", dependency["version"])
+    fixture = root / "tests/reqwest-feature-unification"
+    direct = read_toml(fixture / "Cargo.toml")["dependencies"]["tokio"]
+    features(direct, ["rt"])
+    for path, pin in ((fixture, direct["version"]), (root / "fuzz", dependency["version"])):
+        if artifact(read_toml(path / "Cargo.lock"), "tokio", pin) != (version, checksum):
+            raise ValueError(f"{path.name}: inconsistent Tokio archive")
+    document = (root / "docs/dependency-admission-reqwest.md").read_text(encoding="utf-8")
+    recorded = [line for line in document.splitlines() if line.startswith("Tokio registry SHA-256:")]
+    if recorded != [f"Tokio registry SHA-256: `{checksum}`."]:
+        raise ValueError("Tokio admission is stale or ambiguous")
+
+
 def validate(root):
     manifest = read_toml(root / "Cargo.toml")
     dependency = manifest["workspace"]["dependencies"]["rustix"]
     features(dependency, ["fs", "process", "std"])
     workspace_lock = read_toml(root / "Cargo.lock")
     validate_version_tables(root, workspace_lock)
+    validate_tokio(root, manifest["workspace"]["dependencies"]["tokio"], workspace_lock)
     version, checksum = artifact(workspace_lock, "rustix", dependency["version"])
     document = (root / "docs/dependency-admission-rustix.md").read_text(encoding="ascii")
     if (f"Admit exact `rustix {version}`" not in document
@@ -105,7 +121,7 @@ def main():
     except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:
         print(f"admission evidence: {error}", file=sys.stderr)
         return 1
-    print("Reqwest and Serde admission versions match Cargo.lock; rustix and checker pins, features and checksums match.")
+    print("Reqwest and Serde admission versions match Cargo.lock; Tokio, rustix and checker pins, features and checksums match.")
     return 0
 
 

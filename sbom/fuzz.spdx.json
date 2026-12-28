@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T14:41:22Z",
+    "created": "2026-12-28T18:06:10Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/fuzz-ab2d8eec-23bc-4f9b-a636-9938a040fc89",
+  "documentNamespace": "https://spdx.org/spdxdocs/fuzz-6f9c0c87-d1b9-4eab-a781-772fbb179881",
   "files": [
     {
       "SPDXID": "SPDXRef-File-buffer_writers",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -127,7 +127,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -141,7 +141,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -155,7 +155,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -169,7 +169,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -183,7 +183,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -197,7 +197,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -211,7 +211,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -225,7 +225,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -239,7 +239,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -253,7 +253,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -267,7 +267,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -281,7 +281,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -295,7 +295,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -309,7 +309,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -323,7 +323,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -337,7 +337,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -351,7 +351,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -365,7 +365,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -379,7 +379,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -393,7 +393,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -407,7 +407,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -421,7 +421,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -435,7 +435,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -449,7 +449,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -463,7 +463,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -477,7 +477,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -491,7 +491,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -505,7 +505,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -519,7 +519,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -533,7 +533,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -547,7 +547,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -561,7 +561,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -575,7 +575,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -589,7 +589,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -603,7 +603,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -617,7 +617,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -631,7 +631,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -645,7 +645,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -659,7 +659,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -673,7 +673,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -687,7 +687,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -701,7 +701,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -715,7 +715,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -729,7 +729,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -743,7 +743,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -757,7 +757,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -771,7 +771,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "fea4a3ea4dd2a6c704c407a29b77e1ee86362910"
+          "checksumValue": "4046c8fd41f6a711b5abd36a220ce4c7aad37c0f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -2772,20 +2772,20 @@
       "versionInfo": "2.0.119"
     },
     {
-      "SPDXID": "SPDXRef-Package-syn-3.0.10",
+      "SPDXID": "SPDXRef-Package-syn-3.0.12",
       "description": "Parser for Rust source code",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/syn@3.0.10",
+          "referenceLocator": "pkg:cargo/syn@3.0.12",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "syn",
-      "versionInfo": "3.0.10"
+      "versionInfo": "3.0.12"
     },
     {
       "SPDXID": "SPDXRef-Package-sync--wrapper-1.0.3",
@@ -2885,13 +2885,13 @@
       "versionInfo": "1.13.3"
     },
     {
-      "SPDXID": "SPDXRef-Package-tokio-1.55.0",
+      "SPDXID": "SPDXRef-Package-tokio-1.55.1",
       "description": "An event-driven, non-blocking I/O platform for writing asynchronous I/O\nbacked applications.\n",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/tokio@1.55.0",
+          "referenceLocator": "pkg:cargo/tokio@1.55.1",
           "referenceType": "purl"
         }
       ],
@@ -2899,7 +2899,7 @@
       "licenseConcluded": "MIT",
       "licenseDeclared": "MIT",
       "name": "tokio",
-      "versionInfo": "1.55.0"
+      "versionInfo": "1.55.1"
     },
     {
       "SPDXID": "SPDXRef-Package-tokio-rustls-0.26.6",
@@ -4543,7 +4543,7 @@
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
@@ -4683,7 +4683,7 @@
     {
       "spdxElementId": "SPDXRef-Package-displaydoc-0.2.7",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-dunce-1.0.5",
@@ -4898,7 +4898,7 @@
     {
       "spdxElementId": "SPDXRef-Package-hyper-1.13.1",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-hyper-1.13.1",
@@ -4933,7 +4933,7 @@
     {
       "spdxElementId": "SPDXRef-Package-hyper-rustls-0.27.11",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-hyper-rustls-0.27.11",
@@ -5018,7 +5018,7 @@
     {
       "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
@@ -5273,7 +5273,7 @@
     {
       "spdxElementId": "SPDXRef-Package-jni-macros-0.22.5",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-jni-sys-0.4.1",
@@ -5313,7 +5313,7 @@
     {
       "spdxElementId": "SPDXRef-Package-js-sys-0.3.108",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-js-sys-0.3.108",
@@ -5423,7 +5423,7 @@
     {
       "spdxElementId": "SPDXRef-Package-quinn-0.11.12",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-quinn-0.11.12",
@@ -5668,7 +5668,7 @@
     {
       "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
@@ -5953,7 +5953,7 @@
     {
       "spdxElementId": "SPDXRef-Package-serde--derive-1.0.230",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-serde--json-1.0.157",
@@ -6041,17 +6041,17 @@
       "relatedSpdxElement": "SPDXRef-Package-unicode-ident-1.0.27"
     },
     {
-      "spdxElementId": "SPDXRef-Package-syn-3.0.10",
+      "spdxElementId": "SPDXRef-Package-syn-3.0.12",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-proc-macro2-1.0.107"
     },
     {
-      "spdxElementId": "SPDXRef-Package-syn-3.0.10",
+      "spdxElementId": "SPDXRef-Package-syn-3.0.12",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-quote-1.0.47"
     },
     {
-      "spdxElementId": "SPDXRef-Package-syn-3.0.10",
+      "spdxElementId": "SPDXRef-Package-syn-3.0.12",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-unicode-ident-1.0.27"
     },
@@ -6073,7 +6073,7 @@
     {
       "spdxElementId": "SPDXRef-Package-synstructure-0.14.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-thiserror-2.0.24",
@@ -6093,7 +6093,7 @@
     {
       "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.24",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-tinystr-0.8.5",
@@ -6106,32 +6106,32 @@
       "relatedSpdxElement": "SPDXRef-Package-zerovec-0.11.9"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tokio-1.55.0",
+      "spdxElementId": "SPDXRef-Package-tokio-1.55.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-bytes-1.12.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tokio-1.55.0",
+      "spdxElementId": "SPDXRef-Package-tokio-1.55.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-libc-0.2.192"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tokio-1.55.0",
+      "spdxElementId": "SPDXRef-Package-tokio-1.55.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-mio-1.2.6"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tokio-1.55.0",
+      "spdxElementId": "SPDXRef-Package-tokio-1.55.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-pin-project-lite-0.2.19"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tokio-1.55.0",
+      "spdxElementId": "SPDXRef-Package-tokio-1.55.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-socket2-0.6.7"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tokio-1.55.0",
+      "spdxElementId": "SPDXRef-Package-tokio-1.55.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-windows-link-0.101.0"
     },
@@ -6143,7 +6143,7 @@
     {
       "spdxElementId": "SPDXRef-Package-tokio-rustls-0.26.6",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-tower-0.5.3",
@@ -6168,7 +6168,7 @@
     {
       "spdxElementId": "SPDXRef-Package-tower-0.5.3",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.0"
+      "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
       "spdxElementId": "SPDXRef-Package-tower-0.5.3",
@@ -6328,7 +6328,7 @@
     {
       "spdxElementId": "SPDXRef-Package-wasm-bindgen-macro-support-0.2.131",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-wasm-bindgen-macro-support-0.2.131",
@@ -6443,7 +6443,7 @@
     {
       "spdxElementId": "SPDXRef-Package-yoke-derive-0.8.4",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-yoke-derive-0.8.4",
@@ -6468,7 +6468,7 @@
     {
       "spdxElementId": "SPDXRef-Package-zerofrom-derive-0.1.8",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-zerofrom-derive-0.1.8",
@@ -6518,7 +6518,7 @@
     {
       "spdxElementId": "SPDXRef-Package-zerovec-derive-0.11.7",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     }
   ],
   "spdxVersion": "SPDX-2.3"

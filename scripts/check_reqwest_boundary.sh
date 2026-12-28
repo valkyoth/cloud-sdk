@@ -74,7 +74,7 @@ for dependency in \
     'hyper-rustls v0.27.11' \
     'hyper-util v0.1.22' \
     'reqwest v0.13.5' \
-    'tokio v1.55.0' \
+    'tokio v1.55.1' \
     'cloud-sdk-sanitization v1.1.4' \
     'sanitization v2.2.2' \
     'rustls v0.23.49'; do
@@ -90,13 +90,27 @@ if printf '%s\n' "$async_tree" | grep -Eq \
     exit 1
 fi
 
-legacy_windows_tree=$(cargo tree -p cloud-sdk-reqwest --no-default-features \
-    --features blocking-rustls --target all --edges normal \
-    -i windows-sys@0.52.0 2>/dev/null || true)
-if printf '%s\n' "$legacy_windows_tree" | grep -Fq 'windows-sys v0.52.0'; then
-    echo "reqwest boundary: legacy windows-sys 0.52 re-entered the active graph" >&2
-    exit 1
-fi
+# A lock may contain an unused ring edge. Check the actual normal graph on
+# every target; updating Tokio can rebind unrelated broad Windows ranges.
+check_transport_tree() {
+    label=$1
+    shift
+    tree=$(cargo tree --locked --target all --edges normal --prefix none "$@")
+    if ! printf '%s\n' "$tree" | grep -Fxq 'tokio v1.55.1'; then
+        echo "reqwest boundary: missing reviewed Tokio in $label" >&2
+        exit 1
+    fi
+    if printf '%s\n' "$tree" | grep -Fq 'windows-sys v0.52.0'; then
+        echo "reqwest boundary: legacy windows-sys 0.52 re-entered $label" >&2
+        exit 1
+    fi
+}
+for feature in blocking-rustls async-rustls blocking-rustls-webpki-roots; do
+    check_transport_tree "$feature" -p cloud-sdk-reqwest --no-default-features --features "$feature"
+done
+for manifest in tests/reqwest-feature-unification/Cargo.toml fuzz/Cargo.toml; do
+    check_transport_tree "$manifest" --manifest-path "$manifest"
+done
 
 feature_tree=$(cargo tree -p cloud-sdk-reqwest --no-default-features \
     --features blocking-rustls --edges features,no-dev -i reqwest)

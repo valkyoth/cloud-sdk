@@ -232,8 +232,8 @@ pub(crate) fn parse_storage_box(value: &mut Value) -> Result<StorageBox, Respons
     let system = take_optional_text(fields, "system", 256)?;
     let snapshot_plan = parse_snapshot_plan(required(fields, "snapshot_plan")?)?;
     let initialized_fields = [username.is_some(), server.is_some(), system.is_some()];
-    if (status == StorageBoxStatus::Initializing && initialized_fields.iter().any(|set| *set))
-        || (status == StorageBoxStatus::Initializing && snapshot_plan.is_some())
+    if (status == StorageBoxStatus::Initializing
+        && (initialized_fields.iter().any(|set| *set) || snapshot_plan.is_some()))
         || (status != StorageBoxStatus::Initializing && initialized_fields.iter().any(|set| !*set))
     {
         return Err(ResponseModelError::EnvelopeMismatch);

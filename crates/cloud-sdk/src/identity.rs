@@ -176,9 +176,7 @@ pub const fn validate(value: &str, max_bytes: usize) -> Result<(), IdentityError
 /// ```compile_fail
 /// use cloud_sdk::provider_id;
 ///
-/// fn main() {
-///     let _ = provider_id!("Uppercase");
-/// }
+/// let _ = provider_id!("Uppercase");
 /// ```
 #[macro_export]
 macro_rules! provider_id {
@@ -198,9 +196,7 @@ macro_rules! provider_id {
 /// ```compile_fail
 /// use cloud_sdk::service_id;
 ///
-/// fn main() {
-///     let _ = service_id!("repeated--separator");
-/// }
+/// let _ = service_id!("repeated--separator");
 /// ```
 #[macro_export]
 macro_rules! service_id {

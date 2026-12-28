@@ -6,10 +6,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use saphyr::{LoadableYamlNode, Mapping, Yaml};
-use saphyr_parser::{Event, Parser};
+use saphyr_parser::{Event, ParseOptions, Parser};
 
 #[path = "workflow_policy/runner.rs"]
 mod workflow_policy_runner;
+#[cfg(test)]
+#[path = "workflow_policy/yaml_tests.rs"]
+mod yaml_tests;
 
 const MAX_WORKFLOW_BYTES: usize = 1024 * 1024;
 const MAX_YAML_EVENTS: usize = 10_000;
@@ -24,7 +27,7 @@ const ALLOWED_RUN_COMMANDS: [&str; 18] = [
     "rustup toolchain install \"$RUST_VERSION\" --profile minimal",
     "scripts/check_rust_version_matrix.sh \"$RUST_VERSION\"",
     "scripts/check_packaged_feature_graphs.sh\ncargo doc --locked --workspace --all-features --no-deps",
-    "rustup toolchain install nightly-2026-12-25 --profile minimal",
+    "rustup toolchain install nightly-2026-12-28 --profile minimal",
     "cargo install --locked cargo-fuzz --version 0.13.2",
     "scripts/check_fuzz_harness.sh --build\nscripts/check_fuzz_harness.sh --smoke",
     "rustup show",
@@ -99,7 +102,9 @@ fn check_workflow(path: &Path) -> Result<(), String> {
 
 fn reject_expansion_and_complexity(source: &str, path: &Path) -> Result<(), String> {
     let mut depth = 0_usize;
-    for (count, result) in Parser::new_from_str(source).enumerate() {
+    // The scanner cap excludes flow and indentless sequences. Count all events too.
+    let options = ParseOptions::default().max_block_depth(MAX_YAML_DEPTH);
+    for (count, result) in Parser::new_from_str_with_options(source, options).enumerate() {
         if count >= MAX_YAML_EVENTS {
             return Err(format!("{} contains too many YAML events", path.display()));
         }
@@ -115,7 +120,13 @@ fn reject_expansion_and_complexity(source: &str, path: &Path) -> Result<(), Stri
                     path.display()
                 ));
             }
-            Event::SequenceStart(0, _) | Event::MappingStart(0, _) => {
+            // Core tags can disappear during scalar resolution in the DOM.
+            Event::Scalar(_, _, _, Some(_))
+            | Event::MappingStart(_, Some(_))
+            | Event::SequenceStart(_, Some(_)) => {
+                return Err(format!("{} contains a YAML tag", path.display()));
+            }
+            Event::SequenceStart(0, None) | Event::MappingStart(0, None) => {
                 depth = depth
                     .checked_add(1)
                     .ok_or_else(|| "YAML nesting depth overflowed".to_owned())?;

@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T14:02:55Z",
+    "created": "2026-12-28T18:06:11Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-a962eb16-3568-424f-be56-ed68db263077",
+  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-30567f41-695a-472a-9a9d-d87f6027a755",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud-sdk-prepared-coverage-check",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+          "checksumValue": "1d0eb5dac60326398aa1bda9a8cdb224943ed210"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+          "checksumValue": "1d0eb5dac60326398aa1bda9a8cdb224943ed210"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+          "checksumValue": "1d0eb5dac60326398aa1bda9a8cdb224943ed210"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+          "checksumValue": "1d0eb5dac60326398aa1bda9a8cdb224943ed210"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+          "checksumValue": "1d0eb5dac60326398aa1bda9a8cdb224943ed210"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+          "checksumValue": "1d0eb5dac60326398aa1bda9a8cdb224943ed210"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -286,52 +286,52 @@
       "versionInfo": "0.8.12"
     },
     {
-      "SPDXID": "SPDXRef-Package-saphyr-0.4.1",
+      "SPDXID": "SPDXRef-Package-saphyr-0.5.0",
       "description": "A fully YAML 1.2 compliant YAML library",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/saphyr@0.4.1",
+          "referenceLocator": "pkg:cargo/saphyr@0.5.0",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "saphyr",
-      "versionInfo": "0.4.1"
+      "versionInfo": "0.5.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-saphyr-parser-0.4.1",
+      "SPDXID": "SPDXRef-Package-saphyr-parser-0.5.0",
       "description": "A fully YAML 1.2 compliant YAML library",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/saphyr-parser@0.4.1",
+          "referenceLocator": "pkg:cargo/saphyr-parser@0.5.0",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "saphyr-parser",
-      "versionInfo": "0.4.1"
+      "versionInfo": "0.5.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-syn-3.0.10",
+      "SPDXID": "SPDXRef-Package-syn-3.0.12",
       "description": "Parser for Rust source code",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/syn@3.0.10",
+          "referenceLocator": "pkg:cargo/syn@3.0.12",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "syn",
-      "versionInfo": "3.0.10"
+      "versionInfo": "3.0.12"
     },
     {
       "SPDXID": "SPDXRef-Package-thiserror-2.0.24",
@@ -456,17 +456,17 @@
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-saphyr-0.4.1"
+      "relatedSpdxElement": "SPDXRef-Package-saphyr-0.5.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.4.1"
+      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.5.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-hashbrown-0.17.2",
@@ -504,47 +504,47 @@
       "relatedSpdxElement": "SPDXRef-Package-regex-syntax-0.8.12"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.5.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hashlink-0.12.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.5.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-ordered-float-5.5.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.5.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.4.1"
+      "relatedSpdxElement": "SPDXRef-Package-saphyr-parser-0.5.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-0.4.1",
+      "spdxElementId": "SPDXRef-Package-saphyr-0.5.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.24"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.4.1",
+      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.5.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-arraydeque-0.5.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.4.1",
+      "spdxElementId": "SPDXRef-Package-saphyr-parser-0.5.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-thiserror-2.0.24"
     },
     {
-      "spdxElementId": "SPDXRef-Package-syn-3.0.10",
+      "spdxElementId": "SPDXRef-Package-syn-3.0.12",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-proc-macro2-1.0.107"
     },
     {
-      "spdxElementId": "SPDXRef-Package-syn-3.0.10",
+      "spdxElementId": "SPDXRef-Package-syn-3.0.12",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-quote-1.0.47"
     },
     {
-      "spdxElementId": "SPDXRef-Package-syn-3.0.10",
+      "spdxElementId": "SPDXRef-Package-syn-3.0.12",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-unicode-ident-1.0.27"
     },
@@ -566,7 +566,7 @@
     {
       "spdxElementId": "SPDXRef-Package-thiserror-impl-2.0.24",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.10"
+      "relatedSpdxElement": "SPDXRef-Package-syn-3.0.12"
     }
   ],
   "spdxVersion": "SPDX-2.3"

@@ -35,9 +35,9 @@ prove the higher-ranked lifetime bound for the client kernel's explicitly
 `Send` future (rust-lang/rust#100013). Weakening that contract would prevent
 generic cross-thread executor use, while Rust 1.92 and later compile it.
 
-Pinned release tools, checked against crates.io on 2026-11-20:
+Pinned release tools, checked against crates.io on 2026-12-28:
 
-The local host uses distro-managed rustup 1.29.3.
+The local host uses distro-managed rustup 1.29.4.
 
 | Tool | Version |
 | --- | --- |
@@ -47,7 +47,7 @@ The local host uses distro-managed rustup 1.29.3.
 | `cargo-fuzz` | `0.13.2` |
 
 The non-published fuzz harness separately pins
-`nightly-2026-12-25` and `libfuzzer-sys 0.4.13`. Nightly is never used to
+`nightly-2026-12-28` and `libfuzzer-sys 0.4.13`. Nightly is never used to
 compile or test the supported published-crate matrix.
 
 SBOM freshness checks also require `jq` `1.6` or newer. CI uses the runner's

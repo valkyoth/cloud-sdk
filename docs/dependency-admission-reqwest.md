@@ -6,7 +6,7 @@ and `cloud-sdk-reqwest/async-rustls`,
 with reqwest default features disabled. The internal `fuzzing` feature aliases
 `blocking-rustls` only for the isolated fuzz workspace.
 
-Checked: 2026-12-01 for maintenance pins; prior admissions below retain their review dates.
+Checked: 2026-12-28 for maintenance pins; prior admissions below retain their review dates.
 
 ## Decision
 
@@ -20,7 +20,7 @@ Checked: 2026-12-01 for maintenance pins; prior admissions below retain their re
 | `hyper` | `1.13.1` | bounded raw HTTP/1 implementation | disabled |
 | `hyper-rustls` | `0.27.11` | raw rustls HTTPS connector | disabled |
 | `hyper-util` | `0.1.22` | raw client, connector, and Tokio adapters | disabled |
-| `tokio` | `1.55.0` | opt-in reqwest and raw executor runtime | disabled |
+| `tokio` | `1.55.1` | opt-in reqwest and raw executor runtime | disabled |
 | `url` | `2.5.9` | authority-preserving endpoint parsing | transitive |
 | `rustls` | `0.23.49` | TLS implementation | transitive |
 | `rustls-platform-verifier` | `0.7.1` | platform trust-store verification | transitive |
@@ -30,6 +30,13 @@ Checked: 2026-12-01 for maintenance pins; prior admissions below retain their re
 | `cloud-sdk-sanitization` | `1.1.4` | mandatory core and adapter-owned secret-buffer cleanup | disabled |
 | `sanitization` | `2.2.2` | reviewed volatile cleanup primitive | disabled |
 
+Tokio registry SHA-256: `a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec`.
+The 1.55.1 patch (MIT, Rust 1.85, no build script) includes runtime parking,
+I/O and synchronization fixes. It does not change the selected features.
+`scripts/check_admission_evidence.py` compares the workspace, feature-unification
+and fuzz locks to this same archive. The isolated fixture still enables only
+`rt` directly on Tokio. The production SDK does not select `parking_lot`.
+
 The exact repository graph is pinned by `Cargo.lock`, checked by `cargo deny`,
 and recorded in the generated SBOM. Applications own their downstream
 resolution and must retain a reviewed lockfile or vendored source set; a
@@ -37,8 +44,10 @@ library lockfile is not published as a consumer constraint. All admitted
 licenses satisfy `deny.toml`. The rustls trust-root data requires
 `CDLA-Permissive-2.0`, which is explicitly admitted. The ordinary transport
 graph now uses one `base64 0.23.1` line after hyper-util 0.1.22 converged
-with reqwest; the former duplicate-version exception is removed. The boundary rejects legacy
-`windows-sys` `0.52.0` if it becomes reachable again.
+with reqwest; the former duplicate-version exception is removed. The boundary
+rejects legacy `windows-sys` `0.52.0` if it becomes reachable in any transport
+mode, the feature-unification fixture or the fuzz harness on any target.
+An inactive lock entry is not itself a reachable dependency.
 
 Aws-lc-sys introduces the workspace's first native dependency build script. It
 invokes a C/CMake toolchain to compile vendored C and assembly cryptographic
@@ -170,7 +179,7 @@ unification against the runtime overrides. Its local `cloud-sdk-reqwest`
 dependency enables the standard, deterministic-root, and async transport
 features, proving the runtime hardening survives additive feature unification.
 
-The fixture lockfile is a separate 200-package tooling graph. Release and CI
+The fixture lockfile is a separate 201-package tooling graph. Release and CI
 gates apply the root advisory, license, and source policy to that lockfile,
 audit it independently, and generate a dedicated SPDX SBOM. The root
 production graph retains `multiple-versions = "deny"`. The fixture does not

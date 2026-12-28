@@ -5,7 +5,7 @@ use std::fmt::Write;
 use std::io::{Read, Write as IoWrite};
 
 use saphyr::Scalar;
-use saphyr_parser::{Event, Parser, ScalarStyle};
+use saphyr_parser::{Event, ParseOptions, Parser, ScalarStyle};
 
 const MAX_BYTES: u64 = 10 * 1024 * 1024;
 const MAX_EVENTS: usize = 500_000;
@@ -153,7 +153,9 @@ fn convert(source: &str) -> Result<String, String> {
     }
     let mut collected = Vec::new();
     let mut depth = 0_usize;
-    for result in Parser::new_from_str(source) {
+    // Block depth alone does not include flow or indentless collections.
+    let options = ParseOptions::default().max_block_depth(MAX_DEPTH);
+    for result in Parser::new_from_str_with_options(source, options) {
         if collected.len() >= MAX_EVENTS {
             return Err("YAML event limit exceeded".into());
         }
@@ -277,6 +279,17 @@ mod tests {
     }
 
     #[test]
+    fn block_and_flow_depth_limits_are_inclusive() {
+        for depth in [MAX_DEPTH, MAX_DEPTH + 1] {
+            let block = format!("{}x", "- ".repeat(depth));
+            let flow = format!("{}x{}", "[".repeat(depth), "]".repeat(depth));
+            for input in [block, flow] {
+                assert_eq!(convert(&input).is_ok(), depth == MAX_DEPTH);
+            }
+        }
+    }
+
+    #[test]
     fn rejects_ambiguous_or_expansive_documents() {
         for source in [
             "a: 1\na: 2",
@@ -285,6 +298,14 @@ mod tests {
             "a: *a",
             "a: !!str text",
             "a: !thing text",
+            "!!str a: 1",
+            "a: !!bool TRUE",
+            "a: !!int 0x10",
+            "a: !!null ~",
+            "a: !!seq [1]",
+            "a: !!map {b: 1}",
+            "a: 1\n\"a\": 2",
+            "a: x\0y",
             "<<: {}",
             "1: value",
             "a: .nan",
