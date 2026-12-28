@@ -1,6 +1,7 @@
 //! Closed, project-bound Object Storage operations. See docs/SCALEWAY_STORAGE.md.
 //! No custom origins, arbitrary requests, implicit account discovery or retries.
 
+pub mod access;
 mod action;
 pub mod bucket;
 mod build;

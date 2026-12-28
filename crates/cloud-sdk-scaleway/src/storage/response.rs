@@ -96,6 +96,19 @@ impl<T> Request<'_, T> {
             return Err(Error::Response);
         }
         let version = header(r, "x-amz-version-id")?;
+        if self.header("x-amz-server-side-encryption").is_some() {
+            for name in [
+                "x-amz-server-side-encryption",
+                "x-amz-server-side-encryption-aws-kms-key-id",
+                "x-amz-server-side-encryption-bucket-key-enabled",
+            ] {
+                let expected = self.header(name);
+                let actual = header(r, name)?;
+                if expected != actual && !(expected == Some("false") && actual.is_none()) {
+                    return Err(Error::Integrity);
+                }
+            }
+        }
         let legacy = header(r, "versionid")?;
         if legacy.is_some() && version.is_some() {
             return Err(Error::Response);

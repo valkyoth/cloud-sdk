@@ -88,6 +88,7 @@ pub struct Storage<'a> {
     pub(super) region: Region,
     pub(super) address: S3Address<'a>,
     pub(super) owner: Option<&'a str>,
+    pub(super) locked: bool,
 }
 
 impl<'a> Storage<'a> {
@@ -110,6 +111,7 @@ impl<'a> Storage<'a> {
             region,
             address,
             owner: None,
+            locked: false,
         })
     }
 

@@ -121,6 +121,7 @@ impl<'a> Storage<'a> {
     /// suspending changes overwrite behavior and requires destructive consent.
     pub fn put_bucket_versioning(self, state: Versioning) -> Result<Request<'a, ()>> {
         let (status, intent) = match state {
+            Versioning::Suspended if self.locked => return Err(Error::Consent),
             Versioning::Enabled => ("Enabled", Intent::Irreversible),
             Versioning::Suspended => ("Suspended", Intent::Destroy),
         };

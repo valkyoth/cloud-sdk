@@ -17,11 +17,13 @@ use core::{
     task::{Context, Poll, Waker},
 };
 
+mod access;
 mod boundary;
 mod buckets;
 mod multipart;
 mod objects;
 mod pages;
+mod policy;
 mod transfers;
 
 const PROJECT: &str = "11111111-1111-4111-8111-111111111111";

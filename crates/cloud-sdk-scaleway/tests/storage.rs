@@ -108,3 +108,97 @@ fn initiate_known_length_multipart() -> Result<(), Error> {
     assert_eq!(request.header("x-amz-checksum-type"), Some("COMPOSITE"));
     Ok(())
 }
+
+#[test]
+fn restrict_reads_to_one_principal_and_prefix() -> Result<(), Error> {
+    use cloud_sdk_scaleway::storage::{
+        Text,
+        access::policy::{
+            Condition, Key, Operator, Permission, Policy, Principal, Principals, Resource,
+            Statement,
+        },
+    };
+    let mut scratch = EndpointStorage::new();
+    let client = bucket(&mut scratch)?;
+    let policy = Policy {
+        id: Some(Text::new("reports")?),
+        statements: vec![Statement {
+            sid: None,
+            principals: Principals::Scw(vec![Principal::Application(Text::new(
+                "22222222-2222-4222-8222-222222222222",
+            )?)]),
+            actions: vec![Permission::GetObject],
+            resources: vec![Resource::Prefix(Text::new("reports")?)],
+            conditions: vec![Condition {
+                operator: Operator::Bool,
+                key: Key::SecureTransport,
+                values: vec![Text::new("true")?],
+            }],
+        }],
+    };
+    let request = client.put_bucket_policy(&policy)?;
+    assert_eq!(request.action(), Action::PutBucketPolicy);
+    assert_eq!(request.target(), "/?policy");
+    assert_eq!(request.header("content-type"), Some("application/json"));
+    let body = core::str::from_utf8(request.body()).map_err(|_| Error::Input)?;
+    assert!(body.contains("example-bucket/reports/*"));
+    Ok(())
+}
+
+#[test]
+fn retain_one_version_without_a_bypass() -> Result<(), Error> {
+    use cloud_sdk_scaleway::{
+        storage::{
+            access::{Mode, Retention, RetentionUpdate},
+            object::Object,
+        },
+        wire::scalar::Timestamp,
+    };
+    let mut scratch = EndpointStorage::new();
+    let observed = bucket(&mut scratch)?.with_object_lock();
+    let version = Object::current("reports/final")?.at("fixture-v1")?;
+    let request = observed.put_object_retention(
+        version,
+        RetentionUpdate {
+            current: None,
+            desired: Retention {
+                mode: Mode::Governance,
+                until: Timestamp::parse("2035-02-01T00:00:00Z")?,
+            },
+            bypass_governance: false,
+        },
+    )?;
+    assert_eq!(
+        request.target(),
+        "/reports/final?retention&versionId=fixture-v1"
+    );
+    assert_eq!(request.header("x-amz-bypass-governance-retention"), None);
+    Ok(())
+}
+
+/// Generic adapter example. Supply an independently validated credential,
+/// a trusted UTC clock and an explicit budget. Do not follow redirects.
+pub async fn inspect_public_status(
+    client: Storage<'_>,
+    executor: &(impl cloud_sdk::transport::AsyncAuthorizedRawHttpExecutor + Sync),
+    credentials: &cloud_sdk_scaleway::signing::SigningCredentials<'_>,
+    now: cloud_sdk::authentication::UnixTime,
+    budget: cloud_sdk_scaleway::storage::Budget,
+) -> Result<bool, Error> {
+    use cloud_sdk_scaleway::storage::{Access, Intent, Scratch};
+    let request = client.get_bucket_policy_status()?;
+    let mut body = vec![0; request.response_capacity()];
+    let mut headers = vec![0; cloud_sdk::transport::MAX_RESPONSE_HEADER_BYTES];
+    let approved = request.approve(Action::GetBucketPolicyStatus, Intent::Read, budget)?;
+    let reply = approved
+        .execute_async(
+            executor,
+            Access::Signed(credentials, now),
+            Scratch {
+                body: &mut body,
+                headers: &mut headers,
+            },
+        )
+        .await?;
+    Ok(reply.value.public)
+}

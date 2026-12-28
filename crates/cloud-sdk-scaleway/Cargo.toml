@@ -26,7 +26,7 @@ xml = ["dep:xmlparser"]
 aws-query = []
 multipart = []
 sse = []
-s3 = ["sigv4", "xml", "multipart", "dep:md-5"]
+s3 = ["sigv4", "xml", "multipart", "dep:md-5", "dep:serde", "dep:serde_json"]
 blocking-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/blocking-rustls"]
 async-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/async-rustls"]
 
@@ -39,6 +39,7 @@ cloud-sdk.workspace = true
 cloud-sdk-reqwest = { workspace = true, optional = true }
 cloud-sdk-sanitization.workspace = true
 serde = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
 xmlparser = { workspace = true, optional = true }
 
 [dev-dependencies]

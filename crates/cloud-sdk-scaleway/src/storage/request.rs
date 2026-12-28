@@ -30,6 +30,10 @@ pub enum Intent {
     Irreversible,
     /// Explicitly bypass governance retention for this request only.
     BypassGovernance,
+    /// Deliberately expose public or wildcard authority.
+    Publish,
+    /// Remove protection or revoke a restricting policy.
+    RemoveProtection,
 }
 
 pub(super) struct Rules<'a> {
@@ -50,6 +54,7 @@ pub(super) enum Check<'a> {
     Page(super::object::Listing<'a>, super::object::Page<'a>),
     Create(super::multipart::Plan),
     Uploads(super::multipart::UploadPage<'a>),
+    Future(crate::wire::scalar::Timestamp),
 }
 
 pub(super) struct Data<'a> {
@@ -233,6 +238,12 @@ impl<'a, T> Request<'a, T> {
         budget: super::Budget,
     ) -> Result<Approved<'a, T>> {
         if action != self.action() || intent != self.data.intent {
+            return Err(Error::Consent);
+        }
+        if let Check::Future(until) = self.data.check
+            && u64::try_from(until.seconds()).map_err(|_| Error::Consent)?
+                < budget.validity.expires_at().as_seconds()
+        {
             return Err(Error::Consent);
         }
         Ok(Approved(self, budget))

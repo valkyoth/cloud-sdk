@@ -79,7 +79,12 @@ def check(path):
             "non-unique or missing operation ID")
     counts = Counter(row[-1] for row in actual)
     require(counts == {24: 16, 25: 15, 26: 6, 27: 20}, "S3 assignment drift")
-    suites = {24: ["buckets"], 25: ["objects", "pages", "transfers"], 26: ["multipart"]}
+    suites = {
+        24: ["buckets"],
+        25: ["objects", "pages", "transfers"],
+        26: ["multipart"],
+        27: ["access", "access/lock", "policy"],
+    }
     for checkpoint, files in suites.items():
         tests = "\n".join((STORAGE / "tests" / f"{stem}.rs").read_text() for stem in files)
         used = set(re.findall(r"Action::(\w+)\b", tests))

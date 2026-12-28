@@ -186,3 +186,65 @@ size when interoperating with endpoints enforcing a 5 MiB floor.
    Replacement of an uncertain part requires destructive intent. There is
    no implicit abort. Use `abort_multipart_upload` and confirm its receipt
    for explicit cleanup. ListParts is not in the supported C2 matrix.
+
+## C27: Access and protection
+
+See [bucket operations](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/bucket-operations.mdx),
+[policy syntax](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/access-control/bucket-policies.mdx),
+[Object Lock](https://www.scaleway.com/en/docs/object-storage/how-to/use-object-lock/)
+and [SSE-KMS](https://www.scaleway.com/en/docs/object-storage/api-cli/enable-sse-kms/).
+
+- ACL operations accept the documented canned permissions or a typed XML
+  replacement. An XML write needs an independent expected owner, that
+  owner's FULL_CONTROL grant, and at most 100 distinct grants. Canonical
+  IDs must be UUIDs or UUID pairs, not legacy numeric IDs. Only the exact
+  AllUsers and AuthenticatedUsers group URIs are recognized, never resolved.
+  Group administration and object WRITE grants are not offered. Public or
+  authenticated-user-wide access requires `Intent::Publish`.
+- Policies are whole replacements in the current 2023-04-17 Allow dialect.
+  Specify `user_id` or `application_id` with typed SCW principals. Bare IDs,
+  AWS ARNs, Deny, unsupported globs, unknown fields, duplicate JSON members,
+  duplicate grants within a statement and ambiguous conditions are rejected.
+  Only the bound bucket, all its objects or a directory prefix can be selected.
+  The closed 43-token permission list does not expand the executable matrix.
+  Both global action grants and everyone principals require Publish even
+  with conditions. Inspect the complete change; approval does not compute
+  a policy diff or guarantee continuing access for the caller.
+- The JSON budget is 20 KiB (40 KiB only for a single escaped Policy
+  wrapper), 100 statements, 100 subjects/resources per statement and 32
+  condition pairs. IP/CIDR, VPC, referer, UTC/epoch, TLS, listing-prefix
+  and conditional-object-creation tests are typed and operator-checked.
+  Referer values are never fetched. Server-side IAM remains authoritative.
+  `get_bucket_policy_status` reads IsPublic; it cannot set access blocks.
+- Website settings are local index and optional error documents only.
+  Enabling a website requires Publish and never implicitly changes ACLs.
+  No routing rules, redirects, callback URLs or remote resource loading.
+- Bucket defaults and object properties support native AES256 and aws:kms.
+  KMS requires a project/region-bound key ID from trusted configuration;
+  observed IDs are not such bindings. Explicit encryption on PUT, copy
+  with replaced properties and multipart initiation requires confirmation
+  in response headers. No raw customer keys, SSE-C or fallback to plaintext.
+- Enable Object Lock only after confirming versioning. Carry the observation
+  with `with_object_lock` to prevent suspension. Lock configuration changes
+  require Irreversible, even if removing a bucket default. A missing default
+  never means Object Lock can be disabled. Legal hold and retention writes
+  target explicit object versions, not the mutable current key. Obtain
+  current retention independently before preparing a replacement. No
+  compliance downgrade or shortening; a governance reduction requires
+  explicit bypass plus BypassGovernance. Dates must cover the permit window.
+  Legal-hold removal, policy deletion and encryption-default removal require
+  RemoveProtection. These checks do not replace server-side state checks or
+  prevent races. No implicit modification on upload or blanket batch bypass.
+
+## Integration
+
+Expose `#[cfg(feature = "s3")] pub mod storage;` alongside the C9 signer,
+C11 wire codecs and endpoint/identity modules. Use empty defaults. Compose
+`s3` from `alloc`, `sigv4`, `xml`, `multipart`, optional workspace `md-5`
+with `zeroize`, and the existing no-default-features `serde` and `serde_json`
+with allocation. XML must admit C11's `xmlparser` for schema-checked ACL
+attributes. The feature adds no HTTP implementation or runtime. The public
+test module includes a generic async executor example. The network-free
+unit fixtures also run blocking and local-async exchanges and use synthetic
+credentials only. Run `cargo test -p cloud-sdk-scaleway --features s3` and
+the two Python gates above; no credential lookup or real bucket is needed.

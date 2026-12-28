@@ -43,6 +43,8 @@ impl StorageClass {
 /// other headers cannot be injected through this field.
 #[derive(Clone, Copy, Default)]
 pub struct Properties<'a> {
+    /// Optional explicit server-managed encryption for this operation.
+    pub encryption: Option<crate::storage::access::Encryption<'a>>,
     /// Complete Content-Type including any parameters.
     pub content_type: Option<&'a str>,
     /// Cache policy.
@@ -61,6 +63,9 @@ pub struct Properties<'a> {
 
 impl Properties<'_> {
     pub(in crate::storage) fn apply(self, d: &mut Data<'_>) -> Result<()> {
+        if let Some(encryption) = self.encryption {
+            encryption.apply(d)?;
+        }
         if self.metadata.len() > 8 {
             return Err(Error::Limit);
         }
