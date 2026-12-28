@@ -103,3 +103,77 @@ sdk::define::model! { ListIPv6BlockSubnetsAvailableResponseSubnet, "ListIPv6Bloc
     ADDRESS: sdk::Text = ("address", Body, false, sdk::Rule::new(sdk::schema::Kind::Ip), "Body address.");
     CIDR: u32 = ("cidr", Body, false, sdk::Rule { lower: Some(0), upper: Some(4294967295), ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body cidr.");
 }
+
+sdk::define::model! { CreateIPv6Block, "dedibox/v1/IPv6BlockApi/CreateIPv6Block (BillableMutation). Experimental SDK contract.", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). ProjectID: ID of the project.");
+}
+sdk::define::constructor! { CreateIPv6Block, request; project_id: sdk::Text = PROJECT_ID }
+
+// dedibox/v1/IPv6BlockApi/CreateIPv6Block 353b32050d7b47b570362afcd36d5383bd375da7929d4705ff0863c51c62e62c
+sdk::define::operation! { CreateIPv6Block => super::IPv6Block, sdk::schema::Spec {
+    key: "dedibox/v1/IPv6BlockApi/CreateIPv6Block", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_create_i_pv6_block"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/dedibox/v1/ipv6-block",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { DeleteIPv6Block, "dedibox/v1/IPv6BlockApi/DeleteIPv6Block (Destructive). Experimental SDK contract.", &[], &[], false;
+    BLOCK_ID: u64 = ("block_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path block_id (required).");
+}
+sdk::define::constructor! { DeleteIPv6Block, request; block_id: u64 = BLOCK_ID }
+
+// dedibox/v1/IPv6BlockApi/DeleteIPv6Block d98c2584f9b01400aaba18d0d5b82f7b86e5bfdaccd68567cb7fb3233c4c855f
+sdk::define::operation! { DeleteIPv6Block => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/IPv6BlockApi/DeleteIPv6Block", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_delete_i_pv6_block"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Delete, template: "/dedibox/v1/ipv6-blocks/{block_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { UpdateIPv6Block, "dedibox/v1/IPv6BlockApi/UpdateIPv6Block (Destructive). Experimental SDK contract.", &[], &[], false;
+    BLOCK_ID: u64 = ("block_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path block_id (required).");
+    NAMESERVERS: sdk::Array<sdk::Text> = ("nameservers", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body nameservers (required). Nameservers: DNS to link to the IPv6.");
+}
+sdk::define::constructor! { UpdateIPv6Block, request; block_id: u64 = BLOCK_ID, nameservers: sdk::Array<sdk::Text> = NAMESERVERS }
+
+// dedibox/v1/IPv6BlockApi/UpdateIPv6Block a16422bbf93184b1ff57d647012d8a7dadcd11a04628c6a8142b94a2500c0ff6
+sdk::define::operation! { UpdateIPv6Block => super::IPv6Block, sdk::schema::Spec {
+    key: "dedibox/v1/IPv6BlockApi/UpdateIPv6Block", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_update_i_pv6_block"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Patch, template: "/dedibox/v1/ipv6-blocks/{block_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { CreateIPv6BlockSubnet, "dedibox/v1/IPv6BlockApi/CreateIPv6BlockSubnet (Mutation). Experimental SDK contract.", &[], &[], false;
+    BLOCK_ID: u64 = ("block_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path block_id (required).");
+    ADDRESS: sdk::Text = ("address", Body, true, sdk::Rule::new(sdk::schema::Kind::Ip), "Body address (required). Address: address of the IPv6.");
+    CIDR: u32 = ("cidr", Body, true, sdk::Rule { lower: Some(0), upper: Some(4294967295), ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body cidr (required). Cidr: classless InterDomain Routing notation of the IPv6.");
+}
+sdk::define::constructor! { CreateIPv6BlockSubnet, request; block_id: u64 = BLOCK_ID, address: sdk::Text = ADDRESS, cidr: u32 = CIDR }
+
+// dedibox/v1/IPv6BlockApi/CreateIPv6BlockSubnet 79a37dbbd74f6220cd7a506b4c2eec44c402e19090382a3101d4d5badc5202d1
+sdk::define::operation! { CreateIPv6BlockSubnet => super::IPv6Block, sdk::schema::Spec {
+    key: "dedibox/v1/IPv6BlockApi/CreateIPv6BlockSubnet", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_create_i_pv6_block_subnet"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/dedibox/v1/ipv6-blocks/{block_id}/subnets",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: true,
+} }

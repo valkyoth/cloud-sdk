@@ -70,12 +70,17 @@ pub(super) fn read(s: Subject<'_>, key: &str, data: &Value) -> Result<()> {
                 if core::mem::replace(seen.get_mut(key).ok_or(ContractError::Value)?, true) {
                     return Err(ContractError::Duplicate);
                 }
-                item.required("quota")?;
+                let quota = validation::unsigned(item.required("quota")?)?;
+                if key == 48 && quota > 1 {
+                    return Err(ContractError::Value);
+                }
             }
         }
         ipv6::ListIPv6BlockSubnetsAvailable::ID => {
             for subnet in complete(data, "subnet_availables")? {
-                network(subnet)?;
+                if !matches!(network(subnet)?.1, 56 | 64) {
+                    return Err(ContractError::Value);
+                }
             }
         }
         _ => return Err(ContractError::Route),
@@ -98,7 +103,7 @@ fn financial(item: &Value) -> Result<()> {
 
 fn prefix(item: &Value) -> Result<u8> {
     let n = validation::unsigned(item.required("cidr")?)?;
-    if n > 128 {
+    if !matches!(n, 48 | 56 | 64) {
         return Err(ContractError::Value);
     }
     u8::try_from(n).map_err(|_| ContractError::Value)
@@ -119,12 +124,25 @@ pub(super) fn block(item: &Value, parent: Option<(Ipv6Addr, u8)>) -> Result<()> 
     id(item)?;
     let (address, length) = network(item)?;
     if let Some((base, len)) = parent
-        && (length <= len || (base.to_bits() ^ address.to_bits()).leading_zeros() < u32::from(len))
+        && (!matches!((len, length), (48, 56) | (56, 64))
+            || (base.to_bits() ^ address.to_bits()).leading_zeros() < u32::from(len))
     {
         return Err(ContractError::Scope);
     }
-    for ns in children(item, "nameservers", 16)? {
-        ns.with_text(label)??;
+    let names = children(item, "nameservers", 5)?;
+    if names.len() == 1 {
+        return Err(ContractError::Combination);
+    }
+    for (i, ns) in names.iter().enumerate() {
+        ns.with_text(|name| {
+            fabric::nameserver(name)?;
+            for other in names.iter().take(i) {
+                if other.with_text(|v| fabric::same_dns(name, v))? {
+                    return Err(ContractError::Duplicate);
+                }
+            }
+            Ok(())
+        })??;
     }
     let subnets = children(item, "subnets", 256)?;
     unique(subnets, "id")?;

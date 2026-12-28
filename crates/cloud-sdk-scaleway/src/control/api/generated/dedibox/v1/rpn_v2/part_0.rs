@@ -407,3 +407,61 @@ sdk::define::model! { ListRpnV2MembersResponse, "ListRpnV2MembersResponse", &[],
     TOTAL_COUNT: u32 = ("total_count", Body, false, sdk::Rule { lower: Some(0), upper: Some(4294967295), ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body total_count. TotalCount: total count of matching rpn v2 group members.");
     MEMBERS: sdk::Array<sdk::Object<super::RpnV2Member>> = ("members", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::RpnV2Member as sdk::schema::Sealed>::definition)))), "Body members. Members: list of rpn v2 group members that match filters.");
 }
+
+sdk::define::model! { CreateRpnV2Group, "dedibox/v1/RpnV2Api/CreateRpnV2Group (Mutation). Experimental SDK contract.", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). ProjectID: project ID of the RPN V2 group.");
+    TYPE_: sdk::Text = ("type", Body, true, sdk::Rule { choices: &["unknown_type","standard","qinq"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type (required). Type: rPN V2 group type (qing / standard). Default value: unknown_type");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name: rPN V2 group name.");
+    SERVERS: sdk::Array<u64> = ("servers", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) })), "Body servers (required). Servers: a collection of server IDs.");
+}
+sdk::define::constructor! { CreateRpnV2Group, request; project_id: sdk::Text = PROJECT_ID, type_: sdk::Text = TYPE_, name: sdk::Text = NAME, servers: sdk::Array<u64> = SERVERS }
+
+// dedibox/v1/RpnV2Api/CreateRpnV2Group 1306b3244f288b7c6e0d28d6ab8061eb315f2e6101cc965e20a75115fbd168d5
+sdk::define::operation! { CreateRpnV2Group => super::RpnV2Group, sdk::schema::Spec {
+    key: "dedibox/v1/RpnV2Api/CreateRpnV2Group", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v2_api_create_rpn_v2_group"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/dedibox/v1/rpnv2/groups",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { DeleteRpnV2Group, "dedibox/v1/RpnV2Api/DeleteRpnV2Group (Destructive). Experimental SDK contract.", &[], &[], false;
+    GROUP_ID: u64 = ("group_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path group_id (required).");
+}
+sdk::define::constructor! { DeleteRpnV2Group, request; group_id: u64 = GROUP_ID }
+
+// dedibox/v1/RpnV2Api/DeleteRpnV2Group e2e65c78873cd4f92aadf294a76487e20685d31259350e7da99d037793b63a8f
+sdk::define::operation! { DeleteRpnV2Group => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/RpnV2Api/DeleteRpnV2Group", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v2_api_delete_rpn_v2_group"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Delete, template: "/dedibox/v1/rpnv2/groups/{group_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { UpdateRpnV2GroupName, "dedibox/v1/RpnV2Api/UpdateRpnV2GroupName (Mutation). Experimental SDK contract.", &[], &[], false;
+    GROUP_ID: u64 = ("group_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path group_id (required).");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name: rPN V2 group name.");
+}
+sdk::define::constructor! { UpdateRpnV2GroupName, request; group_id: u64 = GROUP_ID, name: sdk::Text = NAME }
+
+// dedibox/v1/RpnV2Api/UpdateRpnV2GroupName 228ac09cfc8605a4a2bc70f4b283fc46cf2b3cd0e8bd5ce6a8bfc721b68c7086
+sdk::define::operation! { UpdateRpnV2GroupName => super::RpnV2Group, sdk::schema::Spec {
+    key: "dedibox/v1/RpnV2Api/UpdateRpnV2GroupName", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v2_api_update_rpn_v2_group_name"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Patch, template: "/dedibox/v1/rpnv2/groups/{group_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: true,
+} }

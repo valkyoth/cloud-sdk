@@ -98,3 +98,148 @@ guarantees. Phoenix JSON reads require 200. Experimental JSON reads accept
 
 The [offline fixtures](../crates/cloud-sdk-scaleway/src/control/api/tests/dedicated.rs)
 use independent literal HTTP targets and synthetic payloads in all three modes.
+
+## C40: Changes
+
+Add exactly one `DedicatedChange` with `review.change(...)`. Use a fresh
+review for each request. The 26 Phoenix, 25 linked-account and 6 VPS
+operations below have **no automatic retries**. All require
+[confirmed execution](SCALEWAY_CONTROL_EXECUTION.md) in addition to
+product review. Even Phoenix `GetService` is a sensitive PATCH with `{}`,
+not the GET `GetOrderedService`.
+
+```rust
+use cloud_sdk_scaleway::control::{
+    DedicatedAccess, DedicatedChange, DedicatedReview, Intent, Operation,
+    dedibox::v1::api::CreateServer,
+};
+use cloud_sdk_scaleway::identity::{AccountScope, Locality, OrganizationId, ProjectId, Zone};
+
+let project = ProjectId::new("11111111-1111-4111-8111-111111111111")?;
+let account = AccountScope::OrganizationProject {
+    organization: OrganizationId::new("22222222-2222-4222-8222-222222222222")?,
+    project,
+};
+let approved = CreateServer::request(11, &[], project.as_str())?;
+let review = DedicatedReview::for_request(
+    DedicatedAccess::Phoenix, account, Locality::Zonal(Zone::FrPar1), &approved,
+).change(DedicatedChange::Order { remaining: 1, outstanding: 0 });
+let intent = Intent::default().dedicated(&review).sensitive();
+let request = CreateServer::request(11, &[], project.as_str())?;
+assert!(!CreateServer::EXPERIMENTAL);
+# let _ = (intent, request);
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+The quota and pending count above are synthetic, not defaults. Check stock,
+zone, datacenter, eligibility, the exact product, options, one-time and
+recurring charges, commitment and outstanding or unresolved orders. A
+matching pending order blocks a new order. Bind independently verified cost
+and current `RemoteState::Satisfied` to `prepared.review` with the precise
+`Operation::RISK`, short-lived validity, context and fresh `PlanStorage`.
+Keep the authorized handle across `execute_blocking`, `execute_async`
+or `execute_local_async`. Neither the review nor the permit is a distributed
+lock. Serialize concurrent attempts in your application and persist the
+decision and resulting service IDs securely. Do not retain request bodies.
+
+### Phoenix action map
+
+The [decision map](../scripts/scaleway_catalog/dedicated.py) is additive to
+the schema and SDK-backed required fields. Do not send a guessed boot flag,
+a null as a patch operation or a zero-valued resource ID. Send explicit
+empty lists for intentional replacement. The generated marker picks
+the method, route and success type. In this table, “empty” means HTTP 204
+with no response body; Phoenix objects require JSON 200.
+
+| Operations | `DedicatedChange` and important checks | Result or verification |
+| --- | --- | --- |
+| `CreateServer`, `CreateFailoverIPs` | `Order`. Explicit project, server option IDs (possibly empty) or 1–128 failovers within quota. | Service or counted service list. Never interpret a service ID as the server/IP. |
+| `GetService`, `DeleteService` | `ServiceStatus` or `Terminate`. Check the exact service, charges and dependencies. | Service with matching ID. |
+| `SubscribeServerOption`, `SubscribeStorageOptions` | `Subscribe` with current server, remaining quota, no pending match. Check existing options and compatibility. | Service or service list matching the order size. |
+| `DeleteServer` | `Release` with a stable server, verified backup and permission to erase storage. | Empty. Check for remaining services. |
+| `StartServer`, `StopServer`, `RebootServer` | `Power` with stopped for start or ready for stop/reboot. Each sends `{}`. | Empty. Check boot, availability and charges. |
+| `UpdateServer`, `UpdateServerTags` | `Configure` (including the exact optional IPv6 choice) or `ReplaceTags`. | Matching server. Confirm network reachability independently. |
+| `UpdateServerBackup` | `BackupAccess` with observed backup ID; enabling autologin or disabling ACL needs explicit widening. | Matching backup and requested flags. |
+| `InstallServer`, `UpdateRaid`, `CancelServerInstall` | `Install`, `RebuildRaid` or `CancelInstall`. The last requires installing state and sends no body. | Install status or empty. Check disk and install inventory before any follow-up. |
+| `StartBMCAccess`, `StopBMCAccess` | `OpenBmc` or `CloseBmc`. Confirm BMC capability, installation delay and one reviewed unicast IPv4 source. | Empty. Re-read BMC status, verify closure and expiry. |
+| `StartRescue`, `StopRescue` | `Rescue` with compatible rescue OS, or `ExitRescue` while in rescue. | Protected access details or empty. Confirm normal boot before removing alternate access. |
+| `AttachFailoverIPs`, `DetachFailoverIPs`, `DeleteFailoverIP` | `Attach` with target server, `Detach` or `Terminate`. Check current assignments, quota and downstream routing. | Empty. Check each IP separately. |
+| `AttachFailoverIPToMacAddress`, `DetachFailoverIPFromMacAddress`, `UpdateReverse` | `Mac` for association changes or `Reverse` for publication. Review MAC family, existing binding and DNS ownership. | IP with matching `ip_id`, not the failover wrapper. |
+
+Use `.sensitive()` on order and subscription receipts, both service actions,
+install, start rescue, server updates, backup and tag operations. The
+server supplied as evidence must come from a fresh `GetServer` for the
+same account, ID and zone. Stable means ready or stopped. BMC access for
+recovery can also use rescue, error or installing state. For `OpenBmc`, supply independent elapsed time since the last completed
+installation. A value below one hour fails locally. Verify availability
+and eligibility independently.
+
+Before any disk change, inventory **every** page and build `DedicatedDisk`
+entries with the verified server ID, physical ID, connector and byte capacity.
+Verify the OS via `GetOS` with the target server, check provider-specific
+password and hostname policies independently and confirm all credentials,
+licenses, bindings and boot requirements. The SDK does not execute remote
+regexes. It requires positive, explicit custom capacities, allowed filesystems,
+bounded mount paths, usable login evidence and enough space per connector.
+Do not rely on an implicit “use remaining space” convention. Specify the
+RAID level, distinct disks and valid widths. Limits are 128 devices and
+partitions and 32 RAID arrays. Allow for controller and filesystem overhead
+outside these logical checks. Cancellation is **not** a rollback.
+
+### Experimental action map
+
+The [pinned SDK comments](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/dedibox/v1/dedibox_sdk.go#L7969)
+give the IPv6 allocation hierarchy. One /48 per organization, /56s tied
+to server quota, and /64s tied to failover IP quota. For a root order
+confirm one remaining /48. For a subnet confirm nonzero remaining quota
+and an aligned /48 to /56 or /56 to /64 step. For DNS delegation provide
+two to five distinct nameservers or an explicit empty list to clear.
+
+All rows additionally require `.experimental()`. Add `.sensitive()` to
+`CreateRpnSan` and `ChangeServerPassword`. Use the same access family as
+the read operation, never a different generation's group ID. SDK-only
+success is the source-projected object or empty 2xx, not a promise of 204.
+
+| Operations | `DedicatedChange` and required follow-up |
+| --- | --- |
+| `CreateIPv6Block`, `CreateIPv6BlockSubnet` | `Order` or `Subnet` with the observed parent ID, network and prefix. Confirm remaining quota and subnet availability first. Re-list blocks and children, not just the first block. |
+| `UpdateIPv6Block`, `DeleteIPv6Block` | `Delegate` for a complete nameserver replacement including clear; `Terminate` after reviewing all subnets. Check DNS delegation status and routes. |
+| `CreateRpnSan`, `DeleteRpnSan` | `Order`, then check the service receipt and actual SAN; `Terminate` only with verified backups and all clients disconnected. |
+| `AddIP`, `RemoveIP` | `GrantSan` or `RevokeSan` with active SAN detail and respectively `ListAvailableIPs` or `ListIPs` for that SAN. Review reachability and RPN compatibility. DELETE has a JSON `ip_ids` body. Re-read the access list. |
+| `CreateRpnGroup`, `AddRpnGroupMembers`, `CreateRpnV2Group`, `AddRpnV2Members` | `Connect`. Confirm capability, owner and effects on isolation. Keep v1 server and SAN-server lists distinct. Check v2 type (standard or QinQ) and re-list members. |
+| `DeleteRpnGroupMembers`, `LeaveRpnGroup`, `DeleteRpnV2Members` | `Disconnect`. Use member IDs, not server IDs. Both member DELETEs carry JSON lists. Confirm alternate access and check each member. |
+| `RpnGroupInvite`, `AcceptRpnInvite`, `RefuseRpnInvite` | `InviteExternal`, `AcceptInvite` or `RejectInvite`. Review cross-account sharing. Match the exact member and group on a fresh invitation page for acceptance/refusal. These two POSTs are bodyless. |
+| `UpdateRpnGroupName`, `UpdateRpnV2GroupName`, `DeleteRpnGroup`, `DeleteRpnV2Group` | `RenameGroup` or `Terminate`. Review dependent connectivity and recheck the selected generation. |
+| `UpdateRpnV2VlanForMembers` | `Vlan` with active group detail, a current member page for it and explicit 0–3967. Select only active, unique IDs on that page. Check switch and guest settings, group logs and connectivity. |
+| `EnableRpnV2GroupCompatibility`, `DisableRpnV2GroupCompatibility` | `Bridge` with both active groups and the v1 ID, or `Unbridge` with current compatible v2 detail and `{}`. Confirm the new reachability boundary from both groups. |
+| VPS `CreateServer`, `DeleteServer` | `Order` selecting project, offer, OS, location, hostname and optional SSH key; `ReleaseVps` only after securing data and confirming costs. Both return VPS server objects. |
+| VPS `ChangeServerHostname`, `ChangeServerPassword` | `RenameVps` or `ResetVpsPassword`. Confirm administrator and recovery access. Protect the new password even if the response fails. |
+| VPS `ManageServerPower`, `ReinstallServer` | `PowerVps` with `power_on` from stopped or `power_off`/`reboot` from active; `ReinstallVps` after backing up storage and confirming replacement access. Poll VPS server status. |
+
+Existing VPS mutations require an independent, same-account `GetServer`
+from the **VPS** module. A ready HTTP receipt need not mean a completed
+power transition, installation or deletion. Linked RPN operations require
+independent membership and owner checks. Keep each observed page bound to
+the scope and parent that produced it; these replies do not all contain
+parent IDs or account echoes. The SDK cannot infer an omitted parent.
+
+### Secrets and uncertainty
+
+Borrow protected password storage for both the reviewed and actual record.
+The same borrowed slice is required; matching bytes from another allocation
+do not authorize substitution. The control client sanitizes its owned wire
+snapshot and execution scratch. The caller must clear its own sources,
+inspection copies, response copies and any transport buffers it owns. Do not
+put credentials in names, logs, permit contexts, durable plans or diagnostics.
+
+Keep the dispatch handle when cancelling. Never retry a spent handle or
+interpret a decode failure as proof of non-application. A dropped future may
+be `PossiblySent`; a provider error can be `ResponseStarted`; HTTP delivery
+can be `Checked` even if the product rejects the receipt. Re-read inventory,
+services, billing, membership and logs using separate authorized reads.
+Record applied, not-applied or partial effects only from independent evidence;
+use `reconcile` when the dispatch is eligible. If unresolved, stop and
+escalate to the account owner. Reconcile one-time access and passwords
+through the authorized recovery process, not a second speculative change.
+Even `NotSent` requires a fresh decision and a new permit. No live calls
+are made by the fixtures.

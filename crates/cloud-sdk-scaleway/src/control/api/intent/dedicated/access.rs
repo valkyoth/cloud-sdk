@@ -33,6 +33,7 @@ pub enum DedicatedAccess {
 pub struct DedicatedReview<'a> {
     binding: Option<(&'static str, DedicatedAccess, AccountScope<'a>, Locality)>,
     fields: &'a [Assigned<'a>],
+    pub(super) change: Option<Change<'a>>,
 }
 
 impl<'a> DedicatedReview<'a> {
@@ -47,7 +48,15 @@ impl<'a> DedicatedReview<'a> {
         Self {
             binding: Some((O::ID, access, account, locality)),
             fields: &record.values,
+            change: None,
         }
+    }
+
+    /// Approve exactly this consequence and its current observations. This
+    /// replaces prior change evidence. Re-read state after any dispatch.
+    pub const fn change(mut self, change: DedicatedChange<'a>) -> Self {
+        self.change = Some(change);
+        self
     }
 }
 
@@ -105,8 +114,15 @@ pub(super) fn check(s: Subject<'_>, spec: &Spec, intent: Intent<'_>, access: Acc
 fn same_fields(actual: &[Assigned<'_>], expected: &[Assigned<'_>]) -> bool {
     actual.len() == expected.len()
         && actual.iter().all(|pair| {
-            input::find(expected, pair.field.location, pair.field.name)
-                .is_some_and(|part| same(&pair.part, part))
+            input::find(expected, pair.field.location, pair.field.name).is_some_and(|part| {
+            if pair.field.name.ends_with("password") {
+                // Bind the same protected caller storage, never compare
+                // secret contents or create an extra password copy.
+                matches!((&pair.part,part), (Part::Text(x),Part::Text(y)) if core::ptr::eq(*x,*y))
+            } else {
+                same(&pair.part, part)
+            }
+        })
         })
 }
 
@@ -115,6 +131,8 @@ fn same(a: &Part<'_>, b: &Part<'_>) -> bool {
         (Part::Text(x), Part::Text(y)) => x == y,
         (Part::Unsigned(x), Part::Unsigned(y)) => x == y,
         (Part::Bool(x), Part::Bool(y)) => x == y,
+        (Part::Object(x), Part::Object(y)) => same_fields(x, y),
+        (Part::Null, Part::Null) => true,
         (Part::Array(x), Part::Array(y)) => {
             x.len() == y.len() && x.iter().zip(y).all(|(a, b)| same(a, b))
         }

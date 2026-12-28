@@ -4,7 +4,7 @@ use crate::identity::{AccountScope, ProjectId};
 
 mod account;
 mod dedicated;
-pub use dedicated::{DedicatedAccess, DedicatedReview};
+pub use dedicated::{DedicatedAccess, DedicatedChange, DedicatedDisk, DedicatedReview};
 mod edge;
 mod lb;
 pub mod metal;
@@ -63,7 +63,7 @@ contracts! {
     34 => edge,
     35..=36 => lb,
     37..=38 => metal,
-    39 => dedicated,
+    39..=40 => dedicated,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.

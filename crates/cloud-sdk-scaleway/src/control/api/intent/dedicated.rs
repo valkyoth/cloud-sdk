@@ -10,22 +10,36 @@ use dedibox::v1::{
 use vps::v1::vps as virtual_server;
 
 mod access;
+mod change;
+mod disks;
+mod fabric;
 mod hardware;
 mod inventory;
 mod linked;
 mod network;
+mod phoenix;
+mod receipts;
 mod virtual_servers;
+mod vps_change;
 
 use DedicatedAccess as Access;
+use DedicatedChange as Change;
 pub use access::{DedicatedAccess, DedicatedReview};
+pub use change::{DedicatedChange, DedicatedDisk};
 
 pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
+    if spec.owner == 40 {
+        return change::request(s, spec, intent);
+    }
     let access = read_access(spec)?;
     access::check(s, spec, intent, access)?;
     filters(s, spec.key)
 }
 
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
+    if spec.owner == 40 {
+        return receipts::response(s, spec, data);
+    }
     match read_access(spec)? {
         Access::Phoenix => inventory::read(s, spec.key, data),
         Access::Billing | Access::Ipv6 => linked::read(s, spec.key, data),

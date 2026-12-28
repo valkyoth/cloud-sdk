@@ -324,3 +324,89 @@ sdk::define::operation! { ListIPs => super::ListIPsResponse, sdk::schema::Spec {
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: true,
 } }
+
+sdk::define::model! { CreateRpnSan, "dedibox/v1/RpnSanApi/CreateRpnSan (BillableMutation). Experimental SDK contract.", &[], &[], false;
+    OFFER_ID: u64 = ("offer_id", Body, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body offer_id (required). OfferID: offer ID.");
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). ProjectID: your project ID.");
+}
+sdk::define::constructor! { CreateRpnSan, request; offer_id: u64 = OFFER_ID, project_id: sdk::Text = PROJECT_ID }
+
+// dedibox/v1/RpnSanApi/CreateRpnSan e6b4a53cb4b2ecd4e95feefc4b8ea33615e1d4c0ff63d4739b00f1ed204ab9cb
+sdk::define::operation! { CreateRpnSan => super::Service, sdk::schema::Spec {
+    key: "dedibox/v1/RpnSanApi/CreateRpnSan", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_create_rpn_san"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/dedibox/v1/rpn-sans",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: true, experimental: true,
+} }
+
+sdk::define::model! { Service, "Service", &[], &[], false;
+    ID: u64 = ("id", Body, false, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body id. ID: ID of the service.");
+    RESOURCE_ID: u64 = ("resource_id", Body, false, sdk::Rule { nullable: true, lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body resource_id. ResourceID: resource ID of the service.");
+    PROVISIONING_STATUS: sdk::Text = ("provisioning_status", Body, false, sdk::Rule { choices: &["unknown","delivering","ready","error","expiring","expired"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body provisioning_status. ProvisioningStatus: provisioning status of the service. Default value: unknown");
+    OFFER: sdk::Object<super::Offer> = ("offer", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::Offer as sdk::schema::Sealed>::definition)) }, "Body offer. Offer: offer of the service.");
+    CREATED_AT: sdk::Text = ("created_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body created_at. CreatedAt: creation date of the service.");
+    DELIVERED_AT: sdk::Text = ("delivered_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body delivered_at. DeliveredAt: delivery date of the service.");
+    TERMINATED_AT: sdk::Text = ("terminated_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body terminated_at. TerminatedAt: terminatation date of the service.");
+    EXPIRES_AT: sdk::Text = ("expires_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body expires_at. ExpiresAt: expiration date of the service.");
+    TYPE_: sdk::Text = ("type", Body, false, sdk::Rule { choices: &["unknown_type","service","order"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type. Type: service type, either order or service. Default value: unknown_type");
+}
+
+sdk::define::model! { DeleteRpnSan, "dedibox/v1/RpnSanApi/DeleteRpnSan (Destructive). Experimental SDK contract.", &[], &[], false;
+    RPN_SAN_ID: u64 = ("rpn_san_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path rpn_san_id (required).");
+}
+sdk::define::constructor! { DeleteRpnSan, request; rpn_san_id: u64 = RPN_SAN_ID }
+
+// dedibox/v1/RpnSanApi/DeleteRpnSan 6412896b2a1778fd09782d5ed4e7f4118989605ce6505f999148ccc6d01a9c9c
+sdk::define::operation! { DeleteRpnSan => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/RpnSanApi/DeleteRpnSan", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_delete_rpn_san"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Delete, template: "/dedibox/v1/rpn-sans/{rpn_san_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { RemoveIP, "dedibox/v1/RpnSanApi/RemoveIP (Destructive). Experimental SDK contract.", &[], &[], false;
+    RPN_SAN_ID: u64 = ("rpn_san_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path rpn_san_id (required).");
+    IP_IDS: sdk::Array<u64> = ("ip_ids", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) })), "Body ip_ids (required). IPIDs: an array of IP ID.");
+}
+sdk::define::constructor! { RemoveIP, request; rpn_san_id: u64 = RPN_SAN_ID, ip_ids: sdk::Array<u64> = IP_IDS }
+
+// dedibox/v1/RpnSanApi/RemoveIP 1a304993731a74f0d0114fffacc5c970e31a5b710151639c1768db2797ffbdea
+sdk::define::operation! { RemoveIP => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/RpnSanApi/RemoveIP", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_remove_ip"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Delete, template: "/dedibox/v1/rpn-sans/{rpn_san_id}/ips",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { AddIP, "dedibox/v1/RpnSanApi/AddIP (Mutation). Experimental SDK contract.", &[], &[], false;
+    RPN_SAN_ID: u64 = ("rpn_san_id", Path, true, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Path rpn_san_id (required).");
+    IP_IDS: sdk::Array<u64> = ("ip_ids", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) })), "Body ip_ids (required). IPIDs: an array of IP ID.");
+}
+sdk::define::constructor! { AddIP, request; rpn_san_id: u64 = RPN_SAN_ID, ip_ids: sdk::Array<u64> = IP_IDS }
+
+// dedibox/v1/RpnSanApi/AddIP c46c67c8d9e1de866b1f1b8716bdeb6aa92a1f25317719da5ae98e40ae7ef150
+sdk::define::operation! { AddIP => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/RpnSanApi/AddIP", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_add_ip"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/dedibox/v1/rpn-sans/{rpn_san_id}/ips",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: true,
+} }

@@ -178,3 +178,115 @@ sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: true,
 } }
+
+sdk::define::model! { CreateServer, "vps/v1/VpsApi/CreateServer (BillableMutation). Experimental SDK contract.", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). ProjectID: project ID.");
+    OFFER_ID: sdk::Text = ("offer_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body offer_id (required). OfferID: offer ID of the server.");
+    OS_ID: sdk::Text = ("os_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body os_id (required). OsID: oS ID to install on the server.");
+    LOCATION_ID: sdk::Text = ("location_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body location_id (required). LocationID: location ID of the server.");
+    HOSTNAME: sdk::Text = ("hostname", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body hostname (required). Hostname: hostname of the server.");
+    SSH_KEY_ID: sdk::Text = ("ssh_key_id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body ssh_key_id. SSHKeyID: SSH key to install on the server.");
+}
+sdk::define::constructor! { CreateServer, request; project_id: sdk::Text = PROJECT_ID, offer_id: sdk::Text = OFFER_ID, os_id: sdk::Text = OS_ID, location_id: sdk::Text = LOCATION_ID, hostname: sdk::Text = HOSTNAME }
+
+// vps/v1/VpsApi/CreateServer 6bd7f1ff127d42323c341cfdb568339f2b0d499a829cf161ab5c228d98f1684a
+sdk::define::operation! { CreateServer => super::Server, sdk::schema::Spec {
+    key: "vps/v1/VpsApi/CreateServer", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_create_server"),
+    service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/vps/v1/servers",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { DeleteServer, "vps/v1/VpsApi/DeleteServer (BillableDestructive). Experimental SDK contract.", &[], &[], false;
+    SERVER_ID: sdk::Text = ("server_id", Path, true, sdk::Rule { lower: Some(1), ..sdk::Rule::new(sdk::schema::Kind::String) }, "Path server_id (required).");
+}
+sdk::define::constructor! { DeleteServer, request; server_id: sdk::Text = SERVER_ID }
+
+// vps/v1/VpsApi/DeleteServer d371357c57f3e9364b8890d2f0441dea3fa7738308706bc7536a983f1ff14532
+sdk::define::operation! { DeleteServer => super::Server, sdk::schema::Spec {
+    key: "vps/v1/VpsApi/DeleteServer", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_delete_server"),
+    service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Delete, template: "/vps/v1/servers/{server_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { ChangeServerHostname, "vps/v1/VpsApi/ChangeServerHostname (Mutation). Experimental SDK contract.", &[], &[], false;
+    SERVER_ID: sdk::Text = ("server_id", Path, true, sdk::Rule { lower: Some(1), ..sdk::Rule::new(sdk::schema::Kind::String) }, "Path server_id (required).");
+    HOSTNAME: sdk::Text = ("hostname", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body hostname (required). Hostname: new hostname of the server.");
+}
+sdk::define::constructor! { ChangeServerHostname, request; server_id: sdk::Text = SERVER_ID, hostname: sdk::Text = HOSTNAME }
+
+// vps/v1/VpsApi/ChangeServerHostname b973bacfa9fe29465f28043cf0ba462f2ff1c46f237dceee2d5c1d57a3c42bd2
+sdk::define::operation! { ChangeServerHostname => super::Server, sdk::schema::Spec {
+    key: "vps/v1/VpsApi/ChangeServerHostname", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_change_server_hostname"),
+    service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/vps/v1/servers/{server_id}/change-hostname",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { ChangeServerPassword, "vps/v1/VpsApi/ChangeServerPassword (Destructive). Experimental SDK contract.", &[], &[], false;
+    SERVER_ID: sdk::Text = ("server_id", Path, true, sdk::Rule { lower: Some(1), ..sdk::Rule::new(sdk::schema::Kind::String) }, "Path server_id (required).");
+    PASSWORD: sdk::Text = ("password", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body password (required). Password: new root password of the server.");
+}
+sdk::define::constructor! { ChangeServerPassword, request; server_id: sdk::Text = SERVER_ID, password: sdk::Text = PASSWORD }
+
+// vps/v1/VpsApi/ChangeServerPassword df00d7496dfb532b79c4d70ce9b9f15af122da92756dcade18d0023cf00087ee
+sdk::define::operation! { ChangeServerPassword => super::Server, sdk::schema::Spec {
+    key: "vps/v1/VpsApi/ChangeServerPassword", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_change_server_password"),
+    service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/vps/v1/servers/{server_id}/change-password",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: true, experimental: true,
+} }
+
+sdk::define::model! { ManageServerPower, "vps/v1/VpsApi/ManageServerPower (BillableDestructive). Experimental SDK contract.", &[], &[], false;
+    SERVER_ID: sdk::Text = ("server_id", Path, true, sdk::Rule { lower: Some(1), ..sdk::Rule::new(sdk::schema::Kind::String) }, "Path server_id (required).");
+    ACTION: sdk::Text = ("action", Body, true, sdk::Rule { choices: &["unknown_action","power_off","power_on","reboot"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body action (required). Action: action to perform (power_off, power_on, reboot). Default value: unknown_action");
+}
+sdk::define::constructor! { ManageServerPower, request; server_id: sdk::Text = SERVER_ID, action: sdk::Text = ACTION }
+
+// vps/v1/VpsApi/ManageServerPower 780d2b8e5f4f937046864bc57a33bd0aba666de93593166ab3ebd2b2c20faf82
+sdk::define::operation! { ManageServerPower => super::Server, sdk::schema::Spec {
+    key: "vps/v1/VpsApi/ManageServerPower", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_manage_server_power"),
+    service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/vps/v1/servers/{server_id}/manage-power",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }
+
+sdk::define::model! { ReinstallServer, "vps/v1/VpsApi/ReinstallServer (Destructive). Experimental SDK contract.", &[], &[], false;
+    SERVER_ID: sdk::Text = ("server_id", Path, true, sdk::Rule { lower: Some(1), ..sdk::Rule::new(sdk::schema::Kind::String) }, "Path server_id (required).");
+    OS_ID: sdk::Text = ("os_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body os_id (required). OsID: oS ID to reinstall on the server.");
+    SSH_KEY_ID: sdk::Text = ("ssh_key_id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body ssh_key_id. SSHKeyID: SSH key to install on the server.");
+}
+sdk::define::constructor! { ReinstallServer, request; server_id: sdk::Text = SERVER_ID, os_id: sdk::Text = OS_ID }
+
+// vps/v1/VpsApi/ReinstallServer b10a562313925135516ce4a8843151ac327fb93a293f9ac1c24ce4994395e7e1
+sdk::define::operation! { ReinstallServer => super::Server, sdk::schema::Spec {
+    key: "vps/v1/VpsApi/ReinstallServer", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_reinstall_server"),
+    service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Global,
+    method: sdk::Method::Post, template: "/vps/v1/servers/{server_id}/reinstall",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: true,
+} }

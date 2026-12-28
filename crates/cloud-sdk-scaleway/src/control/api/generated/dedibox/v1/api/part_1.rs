@@ -335,3 +335,136 @@ sdk::define::model! { ListServicesResponse, "scaleway.dedibox.v1.ListServicesRes
     TOTAL_COUNT: u32 = ("total_count", Body, false, sdk::Rule::new(sdk::schema::Kind::U32), "Body total_count. Total count of matching services.");
     SERVICES: sdk::Array<sdk::Object<super::Service>> = ("services", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::Service as sdk::schema::Sealed>::definition)))), "Body services. Services that match filters.");
 }
+
+sdk::define::model! { CreateFailoverIPs, "Order failover IPs (BillableMutation).", &[], &[], false;
+    OFFER_ID: u64 = ("offer_id", Body, true, sdk::Rule::new(sdk::schema::Kind::U64), "Body offer_id (required). Failover IP offer ID.");
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Project ID.");
+    QUANTITY: u32 = ("quantity", Body, true, sdk::Rule::new(sdk::schema::Kind::U32), "Body quantity (required). Quantity.");
+}
+sdk::define::constructor! { CreateFailoverIPs, request; offer_id: u64 = OFFER_ID, project_id: sdk::Text = PROJECT_ID, quantity: u32 = QUANTITY }
+
+// dedibox/v1/Api/CreateFailoverIPs 115fdfb40a9dbeb8585652179f6cb5e2ac045656701479fff92c67f3a15fd135
+sdk::define::operation! { CreateFailoverIPs => super::CreateFailoverIPsResponse, sdk::schema::Spec {
+    key: "dedibox/v1/Api/CreateFailoverIPs", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_api_create_failover_i_ps"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1]),
+    method: sdk::Method::Post, template: "/dedibox/v1/zones/{zone}/failover-ips",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { CreateFailoverIPsResponse, "scaleway.dedibox.v1.CreateFailoverIPsResponse", &[], &[], false;
+    TOTAL_COUNT: u32 = ("total_count", Body, false, sdk::Rule::new(sdk::schema::Kind::U32), "Body total_count.");
+    SERVICES: sdk::Array<sdk::Object<super::Service>> = ("services", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::Service as sdk::schema::Sealed>::definition)))), "Body services.");
+}
+
+sdk::define::model! { AttachFailoverIPs, "Attach failovers on baremetal server (Mutation).", &[], &[], false;
+    SERVER_ID: u64 = ("server_id", Body, true, sdk::Rule::new(sdk::schema::Kind::U64), "Body server_id (required). ID of the server.");
+    FIPS_IDS: sdk::Array<u64> = ("fips_ids", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::U64))), "Body fips_ids (required). List of ID of failovers IP to attach.");
+}
+sdk::define::constructor! { AttachFailoverIPs, request; server_id: u64 = SERVER_ID, fips_ids: sdk::Array<u64> = FIPS_IDS }
+
+// dedibox/v1/Api/AttachFailoverIPs 25c73dbd14730b7004340ce46b5a6388f82bac7929d76fe56cf084b2d8cde06a
+sdk::define::operation! { AttachFailoverIPs => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/Api/AttachFailoverIPs", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_api_attach_failover_i_ps"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1]),
+    method: sdk::Method::Post, template: "/dedibox/v1/zones/{zone}/failover-ips/attach",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { DetachFailoverIPs, "Detach failovers on baremetal server (Destructive).", &[], &[], false;
+    FIPS_IDS: sdk::Array<u64> = ("fips_ids", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::U64))), "Body fips_ids (required). List of IDs of failovers IP to detach.");
+}
+sdk::define::constructor! { DetachFailoverIPs, request; fips_ids: sdk::Array<u64> = FIPS_IDS }
+
+// dedibox/v1/Api/DetachFailoverIPs bb4355177d2792bfa3ec697aff5f901b65a13a492bba24026a19b939d6f4a8b0
+sdk::define::operation! { DetachFailoverIPs => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/Api/DetachFailoverIPs", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_api_detach_failover_i_ps"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1]),
+    method: sdk::Method::Post, template: "/dedibox/v1/zones/{zone}/failover-ips/detach",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DeleteFailoverIP, "Delete a failover server (Destructive).", &[], &[], false;
+    IP_ID: u64 = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::U64), "Path ip_id (required). ID of the failover IP to delete.");
+}
+sdk::define::constructor! { DeleteFailoverIP, request; ip_id: u64 = IP_ID }
+
+// dedibox/v1/Api/DeleteFailoverIP beed948687590a5c57b3772245921588cd360152c12e8812b41046778d031050
+sdk::define::operation! { DeleteFailoverIP => super::Empty, sdk::schema::Spec {
+    key: "dedibox/v1/Api/DeleteFailoverIP", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_api_delete_failover_ip"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1]),
+    method: sdk::Method::Delete, template: "/dedibox/v1/zones/{zone}/failover-ips/{ip_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { AttachFailoverIPToMacAddress, "Attach a failover IP to a MAC address (Mutation).", &[], &[], false;
+    IP_ID: u64 = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::U64), "Path ip_id (required). ID of the failover IP.");
+    TYPE_: sdk::Text = ("type", Body, true, sdk::Rule { choices: &["mac_type_unknown","vmware","kvm","xen"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type (required). A mac type.");
+    MAC: sdk::Text = ("mac", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body mac. A valid mac address (existing or not).");
+}
+sdk::define::constructor! { AttachFailoverIPToMacAddress, request; ip_id: u64 = IP_ID, type_: sdk::Text = TYPE_ }
+
+// dedibox/v1/Api/AttachFailoverIPToMacAddress 47c021fe854eddc1938282184fe3d13aec0dd9fc431b2da9b9588c07b0648651
+sdk::define::operation! { AttachFailoverIPToMacAddress => super::IP, sdk::schema::Spec {
+    key: "dedibox/v1/Api/AttachFailoverIPToMacAddress", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_api_attach_failover_ip_to_mac_address"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1]),
+    method: sdk::Method::Post, template: "/dedibox/v1/zones/{zone}/failover-ips/{ip_id}/attach-to-mac-address",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DetachFailoverIPFromMacAddress, "Detach a failover IP from a MAC address (Destructive).", &[], &[], false;
+    IP_ID: u64 = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::U64), "Path ip_id (required). ID of the failover IP.");
+}
+sdk::define::constructor! { DetachFailoverIPFromMacAddress, request; ip_id: u64 = IP_ID }
+
+// dedibox/v1/Api/DetachFailoverIPFromMacAddress fd056b216502306d4f0772aabe937173072f2e827d7deb47debea4928ff82946
+sdk::define::operation! { DetachFailoverIPFromMacAddress => super::IP, sdk::schema::Spec {
+    key: "dedibox/v1/Api/DetachFailoverIPFromMacAddress", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_api_detach_failover_ip_from_mac_address"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1]),
+    method: sdk::Method::Post, template: "/dedibox/v1/zones/{zone}/failover-ips/{ip_id}/detach-from-mac-address",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdateReverse, "Update reverse of ip (Mutation).", &[], &[], false;
+    IP_ID: u64 = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::U64), "Path ip_id (required). ID of the IP.");
+    REVERSE: sdk::Text = ("reverse", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body reverse (required). Reverse to apply on the IP.");
+}
+sdk::define::constructor! { UpdateReverse, request; ip_id: u64 = IP_ID, reverse: sdk::Text = REVERSE }
+
+// dedibox/v1/Api/UpdateReverse 4dced78965316009aa86da6d3a0865c1e3918b3d281cbd9c230acb32ff30175e
+sdk::define::operation! { UpdateReverse => super::IP, sdk::schema::Spec {
+    key: "dedibox/v1/Api/UpdateReverse", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_api_update_reverse"),
+    service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::NlAms1]),
+    method: sdk::Method::Patch, template: "/dedibox/v1/zones/{zone}/reverses/{ip_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
