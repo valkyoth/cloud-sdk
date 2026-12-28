@@ -8,6 +8,7 @@ enum Form {
     NullRecord,
     EmptyReference,
     LabReference,
+    SearchResult,
 }
 
 #[derive(Clone, Copy)]
@@ -21,6 +22,9 @@ impl Catalog {
         use Form::{EmptyReference, LabReference, NullRecord};
         use datalab::v1beta1::api as lab;
         let (path, form): (&'static [&'static str], Form) = match id {
+            domain::v2beta1::registrar::SearchAvailableDomains::ID => {
+                (&["tld"], Form::SearchResult)
+            }
             instance::v1::api::ListServersTypes::ID => (&["servers", "gpu_info"], NullRecord),
             instance::v2alpha1::api::ListServerTypes::ID => {
                 (&["server_types", "gpu_info"], NullRecord)
@@ -39,6 +43,14 @@ impl Catalog {
     }
 
     pub(super) fn descend(self, name: &str) -> Option<Self> {
+        // The Registrar quickstart returns a null TLD for unsupported suffixes.
+        // Both result locations share the same AvailableDomain schema.
+        if matches!(self.form, Form::SearchResult) {
+            return matches!(name, "available_domains" | "exact_match_domain").then_some(Self {
+                form: Form::NullRecord,
+                ..self
+            });
+        }
         let (next, path) = self.path.split_first()?;
         (*next == name).then_some(Self { path, ..self })
     }

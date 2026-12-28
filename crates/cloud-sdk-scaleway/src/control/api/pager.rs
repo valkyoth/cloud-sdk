@@ -103,8 +103,9 @@ impl<T, O: Operation> fmt::Debug for ReadPager<'_, T, O> {
 
 impl<T: BoundTransport> ControlClient<'_, T> {
     /// Bind one uncharged listing to its official traversal profile. Omit
-    /// position and size fields from `selection`. Invoice files, billable
-    /// calls and non-paginated reads are never accepted.
+    /// position and size fields from `selection`, except for the required
+    /// `page = 1` on [`domain::v2beta1::registrar::ListInboundTransfers`].
+    /// Invoice files, billable calls and non-paginated reads are never accepted.
     pub fn pages<'a, O: Operation>(
         &'a self,
         selection: Record<'a, O>,
@@ -121,12 +122,10 @@ impl<T: BoundTransport> ControlClient<'_, T> {
         spec.verify(self.destination())
             .map_err(PageError::Contract)?;
         let invalid = || PageError::Contract(ContractError::Combination);
-        if spec.risk != Risk::Read
-            || spec.method != Method::Get
-            || selection::has_position(&selection)
-        {
+        if spec.risk != Risk::Read || spec.method != Method::Get {
             return Err(invalid());
         }
+        let selection = selection::filters(selection).map_err(PageError::Contract)?;
         let profile = spec
             .pages
             .filter(|p| p.kind != Collection::File)

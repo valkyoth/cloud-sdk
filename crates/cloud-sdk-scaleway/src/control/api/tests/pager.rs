@@ -8,6 +8,8 @@ use alloc::format;
 use cloud_sdk::pagination::PaginationLimits;
 use cloud_sdk::transport::{DeliveryClassified, DeliveryPhase};
 
+mod transfers;
+
 const ACCEPT: &[RequestHeader<'_>] = &[RequestHeader::accept(MediaType::JSON)];
 
 fn page<'a>(path: &'a str, body: &'a str) -> MockExchange<'a> {

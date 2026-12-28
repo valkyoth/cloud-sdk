@@ -164,7 +164,7 @@ fn available(s: Subject<'_>, v: &Value, exact: bool) -> Result<()> {
     let domain = v.required("domain")?;
     checked(domain, names::domain)?;
     v.required("available")?.boolean()?;
-    if let Some(tld) = v.get("tld")? {
+    if let Some(tld) = present(v, "tld")? {
         tld_info(tld, Some(domain))?;
     }
     if exact || matches!(s.query("strict_search"), Some(Part::Bool(true))) {

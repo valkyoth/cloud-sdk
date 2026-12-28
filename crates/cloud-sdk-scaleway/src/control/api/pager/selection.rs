@@ -1,15 +1,34 @@
 use super::*;
 use crate::control::api::schema::{Kind, Location};
+use crate::control::domain::v2beta1::registrar::ListInboundTransfers;
 use alloc::vec::Vec;
 
-pub(super) fn has_position<O: Operation>(record: &Record<'_, O>) -> bool {
-    record.values.iter().any(|pair| {
+pub(super) fn filters<O: Operation>(mut record: Record<'_, O>) -> Result<Record<'_, O>> {
+    // This constructor requires a page. Consume its initial 1 once so the
+    // numbered driver supplies the only page field on every request.
+    if O::ID == ListInboundTransfers::ID {
+        let start = record
+            .values
+            .iter()
+            .position(|pair| {
+                pair.field.location == Location::Query
+                    && pair.field.name == ListInboundTransfers::PAGE.name()
+                    && pair.field.required
+                    && matches!(pair.part, Part::Signed(1))
+            })
+            .ok_or(ContractError::Combination)?;
+        record.values.remove(start);
+    }
+    if record.values.iter().any(|pair| {
         pair.field.location == Location::Query
             && matches!(
                 pair.field.name,
                 "page" | "page_token" | "page_size" | "per_page"
             )
-    })
+    }) {
+        return Err(ContractError::Combination);
+    }
+    Ok(record)
 }
 
 fn scalar<'a>(part: &Part<'a>) -> Result<Part<'a>> {

@@ -171,6 +171,35 @@ filters and SRNs where supplied. Missing identifiers on narrow responses
 (e.g. a TSIG key or empty acknowledgement) make fresh independent readback
 essential. Unfamiliar states never grant permissions.
 
+## Paging inbound transfers
+
+`ListInboundTransfers` requires a page even for the first request. For
+`ControlClient::pages`, pass `1` to the constructor and set the page size
+only on the pager. This is the only selection that accepts an explicit
+page. The pager preserves the project, organization and domain, advancing
+one page per call against the response's `total_count`.
+
+```rust
+use cloud_sdk::transport::BoundTransport;
+use cloud_sdk_scaleway::{
+    control::{ControlClient, Intent, PageError, PageStorage, ReadPager,
+        domain::v2beta1::registrar::ListInboundTransfers},
+    progress::PageLimits,
+};
+
+fn transfers<'a, T: BoundTransport>(
+    client: &'a ControlClient<'a, T>, project: &'a str, organization: &'a str,
+    domain: &'a str, limits: PageLimits,
+) -> Result<ReadPager<'a, T, ListInboundTransfers>, PageError<core::convert::Infallible>> {
+    let selection = ListInboundTransfers::request(1, project, organization, domain)
+        .map_err(PageError::Contract)?;
+    client.pages(selection, Intent::default().sensitive(), 25, limits, PageStorage::Numbered)
+}
+```
+
+Use `next_blocking`, `next_async` or `next_local_async` until `Ok(None)`.
+For a single read of a specific page, use the normal read methods instead.
+
 ## Zones and records
 
 **Provider evidence.** Api quickstart and technical information specify
@@ -335,10 +364,17 @@ cannot erase external copies or data already sent.
 ## Purchases, renewals and recovery
 
 RegistrarApi `SearchAvailableDomains` accepts up to ten search terms.
-Omit `tlds` for the provider's popular-TLD selection. Availability, a TLD
-offer and a returned `operation_path` are observations, not reservations,
-approved destinations or guaranteed prices. Check eligibility, premium terms,
-taxes, grace/redemption deadlines and the **whole** price independently.
+Omit `tlds` for the provider's popular-TLD selection. As described in the
+RegistrarApi quickstart, an unsupported suffix returns `"tld": null`.
+For both `available_domains[]` and `exact_match_domain`, reading
+`AvailableDomain::TLD` yields `Presence::Null` in this case, distinct from
+`Presence::Absent` when omitted. Neither supplies a registration offer.
+Populated TLDs still have to match the domain.
+
+Availability, a TLD offer and a returned `operation_path` are observations,
+not reservations, approved destinations or guaranteed prices. Check eligibility,
+premium terms, taxes, grace/redemption deadlines and the **whole** price
+independently.
 `ListRenewableDomains` provides the remaining renewal maximum. Use the
 intersection with the TLD duration limits. `RenewDomains.force_late_renewal`
 authorizes extra fees: select `LateRenew` and quote them explicitly.

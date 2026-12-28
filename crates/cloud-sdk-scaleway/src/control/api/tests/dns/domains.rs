@@ -1,6 +1,85 @@
 use super::*;
 
 #[test]
+fn search_preserves_null_unsupported_tlds_and_absent_metadata() -> Result<()> {
+    use reg::{
+        AvailableDomain as Row, SearchAvailableDomains as Search,
+        SearchAvailableDomainsResponse as Results,
+    };
+    let public = Case {
+        account: AccountScope::Unscoped,
+        ..Case::default()
+    };
+    let results = format!(
+        r#"{{"available_domains":[
+            {{"domain":"example.test","available":true,"tld":{}}},
+            {{"domain":"example.invalid","available":false,"tld":null}},
+            {{"domain":"example.example","available":false}}
+        ]}}"#,
+        tld()
+    );
+    let response = public.exchange(
+        Search::request(&["example"], true, false)?,
+        Method::Get,
+        "/domain/v2beta1/search-domains?domains=example&strict_search=true&include_exact_match=false",
+        None,
+        &results,
+    );
+    let domains = response
+        .data()?
+        .get(Results::AVAILABLE_DOMAINS)?
+        .required()?;
+    let mut rows = domains.iter();
+    let supported = rows.next().ok_or(ContractError::Missing)??;
+    let unsupported = rows.next().ok_or(ContractError::Missing)??;
+    let omitted = rows.next().ok_or(ContractError::Missing)??;
+    assert!(matches!(supported.get(Row::TLD)?, Presence::Value(_)));
+    assert_eq!(unsupported.get(Row::AVAILABLE)?, Presence::Value(false));
+    assert!(matches!(unsupported.get(Row::TLD)?, Presence::Null));
+    assert!(matches!(omitted.get(Row::TLD)?, Presence::Absent));
+    assert!(rows.next().is_none());
+    let exact = public.exchange(
+        Search::request(&["example.invalid"], true, true)?,
+        Method::Get,
+        "/domain/v2beta1/search-domains?domains=example.invalid&strict_search=true&include_exact_match=true",
+        None,
+        r#"{"available_domains":[],"exact_match_domain":{"domain":"example.invalid","available":false,"tld":null}}"#,
+    );
+    let row = exact.data()?.get(Results::EXACT_MATCH_DOMAIN)?.required()?;
+    assert!(matches!(row.get(Row::TLD)?, Presence::Null));
+    Ok(())
+}
+
+#[test]
+fn null_tld_does_not_relax_other_fields_or_registrar_operations() -> Result<()> {
+    let request = reg::SearchAvailableDomains::request(&[NAME], true, true)?;
+    let path = "/domain/v2beta1/search-domains?domains=example.test&strict_search=true&include_exact_match=true";
+    for bad in [
+        r#"{"available_domains":null}"#,
+        r#"{"available_domains":[null]}"#,
+        r#"{"available_domains":[],"exact_match_domain":null}"#,
+        r#"{"available_domains":[{"domain":"example.test","available":null,"tld":null}]}"#,
+        r#"{"available_domains":[{"domain":"example.test","available":false,"tld":false}]}"#,
+        r#"{"available_domains":[{"domain":"other.test","available":false,"tld":null}]}"#,
+        r#"{"available_domains":[],"exact_match_domain":{"domain":"other.test","available":false,"tld":null}}"#,
+        r#"{"available_domains":[],"exact_match_domain":{"domain":"example.test","available":false,"tld":{}}}"#,
+    ] {
+        cx().rejects_body(&request, path, bad);
+    }
+    let renewable = reg::ListRenewableDomains::request()?
+        .with(reg::ListRenewableDomains::PROJECT_ID, PROJECT)?;
+    let row = format!(
+        r#"{{"domain":"{NAME}","organization_id":"{ORG}","project_id":"{PROJECT}","status":"renewable","tld":null}}"#
+    );
+    cx().rejects_body(
+        &renewable,
+        &format!("{ROOT}/renewable-domains?project_id={PROJECT}"),
+        &page("domains", &row),
+    );
+    Ok(())
+}
+
+#[test]
 fn tld_offers_search_and_renewal_limits() -> Result<()> {
     let query = reg::ListTlds::request()?
         .with(reg::ListTlds::TLDS, &["test", "net"])?
