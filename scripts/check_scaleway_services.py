@@ -40,7 +40,9 @@ GUIDES = {
     "searchdb": "OpenSearch:OPENSEARCH",
     "kafka": "Kafka:STREAMS",
     "mnq": "Messaging and Queuing:MNQ;NATS:STREAMS",
-    "data_orchestrator datalab datawarehouse": "Data Orchestrator, Data Lab and Data Warehouse:ANALYTICS",
+    "data_orchestrator": "Data Orchestrator:ANALYTICS",
+    "datalab": "Clusters for Apache Spark (Data Lab):ANALYTICS",
+    "datawarehouse": "Data Warehouse:ANALYTICS",
     "messageq": "RabbitMQ:RABBITMQ",
     "iot": "IoT Hub:IOT",
     "domain": "DNS and domains:DNS",
@@ -51,7 +53,8 @@ GUIDES = {
     "audit_trail environmental_footprint": "Audit Trail and Environmental Footprint:AUDIT",
     "key_manager secret_manager": "Key Manager and Secret Manager:VAULT",
     "qaas": "Quantum as a Service:QAAS",
-    "inference generative_apis": "Dedicated Inference and consumption limits:INFERENCE",
+    "inference": "Generative APIs - Dedicated Deployment (Dedicated Inference):INFERENCE",
+    "generative_apis": "Generative APIs consumption limits:INFERENCE",
 }
 PROTOCOLS = {
     (24, 25, 26, 27): ("s3", "Object Storage:STORAGE"),

@@ -22,6 +22,9 @@ class ServiceIndex(unittest.TestCase):
         self.assertIn("`remote-read` | 1 |", tables)
         self.assertIn("`generative` | 3 |", tables)
         self.assertIn("`serverless_jobs::v1alpha2`", tables)
+        self.assertIn("[Clusters for Apache Spark (Data Lab)](SCALEWAY_ANALYTICS.md) | `datalab::", tables)
+        self.assertIn("[Generative APIs - Dedicated Deployment (Dedicated Inference)]"
+                      "(SCALEWAY_INFERENCE.md) | `inference::", tables)
         self.assertIn("`vps::v1` | 12 | 12 |", tables)
 
     def test_admission(self):

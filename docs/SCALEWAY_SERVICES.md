@@ -77,9 +77,9 @@ operation explicitly. There are no `latest` fallbacks.
 | [OpenSearch](SCALEWAY_OPENSEARCH.md) | `searchdb::v1alpha1` | 15 | 0 | 0 |
 | [Kafka](SCALEWAY_STREAMS.md) | `kafka::v1alpha1` | 13 | 0 | 0 |
 | [Messaging and Queuing](SCALEWAY_MNQ.md); [NATS](SCALEWAY_STREAMS.md) | `mnq::v1beta1` | 26 | 0 | 0 |
-| [Data Orchestrator, Data Lab and Data Warehouse](SCALEWAY_ANALYTICS.md) | `data_orchestrator::v1alpha2` | 13 | 0 | 0 |
-| [Data Orchestrator, Data Lab and Data Warehouse](SCALEWAY_ANALYTICS.md) | `datalab::v1beta1` | 8 | 0 | 0 |
-| [Data Orchestrator, Data Lab and Data Warehouse](SCALEWAY_ANALYTICS.md) | `datawarehouse::v1beta1` | 19 | 0 | 0 |
+| [Data Orchestrator](SCALEWAY_ANALYTICS.md) | `data_orchestrator::v1alpha2` | 13 | 0 | 0 |
+| [Clusters for Apache Spark (Data Lab)](SCALEWAY_ANALYTICS.md) | `datalab::v1beta1` | 8 | 0 | 0 |
+| [Data Warehouse](SCALEWAY_ANALYTICS.md) | `datawarehouse::v1beta1` | 19 | 0 | 0 |
 | [RabbitMQ](SCALEWAY_RABBITMQ.md) | `messageq::v1alpha1` | 15 | 0 | 0 |
 | [IoT Hub](SCALEWAY_IOT.md) | `iot::v1` | 36 | 0 | 2 |
 | [DNS and domains](SCALEWAY_DNS.md) | `domain::v2beta1` | 55 | 0 | 0 |
@@ -93,8 +93,8 @@ operation explicitly. There are no `latest` fallbacks.
 | [Key Manager and Secret Manager](SCALEWAY_VAULT.md) | `key_manager::v1alpha1` | 24 | 0 | 0 |
 | [Key Manager and Secret Manager](SCALEWAY_VAULT.md) | `secret_manager::v1beta1` | 22 | 3 | 0 |
 | [Quantum as a Service](SCALEWAY_QAAS.md) | `qaas::v1alpha1` | 32 | 0 | 0 |
-| [Dedicated Inference and consumption limits](SCALEWAY_INFERENCE.md) | `inference::v1` | 16 | 0 | 0 |
-| [Dedicated Inference and consumption limits](SCALEWAY_INFERENCE.md) | `generative_apis::v1` | 2 | 0 | 0 |
+| [Generative APIs - Dedicated Deployment (Dedicated Inference)](SCALEWAY_INFERENCE.md) | `inference::v1` | 16 | 0 | 0 |
+| [Generative APIs consumption limits](SCALEWAY_INFERENCE.md) | `generative_apis::v1` | 2 | 0 | 0 |
 | **Control total** | | 1591 | 142 | 46 |
 
 ## Data planes
