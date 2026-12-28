@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 YAML_TOOL = ROOT / "tools/prepared-coverage-check/target/debug/source-yaml-json"
 METHODS = {"get", "post", "put", "patch", "delete", "head", "options", "trace"}
 OWNERS = {
-    "account": (14,), "annotations": (14,), "iam": (15, 16),
+    "account": (14,), "annotations": (14,), "search": (14,), "iam": (15, 16),
     "billing": (17,), "marketplace": (17,), "product_catalog": (17,),
     "partner": (17,), "reseller": (17,), "instance": (18, 19, 20),
     "autoscaling": (20,), "block": (21,), "file": (22,), "object_admin": (23,),
@@ -25,7 +25,8 @@ OWNERS = {
     "apple_silicon": (41,), "k8s": (42,), "function": (43,), "container": (44,),
     "jobs": (45,), "rdb": (46, 47), "redis": (48,), "mongodb": (49,),
     "sdb": (50,), "searchdb": (51,), "kafka": (52,), "nats": (52,),
-    "datawarehouse": (53,), "datalab": (53,), "mnq": (54,), "messageq": (57,),
+    "datawarehouse": (53,), "datalab": (53,), "data_orchestrator": (53,),
+    "mnq": (54,), "messageq": (57,),
     "iot": (58,), "domain": (59,), "webhosting": (60, 61), "tem": (62,),
     "mailbox": (63,), "cockpit": (64,), "audit_trail": (67,), "environmental_footprint": (67,),
     "secret": (68, 69), "key_manager": (68, 69), "qaas": (70,),
@@ -35,6 +36,7 @@ OWNERS = {
     "transactional_email": (62,), "vpc_gw": (32,),
 }
 SDK_ALIASES = {"applesilicon": "apple_silicon", "container": "containers",
+               "dataorchestrator": "data_orchestrator",
                "flexibleip": "flexible_ip", "function": "functions",
                "jobs": "serverless_jobs", "secret": "secret_manager",
                "tem": "transactional_email", "vpcgw": "vpc_gw"}
@@ -94,14 +96,15 @@ def check_references(schema: dict) -> None:
                 target = target[key]
 
 
-def operations(entry: dict, schema: dict) -> list[dict]:
-    if schema.get("info", {}).get("version") != entry["version"]:
+def operations(entry: dict, schema: dict, *, allow_unassigned: bool = False) -> list[dict]:
+    """Validate operations; only drift previews can inspect an unassigned family."""
+    if not isinstance(schema.get("info"), dict) or schema["info"].get("version") != entry["version"]:
         raise InventoryError("schema version disagrees with catalog")
     paths = schema.get("paths")
     if not isinstance(paths, dict) or not paths:
         raise InventoryError("missing operation paths")
-    owners = OWNERS.get(entry["family"])
-    if owners is None:
+    owners = OWNERS.get(entry["family"], ())
+    if not allow_unassigned and entry["family"] not in OWNERS:
         raise InventoryError(f"unassigned schema family: {entry['family']}")
     identifiers = set()
     result = []
@@ -131,18 +134,33 @@ def operations(entry: dict, schema: dict) -> list[dict]:
     return result
 
 
-def sdk_candidates(tree: dict, entries: list[dict]) -> list[dict]:
-    if tree.get("truncated") is not False or not isinstance(tree.get("tree"), list):
+def sdk_families(tree: dict) -> set[tuple[str, str]]:
+    """Identify versioned generated packages without inferring support from them."""
+    if not isinstance(tree, dict) or tree.get("truncated") is not False or not isinstance(tree.get("tree"), list):
         raise InventoryError("SDK tree is truncated or malformed")
-    documented = {(entry["family"], entry["version"]) for entry in entries}
     families = set()
+    paths = set()
     for item in tree["tree"]:
-        match = re.fullmatch(r"api/([a-z0-9_]+)/(v[1-9][0-9]*(?:(?:alpha|beta)[1-9][0-9]*)?)/[^/]+_sdk.go", item["path"])
+        if not isinstance(item, dict) or not isinstance(item.get("path"), str) or item["path"] in paths:
+            raise InventoryError("duplicate or invalid SDK tree path")
+        path = item["path"]
+        paths.add(path)
+        if not path.startswith("api/") or not path.endswith("_sdk.go") or path == "api/std/std_sdk.go":
+            continue
+        match = re.fullmatch(r"api/([a-z0-9_]+)/(v[1-9][0-9]*(?:(?:alpha|beta)[1-9][0-9]*)?)/[a-z0-9_]+_sdk.go", path)
         if match:
             family, version = match.groups()
             families.add((SDK_ALIASES.get(family, family), version))
+        else:
+            raise InventoryError("unrecognized generated SDK path or version")
     if not families:
         raise InventoryError("SDK comparison found no contracts")
+    return families
+
+
+def sdk_candidates(tree: dict, entries: list[dict]) -> list[dict]:
+    documented = {(entry["family"], entry["version"]) for entry in entries}
+    families = sdk_families(tree)
     return [{"family": family, "version": version, "disposition": "unresolved",
              "reason": "SDK version absent from documentation catalog; public support needs evidence"}
             for family, version in sorted(families - documented)]

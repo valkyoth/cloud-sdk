@@ -4,20 +4,27 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import re
 import ssl
 import subprocess
 import sys
+import time
 import urllib.request
 from urllib.parse import urlsplit
 
-from scaleway_protocol_sources import URLS
+from scaleway_protocol_sources import DOC_REV, PROVIDER, URLS
 
 MAX_SOURCE = 10 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 SDK_REVISION = "684f67323db64f059ef53f4c53a970c0b1591a1d"
 SDK_TREE = f"https://api.github.com/repos/scaleway/scaleway-sdk-go/git/trees/{SDK_REVISION}?recursive=1"
+PUBLIC_REFS = frozenset({
+    "https://api.github.com/repos/scaleway/scaleway-sdk-go/git/ref/heads/main",
+    "https://api.github.com/repos/scaleway/scaleway-sdk-go/releases",
+    "https://api.github.com/repos/scaleway/docs-content/git/ref/heads/main",
+})
 
 
 class InventoryError(ValueError):
@@ -31,7 +38,14 @@ def approved_url(url: str) -> None:
     if (parts.scheme != "https" or parts.username is not None or parts.password is not None
             or parts.port is not None or parts.fragment):
         raise InventoryError("source authority is not approved")
-    if url == SDK_TREE or url in URLS.values():
+    if url in PUBLIC_REFS or url in URLS.values():
+        return
+    if re.fullmatch(r"https://api\.github\.com/repos/scaleway/(?:scaleway-sdk-go|docs-content)"
+                    r"/git/trees/[0-9a-f]{40}\?recursive=1", url):
+        return
+    revision = re.fullmatch(r"https://raw\.githubusercontent\.com/scaleway/docs-content/"
+                            r"([0-9a-f]{40})/pages/[a-z0-9/-]+\.mdx", url)
+    if revision and url.replace(revision[1], DOC_REV, 1) in PROVIDER.values():
         return
     if parts.query:
         raise InventoryError("source query is not approved")
@@ -94,6 +108,8 @@ def fetch(url: str, limit: int = MAX_SOURCE, *, timeout: float = 60) -> bytes:
     if type(limit) is not int or not 0 < limit <= MAX_SOURCE:
         raise InventoryError("invalid source byte budget")
     try:
+        if url.startswith("https://www.scaleway.com/"):
+            return public_document(url, limit, timeout)
         result = subprocess.run(
             [sys.executable, "-E", "-s", str(Path(__file__).resolve()), "--worker"],
             input=json.dumps([url, limit]).encode("ascii"), stdout=subprocess.PIPE,
@@ -106,6 +122,34 @@ def fetch(url: str, limit: int = MAX_SOURCE, *, timeout: float = 60) -> bytes:
     if len(result.stdout) > limit:
         raise InventoryError("source worker exceeded byte budget")
     return result.stdout
+
+
+def public_document(url: str, limit: int, timeout: float) -> bytes:
+    """Fetch published static documentation with the system curl, without config or credentials."""
+    approved_url(url)
+    if not url.startswith("https://www.scaleway.com/") or type(limit) is not int or not 0 < limit <= MAX_SOURCE:
+        raise InventoryError("invalid documentation request")
+    # 8.4 added enforcement during a transfer with no declared Content-Length.
+    # Run curl directly under the caller's deadline so timeout also reaps it.
+    env = {"PATH": os.defpath, "LC_ALL": "C"}
+    deadline = time.monotonic() + timeout
+    version = subprocess.run(["curl", "-q", "--version"], env=env, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True,
+                             timeout=min(2, timeout))
+    parsed = re.match(rb"curl (\d+)\.(\d+)\.(\d+) ", version.stdout)
+    if not parsed or tuple(map(int, parsed.groups())) < (8, 4, 0):
+        raise InventoryError("public documentation requires curl >= 8.4.0")
+    data = subprocess.run([
+        "curl", "-q", "--silent", "--fail", "--globoff", "--noproxy", "*",
+        "--proto", "=https", "--max-filesize", str(limit), "--connect-timeout", "10",
+        "--header", "Accept-Encoding: identity", "--write-out", "\n%{response_code}:%header{content-encoding}",
+        "--url", url,
+    ], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        check=True, timeout=max(0.0, deadline - time.monotonic())).stdout
+    raw, sep, status = data.rpartition(b"\n")
+    if not sep or not 0 < len(raw) <= limit or status not in (b"200:", b"200:identity"):
+        raise InventoryError("unexpected public document status, encoding or length")
+    return raw
 
 
 if __name__ == "__main__":

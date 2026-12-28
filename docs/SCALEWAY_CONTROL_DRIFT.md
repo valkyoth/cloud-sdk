@@ -1,0 +1,149 @@
+# Scaleway Control-Plane Drift
+
+This is the control-plane component of the Scaleway drift gate, not a release
+qualification or a support claim. It never writes an accepted lock, changes
+the [C1 follow-ups](../provider-drift/scaleway/followups.json), reads cloud
+credentials, or calls a cloud resource API.
+
+## Commands
+
+From the repository root, run `python3 scripts/check_scaleway_drift.py` for
+the combined offline gate. Add `--fetch` to observe both the live control
+plane and the [data planes](SCALEWAY_PROTOCOL_INVENTORY.md). Use `--release`
+to additionally require execution coverage. Public developer documents use
+the system curl (8.4 or newer) with its configuration disabled, exact HTTPS
+origins, no redirects/proxies, an enforced byte cap and an outer deadline.
+The data-plane observer resolves the official docs-content revision once,
+compares complete Git trees for new or removed documents and changed
+protocol candidates, and reprojects the reviewed provider support tables.
+Whitespace-only changes still require review.
+
+To isolate the control-plane component and run offline tests:
+
+~~~sh
+python3 scripts/scaleway_control_drift.py
+python3 scripts/test-scaleway-control-drift.py
+python3 scripts/test-scaleway-inventory.py
+~~~
+
+The only live mode is explicit:
+
+~~~sh
+python3 scripts/scaleway_control_drift.py --fetch
+~~~
+
+To retain a review candidate, add a new directory to that command. Replay
+uses only the candidate archives and the current checkout's accepted evidence:
+
+~~~sh
+python3 scripts/scaleway_control_drift.py --fetch --capture /tmp/scw-control-candidate
+python3 scripts/scaleway_control_drift.py --compare /tmp/scw-control-candidate
+~~~
+
+- Exit 0: offline reconstruction and exact checkpoint approval succeeded,
+  or a complete comparison found neither changes nor unresolved candidates.
+- Exit 1: a complete comparison requires review. This includes raw byte changes,
+  build churn and unresolved candidates, even when C1 permits a checkpoint.
+- Exit 2: evidence, parsing, retrieval, reporting or arguments are incomplete
+  or invalid. A partial report is not a successful observation.
+
+The September 2026 lock has 94 sources, 90 schemas and 1,513 operations.
+The exact set of 20 unresolved candidates prevents a clean release.
+An identical live comparison would still exit 1.
+The offline command does not claim freshness.
+
+## How To Read Drift
+
+The [C1 inventory](SCALEWAY_SOURCE_INVENTORY.md) is rebuilt through its
+original observer and checked against the exact lock before any live request.
+The preview uses the same bounded sources, non-executing index and catalog
+discovery, Rust YAML bridge, reference checks and operation validation. It
+derives schema URLs from the approved index, route and version. Links, JS
+asset names inside the processed registry, SDK metadata URLs and schema
+references never select a download destination. The source-file registry
+must agree with the catalog, and the processed download registry, when
+present, must also agree. Discovery changes outside the reviewed literal
+grammar require a parser review.
+
+The [neutral drift engine](PROVIDER_DRIFT.md) validates and compares in-memory
+models. The actual index is the neutral source root. The C1 source list exceeds
+the neutral 32-source limit and includes a query-bearing SDK tree URL, so
+member evidence uses rows with URL digest, byte count and raw SHA-256 under
+the C1 retrieval policy. No global limit or URL policy is relaxed. The SDK
+comparison uses the locked index as its stable context so it can report
+independently when documentation fails.
+
+- Index words and links are compared separately from the documentation build,
+  index bytes and JS bundle. A change to visible prose is policy evidence,
+  not proof that a particular runtime rule changed.
+- Family, catalog route/version, visibility, metadata and separate-document
+  entries are compared. A new family can be inspected with no owners in drift
+  mode only. C1 still rejects it. A linked data-plane entry is never fetched
+  as a control-plane schema.
+- Operations are keyed by documentation route, version, method and path.
+  Moving an operation produces removal and addition. Each operation has a
+  direct fingerprint; shared components and inherited settings are compared
+  at their definition sites, not expanded into every consumer.
+- A full typed schema fingerprint includes compositions, defaults, required
+  and nullable fields, bounds, statuses, media, headers, auth, servers,
+  extensions and descriptions. Mapping order does not matter. Array order
+  and exact decimal representations are retained. The whole-document
+  comparison includes unused components and policies outside named neutral
+  categories; it does not guess retry, cost or idempotency semantics.
+- Nested changes include RFC 6901 pointers. For example, a new optional field
+  appears at `/components/schemas/Result/properties/optional`. A changed
+  description or summary is marked as prose. Unprintable or noncanonical
+  keys and operation identifiers are represented by a digest. Values,
+  document bodies, release prose and worker diagnostics are not printed.
+  A raw schema change without a parsed change is marked as bytes only;
+  it still needs review.
+
+## SDK And Changelog
+
+The pinned recursive Go SDK tree and the original Billing source remain
+independent evidence. The live comparison also resolves the official
+[Go SDK main ref](https://api.github.com/repos/scaleway/scaleway-sdk-go/git/ref/heads/main)
+once and checks the complete recursive tree at that exact commit. Generated
+file blob identities, normalized family/version pairs, SDK-only conflicts,
+the revision and the legacy `CHANGELOG.md` blob are compared. These are not a
+Go type checker or proof of public availability.
+
+The [official SDK release notes](https://github.com/scaleway/scaleway-sdk-go/releases)
+are separate from the legacy file. The observer fingerprints notes published
+after the accepted observation time, including prereleases. The single bounded
+30-release window must reach a release on or before that time; a gap requires
+review, not implicit pagination. C1 does not lock historical release bodies,
+so edits to older notes cannot be reconstructed this way. This is not a mirror
+of the [product changelog](https://www.scaleway.com/en/docs/changelog/).
+
+If documentation fails, SDK results are explicitly compared with the locked
+catalog and the overall run fails. An unavailable source, redirect, bot
+challenge, 404, timeout, malformed tree or partial registry is never interpreted
+as a removal. Do not retry with credentials or work around a challenge.
+
+## Review And Refresh
+
+A candidate shares C1's limits across the two source groups: 256 sources,
+10 MiB each, 128 MiB total, 60 seconds per fetch and 30 minutes for retrieval.
+Discovery and YAML parsing keep their own 30-second worker deadlines. Each
+neutral model and report is limited to 2 MiB and 4,096 rows per category.
+The human review has a shared 2 MiB, 8,192-line and 2,048-character line
+budget. An exceeded bound fails instead of producing a clean truncated diff.
+
+1. Choose a new private directory outside `provider-drift`. Capture creates
+   `sources/<sha256>.gz` archives and writes `control-observation.json` last.
+   The manifest is a replay plan, not `inventory.json` or an approval. A failed
+   run may leave partial archives. Never reuse that directory for capture.
+2. Replay the candidate offline. Inspect raw differences, changed pointers,
+   SDK releases and catalog visibility. Reconcile documentation and SDK
+   conflicts against official public evidence. Do not infer exclusion from
+   absence, deprecation or an SDK removal.
+3. Review any new product, version, field or policy with its implementation
+   owner. Update assignments, ledger and fixtures separately. A new family
+   needs an explicit owner before a new C1 lock can be generated.
+4. Stage a separate reviewed C1 capture following the
+   [inventory instructions](SCALEWAY_SOURCE_INVENTORY.md). Reconcile any
+   intervening source changes. Replace accepted evidence only in an explicit
+   review; never rename the preview manifest into a lock or copy approval to a
+   different digest. Re-run offline and live gates. Release still requires
+   the C1 release check with zero unresolved candidates.
