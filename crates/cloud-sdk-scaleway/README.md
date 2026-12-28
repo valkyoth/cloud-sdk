@@ -49,6 +49,13 @@ Enable `control` and `blocking-rustls` for this example. The caller supplies
 the current Unix time and one organization's ID. The SDK will not guess
 an account, switch regions or silently fetch more pages.
 
+For version discovery, bounded multi-page reads and job polling, see the
+[client guide](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CLIENT.md).
+The [cross-service recipes](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_RECIPES.md)
+show how to keep identity and locality consistent between clients. For
+Functions, approve the [archive transfer](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_FUNCTION_ARCHIVES.md)
+separately from deployment.
+
 ```no_run
 # #[cfg(all(feature = "control", feature = "blocking-rustls"))]
 fn count_projects(organization: &str, key: &mut [u8], now: u64)

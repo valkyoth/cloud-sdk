@@ -15,7 +15,7 @@ sdk::define::operation! { ActivateSns => super::SnsInfo, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SnsInfo, "scaleway.mnq.v1beta1.SnsInfo", &[], &[], false;
@@ -41,7 +41,7 @@ sdk::define::operation! { DeactivateSns => super::SnsInfo, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSnsCredentials, "List Topics and Events credentials (Read).", &[], &[], false;
@@ -61,7 +61,7 @@ sdk::define::operation! { ListSnsCredentials => super::ListSnsCredentialsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "sns_credentials", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSnsCredentialsResponse, "scaleway.mnq.v1beta1.ListSnsCredentialsResponse", &[], &[], false;
@@ -111,7 +111,7 @@ sdk::define::operation! { CreateSnsCredentials => super::SnsCredentials, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSnsCredentials, "Delete Topics and Events credentials (Destructive).", &[], &[], false;
@@ -128,7 +128,7 @@ sdk::define::operation! { DeleteSnsCredentials => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -148,7 +148,7 @@ sdk::define::operation! { GetSnsCredentials => super::SnsCredentials, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSnsCredentials, "Update Topics and Events credentials (Destructive).", &[], &[], false;
@@ -167,7 +167,7 @@ sdk::define::operation! { UpdateSnsCredentials => super::SnsCredentials, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSnsInfo, "Get Topics and Events info (Read).", &[], &[], false;
@@ -184,5 +184,5 @@ sdk::define::operation! { GetSnsInfo => super::SnsInfo, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

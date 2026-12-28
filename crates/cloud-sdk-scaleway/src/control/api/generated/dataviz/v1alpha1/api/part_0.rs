@@ -21,7 +21,7 @@ sdk::define::operation! { ListDeployments => super::ListDeploymentsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "deployments", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListDeploymentsResponse, "ListDeploymentsResponse", &[], &[], false;
@@ -118,7 +118,7 @@ sdk::define::operation! { CreateDeployment => super::Deployment, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDeployment, "dataviz/v1alpha1/Api/DeleteDeployment (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -135,7 +135,7 @@ sdk::define::operation! { DeleteDeployment => super::Deployment, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetDeployment, "dataviz/v1alpha1/Api/GetDeployment (Read). Experimental SDK contract.", &[], &[], false;
@@ -152,7 +152,7 @@ sdk::define::operation! { GetDeployment => super::Deployment, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDeployment, "dataviz/v1alpha1/Api/UpdateDeployment (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -171,7 +171,7 @@ sdk::define::operation! { UpdateDeployment => super::Deployment, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DownloadDeploymentCertificateAuthority, "dataviz/v1alpha1/Api/DownloadDeploymentCertificateAuthority (Read). Experimental SDK contract.", &[], &[], false;
@@ -188,7 +188,7 @@ sdk::define::operation! { DownloadDeploymentCertificateAuthority => super::ScwFi
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ScwFile, "scw.File", &[], &[], false;
@@ -215,7 +215,7 @@ sdk::define::operation! { ListCertificates => super::ListCertificatesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "certificates", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListCertificatesResponse, "ListCertificatesResponse", &[], &[], false;
@@ -249,7 +249,7 @@ sdk::define::operation! { CreateCertificate => super::Certificate, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteCertificate, "dataviz/v1alpha1/Api/DeleteCertificate (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -267,7 +267,7 @@ sdk::define::operation! { DeleteCertificate => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -288,7 +288,7 @@ sdk::define::operation! { GetCertificate => super::Certificate, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpgradeDeployment, "dataviz/v1alpha1/Api/UpgradeDeployment (BillableDestructive). Experimental SDK contract.", &[&["node_count","volume_size_bytes"]], &[], false;
@@ -307,7 +307,7 @@ sdk::define::operation! { UpgradeDeployment => super::Deployment, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListUsers, "dataviz/v1alpha1/Api/ListUsers (Read). Experimental SDK contract.", &[], &[], false;
@@ -328,7 +328,7 @@ sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListUsersResponse, "ListUsersResponse", &[], &[], false;
@@ -359,7 +359,7 @@ sdk::define::operation! { CreateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteUser, "dataviz/v1alpha1/Api/DeleteUser (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -377,7 +377,7 @@ sdk::define::operation! { DeleteUser => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateUser, "dataviz/v1alpha1/Api/UpdateUser (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -396,7 +396,7 @@ sdk::define::operation! { UpdateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CreateEndpoint, "dataviz/v1alpha1/Api/CreateEndpoint (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -414,7 +414,7 @@ sdk::define::operation! { CreateEndpoint => super::Endpoint, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteEndpoint, "dataviz/v1alpha1/Api/DeleteEndpoint (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -431,7 +431,7 @@ sdk::define::operation! { DeleteEndpoint => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypes, "dataviz/v1alpha1/Api/ListNodeTypes (Read). Experimental SDK contract.", &[], &[], false;
@@ -450,7 +450,7 @@ sdk::define::operation! { ListNodeTypes => super::ListNodeTypesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "node_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypesResponse, "ListNodeTypesResponse", &[], &[], false;

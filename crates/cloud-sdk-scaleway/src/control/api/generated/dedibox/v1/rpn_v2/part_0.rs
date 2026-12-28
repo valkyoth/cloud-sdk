@@ -18,7 +18,7 @@ sdk::define::operation! { ListRpnV2Groups => super::ListRpnV2GroupsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rpn_groups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnV2GroupsResponse, "ListRpnV2GroupsResponse", &[], &[], false;
@@ -75,7 +75,7 @@ sdk::define::operation! { ListRpnV2CapableResources => super::ListRpnV2CapableRe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnV2CapableResourcesResponse, "ListRpnV2CapableResourcesResponse", &[], &[], false;
@@ -335,7 +335,7 @@ sdk::define::operation! { GetRpnV2Group => super::RpnV2Group, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnV2GroupLogs, "dedibox/v1/RpnV2Api/ListRpnV2GroupLogs (Read). Experimental SDK contract.", &[], &[], false;
@@ -355,7 +355,7 @@ sdk::define::operation! { ListRpnV2GroupLogs => super::ListRpnV2GroupLogsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "logs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnV2GroupLogsResponse, "ListRpnV2GroupLogsResponse", &[], &[], false;
@@ -400,7 +400,7 @@ sdk::define::operation! { ListRpnV2Members => super::ListRpnV2MembersResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "members", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnV2MembersResponse, "ListRpnV2MembersResponse", &[], &[], false;
@@ -425,7 +425,7 @@ sdk::define::operation! { CreateRpnV2Group => super::RpnV2Group, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRpnV2Group, "dedibox/v1/RpnV2Api/DeleteRpnV2Group (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -442,7 +442,7 @@ sdk::define::operation! { DeleteRpnV2Group => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -463,5 +463,5 @@ sdk::define::operation! { UpdateRpnV2GroupName => super::RpnV2Group, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }

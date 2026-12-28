@@ -117,7 +117,7 @@ sdk::define::operation! { UpdateDNSZoneRecords => super::UpdateDNSZoneRecordsRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDNSZoneRecordsResponse, "scaleway.domain.v2beta1.UpdateDNSZoneRecordsResponse", &[], &[], false;
@@ -140,7 +140,7 @@ sdk::define::operation! { RefreshDNSZone => super::RefreshDNSZoneResponse, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RefreshDNSZoneResponse, "scaleway.domain.v2beta1.RefreshDNSZoneResponse", &[], &[], false;
@@ -161,7 +161,7 @@ sdk::define::operation! { DeleteDNSZoneTsigKey => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -181,7 +181,7 @@ sdk::define::operation! { GetDNSZoneTsigKey => super::GetDNSZoneTsigKeyResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDNSZoneTsigKeyResponse, "scaleway.domain.v2beta1.GetDNSZoneTsigKeyResponse", &[], &[], false;
@@ -206,7 +206,7 @@ sdk::define::operation! { ListDNSZoneVersions => super::ListDNSZoneVersionsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDNSZoneVersionsResponse, "scaleway.domain.v2beta1.ListDNSZoneVersionsResponse", &[], &[], false;
@@ -236,7 +236,7 @@ sdk::define::operation! { ListSSLCertificates => super::ListSSLCertificatesRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "certificates", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSSLCertificatesResponse, "scaleway.domain.v2beta1.ListSSLCertificatesResponse", &[], &[], false;
@@ -270,7 +270,7 @@ sdk::define::operation! { CreateSSLCertificate => super::SSLCertificate, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSSLCertificate, "Delete a TLS certificate (Destructive).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { DeleteSSLCertificate => super::DeleteSSLCertificateRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSSLCertificateResponse, "scaleway.domain.v2beta1.DeleteSSLCertificateResponse", &[], &[], false;
@@ -307,5 +307,5 @@ sdk::define::operation! { GetSSLCertificate => super::SSLCertificate, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

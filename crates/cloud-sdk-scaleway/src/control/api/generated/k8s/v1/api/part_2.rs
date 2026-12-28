@@ -16,7 +16,7 @@ sdk::define::operation! { UpgradePool => super::Pool, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUserData, "List all user data related to a given pool. (Read).", &[], &[], false;
@@ -33,7 +33,7 @@ sdk::define::operation! { ListUserData => super::ListUserDataResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUserDataResponse, "scaleway.k8s.v1.ListUserDataResponse", &[], &[], false;
@@ -59,7 +59,7 @@ sdk::define::operation! { GetUserData => super::File, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersions, "List all available Versions (Read).", &[], &[], false;
@@ -75,7 +75,7 @@ sdk::define::operation! { ListVersions => super::ListVersionsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersionsResponse, "scaleway.k8s.v1.ListVersionsResponse", &[], &[], false;
@@ -96,5 +96,5 @@ sdk::define::operation! { GetVersion => super::Version, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

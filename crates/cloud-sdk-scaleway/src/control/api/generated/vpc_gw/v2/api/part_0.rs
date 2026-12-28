@@ -21,7 +21,7 @@ sdk::define::operation! { ListGatewayNetworks => super::ListGatewayNetworksRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "gateway_networks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGatewayNetworksResponse, "scaleway.vpc_gw.v2.ListGatewayNetworksResponse", &[], &[], false;
@@ -62,7 +62,7 @@ sdk::define::operation! { CreateGatewayNetwork => super::GatewayNetwork, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteGatewayNetwork, "Detach a Public Gateway from a Private Network (Destructive).", &[], &[], false;
@@ -79,7 +79,7 @@ sdk::define::operation! { DeleteGatewayNetwork => super::GatewayNetwork, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetGatewayNetwork, "Get a Public Gateway connection to a Private Network (Read).", &[], &[], false;
@@ -96,7 +96,7 @@ sdk::define::operation! { GetGatewayNetwork => super::GatewayNetwork, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateGatewayNetwork, "Update a Public Gateway s connection to a Private Network (Destructive).", &[], &[], false;
@@ -116,7 +116,7 @@ sdk::define::operation! { UpdateGatewayNetwork => super::GatewayNetwork, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGatewayTypes, "List Public Gateway types (Read).", &[], &[], false;
@@ -132,7 +132,7 @@ sdk::define::operation! { ListGatewayTypes => super::ListGatewayTypesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGatewayTypesResponse, "scaleway.vpc_gw.v2.ListGatewayTypesResponse", &[], &[], false;
@@ -169,7 +169,7 @@ sdk::define::operation! { ListGateways => super::ListGatewaysResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "gateways", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGatewaysResponse, "scaleway.vpc_gw.v2.ListGatewaysResponse", &[], &[], false;
@@ -238,7 +238,7 @@ sdk::define::operation! { CreateGateway => super::Gateway, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteGateway, "Delete a Public Gateway (Destructive).", &[], &[], false;
@@ -256,7 +256,7 @@ sdk::define::operation! { DeleteGateway => super::Gateway, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetGateway, "Get a Public Gateway (Read).", &[], &[], false;
@@ -273,7 +273,7 @@ sdk::define::operation! { GetGateway => super::Gateway, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateGateway, "Update a Public Gateway (Destructive).", &[], &[], false;
@@ -295,7 +295,7 @@ sdk::define::operation! { UpdateGateway => super::Gateway, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddBastionAllowedIPs, "Add allowed IP range to SSH bastion (Mutation).", &[], &[], false;
@@ -313,7 +313,7 @@ sdk::define::operation! { AddBastionAllowedIPs => super::AddBastionAllowedIPsRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddBastionAllowedIPsResponse, "scaleway.vpc_gw.v2.AddBastionAllowedIPsResponse", &[], &[], false;
@@ -335,7 +335,7 @@ sdk::define::operation! { SetBastionAllowedIPs => super::SetBastionAllowedIPsRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetBastionAllowedIPsResponse, "scaleway.vpc_gw.v2.SetBastionAllowedIPsResponse", &[], &[], false;
@@ -357,7 +357,7 @@ sdk::define::operation! { DeleteBastionAllowedIPs => super::Empty, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -377,7 +377,7 @@ sdk::define::operation! { RefreshSSHKeys => super::Gateway, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpgradeGateway, "Upgrade a Public Gateway to the latest version and/or to a different commercial offer type (BillableDestructive).", &[], &[], false;
@@ -395,7 +395,7 @@ sdk::define::operation! { UpgradeGateway => super::Gateway, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListIPs, "List IPs (Read).", &[], &[], false;
@@ -419,7 +419,7 @@ sdk::define::operation! { ListIPs => super::ListIPsResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "ips", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListIPsResponse, "scaleway.vpc_gw.v2.ListIPsResponse", &[], &[], false;
@@ -442,7 +442,7 @@ sdk::define::operation! { CreateIP => super::IP, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteIP, "Delete an IP (Destructive).", &[], &[], false;
@@ -459,7 +459,7 @@ sdk::define::operation! { DeleteIP => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetIP, "Get an IP (Read).", &[], &[], false;
@@ -476,5 +476,5 @@ sdk::define::operation! { GetIP => super::IP, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

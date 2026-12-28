@@ -16,7 +16,7 @@ sdk::define::operation! { DetachServerVolume => super::Server, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PauseServer, "Pause an Instance (Destructive).", &[], &[], false;
@@ -33,7 +33,7 @@ sdk::define::operation! { PauseServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RebootServer, "Reboot an Instance (Destructive).", &[], &[], false;
@@ -50,7 +50,7 @@ sdk::define::operation! { RebootServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetServerDefaultIP, "Set default IP for an Instance (Destructive).", &[], &[], false;
@@ -68,7 +68,7 @@ sdk::define::operation! { SetServerDefaultIP => super::Server, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartServer, "Start an Instance (BillableMutation).", &[], &[], false;
@@ -85,7 +85,7 @@ sdk::define::operation! { StartServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopServer, "Stop an Instance (Destructive).", &[], &[], false;
@@ -102,7 +102,7 @@ sdk::define::operation! { StopServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopAndDeleteServer, "Stop and delete an Instance (Destructive).", &[], &[&["delete_all_ips","delete_ip_ids"],&["delete_all_volumes","delete_volume_ids"],&["keep_all_private_nics","delete_private_nic_ids"]], false;
@@ -125,7 +125,7 @@ sdk::define::operation! { StopAndDeleteServer => super::Server, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetServerCloudInit, "Set cloud-init user data (Destructive).", &[], &[], false;
@@ -143,7 +143,7 @@ sdk::define::operation! { SetServerCloudInit => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteUserData, "Delete user data (Destructive).", &[], &[], false;
@@ -161,7 +161,7 @@ sdk::define::operation! { DeleteUserData => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetUserData, "Add/set user data (Destructive).", &[], &[], false;
@@ -180,7 +180,7 @@ sdk::define::operation! { SetUserData => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateTemplateRequestVolumeTemplateInput, "scaleway.instance.v2alpha1.CreateTemplateRequest.VolumeTemplate", &[], &[&["base_snapshot_id","image_label"]], false;
@@ -226,7 +226,7 @@ sdk::define::operation! { CreateTemplate => super::Template, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteTemplate, "Delete a template (Destructive).", &[], &[], false;
@@ -243,7 +243,7 @@ sdk::define::operation! { DeleteTemplate => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateTemplateRequestUpdateVolumes, "scaleway.instance.v2alpha1.UpdateTemplateRequest.UpdateVolumes", &[], &[], false;
@@ -282,7 +282,7 @@ sdk::define::operation! { UpdateTemplate => super::Template, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateServerFromTemplate, "Create a server from a template (BillableMutation).", &[], &[], false;
@@ -300,7 +300,7 @@ sdk::define::operation! { CreateServerFromTemplate => super::Server, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetTemplateCloudInit, "Set template cloud-init (Destructive).", &[], &[], false;
@@ -318,7 +318,7 @@ sdk::define::operation! { SetTemplateCloudInit => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteTemplateUserData, "Delete template user data (Destructive).", &[], &[], false;
@@ -336,7 +336,7 @@ sdk::define::operation! { DeleteTemplateUserData => super::Empty, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetTemplateUserData, "Set template user data (Destructive).", &[], &[], false;
@@ -355,7 +355,7 @@ sdk::define::operation! { SetTemplateUserData => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartSpotServer, "instance/v2alpha1/Api/StartSpotServer (BillableMutation). Experimental SDK contract.", &[], &[], false;
@@ -372,7 +372,7 @@ sdk::define::operation! { StartSpotServer => super::ServerOutput, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ServerOutput, "Server", &[], &[], false;

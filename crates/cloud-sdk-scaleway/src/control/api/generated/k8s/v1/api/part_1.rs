@@ -15,7 +15,7 @@ sdk::define::operation! { ListClusterAvailableVersions => super::ListClusterAvai
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterAvailableVersionsResponse, "scaleway.k8s.v1.ListClusterAvailableVersionsResponse", &[], &[], false;
@@ -57,7 +57,7 @@ sdk::define::operation! { GetClusterKubeConfig => super::File, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -86,7 +86,7 @@ sdk::define::operation! { ListNodes => super::ListNodesResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "nodes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodesResponse, "scaleway.k8s.v1.ListNodesResponse", &[], &[], false;
@@ -127,7 +127,7 @@ sdk::define::operation! { ListPools => super::ListPoolsResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "pools", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPoolsResponse, "scaleway.k8s.v1.ListPoolsResponse", &[], &[], false;
@@ -223,7 +223,7 @@ sdk::define::operation! { CreatePool => super::Pool, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResetClusterAdminToken, "Reset the admin token of a Cluster (Destructive).", &[], &[], false;
@@ -240,7 +240,7 @@ sdk::define::operation! { ResetClusterAdminToken => super::Empty, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetClusterType, "Change the Cluster type (BillableDestructive).", &[], &[], false;
@@ -258,7 +258,7 @@ sdk::define::operation! { SetClusterType => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpgradeCluster, "Upgrade a Cluster (BillableDestructive).", &[], &[], false;
@@ -277,7 +277,7 @@ sdk::define::operation! { UpgradeCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteNode, "Delete a Node in a Cluster (BillableDestructive).", &[], &[], false;
@@ -295,7 +295,7 @@ sdk::define::operation! { DeleteNode => super::Node, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetNode, "Get a Node in a Cluster (Read).", &[], &[], false;
@@ -312,7 +312,7 @@ sdk::define::operation! { GetNode => super::Node, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RebootNode, "Reboot a Node in a Cluster (Destructive).", &[], &[], false;
@@ -329,7 +329,7 @@ sdk::define::operation! { RebootNode => super::Node, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ReplaceNode, "Replace a Node in a Cluster (BillableDestructive).", &[], &[], false;
@@ -346,7 +346,7 @@ sdk::define::operation! { ReplaceNode => super::Node, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeletePool, "Delete a Pool in a Cluster (Destructive).", &[], &[], false;
@@ -363,7 +363,7 @@ sdk::define::operation! { DeletePool => super::Pool, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetPool, "Get a Pool in a Cluster (Read).", &[], &[], false;
@@ -380,7 +380,7 @@ sdk::define::operation! { GetPool => super::Pool, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePoolRequestUpgradePolicy, "scaleway.k8s.v1.UpdatePoolRequest.UpgradePolicy", &[], &[], false;
@@ -413,7 +413,7 @@ sdk::define::operation! { UpdatePool => super::Pool, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPoolLabels, "Set a list of labels for a specific pool (Destructive).", &[], &[], false;
@@ -431,7 +431,7 @@ sdk::define::operation! { SetPoolLabels => super::Pool, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPoolStartupTaints, "Set a list of startup taints for a specific pool (Destructive).", &[], &[], false;
@@ -449,7 +449,7 @@ sdk::define::operation! { SetPoolStartupTaints => super::Pool, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPoolTaints, "Set a list of taints for a specific pool (Destructive).", &[], &[], false;
@@ -467,5 +467,5 @@ sdk::define::operation! { SetPoolTaints => super::Pool, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

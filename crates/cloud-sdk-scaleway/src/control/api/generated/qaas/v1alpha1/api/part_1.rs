@@ -15,7 +15,7 @@ sdk::define::operation! { GetPlatform => super::Platform, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProcesses, "List all processes (Read).", &[], &[], false;
@@ -37,7 +37,7 @@ sdk::define::operation! { ListProcesses => super::ListProcessesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "processes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProcessesResponse, "scaleway.qaas.v1alpha1.ListProcessesResponse", &[], &[], false;
@@ -83,7 +83,7 @@ sdk::define::operation! { CreateProcess => super::Process, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteProcess, "Delete an existing process (Destructive).", &[], &[], false;
@@ -100,7 +100,7 @@ sdk::define::operation! { DeleteProcess => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetProcess, "Get process information (Read).", &[], &[], false;
@@ -117,7 +117,7 @@ sdk::define::operation! { GetProcess => super::Process, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateProcess, "Update process information (Mutation).", &[], &[], false;
@@ -136,7 +136,7 @@ sdk::define::operation! { UpdateProcess => super::Process, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CancelProcess, "Cancel a running process (Destructive).", &[], &[], false;
@@ -153,7 +153,7 @@ sdk::define::operation! { CancelProcess => super::Process, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProcessResults, "List all results of a process (Read).", &[], &[], false;
@@ -173,7 +173,7 @@ sdk::define::operation! { ListProcessResults => super::ListProcessResultsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "process_results", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProcessResultsResponse, "scaleway.qaas.v1alpha1.ListProcessResultsResponse", &[], &[], false;
@@ -206,7 +206,7 @@ sdk::define::operation! { ListSessions => super::ListSessionsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "sessions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSessionsResponse, "scaleway.qaas.v1alpha1.ListSessionsResponse", &[], &[], false;
@@ -270,7 +270,7 @@ sdk::define::operation! { CreateSession => super::Session, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSession, "Delete an existing session (Destructive).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { DeleteSession => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSession, "Get session information (Read).", &[], &[], false;
@@ -304,7 +304,7 @@ sdk::define::operation! { GetSession => super::Session, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSession, "Update session information (BillableDestructive).", &[], &[], false;
@@ -325,7 +325,7 @@ sdk::define::operation! { UpdateSession => super::Session, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSessionACLs, "qaas/v1alpha1/Api/ListSessionACLs (Read).", &[], &[], false;
@@ -345,7 +345,7 @@ sdk::define::operation! { ListSessionACLs => super::ListSessionACLsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "acls", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSessionACLsResponse, "scaleway.qaas.v1alpha1.ListSessionACLsResponse", &[], &[], false;
@@ -367,5 +367,5 @@ sdk::define::operation! { TerminateSession => super::Session, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

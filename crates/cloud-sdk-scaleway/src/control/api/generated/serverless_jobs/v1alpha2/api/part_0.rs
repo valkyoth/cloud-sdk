@@ -19,7 +19,7 @@ sdk::define::operation! { ListJobDefinitions => super::ListJobDefinitionsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "job_definitions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListJobDefinitionsResponse, "scaleway.serverless_jobs.v1alpha2.ListJobDefinitionsResponse", &[], &[], false;
@@ -96,7 +96,7 @@ sdk::define::operation! { CreateJobDefinition => super::JobDefinition, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteJobDefinition, "Delete an existing job definition by its unique identifier (Destructive).", &[], &[], false;
@@ -113,7 +113,7 @@ sdk::define::operation! { DeleteJobDefinition => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -133,7 +133,7 @@ sdk::define::operation! { GetJobDefinition => super::JobDefinition, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateJobDefinitionRequestCronScheduleConfig, "scaleway.serverless_jobs.v1alpha2.UpdateJobDefinitionRequest.CronScheduleConfig", &[], &[], false;
@@ -174,7 +174,7 @@ sdk::define::operation! { UpdateJobDefinition => super::JobDefinition, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartJobDefinition, "Run an existing job definition using its unique identifier and create a new job run (BillableMutation).", &[], &[], false;
@@ -196,7 +196,7 @@ sdk::define::operation! { StartJobDefinition => super::StartJobDefinitionRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartJobDefinitionResponse, "scaleway.serverless_jobs.v1alpha2.StartJobDefinitionResponse", &[], &[], false;
@@ -249,7 +249,7 @@ sdk::define::operation! { ListJobRuns => super::ListJobRunsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "job_runs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListJobRunsResponse, "scaleway.serverless_jobs.v1alpha2.ListJobRunsResponse", &[], &[], false;
@@ -271,7 +271,7 @@ sdk::define::operation! { GetJobRun => super::JobRun, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopJobRun, "Stop a job run using its unique identifier (Destructive).", &[], &[], false;
@@ -288,7 +288,7 @@ sdk::define::operation! { StopJobRun => super::JobRun, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSecrets, "List secrets references within a job definition (Read).", &[], &[], false;
@@ -305,7 +305,7 @@ sdk::define::operation! { ListSecrets => super::ListSecretsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSecretsResponse, "scaleway.serverless_jobs.v1alpha2.ListSecretsResponse", &[], &[], false;
@@ -355,7 +355,7 @@ sdk::define::operation! { CreateSecrets => super::CreateSecretsResponse, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateSecretsResponse, "scaleway.serverless_jobs.v1alpha2.CreateSecretsResponse", &[], &[], false;
@@ -376,7 +376,7 @@ sdk::define::operation! { DeleteSecret => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSecret, "Get a secret references within a job definition (Read).", &[], &[], false;
@@ -393,7 +393,7 @@ sdk::define::operation! { GetSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecret, "Update a secret reference within a job definition (Destructive).", &[], &[&["path","env_var_name"]], false;
@@ -413,7 +413,7 @@ sdk::define::operation! { UpdateSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTriggers, "List triggers of a job definition (Read).", &[], &[], false;
@@ -433,7 +433,7 @@ sdk::define::operation! { ListTriggers => super::ListTriggersResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "triggers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTriggersResponse, "scaleway.serverless_jobs.v1alpha2.ListTriggersResponse", &[], &[], false;

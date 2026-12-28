@@ -25,7 +25,7 @@ sdk::define::operation! { CreateSecurityGroup => super::CreateSecurityGroupRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateSecurityGroupResponse, "scaleway.instance.v1.CreateSecurityGroupResponse", &[], &[], false;
@@ -60,7 +60,7 @@ sdk::define::operation! { SetSecurityGroup => super::SetSecurityGroupResponse, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetSecurityGroupResponse, "scaleway.instance.v1.SetSecurityGroupResponse", &[], &[], false;
@@ -81,7 +81,7 @@ sdk::define::operation! { DeleteSecurityGroup => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecurityGroup, "Update a security group (Destructive).", &[], &[], false;
@@ -107,7 +107,7 @@ sdk::define::operation! { UpdateSecurityGroup => super::UpdateSecurityGroupRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecurityGroupResponse, "scaleway.instance.v1.UpdateSecurityGroupResponse", &[], &[], false;
@@ -136,7 +136,7 @@ sdk::define::operation! { CreateSecurityGroupRule => super::CreateSecurityGroupR
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateSecurityGroupRuleResponse, "scaleway.instance.v1.CreateSecurityGroupRuleResponse", &[], &[], false;
@@ -172,7 +172,7 @@ sdk::define::operation! { SetSecurityGroupRules => super::SetSecurityGroupRulesR
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetSecurityGroupRulesResponse, "scaleway.instance.v1.SetSecurityGroupRulesResponse", &[], &[], false;
@@ -194,7 +194,7 @@ sdk::define::operation! { DeleteSecurityGroupRule => super::Empty, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecurityGroupRule, "Update security group rule (Destructive).", &[], &[], false;
@@ -219,7 +219,7 @@ sdk::define::operation! { UpdateSecurityGroupRule => super::UpdateSecurityGroupR
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecurityGroupRuleResponse, "scaleway.instance.v1.UpdateSecurityGroupRuleResponse", &[], &[], false;
@@ -250,7 +250,7 @@ sdk::define::operation! { SetSecurityGroupRule => super::SetSecurityGroupRuleRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetSecurityGroupRuleResponse, "scaleway.instance.v1.SetSecurityGroupRuleResponse", &[], &[], false;
@@ -299,7 +299,7 @@ sdk::define::operation! { CreateServer => super::CreateServerResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateServerResponse, "scaleway.instance.v1.CreateServerResponse", &[], &[], false;
@@ -320,7 +320,7 @@ sdk::define::operation! { DeleteServer => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SecurityGroupTemplate, "scaleway.instance.v1.SecurityGroupTemplate", &[], &[], false;
@@ -357,7 +357,7 @@ sdk::define::operation! { UpdateServer => super::UpdateServerResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateServerResponse, "scaleway.instance.v1.UpdateServerResponse", &[], &[], false;
@@ -387,7 +387,7 @@ sdk::define::operation! { ServerAction => super::ServerActionResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ServerActionResponse, "scaleway.instance.v1.ServerActionResponse", &[], &[], false;
@@ -421,7 +421,7 @@ sdk::define::operation! { AttachServerFileSystem => super::AttachServerFileSyste
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachServerFileSystemResponse, "scaleway.instance.v1.AttachServerFileSystemResponse", &[], &[], false;
@@ -445,7 +445,7 @@ sdk::define::operation! { AttachServerVolume => super::AttachServerVolumeRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachServerVolumeResponse, "scaleway.instance.v1.AttachServerVolumeResponse", &[], &[], false;
@@ -467,7 +467,7 @@ sdk::define::operation! { DetachServerFileSystem => super::DetachServerFileSyste
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachServerFileSystemResponse, "scaleway.instance.v1.DetachServerFileSystemResponse", &[], &[], false;

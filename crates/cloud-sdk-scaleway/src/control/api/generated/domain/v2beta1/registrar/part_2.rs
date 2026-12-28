@@ -33,7 +33,7 @@ sdk::define::operation! { RenewDomains => super::OrderResponse, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRenewableDomains, "List domains that can be renewed (Read).", &[], &[], false;
@@ -54,7 +54,7 @@ sdk::define::operation! { ListRenewableDomains => super::ListRenewableDomainsRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRenewableDomainsResponse, "scaleway.domain.v2beta1.ListRenewableDomainsResponse", &[], &[], false;
@@ -92,7 +92,7 @@ sdk::define::operation! { RetryInboundTransfer => super::RetryInboundTransferRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RetryInboundTransferResponse, "scaleway.domain.v2beta1.RetryInboundTransferResponse", &[], &[], false;
@@ -115,7 +115,7 @@ sdk::define::operation! { SearchAvailableDomains => super::SearchAvailableDomain
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SearchAvailableDomainsResponse, "scaleway.domain.v2beta1.SearchAvailableDomainsResponse", &[], &[], false;
@@ -150,7 +150,7 @@ sdk::define::operation! { ListTasks => super::ListTasksResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "tasks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTasksResponse, "scaleway.domain.v2beta1.ListTasksResponse", &[], &[], false;
@@ -189,7 +189,7 @@ sdk::define::operation! { ListTlds => super::ListTldsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "tlds", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTldsResponse, "scaleway.domain.v2beta1.ListTldsResponse", &[], &[], false;

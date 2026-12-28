@@ -15,7 +15,7 @@ sdk::define::operation! { DeleteACLRule => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -36,7 +36,7 @@ sdk::define::operation! { ListClusterTypes => super::ListClusterTypesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "cluster_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterTypesResponse, "scaleway.k8s.v1.ListClusterTypesResponse", &[], &[], false;
@@ -81,7 +81,7 @@ sdk::define::operation! { ListClusters => super::ListClustersResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "clusters", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClustersResponse, "scaleway.k8s.v1.ListClustersResponse", &[], &[], false;
@@ -269,7 +269,7 @@ sdk::define::operation! { CreateCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteCluster, "Delete a Cluster (Destructive).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { DeleteCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCluster, "Get a Cluster (Read).", &[], &[], false;
@@ -304,7 +304,7 @@ sdk::define::operation! { GetCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateClusterRequestAutoscalerConfig, "scaleway.k8s.v1.UpdateClusterRequest.AutoscalerConfig", &[], &[], false;
@@ -363,7 +363,7 @@ sdk::define::operation! { UpdateCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterACLRules, "List ACLs (Read).", &[], &[], false;
@@ -382,7 +382,7 @@ sdk::define::operation! { ListClusterACLRules => super::ListClusterACLRulesRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterACLRulesResponse, "scaleway.k8s.v1.ListClusterACLRulesResponse", &[], &[], false;
@@ -421,7 +421,7 @@ sdk::define::operation! { AddClusterACLRules => super::AddClusterACLRulesRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddClusterACLRulesResponse, "scaleway.k8s.v1.AddClusterACLRulesResponse", &[], &[], false;
@@ -443,7 +443,7 @@ sdk::define::operation! { SetClusterACLRules => super::SetClusterACLRulesRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetClusterACLRulesResponse, "scaleway.k8s.v1.SetClusterACLRulesResponse", &[], &[], false;
@@ -464,7 +464,7 @@ sdk::define::operation! { ListClusterAvailableTypes => super::ListClusterAvailab
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterAvailableTypesResponse, "scaleway.k8s.v1.ListClusterAvailableTypesResponse", &[], &[], false;

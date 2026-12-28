@@ -18,7 +18,7 @@ sdk::define::operation! { CreateBudgetAlertNotification => super::BudgetAlertNot
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { BudgetAlertNotification, "BudgetAlertNotification", &[], &[], false;
@@ -43,7 +43,7 @@ sdk::define::operation! { DeleteBudgetAlertNotification => super::Empty, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -66,7 +66,7 @@ sdk::define::operation! { UpdateBudgetAlertNotification => super::BudgetAlertNot
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CreateBudgetAlert, "billing/v2/Api/CreateBudgetAlert (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -84,7 +84,7 @@ sdk::define::operation! { CreateBudgetAlert => super::BudgetAlert, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { BudgetAlert, "BudgetAlert", &[], &[], false;
@@ -109,7 +109,7 @@ sdk::define::operation! { DeleteBudgetAlert => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateBudgetAlert, "billing/v2/Api/UpdateBudgetAlert (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -127,7 +127,7 @@ sdk::define::operation! { UpdateBudgetAlert => super::BudgetAlert, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListBudgets, "billing/v2/Api/ListBudgets (Read). Experimental SDK contract.", &[], &[], false;
@@ -146,7 +146,7 @@ sdk::define::operation! { ListBudgets => super::ListBudgetsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "budgets", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListBudgetsResponse, "ListBudgetsResponse", &[], &[], false;
@@ -186,7 +186,7 @@ sdk::define::operation! { CreateBudget => super::Budget, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteBudget, "billing/v2/Api/DeleteBudget (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -203,7 +203,7 @@ sdk::define::operation! { DeleteBudget => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetBudget, "billing/v2/Api/GetBudget (Read). Experimental SDK contract.", &[], &[], false;
@@ -220,7 +220,7 @@ sdk::define::operation! { GetBudget => super::Budget, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateBudget, "billing/v2/Api/UpdateBudget (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -239,5 +239,5 @@ sdk::define::operation! { UpdateBudget => super::Budget, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }

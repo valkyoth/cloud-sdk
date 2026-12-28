@@ -18,7 +18,7 @@ sdk::define::operation! { ListDatabaseUsers => super::ListDatabaseUsersResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabaseUsersResponse, "scaleway.webhosting.v1.ListDatabaseUsersResponse", &[], &[], false;
@@ -46,7 +46,7 @@ sdk::define::operation! { DeleteDatabaseUser => super::DatabaseUser, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabases, "List all databases within your hosting plan (Read).", &[], &[], false;
@@ -66,7 +66,7 @@ sdk::define::operation! { ListDatabases => super::ListDatabasesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "databases", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabasesResponse, "scaleway.webhosting.v1.ListDatabasesResponse", &[], &[], false;
@@ -102,7 +102,7 @@ sdk::define::operation! { CreateDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateDatabaseUser, "Create a new database user (Mutation).", &[], &[], false;
@@ -121,7 +121,7 @@ sdk::define::operation! { CreateDatabaseUser => super::DatabaseUser, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDatabaseUser, "Get details of a database user (Read).", &[], &[], false;
@@ -139,7 +139,7 @@ sdk::define::operation! { GetDatabaseUser => super::DatabaseUser, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ChangeDatabaseUserPassword, "Change the password of a database user (Destructive).", &[], &[], false;
@@ -158,7 +158,7 @@ sdk::define::operation! { ChangeDatabaseUserPassword => super::DatabaseUser, sdk
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDatabase, "Delete a database within your hosting plan (Destructive).", &[], &[], false;
@@ -176,7 +176,7 @@ sdk::define::operation! { DeleteDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDatabase, "Get details of a database within your hosting plan (Read).", &[], &[], false;
@@ -194,7 +194,7 @@ sdk::define::operation! { GetDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AssignDatabaseUser, "Assign a database user to a database (Mutation).", &[], &[], false;
@@ -213,7 +213,7 @@ sdk::define::operation! { AssignDatabaseUser => super::DatabaseUser, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UnassignDatabaseUser, "Unassign a database user from a database (Destructive).", &[], &[], false;
@@ -232,5 +232,5 @@ sdk::define::operation! { UnassignDatabaseUser => super::DatabaseUser, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

@@ -31,7 +31,7 @@ sdk::define::operation! { CreateEndpoint => super::Endpoint, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Endpoint, "scaleway.mongodb.v1.Endpoint", &[], &[&["private_network","public_network"]], false;
@@ -63,7 +63,7 @@ sdk::define::operation! { DeleteEndpoint => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -90,7 +90,7 @@ sdk::define::operation! { ListInstances => super::ListInstancesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "instances", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInstancesResponse, "scaleway.mongodb.v1.ListInstancesResponse", &[], &[], false;
@@ -200,7 +200,7 @@ sdk::define::operation! { CreateInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteInstance, "Delete a MongoDB Database Instance (Destructive).", &[], &[], false;
@@ -217,7 +217,7 @@ sdk::define::operation! { DeleteInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetInstance, "Get a MongoDB Database Instance (Read).", &[], &[], false;
@@ -234,7 +234,7 @@ sdk::define::operation! { GetInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateInstance, "Update a MongoDB Database Instance (BillableDestructive).", &[], &[], false;
@@ -256,7 +256,7 @@ sdk::define::operation! { UpdateInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetInstanceCertificate, "Get the certificate of a Database Instance (Read).", &[], &[], false;
@@ -273,7 +273,7 @@ sdk::define::operation! { GetInstanceCertificate => super::File, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -299,7 +299,7 @@ sdk::define::operation! { ListDatabases => super::ListDatabasesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "databases", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabasesResponse, "scaleway.mongodb.v1.ListDatabasesResponse", &[], &[], false;
@@ -334,7 +334,7 @@ sdk::define::operation! { SetUserRole => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { User, "scaleway.mongodb.v1.User", &[], &[], false;
@@ -364,7 +364,7 @@ sdk::define::operation! { UpgradeInstance => super::Instance, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsers, "List users of a Database Instance (Read).", &[], &[], false;
@@ -385,7 +385,7 @@ sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsersResponse, "scaleway.mongodb.v1.ListUsersResponse", &[], &[], false;
@@ -409,7 +409,7 @@ sdk::define::operation! { CreateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteUser, "Delete a user on a Database Instance (Destructive).", &[], &[], false;
@@ -427,7 +427,7 @@ sdk::define::operation! { DeleteUser => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateUser, "Update a user on a Database Instance (Destructive).", &[], &[], false;
@@ -446,7 +446,7 @@ sdk::define::operation! { UpdateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListMaintenances, "List all the maintenances of a MongoDB Database Instance. (Read).", &[], &[], false;
@@ -466,7 +466,7 @@ sdk::define::operation! { ListMaintenances => super::ListMaintenancesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "maintenances", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListMaintenancesResponse, "scaleway.mongodb.v1.ListMaintenancesResponse", &[], &[], false;

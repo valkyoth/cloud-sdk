@@ -5,11 +5,17 @@ a network runtime. Add `blocking-rustls` or `async-rustls` for a bundled
 transport, or use `ControlClient::with_trusted_transport` only with a
 trusted implementation that enforces the endpoint and authentication contract.
 
+Start with the [client guide](SCALEWAY_CLIENT.md) for the service and version
+catalogue, pagers and waiters. The [cross-service recipes](SCALEWAY_RECIPES.md)
+show how to move between product scopes. A
+[function archive transfer](SCALEWAY_FUNCTION_ARCHIVES.md) has its own
+destination, credential and approval; it does not deploy the code.
+
 ## Typed fields
 
 Each binding lives under `cloud_sdk_scaleway::control::<product>::<version>::<interface>`.
 The operation provides `request(...)` for compulsory fields, constants
-for the remaining fields, `route(locality)`, `RISK` and `EXPERIMENTAL`.
+for the remaining fields, `route(locality)`, `RISK`, `EXPERIMENTAL` and `DEPRECATED`.
 Nested input structures use `object(...)`. The generator combines schema
 requirements, [reviewed SDK fields](SCALEWAY_REQUIRED.md) and stricter
 product-specific requirements such as explicit scope. Names and types are checked by

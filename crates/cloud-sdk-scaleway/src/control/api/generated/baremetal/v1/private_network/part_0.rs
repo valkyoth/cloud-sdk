@@ -21,7 +21,7 @@ sdk::define::operation! { ListServerPrivateNetworks => super::ListServerPrivateN
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "server_private_networks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerPrivateNetworksResponse, "scaleway.baremetal.v1.ListServerPrivateNetworksResponse", &[], &[], false;
@@ -55,7 +55,7 @@ sdk::define::operation! { AddServerPrivateNetwork => super::ServerPrivateNetwork
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetServerPrivateNetworks, "Set multiple Private Networks on a server (Destructive).", &[], &[], false;
@@ -73,7 +73,7 @@ sdk::define::operation! { SetServerPrivateNetworks => super::SetServerPrivateNet
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetServerPrivateNetworksResponse, "scaleway.baremetal.v1.SetServerPrivateNetworksResponse", &[], &[], false;
@@ -95,7 +95,7 @@ sdk::define::operation! { DeleteServerPrivateNetwork => super::Empty, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;

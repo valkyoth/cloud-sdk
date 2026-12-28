@@ -15,7 +15,7 @@ sdk::define::operation! { GetMailbox => super::Mailbox, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateMailbox, "Update a mailbox subscription period or password with its ID. (BillableDestructive).", &[], &[], false;
@@ -34,7 +34,7 @@ sdk::define::operation! { UpdateMailbox => super::Mailbox, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetMailboxForwarding, "mailbox/v1alpha1/Api/GetMailboxForwarding (Read).", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { GetMailboxForwarding => super::MailboxForwarding, sdk:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { MailboxForwarding, "scaleway.mailbox.v1alpha1.MailboxForwarding", &[], &[], false;
@@ -78,7 +78,7 @@ sdk::define::operation! { UpdateMailboxForwarding => super::MailboxForwarding, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreMailbox, "Restore a mailbox in deletion scheduled status by its ID. (BillableDestructive).", &[], &[], false;
@@ -95,5 +95,5 @@ sdk::define::operation! { RestoreMailbox => super::Mailbox, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

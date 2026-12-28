@@ -15,7 +15,7 @@ sdk::define::operation! { DisableObjectStoragePrivateAccess => super::VPC, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableObjectStoragePrivateAccess, "Enable Object Storage private access (Mutation).", &[], &[], false;
@@ -33,7 +33,7 @@ sdk::define::operation! { EnableObjectStoragePrivateAccess => super::VPC, sdk::s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddPrivateNetworkObjectStoragePrivateAccess, "Add a Private Network to an Object Storage private access (Mutation).", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { AddPrivateNetworkObjectStoragePrivateAccess => super::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddPrivateNetworkObjectStoragePrivateAccessResponse, "scaleway.vpc.v2.AddPrivateNetworkObjectStoragePrivateAccessResponse", &[], &[], false;
@@ -74,7 +74,7 @@ sdk::define::operation! { SetPrivateNetworksObjectStoragePrivateAccess => super:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPrivateNetworksObjectStoragePrivateAccessResponse, "scaleway.vpc.v2.SetPrivateNetworksObjectStoragePrivateAccessResponse", &[], &[], false;
@@ -97,7 +97,7 @@ sdk::define::operation! { DeletePrivateNetworkObjectStoragePrivateAccess => supe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreatePrivateNetwork, "Create a Private Network (Mutation).", &[], &[], false;
@@ -119,7 +119,7 @@ sdk::define::operation! { CreatePrivateNetwork => super::PrivateNetwork, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeletePrivateNetwork, "Delete a Private Network (Destructive).", &[], &[], false;
@@ -136,7 +136,7 @@ sdk::define::operation! { DeletePrivateNetwork => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePrivateNetwork, "Update Private Network (Destructive).", &[], &[], false;
@@ -156,7 +156,7 @@ sdk::define::operation! { UpdatePrivateNetwork => super::PrivateNetwork, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableDHCP, "Enable DHCP on a Private Network (Destructive).", &[], &[], false;
@@ -173,7 +173,7 @@ sdk::define::operation! { EnableDHCP => super::PrivateNetwork, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateRoute, "Create a Route (Mutation).", &[], &[], false;
@@ -196,7 +196,7 @@ sdk::define::operation! { CreateRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRoute, "Delete a Route (Destructive).", &[], &[], false;
@@ -213,7 +213,7 @@ sdk::define::operation! { DeleteRoute => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRoute, "Update Route (Destructive).", &[], &[], false;
@@ -236,7 +236,7 @@ sdk::define::operation! { UpdateRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateVPCConnector, "Create a VPC connector (BillableMutation).", &[], &[], false;
@@ -256,7 +256,7 @@ sdk::define::operation! { CreateVPCConnector => super::VPCConnector, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteVPCConnector, "Delete a VPC connector (Destructive).", &[], &[], false;
@@ -273,7 +273,7 @@ sdk::define::operation! { DeleteVPCConnector => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateVPCConnector, "Update VPC connector (Mutation).", &[], &[], false;
@@ -292,7 +292,7 @@ sdk::define::operation! { UpdateVPCConnector => super::VPCConnector, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateVPC, "Create a VPC (Mutation).", &[], &[], false;
@@ -313,7 +313,7 @@ sdk::define::operation! { CreateVPC => super::VPC, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteVPC, "Delete a VPC (Destructive).", &[], &[], false;
@@ -330,7 +330,7 @@ sdk::define::operation! { DeleteVPC => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateVPC, "Update VPC (Mutation).", &[], &[], false;
@@ -349,7 +349,7 @@ sdk::define::operation! { UpdateVPC => super::VPC, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AclRuleInput, "scaleway.vpc.v2.AclRule", &[], &[], false;
@@ -382,7 +382,7 @@ sdk::define::operation! { SetAcl => super::SetAclResponse, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetAclResponse, "scaleway.vpc.v2.SetAclResponse", &[], &[], false;
@@ -404,7 +404,7 @@ sdk::define::operation! { EnableRouting => super::VPC, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableCustomRoutesPropagation, "vpc/v2/Api/EnableCustomRoutesPropagation (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -421,7 +421,7 @@ sdk::define::operation! { EnableCustomRoutesPropagation => super::VPCOutput, sdk
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { VPCOutput, "VPC", &[], &[], false;

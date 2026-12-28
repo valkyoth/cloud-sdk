@@ -16,7 +16,7 @@ sdk::define::operation! { GetDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Domain, "scaleway.webhosting.v1.Domain", &[], &[], false;
@@ -52,7 +52,7 @@ sdk::define::operation! { CheckUserOwnsDomain => super::CheckUserOwnsDomainRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { CheckUserOwnsDomainResponse, "scaleway.webhosting.v1.CheckUserOwnsDomainResponse", &[], &[], false;
@@ -73,7 +73,7 @@ sdk::define::operation! { GetDomainDnsRecords => super::DnsRecords, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DnsRecords, "scaleway.webhosting.v1.DnsRecords", &[], &[], false;
@@ -135,7 +135,7 @@ sdk::define::operation! { SyncDomainDnsRecords => super::DnsRecords, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SearchDomains, "Search for available domains based on domain name. (Read).", &[], &[], false;
@@ -153,7 +153,7 @@ sdk::define::operation! { SearchDomains => super::SearchDomainsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SearchDomainsResponse, "scaleway.webhosting.v1.SearchDomainsResponse", &[], &[], false;

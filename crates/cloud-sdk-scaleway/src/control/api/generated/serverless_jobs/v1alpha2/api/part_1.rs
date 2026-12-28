@@ -17,7 +17,7 @@ sdk::define::operation! { CreateTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteTrigger, "Delete a trigger (Destructive).", &[], &[], false;
@@ -34,7 +34,7 @@ sdk::define::operation! { DeleteTrigger => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetTrigger, "Get a trigger (Read).", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { GetTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateTriggerRequestCronConfig, "scaleway.serverless_jobs.v1alpha2.UpdateTriggerRequest.CronConfig", &[], &[], false;
@@ -78,5 +78,5 @@ sdk::define::operation! { UpdateTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

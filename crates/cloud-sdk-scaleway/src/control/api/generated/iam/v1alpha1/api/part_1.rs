@@ -54,7 +54,7 @@ sdk::define::operation! { CreateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteUser, "Delete a guest user from an Organization (Destructive).", &[], &[], false;
@@ -71,7 +71,7 @@ sdk::define::operation! { DeleteUser => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetUser, "Get a given user (Read).", &[], &[], false;
@@ -88,7 +88,7 @@ sdk::define::operation! { GetUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateUser, "Update a user (Mutation).", &[], &[], false;
@@ -111,7 +111,7 @@ sdk::define::operation! { UpdateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetUserConnections, "iam/v1alpha1/Api/GetUserConnections (Read).", &[], &[], false;
@@ -128,7 +128,7 @@ sdk::define::operation! { GetUserConnections => super::GetUserConnectionsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetUserConnectionsResponse, "scaleway.iam.v1alpha1.GetUserConnectionsResponse", &[], &[], false;
@@ -166,7 +166,7 @@ sdk::define::operation! { InitiateUserConnection => super::InitiateUserConnectio
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { InitiateUserConnectionResponse, "scaleway.iam.v1alpha1.InitiateUserConnectionResponse", &[], &[], false;
@@ -188,7 +188,7 @@ sdk::define::operation! { JoinUserConnection => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { LockUser, "Lock a member (Destructive).", &[], &[], false;
@@ -205,7 +205,7 @@ sdk::define::operation! { LockUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteUserMFAOTP, "Delete a MFA OTP. (Destructive).", &[], &[], false;
@@ -222,7 +222,7 @@ sdk::define::operation! { DeleteUserMFAOTP => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateUserMFAOTP, "Create a MFA OTP. (Mutation).", &[], &[], false;
@@ -239,7 +239,7 @@ sdk::define::operation! { CreateUserMFAOTP => super::MFAOTP, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { MFAOTP, "scaleway.iam.v1alpha1.MFAOTP", &[], &[], false;
@@ -261,7 +261,7 @@ sdk::define::operation! { RemoveUserConnection => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UnlockUser, "Unlock a member (Mutation).", &[], &[], false;
@@ -278,7 +278,7 @@ sdk::define::operation! { UnlockUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateUserPassword, "Update an user s password. (Destructive).", &[], &[], false;
@@ -296,7 +296,7 @@ sdk::define::operation! { UpdateUserPassword => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateUserUsername, "Update an user s username. (Destructive).", &[], &[], false;
@@ -314,7 +314,7 @@ sdk::define::operation! { UpdateUserUsername => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ValidateUserMFAOTP, "Validate a MFA OTP. (Mutation).", &[], &[], false;
@@ -332,7 +332,7 @@ sdk::define::operation! { ValidateUserMFAOTP => super::ValidateUserMFAOTPRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ValidateUserMFAOTPResponse, "scaleway.iam.v1alpha1.ValidateUserMFAOTPResponse", &[], &[], false;
@@ -365,7 +365,7 @@ sdk::define::operation! { ListAPIKeys => super::ListAPIKeysResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "api_keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAPIKeysResponse, "scaleway.iam.v1alpha1.ListAPIKeysResponse", &[], &[], false;
@@ -408,7 +408,7 @@ sdk::define::operation! { CreateAPIKey => super::APIKey, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteAPIKey, "Delete an API key (Destructive).", &[], &[], false;
@@ -425,7 +425,7 @@ sdk::define::operation! { DeleteAPIKey => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetAPIKey, "Get an API key (Read).", &[], &[], false;
@@ -442,7 +442,7 @@ sdk::define::operation! { GetAPIKey => super::APIKey, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateAPIKey, "Update an API key (Mutation).", &[], &[], false;
@@ -462,7 +462,7 @@ sdk::define::operation! { UpdateAPIKey => super::APIKey, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CheckPermissionsRequestPermission, "scaleway.iam.v1alpha1.CheckPermissionsRequest.Permission", &[&["project_id","organization_id"]], &[], false;

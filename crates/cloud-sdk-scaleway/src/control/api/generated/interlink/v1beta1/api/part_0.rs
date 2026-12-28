@@ -24,7 +24,7 @@ sdk::define::operation! { ListDedicatedConnections => super::ListDedicatedConnec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "connections", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDedicatedConnectionsResponse, "scaleway.interlink.v1beta1.ListDedicatedConnectionsResponse", &[], &[], false;
@@ -69,7 +69,7 @@ sdk::define::operation! { GetDedicatedConnection => super::DedicatedConnection, 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLinks, "List links (Read).", &[], &[], false;
@@ -103,7 +103,7 @@ sdk::define::operation! { ListLinks => super::ListLinksResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "links", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLinksResponse, "scaleway.interlink.v1beta1.ListLinksResponse", &[], &[], false;
@@ -179,7 +179,7 @@ sdk::define::operation! { CreateLink => super::Link, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteLink, "Delete a link (Destructive).", &[], &[], false;
@@ -196,7 +196,7 @@ sdk::define::operation! { DeleteLink => super::Link, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetLink, "Get a link (Read).", &[], &[], false;
@@ -213,7 +213,7 @@ sdk::define::operation! { GetLink => super::Link, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateLink, "Update a link (Mutation).", &[], &[], false;
@@ -233,7 +233,7 @@ sdk::define::operation! { UpdateLink => super::Link, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachRoutingPolicy, "Attach a routing policy (Mutation).", &[], &[], false;
@@ -251,7 +251,7 @@ sdk::define::operation! { AttachRoutingPolicy => super::Link, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachVpc, "Attach a VPC (Mutation).", &[], &[], false;
@@ -269,7 +269,7 @@ sdk::define::operation! { AttachVpc => super::Link, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachRoutingPolicy, "Detach a routing policy (Destructive).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { DetachRoutingPolicy => super::Link, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachVpc, "Detach a VPC (Destructive).", &[], &[], false;
@@ -304,7 +304,7 @@ sdk::define::operation! { DetachVpc => super::Link, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DisableRoutePropagation, "Disable route propagation (Destructive).", &[], &[], false;
@@ -321,7 +321,7 @@ sdk::define::operation! { DisableRoutePropagation => super::Link, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableRoutePropagation, "Enable route propagation (Mutation).", &[], &[], false;
@@ -338,7 +338,7 @@ sdk::define::operation! { EnableRoutePropagation => super::Link, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetRoutingPolicy, "Set a routing policy (Destructive).", &[], &[], false;
@@ -356,7 +356,7 @@ sdk::define::operation! { SetRoutingPolicy => super::Link, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPartners, "List available partners (Read).", &[], &[], false;
@@ -377,7 +377,7 @@ sdk::define::operation! { ListPartners => super::ListPartnersResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "partners", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPartnersResponse, "scaleway.interlink.v1beta1.ListPartnersResponse", &[], &[], false;
@@ -413,7 +413,7 @@ sdk::define::operation! { GetPartner => super::Partner, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPops, "List PoPs (Read).", &[], &[], false;
@@ -438,7 +438,7 @@ sdk::define::operation! { ListPops => super::ListPopsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "pops", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPopsResponse, "scaleway.interlink.v1beta1.ListPopsResponse", &[], &[], false;
@@ -473,5 +473,5 @@ sdk::define::operation! { GetPop => super::Pop, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

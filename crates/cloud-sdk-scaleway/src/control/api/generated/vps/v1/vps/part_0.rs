@@ -16,7 +16,7 @@ sdk::define::operation! { ListLocations => super::ListLocationsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "locations", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListLocationsResponse, "ListLocationsResponse", &[], &[], false;
@@ -48,7 +48,7 @@ sdk::define::operation! { ListOffers => super::ListOffersResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "offers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListOffersResponse, "ListOffersResponse", &[], &[], false;
@@ -90,7 +90,7 @@ sdk::define::operation! { GetOffer => super::Offer, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListOS, "vps/v1/VpsApi/ListOS (Read). Experimental SDK contract.", &[], &[], false;
@@ -108,7 +108,7 @@ sdk::define::operation! { ListOS => super::ListOSResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "os", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListOSResponse, "ListOSResponse", &[], &[], false;
@@ -141,7 +141,7 @@ sdk::define::operation! { ListServers => super::ListServersResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListServersResponse, "ListServersResponse", &[], &[], false;
@@ -176,7 +176,7 @@ sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CreateServer, "vps/v1/VpsApi/CreateServer (BillableMutation). Experimental SDK contract.", &[], &[], false;
@@ -198,7 +198,7 @@ sdk::define::operation! { CreateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteServer, "vps/v1/VpsApi/DeleteServer (BillableDestructive). Experimental SDK contract.", &[], &[], false;
@@ -215,7 +215,7 @@ sdk::define::operation! { DeleteServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ChangeServerHostname, "vps/v1/VpsApi/ChangeServerHostname (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -233,7 +233,7 @@ sdk::define::operation! { ChangeServerHostname => super::Server, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ChangeServerPassword, "vps/v1/VpsApi/ChangeServerPassword (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -251,7 +251,7 @@ sdk::define::operation! { ChangeServerPassword => super::Server, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ManageServerPower, "vps/v1/VpsApi/ManageServerPower (BillableDestructive). Experimental SDK contract.", &[], &[], false;
@@ -269,7 +269,7 @@ sdk::define::operation! { ManageServerPower => super::Server, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ReinstallServer, "vps/v1/VpsApi/ReinstallServer (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -288,5 +288,5 @@ sdk::define::operation! { ReinstallServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }

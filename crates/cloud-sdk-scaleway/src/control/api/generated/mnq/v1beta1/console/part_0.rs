@@ -15,7 +15,7 @@ sdk::define::operation! { GetProtocols => super::GetProtocolsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetProtocolsResponse, "scaleway.mnq.v1beta1.GetProtocolsResponse", &[], &[], false;

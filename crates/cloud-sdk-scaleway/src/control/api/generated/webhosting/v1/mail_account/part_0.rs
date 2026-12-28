@@ -18,7 +18,7 @@ sdk::define::operation! { ChangeMailAccountPassword => super::MailAccount, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { MailAccount, "scaleway.webhosting.v1.MailAccount", &[], &[], false;
@@ -44,7 +44,7 @@ sdk::define::operation! { ListMailAccounts => super::ListMailAccountsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "mail_accounts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListMailAccountsResponse, "scaleway.webhosting.v1.ListMailAccountsResponse", &[], &[], false;
@@ -69,7 +69,7 @@ sdk::define::operation! { CreateMailAccount => super::MailAccount, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RemoveMailAccount, "Delete a mail account within your hosting plan. (Destructive).", &[], &[], false;
@@ -88,5 +88,5 @@ sdk::define::operation! { RemoveMailAccount => super::MailAccount, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

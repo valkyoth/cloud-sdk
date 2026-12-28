@@ -20,7 +20,7 @@ sdk::define::operation! { ListFailoverIPs => super::ListFailoverIPsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "failover_ips", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFailoverIPsResponse, "scaleway.dedibox.v1.ListFailoverIPsResponse", &[], &[], false;
@@ -68,7 +68,7 @@ sdk::define::operation! { GetFailoverIP => super::FailoverIP, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOffers, "List offers (Read).", &[], &[], false;
@@ -95,7 +95,7 @@ sdk::define::operation! { ListOffers => super::ListOffersResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "offers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOffersResponse, "scaleway.dedibox.v1.ListOffersResponse", &[], &[], false;
@@ -289,7 +289,7 @@ sdk::define::operation! { GetOffer => super::Offer, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetOrderedService, "dedibox/v1/Api/GetOrderedService (Read).", &[], &[], false;
@@ -306,7 +306,7 @@ sdk::define::operation! { GetOrderedService => super::Service, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Service, "scaleway.dedibox.v1.Service", &[], &[], false;
@@ -341,7 +341,7 @@ sdk::define::operation! { ListOS => super::ListOSResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "os", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOSResponse, "scaleway.dedibox.v1.ListOSResponse", &[], &[], false;
@@ -365,7 +365,7 @@ sdk::define::operation! { GetOS => super::OS, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetRemainingQuota, "Get remaining quota (Read).", &[], &[], false;
@@ -382,7 +382,7 @@ sdk::define::operation! { GetRemainingQuota => super::GetRemainingQuotaResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetRemainingQuotaResponse, "scaleway.dedibox.v1.GetRemainingQuotaResponse", &[], &[], false;
@@ -410,7 +410,7 @@ sdk::define::operation! { ListServers => super::ListServersResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServersResponse, "scaleway.dedibox.v1.ListServersResponse", &[], &[], false;

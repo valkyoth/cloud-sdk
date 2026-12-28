@@ -24,7 +24,7 @@ sdk::define::operation! { ListHostings => super::ListHostingsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "hostings", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListHostingsResponse, "scaleway.webhosting.v1.ListHostingsResponse", &[], &[], false;
@@ -116,7 +116,7 @@ sdk::define::operation! { CreateHosting => super::Hosting, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Hosting, "scaleway.webhosting.v1.Hosting", &[], &[], false;
@@ -238,7 +238,7 @@ sdk::define::operation! { DeleteHosting => super::Hosting, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetHosting, "Get a Web Hosting plan (Read).", &[], &[], false;
@@ -255,7 +255,7 @@ sdk::define::operation! { GetHosting => super::Hosting, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateHosting, "Update a Web Hosting plan (BillableDestructive).", &[], &[], false;
@@ -278,7 +278,7 @@ sdk::define::operation! { UpdateHosting => super::Hosting, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddCustomDomain, "Attach a custom domain to a webhosting as an alias to the main domain (Mutation).", &[], &[], false;
@@ -296,7 +296,7 @@ sdk::define::operation! { AddCustomDomain => super::HostingSummary, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteHostingDomains, "Delete domains from a Web Hosting plan (Destructive).", &[], &[], false;
@@ -314,7 +314,7 @@ sdk::define::operation! { DeleteHostingDomains => super::Hosting, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { MigrateControlPanel, "Migrate a hosting to a new control panel. (BillableDestructive).", &[], &[], false;
@@ -333,7 +333,7 @@ sdk::define::operation! { MigrateControlPanel => super::HostingSummary, sdk::sch
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RemoveCustomDomain, "Detach a custom domain from a webhosting (Destructive).", &[], &[], false;
@@ -351,7 +351,7 @@ sdk::define::operation! { RemoveCustomDomain => super::HostingSummary, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResetHosting, "Reset a Web Hosting plan (Destructive).", &[], &[], false;
@@ -368,7 +368,7 @@ sdk::define::operation! { ResetHosting => super::Hosting, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResetHostingPassword, "Reset a Web Hosting plan password (Destructive).", &[], &[], false;
@@ -385,7 +385,7 @@ sdk::define::operation! { ResetHostingPassword => super::ResetHostingPasswordRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResetHostingPasswordResponse, "scaleway.webhosting.v1.ResetHostingPasswordResponse", &[], &[], false;
@@ -407,7 +407,7 @@ sdk::define::operation! { GetResourceSummary => super::ResourceSummary, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResourceSummary, "scaleway.webhosting.v1.ResourceSummary", &[], &[], false;
@@ -431,7 +431,7 @@ sdk::define::operation! { CreateSession => super::Session, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Session, "scaleway.webhosting.v1.Session", &[], &[], false;
@@ -453,5 +453,5 @@ sdk::define::operation! { UpdateHostingFreeDomain => super::Hosting, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

@@ -14,7 +14,7 @@ sdk::define::operation! { ListPlans => super::ListPlansResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPlansResponse, "scaleway.edge_services.v1beta1.ListPlansResponse", &[], &[], false;
@@ -41,7 +41,7 @@ sdk::define::operation! { ListPurgeRequests => super::ListPurgeRequestsResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "purge_requests", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPurgeRequestsResponse, "scaleway.edge_services.v1beta1.ListPurgeRequestsResponse", &[], &[], false;
@@ -75,7 +75,7 @@ sdk::define::operation! { CreatePurgeRequest => super::PurgeRequest, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetPurgeRequest, "Get purge request (Read).", &[], &[], false;
@@ -92,7 +92,7 @@ sdk::define::operation! { GetPurgeRequest => super::PurgeRequest, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRouteStage, "Delete route stage (Destructive).", &[], &[], false;
@@ -109,7 +109,7 @@ sdk::define::operation! { DeleteRouteStage => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetRouteStage, "Get route stage (Read).", &[], &[], false;
@@ -126,7 +126,7 @@ sdk::define::operation! { GetRouteStage => super::RouteStage, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRouteStage, "Update route stage (Destructive).", &[], &[&["waf_stage_id","backend_stage_id"]], false;
@@ -145,7 +145,7 @@ sdk::define::operation! { UpdateRouteStage => super::RouteStage, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRouteRules, "List route rules (Read).", &[], &[], false;
@@ -162,7 +162,7 @@ sdk::define::operation! { ListRouteRules => super::ListRouteRulesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRouteRulesResponse, "scaleway.edge_services.v1beta1.ListRouteRulesResponse", &[], &[], false;
@@ -237,7 +237,7 @@ sdk::define::operation! { AddRouteRules => super::AddRouteRulesResponse, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddRouteRulesResponse, "scaleway.edge_services.v1beta1.AddRouteRulesResponse", &[], &[], false;
@@ -259,7 +259,7 @@ sdk::define::operation! { SetRouteRules => super::SetRouteRulesResponse, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetRouteRulesResponse, "scaleway.edge_services.v1beta1.SetRouteRulesResponse", &[], &[], false;
@@ -280,7 +280,7 @@ sdk::define::operation! { DeleteTLSStage => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetTLSStage, "Get TLS stage (Read).", &[], &[], false;
@@ -297,7 +297,7 @@ sdk::define::operation! { GetTLSStage => super::TLSStage, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { TLSSecretsConfig, "scaleway.edge_services.v1beta1.TLSSecretsConfig", &[], &[], false;
@@ -325,7 +325,7 @@ sdk::define::operation! { UpdateTLSStage => super::TLSStage, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteWafStage, "Delete WAF stage (Destructive).", &[], &[], false;
@@ -342,7 +342,7 @@ sdk::define::operation! { DeleteWafStage => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetWafStage, "Get WAF stage (Read).", &[], &[], false;
@@ -359,7 +359,7 @@ sdk::define::operation! { GetWafStage => super::WafStage, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateWafStage, "Update WAF stage (Destructive).", &[], &[&["backend_stage_id"]], false;
@@ -380,7 +380,7 @@ sdk::define::operation! { UpdateWafStage => super::WafStage, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CheckDomain, "edge_services/v1beta1/Api/CheckDomain (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -399,7 +399,7 @@ sdk::define::operation! { CheckDomain => super::CheckDomainResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CheckDomainResponse, "CheckDomainResponse", &[], &[], false;
@@ -431,7 +431,7 @@ sdk::define::operation! { CheckLBOrigin => super::CheckLBOriginResponse, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CheckLBOriginResponse, "CheckLBOriginResponse", &[], &[], false;
@@ -462,7 +462,7 @@ sdk::define::operation! { CheckPEMChain => super::CheckPEMChainResponse, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CheckPEMChainResponse, "CheckPEMChainResponse", &[], &[], false;

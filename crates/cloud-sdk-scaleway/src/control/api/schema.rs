@@ -136,6 +136,7 @@ pub struct Spec {
     pub(super) precondition: bool,
     pub(super) sensitive_read: bool,
     pub(super) experimental: bool,
+    pub(super) deprecated: bool,
 }
 
 impl Spec {

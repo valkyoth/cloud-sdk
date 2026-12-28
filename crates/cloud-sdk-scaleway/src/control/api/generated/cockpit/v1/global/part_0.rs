@@ -15,7 +15,7 @@ sdk::define::operation! { GetCurrentPlan => super::Plan, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { Plan, "scaleway.cockpit.v1.Plan", &[], &[], false;
@@ -43,7 +43,7 @@ sdk::define::operation! { GetGrafana => super::Grafana, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Grafana, "scaleway.cockpit.v1.Grafana", &[], &[], false;
@@ -70,7 +70,7 @@ sdk::define::operation! { ListGrafanaProductDashboards => super::ListGrafanaProd
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "dashboards", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGrafanaProductDashboardsResponse, "scaleway.cockpit.v1.ListGrafanaProductDashboardsResponse", &[], &[], false;
@@ -101,7 +101,7 @@ sdk::define::operation! { GetGrafanaProductDashboard => super::GrafanaProductDas
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SyncGrafanaDataSources, "Synchronize Grafana data sources (Mutation).", &[], &[], false;
@@ -118,7 +118,7 @@ sdk::define::operation! { SyncGrafanaDataSources => super::Empty, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -141,7 +141,7 @@ sdk::define::operation! { ListGrafanaUsers => super::ListGrafanaUsersResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "grafana_users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListGrafanaUsersResponse, "scaleway.cockpit.v1.ListGrafanaUsersResponse", &[], &[], false;
@@ -172,7 +172,7 @@ sdk::define::operation! { CreateGrafanaUser => super::GrafanaUser, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { DeleteGrafanaUser, "(Deprecated) EOL 2026-01-20 (Destructive).", &[], &[], false;
@@ -190,7 +190,7 @@ sdk::define::operation! { DeleteGrafanaUser => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ResetGrafanaUserPassword, "(Deprecated) EOL 2026-01-20 (Destructive).", &[], &[], false;
@@ -208,7 +208,7 @@ sdk::define::operation! { ResetGrafanaUserPassword => super::GrafanaUser, sdk::s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListPlans, "List plan types (Read).", &[], &[], false;
@@ -227,7 +227,7 @@ sdk::define::operation! { ListPlans => super::ListPlansResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "plans", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListPlansResponse, "scaleway.cockpit.v1.ListPlansResponse", &[], &[], false;
@@ -250,5 +250,5 @@ sdk::define::operation! { SelectPlan => super::Plan, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }

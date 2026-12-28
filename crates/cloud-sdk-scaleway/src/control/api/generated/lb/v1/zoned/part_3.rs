@@ -18,7 +18,7 @@ sdk::define::operation! { CreateCertificate => super::Certificate, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachPrivateNetwork, "Detach Load Balancer from Private Network (Destructive).", &[], &[], false;
@@ -36,7 +36,7 @@ sdk::define::operation! { DetachPrivateNetwork => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateFrontend, "Create a frontend in a given Load Balancer (Mutation).", &[], &[], false;
@@ -62,7 +62,7 @@ sdk::define::operation! { CreateFrontend => super::Frontend, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { MigrateLb, "Migrate a Load Balancer (BillableDestructive).", &[], &[], false;
@@ -80,7 +80,7 @@ sdk::define::operation! { MigrateLb => super::Lb, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { MoveRegionalIpamIP, "lb/v1/ZonedApi/MoveRegionalIpamIP (Destructive).", &[], &[], false;
@@ -98,7 +98,7 @@ sdk::define::operation! { MoveRegionalIpamIP => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RouteMatchInput, "scaleway.lb.v1.Route.Match", &[], &[&["sni","host_header","path_begin"]], false;
@@ -125,7 +125,7 @@ sdk::define::operation! { CreateRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRoute, "Delete a route (Destructive).", &[], &[], false;
@@ -142,7 +142,7 @@ sdk::define::operation! { DeleteRoute => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRoute, "Update a route (Destructive).", &[], &[], false;
@@ -161,7 +161,7 @@ sdk::define::operation! { UpdateRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SubscriberEmailConfigInput, "scaleway.lb.v1.Subscriber.EmailConfig", &[], &[], false;
@@ -192,7 +192,7 @@ sdk::define::operation! { CreateSubscriber => super::Subscriber, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSubscriber, "Update a subscriber (Destructive).", &[], &[&["email_config","webhook_config"]], false;
@@ -212,7 +212,7 @@ sdk::define::operation! { UpdateSubscriber => super::Subscriber, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { TransferToIpam, "lb/v1/ZonedApi/TransferToIpam (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -229,7 +229,7 @@ sdk::define::operation! { TransferToIpam => super::IpamIPOutput, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { IpamIPOutput, "IpamIP", &[], &[], false;

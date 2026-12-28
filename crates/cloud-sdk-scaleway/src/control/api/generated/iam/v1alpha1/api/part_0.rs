@@ -22,7 +22,7 @@ sdk::define::operation! { ListApplications => super::ListApplicationsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "applications", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListApplicationsResponse, "scaleway.iam.v1alpha1.ListApplicationsResponse", &[], &[], false;
@@ -62,7 +62,7 @@ sdk::define::operation! { CreateApplication => super::Application, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteApplication, "Delete an application (Destructive).", &[], &[], false;
@@ -79,7 +79,7 @@ sdk::define::operation! { DeleteApplication => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -99,7 +99,7 @@ sdk::define::operation! { GetApplication => super::Application, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateApplication, "Update an application (Mutation).", &[], &[], false;
@@ -119,7 +119,7 @@ sdk::define::operation! { UpdateApplication => super::Application, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGroups, "List groups (Read).", &[], &[], false;
@@ -144,7 +144,7 @@ sdk::define::operation! { ListGroups => super::ListGroupsResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "groups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGroupsResponse, "scaleway.iam.v1alpha1.ListGroupsResponse", &[], &[], false;
@@ -187,7 +187,7 @@ sdk::define::operation! { CreateGroup => super::Group, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteGroup, "Delete a group (Destructive).", &[], &[], false;
@@ -204,7 +204,7 @@ sdk::define::operation! { DeleteGroup => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetGroup, "Get a group (Read).", &[], &[], false;
@@ -221,7 +221,7 @@ sdk::define::operation! { GetGroup => super::Group, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateGroup, "Update a group (Mutation).", &[], &[], false;
@@ -241,7 +241,7 @@ sdk::define::operation! { UpdateGroup => super::Group, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddGroupMember, "Add a user or an application to a group (Mutation).", &[&["user_id","application_id"]], &[], false;
@@ -260,7 +260,7 @@ sdk::define::operation! { AddGroupMember => super::Group, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddGroupMembers, "Add multiple users and applications to a group (Mutation).", &[], &[], false;
@@ -279,7 +279,7 @@ sdk::define::operation! { AddGroupMembers => super::Group, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetGroupMembers, "Overwrite users and applications of a group (Destructive).", &[], &[], false;
@@ -298,7 +298,7 @@ sdk::define::operation! { SetGroupMembers => super::Group, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RemoveGroupMember, "Remove a user or an application from a group (Destructive).", &[&["user_id","application_id"]], &[], false;
@@ -317,7 +317,7 @@ sdk::define::operation! { RemoveGroupMember => super::Group, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSSHKeys, "List SSH keys (Read).", &[], &[], false;
@@ -340,7 +340,7 @@ sdk::define::operation! { ListSSHKeys => super::ListSSHKeysResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "ssh_keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSSHKeysResponse, "scaleway.iam.v1alpha1.ListSSHKeysResponse", &[], &[], false;
@@ -377,7 +377,7 @@ sdk::define::operation! { CreateSSHKey => super::SSHKey, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSSHKey, "Delete an SSH key (Destructive).", &[], &[], false;
@@ -394,7 +394,7 @@ sdk::define::operation! { DeleteSSHKey => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSSHKey, "Get an SSH key (Read).", &[], &[], false;
@@ -411,7 +411,7 @@ sdk::define::operation! { GetSSHKey => super::SSHKey, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSSHKey, "Update an SSH key (Destructive).", &[], &[], false;
@@ -430,7 +430,7 @@ sdk::define::operation! { UpdateSSHKey => super::SSHKey, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsers, "List users of an Organization (Read).", &[], &[], false;
@@ -454,7 +454,7 @@ sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsersResponse, "scaleway.iam.v1alpha1.ListUsersResponse", &[], &[], false;

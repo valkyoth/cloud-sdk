@@ -20,7 +20,7 @@ sdk::define::operation! { ListDatabaseBackups => super::ListDatabaseBackupsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "backups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabaseBackupsResponse, "scaleway.serverless_sqldb.v1alpha1.ListDatabaseBackupsResponse", &[], &[], false;
@@ -58,7 +58,7 @@ sdk::define::operation! { GetDatabaseBackup => super::DatabaseBackup, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ExportDatabaseBackup, "Export a database backup (BillableMutation).", &[], &[], false;
@@ -75,7 +75,7 @@ sdk::define::operation! { ExportDatabaseBackup => super::DatabaseBackup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabases, "List your Serverless SQL Databases (Read).", &[], &[], false;
@@ -97,7 +97,7 @@ sdk::define::operation! { ListDatabases => super::ListDatabasesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "databases", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabasesResponse, "scaleway.serverless_sqldb.v1alpha1.ListDatabasesResponse", &[], &[], false;
@@ -149,7 +149,7 @@ sdk::define::operation! { CreateDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDatabase, "Delete a database (Destructive).", &[], &[], false;
@@ -166,7 +166,7 @@ sdk::define::operation! { DeleteDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDatabase, "Get a database information (Read).", &[], &[], false;
@@ -183,7 +183,7 @@ sdk::define::operation! { GetDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDatabase, "Update database information (BillableDestructive).", &[], &[], false;
@@ -202,7 +202,7 @@ sdk::define::operation! { UpdateDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreDatabaseFromBackup, "Restore a database from a backup (BillableDestructive).", &[], &[], false;
@@ -220,7 +220,7 @@ sdk::define::operation! { RestoreDatabaseFromBackup => super::Database, sdk::sch
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersions, "List available PostgreSQL major versions (Read).", &[], &[], false;
@@ -239,7 +239,7 @@ sdk::define::operation! { ListVersions => super::ListVersionsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersionsResponse, "scaleway.serverless_sqldb.v1alpha1.ListVersionsResponse", &[], &[], false;

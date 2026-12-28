@@ -16,7 +16,7 @@ sdk::define::operation! { ListBackupItems => super::ListBackupItemsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBackupItemsResponse, "scaleway.webhosting.v1.ListBackupItemsResponse", &[], &[], false;
@@ -55,7 +55,7 @@ sdk::define::operation! { ListBackups => super::ListBackupsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "backups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBackupsResponse, "scaleway.webhosting.v1.ListBackupsResponse", &[], &[], false;
@@ -86,7 +86,7 @@ sdk::define::operation! { GetBackup => super::Backup, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreBackup, "Restore an entire backup to your hosting environment. (Destructive).", &[], &[], false;
@@ -104,7 +104,7 @@ sdk::define::operation! { RestoreBackup => super::RestoreBackupResponse, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreBackupResponse, "scaleway.webhosting.v1.RestoreBackupResponse", &[], &[], false;
@@ -125,7 +125,7 @@ sdk::define::operation! { ListRecentProgresses => super::ListRecentProgressesRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRecentProgressesResponse, "scaleway.webhosting.v1.ListRecentProgressesResponse", &[], &[], false;
@@ -154,7 +154,7 @@ sdk::define::operation! { GetProgress => super::Progress, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Progress, "scaleway.webhosting.v1.Progress", &[], &[], false;
@@ -179,7 +179,7 @@ sdk::define::operation! { RestoreBackupItems => super::RestoreBackupItemsRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreBackupItemsResponse, "scaleway.webhosting.v1.RestoreBackupItemsResponse", &[], &[], false;

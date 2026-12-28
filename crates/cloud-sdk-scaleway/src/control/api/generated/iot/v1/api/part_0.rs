@@ -21,7 +21,7 @@ sdk::define::operation! { ListDevices => super::ListDevicesResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "devices", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDevicesResponse, "scaleway.iot.v1.ListDevicesResponse", &[], &[], false;
@@ -88,7 +88,7 @@ sdk::define::operation! { CreateDevice => super::CreateDeviceResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateDeviceResponse, "scaleway.iot.v1.CreateDeviceResponse", &[], &[], false;
@@ -115,7 +115,7 @@ sdk::define::operation! { DeleteDevice => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -135,7 +135,7 @@ sdk::define::operation! { GetDevice => super::Device, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDevice, "Update a device (Destructive).", &[], &[], false;
@@ -157,7 +157,7 @@ sdk::define::operation! { UpdateDevice => super::Device, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDeviceCertificate, "Get a device s certificate (Read).", &[], &[], false;
@@ -174,7 +174,7 @@ sdk::define::operation! { GetDeviceCertificate => super::GetDeviceCertificateRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDeviceCertificateResponse, "scaleway.iot.v1.GetDeviceCertificateResponse", &[], &[], false;
@@ -197,7 +197,7 @@ sdk::define::operation! { SetDeviceCertificate => super::SetDeviceCertificateRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetDeviceCertificateResponse, "scaleway.iot.v1.SetDeviceCertificateResponse", &[], &[], false;
@@ -219,7 +219,7 @@ sdk::define::operation! { DisableDevice => super::Device, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableDevice, "Enable a device (BillableMutation).", &[], &[], false;
@@ -236,7 +236,7 @@ sdk::define::operation! { EnableDevice => super::Device, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDeviceMetrics, "Get a device s metrics (Read).", &[], &[], false;
@@ -254,7 +254,7 @@ sdk::define::operation! { GetDeviceMetrics => super::GetDeviceMetricsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { GetDeviceMetricsResponse, "scaleway.iot.v1.GetDeviceMetricsResponse", &[], &[], false;
@@ -281,7 +281,7 @@ sdk::define::operation! { RenewDeviceCertificate => super::RenewDeviceCertificat
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RenewDeviceCertificateResponse, "scaleway.iot.v1.RenewDeviceCertificateResponse", &[], &[], false;
@@ -308,7 +308,7 @@ sdk::define::operation! { ListHubs => super::ListHubsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "hubs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListHubsResponse, "scaleway.iot.v1.ListHubsResponse", &[], &[], false;
@@ -366,7 +366,7 @@ sdk::define::operation! { CreateHub => super::Hub, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteHub, "Delete a hub (Destructive).", &[], &[], false;
@@ -384,7 +384,7 @@ sdk::define::operation! { DeleteHub => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetHub, "Get a hub (Read).", &[], &[], false;
@@ -401,7 +401,7 @@ sdk::define::operation! { GetHub => super::Hub, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateHub, "Update a hub (BillableDestructive).", &[], &[&["twins_graphite_config"]], false;
@@ -424,7 +424,7 @@ sdk::define::operation! { UpdateHub => super::Hub, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetHubCA, "Get the certificate authority of a hub (Read).", &[], &[], false;
@@ -441,7 +441,7 @@ sdk::define::operation! { GetHubCA => super::GetHubCAResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetHubCAResponse, "scaleway.iot.v1.GetHubCAResponse", &[], &[], false;
@@ -464,5 +464,5 @@ sdk::define::operation! { SetHubCA => super::Hub, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

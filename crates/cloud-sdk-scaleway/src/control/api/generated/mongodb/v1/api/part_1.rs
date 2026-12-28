@@ -15,7 +15,7 @@ sdk::define::operation! { GetMaintenance => super::Maintenance, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ApplyMaintenance, "Apply a maintenance of a MongoDB Database Instance. (Destructive).", &[], &[], false;
@@ -32,7 +32,7 @@ sdk::define::operation! { ApplyMaintenance => super::Maintenance, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypes, "List available node types (Read).", &[], &[], false;
@@ -52,7 +52,7 @@ sdk::define::operation! { ListNodeTypes => super::ListNodeTypesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "node_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypesResponse, "scaleway.mongodb.v1.ListNodeTypesResponse", &[], &[], false;
@@ -100,7 +100,7 @@ sdk::define::operation! { ListSnapshots => super::ListSnapshotsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "snapshots", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSnapshotsResponse, "scaleway.mongodb.v1.ListSnapshotsResponse", &[], &[], false;
@@ -140,7 +140,7 @@ sdk::define::operation! { CreateSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSnapshot, "Delete a Database Instance snapshot (Destructive).", &[], &[], false;
@@ -157,7 +157,7 @@ sdk::define::operation! { DeleteSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSnapshot, "Get a Database Instance snapshot (Read).", &[], &[], false;
@@ -174,7 +174,7 @@ sdk::define::operation! { GetSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSnapshot, "Update a Database Instance snapshot (BillableDestructive).", &[], &[], false;
@@ -193,7 +193,7 @@ sdk::define::operation! { UpdateSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreSnapshot, "Restore a Database Instance snapshot (BillableDestructive).", &[], &[], false;
@@ -214,7 +214,7 @@ sdk::define::operation! { RestoreSnapshot => super::Instance, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersions, "List available MongoDB major versions (Read).", &[], &[], false;
@@ -233,7 +233,7 @@ sdk::define::operation! { ListVersions => super::ListVersionsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersionsResponse, "scaleway.mongodb.v1.ListVersionsResponse", &[], &[], false;

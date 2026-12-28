@@ -41,7 +41,7 @@ sdk::define::operation! { CreateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteServer, "Delete a server (Destructive).", &[], &[], false;
@@ -58,7 +58,7 @@ sdk::define::operation! { DeleteServer => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetServer, "Get a server (Read).", &[], &[], false;
@@ -75,7 +75,7 @@ sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CommitmentTypeValue, "scaleway.apple_silicon.v1alpha1.CommitmentTypeValue", &[], &[], false;
@@ -103,7 +103,7 @@ sdk::define::operation! { UpdateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RebootServer, "Reboot a server (Destructive).", &[], &[], false;
@@ -120,7 +120,7 @@ sdk::define::operation! { RebootServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ReinstallServer, "Reinstall a server (Destructive).", &[], &[], false;
@@ -139,7 +139,7 @@ sdk::define::operation! { ReinstallServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetUserConfiguration, "apple_silicon/v1alpha1/Api/GetUserConfiguration (Read).", &[], &[], false;
@@ -155,7 +155,7 @@ sdk::define::operation! { GetUserConfiguration => super::UserConfiguration, sdk:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UserConfiguration, "scaleway.apple_silicon.v1alpha1.UserConfiguration", &[], &[], false;

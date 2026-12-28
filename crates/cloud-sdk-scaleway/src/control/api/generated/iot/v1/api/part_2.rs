@@ -18,5 +18,5 @@ sdk::define::operation! { PutTwinDocument => super::TwinDocument, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

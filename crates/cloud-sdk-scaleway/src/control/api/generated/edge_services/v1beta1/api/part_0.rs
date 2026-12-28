@@ -15,7 +15,7 @@ sdk::define::operation! { DeleteBackendStage => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -35,7 +35,7 @@ sdk::define::operation! { GetBackendStage => super::BackendStage, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BackendStage, "scaleway.edge_services.v1beta1.BackendStage", &[], &[&["scaleway_s3","scaleway_lb","scaleway_serverless_container","scaleway_serverless_function"]], false;
@@ -134,7 +134,7 @@ sdk::define::operation! { UpdateBackendStage => super::BackendStage, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetBilling, "Billing information (Read).", &[], &[], false;
@@ -151,7 +151,7 @@ sdk::define::operation! { GetBilling => super::GetBillingResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetBillingResponse, "scaleway.edge_services.v1beta1.GetBillingResponse", &[], &[], false;
@@ -203,7 +203,7 @@ sdk::define::operation! { DeleteCacheStage => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCacheStage, "Get cache stage (Read).", &[], &[], false;
@@ -220,7 +220,7 @@ sdk::define::operation! { GetCacheStage => super::CacheStage, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CacheStage, "scaleway.edge_services.v1beta1.CacheStage", &[], &[&["waf_stage_id","backend_stage_id","route_stage_id"]], false;
@@ -255,7 +255,7 @@ sdk::define::operation! { UpdateCacheStage => super::CacheStage, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SelectPlan, "Select plan (BillableMutation).", &[], &[], false;
@@ -273,7 +273,7 @@ sdk::define::operation! { SelectPlan => super::Plan, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Plan, "scaleway.edge_services.v1beta1.Plan", &[], &[], false;
@@ -294,7 +294,7 @@ sdk::define::operation! { DeleteCurrentPlan => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCurrentPlan, "Get plan (Read).", &[], &[], false;
@@ -311,7 +311,7 @@ sdk::define::operation! { GetCurrentPlan => super::Plan, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDNSStage, "Delete DNS stage (Destructive).", &[], &[], false;
@@ -328,7 +328,7 @@ sdk::define::operation! { DeleteDNSStage => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDNSStage, "Get DNS stage (Read).", &[], &[], false;
@@ -345,7 +345,7 @@ sdk::define::operation! { GetDNSStage => super::DNSStage, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DNSStage, "scaleway.edge_services.v1beta1.DNSStage", &[], &[&["tls_stage_id","cache_stage_id","backend_stage_id"]], false;
@@ -382,7 +382,7 @@ sdk::define::operation! { UpdateDNSStage => super::DNSStage, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodes, "edge_services/v1beta1/Api/ListNodes (Read).", &[], &[], false;
@@ -398,7 +398,7 @@ sdk::define::operation! { ListNodes => super::ListNodesResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodesResponse, "scaleway.edge_services.v1beta1.ListNodesResponse", &[], &[], false;
@@ -430,7 +430,7 @@ sdk::define::operation! { ListPipelines => super::ListPipelinesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "pipelines", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPipelinesResponse, "scaleway.edge_services.v1beta1.ListPipelinesResponse", &[], &[], false;
@@ -474,5 +474,5 @@ sdk::define::operation! { CreatePipeline => super::Pipeline, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

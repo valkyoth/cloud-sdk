@@ -15,7 +15,7 @@ sdk::define::operation! { DisableHub => super::Hub, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableHub, "Enable a hub (BillableMutation).", &[], &[], false;
@@ -32,7 +32,7 @@ sdk::define::operation! { EnableHub => super::Hub, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetHubMetrics, "Get a hub s metrics (Read).", &[], &[], false;
@@ -50,7 +50,7 @@ sdk::define::operation! { GetHubMetrics => super::GetHubMetricsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { GetHubMetricsResponse, "scaleway.iot.v1.GetHubMetricsResponse", &[], &[], false;
@@ -76,7 +76,7 @@ sdk::define::operation! { ListNetworks => super::ListNetworksResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "networks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNetworksResponse, "scaleway.iot.v1.ListNetworksResponse", &[], &[], false;
@@ -113,7 +113,7 @@ sdk::define::operation! { CreateNetwork => super::CreateNetworkResponse, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateNetworkResponse, "scaleway.iot.v1.CreateNetworkResponse", &[], &[], false;
@@ -135,7 +135,7 @@ sdk::define::operation! { DeleteNetwork => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetNetwork, "Retrieve a specific network (Read).", &[], &[], false;
@@ -152,7 +152,7 @@ sdk::define::operation! { GetNetwork => super::Network, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRoutes, "List routes (Read).", &[], &[], false;
@@ -173,7 +173,7 @@ sdk::define::operation! { ListRoutes => super::ListRoutesResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "routes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRoutesResponse, "scaleway.iot.v1.ListRoutesResponse", &[], &[], false;
@@ -237,7 +237,7 @@ sdk::define::operation! { CreateRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Route, "scaleway.iot.v1.Route", &[], &[&["s3_config","db_config","rest_config"]], false;
@@ -292,7 +292,7 @@ sdk::define::operation! { DeleteRoute => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetRoute, "Get a route (Read).", &[], &[], false;
@@ -309,7 +309,7 @@ sdk::define::operation! { GetRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRouteRequestS3Config, "scaleway.iot.v1.UpdateRouteRequest.S3Config", &[], &[], false;
@@ -357,7 +357,7 @@ sdk::define::operation! { UpdateRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteTwinDocuments, "BETA - Delete all the documents of a Cloud Twin (Destructive).", &[], &[], false;
@@ -374,7 +374,7 @@ sdk::define::operation! { DeleteTwinDocuments => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTwinDocuments, "BETA - List the documents of a Cloud Twin (Read).", &[], &[], false;
@@ -391,7 +391,7 @@ sdk::define::operation! { ListTwinDocuments => super::ListTwinDocumentsResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTwinDocumentsResponse, "scaleway.iot.v1.ListTwinDocumentsResponse", &[], &[], false;
@@ -417,7 +417,7 @@ sdk::define::operation! { DeleteTwinDocument => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetTwinDocument, "BETA - Get a Cloud Twin Document (Read).", &[], &[], false;
@@ -435,7 +435,7 @@ sdk::define::operation! { GetTwinDocument => super::TwinDocument, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { TwinDocument, "scaleway.iot.v1.TwinDocument", &[], &[], false;
@@ -462,5 +462,5 @@ sdk::define::operation! { PatchTwinDocument => super::TwinDocument, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

@@ -15,7 +15,7 @@ sdk::define::operation! { DeleteArtifacts => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -39,7 +39,7 @@ sdk::define::operation! { ListArtifacts => super::ListArtifactsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "artifacts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListArtifactsResponse, "ListArtifactsResponse", &[], &[], false;
@@ -74,7 +74,7 @@ sdk::define::operation! { GetArtifact => super::Artifact, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteArtifactTags, "artifactregistry/v1alpha1/Api/DeleteArtifactTags (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -92,7 +92,7 @@ sdk::define::operation! { DeleteArtifactTags => super::Artifact, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CreateArtifactTag, "artifactregistry/v1alpha1/Api/CreateArtifactTag (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -110,7 +110,7 @@ sdk::define::operation! { CreateArtifactTag => super::Artifact, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListNamespaces, "artifactregistry/v1alpha1/Api/ListNamespaces (Read). Experimental SDK contract.", &[], &[], false;
@@ -131,7 +131,7 @@ sdk::define::operation! { ListNamespaces => super::ListNamespacesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "namespaces", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListNamespacesResponse, "ListNamespacesResponse", &[], &[], false;
@@ -170,7 +170,7 @@ sdk::define::operation! { CreateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteNamespace, "artifactregistry/v1alpha1/Api/DeleteNamespace (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -187,7 +187,7 @@ sdk::define::operation! { DeleteNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetNamespace, "artifactregistry/v1alpha1/Api/GetNamespace (Read). Experimental SDK contract.", &[], &[], false;
@@ -204,7 +204,7 @@ sdk::define::operation! { GetNamespace => super::Namespace, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateNamespace, "artifactregistry/v1alpha1/Api/UpdateNamespace (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -223,7 +223,7 @@ sdk::define::operation! { UpdateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRegistries, "artifactregistry/v1alpha1/Api/ListRegistries (Read). Experimental SDK contract.", &[&["project_id","organization_id"]], &[], false;
@@ -245,7 +245,7 @@ sdk::define::operation! { ListRegistries => super::ListRegistriesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "registries", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRegistriesResponse, "ListRegistriesResponse", &[], &[], false;
@@ -286,7 +286,7 @@ sdk::define::operation! { CreateRegistry => super::Registry, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRegistry, "artifactregistry/v1alpha1/Api/DeleteRegistry (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -303,7 +303,7 @@ sdk::define::operation! { DeleteRegistry => super::Registry, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetRegistry, "artifactregistry/v1alpha1/Api/GetRegistry (Read). Experimental SDK contract.", &[], &[], false;
@@ -320,7 +320,7 @@ sdk::define::operation! { GetRegistry => super::Registry, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRegistry, "artifactregistry/v1alpha1/Api/UpdateRegistry (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -339,7 +339,7 @@ sdk::define::operation! { UpdateRegistry => super::Registry, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRepositories, "artifactregistry/v1alpha1/Api/ListRepositories (Read). Experimental SDK contract.", &[], &[], false;
@@ -360,7 +360,7 @@ sdk::define::operation! { ListRepositories => super::ListRepositoriesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "repositories", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRepositoriesResponse, "ListRepositoriesResponse", &[], &[], false;
@@ -394,7 +394,7 @@ sdk::define::operation! { DeleteRepository => super::Repository, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetRepository, "artifactregistry/v1alpha1/Api/GetRepository (Read). Experimental SDK contract.", &[], &[], false;
@@ -411,5 +411,5 @@ sdk::define::operation! { GetRepository => super::Repository, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }

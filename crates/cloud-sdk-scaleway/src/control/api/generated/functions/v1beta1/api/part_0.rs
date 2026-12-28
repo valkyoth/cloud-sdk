@@ -18,7 +18,7 @@ sdk::define::operation! { ListCrons => super::ListCronsResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "crons", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListCronsResponse, "scaleway.functions.v1beta1.ListCronsResponse", &[], &[], false;
@@ -54,7 +54,7 @@ sdk::define::operation! { CreateCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteCron, "Delete an existing cron (Destructive).", &[], &[], false;
@@ -71,7 +71,7 @@ sdk::define::operation! { DeleteCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCron, "Get a cron (Read).", &[], &[], false;
@@ -88,7 +88,7 @@ sdk::define::operation! { GetCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateCron, "Update an existing cron (BillableMutation).", &[], &[], false;
@@ -109,7 +109,7 @@ sdk::define::operation! { UpdateCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomains, "List all domain name bindings (Read).", &[], &[], false;
@@ -129,7 +129,7 @@ sdk::define::operation! { ListDomains => super::ListDomainsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomainsResponse, "scaleway.functions.v1beta1.ListDomainsResponse", &[], &[], false;
@@ -163,7 +163,7 @@ sdk::define::operation! { CreateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDomain, "Delete a domain name binding (Destructive).", &[], &[], false;
@@ -180,7 +180,7 @@ sdk::define::operation! { DeleteDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomain, "Get a domain name binding (Read).", &[], &[], false;
@@ -197,7 +197,7 @@ sdk::define::operation! { GetDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFunctions, "List all your functions (Read).", &[], &[], false;
@@ -220,7 +220,7 @@ sdk::define::operation! { ListFunctions => super::ListFunctionsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "functions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFunctionsResponse, "scaleway.functions.v1beta1.ListFunctionsResponse", &[], &[], false;
@@ -299,7 +299,7 @@ sdk::define::operation! { CreateFunction => super::Function, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteFunction, "Delete a function (Destructive).", &[], &[], false;
@@ -316,7 +316,7 @@ sdk::define::operation! { DeleteFunction => super::Function, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetFunction, "Get a function (Read).", &[], &[], false;
@@ -333,7 +333,7 @@ sdk::define::operation! { GetFunction => super::Function, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateFunction, "Update an existing function (BillableDestructive).", &[], &[], false;
@@ -365,7 +365,7 @@ sdk::define::operation! { UpdateFunction => super::Function, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeployFunction, "Deploy a function (BillableDestructive).", &[], &[], false;
@@ -382,7 +382,7 @@ sdk::define::operation! { DeployFunction => super::Function, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetFunctionDownloadURL, "Get a download URL of a function (Read).", &[], &[], false;
@@ -399,7 +399,7 @@ sdk::define::operation! { GetFunctionDownloadURL => super::DownloadURL, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DownloadURL, "scaleway.functions.v1beta1.DownloadURL", &[], &[], false;
@@ -422,7 +422,7 @@ sdk::define::operation! { GetFunctionUploadURL => super::UploadURL, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UploadURL, "scaleway.functions.v1beta1.UploadURL", &[], &[], false;
@@ -449,7 +449,7 @@ sdk::define::operation! { ListNamespaces => super::ListNamespacesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "namespaces", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNamespacesResponse, "scaleway.functions.v1beta1.ListNamespacesResponse", &[], &[], false;

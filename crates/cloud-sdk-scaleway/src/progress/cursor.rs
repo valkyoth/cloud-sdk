@@ -265,6 +265,24 @@ impl CursorRequest<'_, '_, '_> {
         encode(value.filter(|bytes| !bytes.is_empty()))
     }
 
+    // Keep an encoded query borrowed from this request until an async read
+    // finishes. The consuming accept call cannot run while this borrow lives.
+    #[cfg(feature = "control")]
+    pub(crate) fn query_value(&self) -> Result<Option<&str>, ProgressError> {
+        if self.pager.len == 0 {
+            return Ok(None);
+        }
+        let value = self
+            .pager
+            .current
+            .as_slice()
+            .get(..self.pager.len)
+            .ok_or(ProgressError::InvalidCursor)?;
+        core::str::from_utf8(value)
+            .map(Some)
+            .map_err(|_| ProgressError::InvalidCursor)
+    }
+
     /// Accepts one decoded page and consumes the next token, if present.
     /// For `After`, supply `Some(has_more)` and only provide the checked last
     /// batch ID as a cursor when true. A supplied flag must always match.

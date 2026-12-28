@@ -21,7 +21,7 @@ sdk::define::operation! { ListImages => super::ListImagesResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "images", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListImagesResponse, "scaleway.registry.v1.ListImagesResponse", &[], &[], false;
@@ -58,7 +58,7 @@ sdk::define::operation! { DeleteImage => super::Image, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetImage, "Get an image (Read).", &[], &[], false;
@@ -75,7 +75,7 @@ sdk::define::operation! { GetImage => super::Image, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateImage, "Update an image (Mutation).", &[], &[], false;
@@ -93,7 +93,7 @@ sdk::define::operation! { UpdateImage => super::Image, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTags, "List tags (Read).", &[], &[], false;
@@ -114,7 +114,7 @@ sdk::define::operation! { ListTags => super::ListTagsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "tags", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTagsResponse, "scaleway.registry.v1.ListTagsResponse", &[], &[], false;
@@ -153,7 +153,7 @@ sdk::define::operation! { ListNamespaces => super::ListNamespacesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "namespaces", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNamespacesResponse, "scaleway.registry.v1.ListNamespacesResponse", &[], &[], false;
@@ -197,7 +197,7 @@ sdk::define::operation! { CreateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteNamespace, "Delete a namespace (Destructive).", &[], &[], false;
@@ -214,7 +214,7 @@ sdk::define::operation! { DeleteNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetNamespace, "Get a namespace (Read).", &[], &[], false;
@@ -231,7 +231,7 @@ sdk::define::operation! { GetNamespace => super::Namespace, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateNamespace, "Update a namespace (Mutation).", &[], &[], false;
@@ -250,7 +250,7 @@ sdk::define::operation! { UpdateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteTag, "Delete a tag (Destructive).", &[], &[], false;
@@ -268,7 +268,7 @@ sdk::define::operation! { DeleteTag => super::Tag, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetTag, "Get a tag (Read).", &[], &[], false;
@@ -285,5 +285,5 @@ sdk::define::operation! { GetTag => super::Tag, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

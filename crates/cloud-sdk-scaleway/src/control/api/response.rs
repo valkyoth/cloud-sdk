@@ -26,6 +26,13 @@ impl<O: Operation> fmt::Debug for ControlResponse<O> {
 }
 
 impl<O: Operation> ControlResponse<O> {
+    pub(super) fn continuation(&self) -> Result<Option<&Value>> {
+        let data = self.data.as_ref().ok_or(ContractError::Missing)?;
+        Ok(data
+            .get("next_page_token")?
+            .filter(|v| v.kind() != json::Kind::Null))
+    }
+
     /// Access the typed JSON object. Empty and raw successes have none.
     pub fn data(&self) -> Result<View<'_, O::Output>> {
         View::new(self.data.as_ref().ok_or(ContractError::Missing)?)

@@ -21,7 +21,7 @@ sdk::define::operation! { ListClusters => super::ListClustersResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "clusters", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClustersResponse, "scaleway.kafka.v1alpha1.ListClustersResponse", &[], &[], false;
@@ -142,7 +142,7 @@ sdk::define::operation! { CreateCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteCluster, "Delete a Kafka cluster (Destructive).", &[], &[], false;
@@ -159,7 +159,7 @@ sdk::define::operation! { DeleteCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCluster, "Get a Kafka cluster (Read).", &[], &[], false;
@@ -176,7 +176,7 @@ sdk::define::operation! { GetCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateCluster, "Update a Kafka cluster (BillableDestructive).", &[], &[], false;
@@ -197,7 +197,7 @@ sdk::define::operation! { UpdateCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetClusterCertificateAuthority, "Get a Kafka cluster s certificate authority (Read).", &[], &[], false;
@@ -214,7 +214,7 @@ sdk::define::operation! { GetClusterCertificateAuthority => super::File, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -237,7 +237,7 @@ sdk::define::operation! { RenewClusterCertificateAuthority => super::Empty, sdk:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -261,7 +261,7 @@ sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsersResponse, "scaleway.kafka.v1alpha1.ListUsersResponse", &[], &[], false;
@@ -292,7 +292,7 @@ sdk::define::operation! { UpdateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateEndpoint, "Create a new Kafka cluster endpoint (BillableMutation).", &[], &[], false;
@@ -310,7 +310,7 @@ sdk::define::operation! { CreateEndpoint => super::Endpoint, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteEndpoint, "Delete a Kafka cluster endpoint (Destructive).", &[], &[], false;
@@ -327,7 +327,7 @@ sdk::define::operation! { DeleteEndpoint => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypes, "List available node types (Read).", &[], &[], false;
@@ -346,7 +346,7 @@ sdk::define::operation! { ListNodeTypes => super::ListNodeTypesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "node_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypesResponse, "scaleway.kafka.v1alpha1.ListNodeTypesResponse", &[], &[], false;
@@ -392,7 +392,7 @@ sdk::define::operation! { ListVersions => super::ListVersionsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersionsResponse, "scaleway.kafka.v1alpha1.ListVersionsResponse", &[], &[], false;

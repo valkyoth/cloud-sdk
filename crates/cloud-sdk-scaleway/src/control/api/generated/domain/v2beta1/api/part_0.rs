@@ -26,7 +26,7 @@ sdk::define::operation! { ListDNSZones => super::ListDNSZonesResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "dns_zones", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDNSZonesResponse, "scaleway.domain.v2beta1.ListDNSZonesResponse", &[], &[], false;
@@ -65,7 +65,7 @@ sdk::define::operation! { CreateDNSZone => super::DNSZone, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDNSZoneVersionRecords, "List records from a given version of a specific DNS zone (Read).", &[], &[], false;
@@ -84,7 +84,7 @@ sdk::define::operation! { ListDNSZoneVersionRecords => super::ListDNSZoneVersion
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "records", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDNSZoneVersionRecordsResponse, "scaleway.domain.v2beta1.ListDNSZoneVersionRecordsResponse", &[], &[], false;
@@ -158,7 +158,7 @@ sdk::define::operation! { GetDNSZoneVersionDiff => super::GetDNSZoneVersionDiffR
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDNSZoneVersionDiffResponse, "scaleway.domain.v2beta1.GetDNSZoneVersionDiffResponse", &[], &[], false;
@@ -211,7 +211,7 @@ sdk::define::operation! { RestoreDNSZoneVersion => super::RestoreDNSZoneVersionR
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreDNSZoneVersionResponse, "scaleway.domain.v2beta1.RestoreDNSZoneVersionResponse", &[], &[], false;
@@ -232,7 +232,7 @@ sdk::define::operation! { DeleteDNSZone => super::DeleteDNSZoneResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDNSZoneResponse, "scaleway.domain.v2beta1.DeleteDNSZoneResponse", &[], &[], false;
@@ -254,7 +254,7 @@ sdk::define::operation! { UpdateDNSZone => super::DNSZone, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CloneDNSZone, "Clone a DNS zone (Mutation).", &[], &[], false;
@@ -274,7 +274,7 @@ sdk::define::operation! { CloneDNSZone => super::DNSZone, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ImportProviderDNSZoneRequestOnlineV1, "scaleway.domain.v2beta1.ImportProviderDNSZoneRequest.OnlineV1", &[], &[], false;
@@ -297,7 +297,7 @@ sdk::define::operation! { ImportProviderDNSZone => super::ImportProviderDNSZoneR
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ImportProviderDNSZoneResponse, "scaleway.domain.v2beta1.ImportProviderDNSZoneResponse", &[], &[], false;
@@ -319,7 +319,7 @@ sdk::define::operation! { ListDNSZoneNameservers => super::ListDNSZoneNameserver
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDNSZoneNameserversResponse, "scaleway.domain.v2beta1.ListDNSZoneNameserversResponse", &[], &[], false;
@@ -352,7 +352,7 @@ sdk::define::operation! { UpdateDNSZoneNameservers => super::UpdateDNSZoneNamese
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDNSZoneNameserversResponse, "scaleway.domain.v2beta1.UpdateDNSZoneNameserversResponse", &[], &[], false;
@@ -374,7 +374,7 @@ sdk::define::operation! { ExportRawDNSZone => super::File, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -420,7 +420,7 @@ sdk::define::operation! { ImportRawDNSZone => super::ImportRawDNSZoneResponse, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ImportRawDNSZoneResponse, "scaleway.domain.v2beta1.ImportRawDNSZoneResponse", &[], &[], false;
@@ -441,7 +441,7 @@ sdk::define::operation! { ClearDNSZoneRecords => super::ClearDNSZoneRecordsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ClearDNSZoneRecordsResponse, "scaleway.domain.v2beta1.ClearDNSZoneRecordsResponse", &[], &[], false;
@@ -468,7 +468,7 @@ sdk::define::operation! { ListDNSZoneRecords => super::ListDNSZoneRecordsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "records", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDNSZoneRecordsResponse, "scaleway.domain.v2beta1.ListDNSZoneRecordsResponse", &[], &[], false;

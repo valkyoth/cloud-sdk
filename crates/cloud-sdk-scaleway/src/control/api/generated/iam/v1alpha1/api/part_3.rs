@@ -32,7 +32,7 @@ sdk::define::operation! { CreatePolicy => super::Policy, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeletePolicy, "Delete a policy (Destructive).", &[], &[], false;
@@ -49,7 +49,7 @@ sdk::define::operation! { DeletePolicy => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetPolicy, "Get an existing policy (Read).", &[], &[], false;
@@ -66,7 +66,7 @@ sdk::define::operation! { GetPolicy => super::Policy, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePolicy, "Update an existing policy (Destructive).", &[], &[&["user_id","group_id","application_id","no_principal"]], false;
@@ -90,7 +90,7 @@ sdk::define::operation! { UpdatePolicy => super::Policy, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ClonePolicy, "Clone a policy (Mutation).", &[], &[], false;
@@ -107,7 +107,7 @@ sdk::define::operation! { ClonePolicy => super::Policy, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListQuota, "List all quotas in the Organization (Read).", &[], &[], false;
@@ -128,7 +128,7 @@ sdk::define::operation! { ListQuota => super::ListQuotaResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "quota", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListQuotaResponse, "scaleway.iam.v1alpha1.ListQuotaResponse", &[], &[], false;
@@ -171,7 +171,7 @@ sdk::define::operation! { GetQuotum => super::Quotum, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRules, "List rules of a given policy (Read).", &[], &[], false;
@@ -190,7 +190,7 @@ sdk::define::operation! { ListRules => super::ListRulesResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRulesResponse, "scaleway.iam.v1alpha1.ListRulesResponse", &[], &[], false;
@@ -225,7 +225,7 @@ sdk::define::operation! { SetRules => super::SetRulesResponse, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetRulesResponse, "scaleway.iam.v1alpha1.SetRulesResponse", &[], &[], false;
@@ -246,7 +246,7 @@ sdk::define::operation! { DeleteSamlCertificate => super::Empty, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSamlCertificate, "Get a SAML certificate (Read).", &[], &[], false;
@@ -263,7 +263,7 @@ sdk::define::operation! { GetSamlCertificate => super::SamlCertificate, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SamlCertificate, "scaleway.iam.v1alpha1.SamlCertificate", &[], &[], false;
@@ -289,7 +289,7 @@ sdk::define::operation! { DeleteSaml => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSaml, "Update SAML Identity Provider configuration (Destructive).", &[], &[], false;
@@ -308,7 +308,7 @@ sdk::define::operation! { UpdateSaml => super::Saml, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSamlCertificates, "List SAML certificates (Read).", &[], &[], false;
@@ -325,7 +325,7 @@ sdk::define::operation! { ListSamlCertificates => super::ListSamlCertificatesRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSamlCertificatesResponse, "scaleway.iam.v1alpha1.ListSamlCertificatesResponse", &[], &[], false;
@@ -348,7 +348,7 @@ sdk::define::operation! { AddSamlCertificate => super::SamlCertificate, sdk::sch
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetScimToken, "iam/v1alpha1/Api/GetScimToken (Read).", &[], &[], false;
@@ -365,7 +365,7 @@ sdk::define::operation! { GetScimToken => super::ScimToken, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ScimToken, "scaleway.iam.v1alpha1.ScimToken", &[], &[], false;
@@ -390,7 +390,7 @@ sdk::define::operation! { DeleteScimToken => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteScim, "Disable SCIM for an Organization (Destructive).", &[], &[], false;
@@ -407,7 +407,7 @@ sdk::define::operation! { DeleteScim => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListScimTokens, "List SCIM tokens (Read).", &[], &[], false;
@@ -427,7 +427,7 @@ sdk::define::operation! { ListScimTokens => super::ListScimTokensResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "scim_tokens", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListScimTokensResponse, "scaleway.iam.v1alpha1.ListScimTokensResponse", &[], &[], false;
@@ -449,7 +449,7 @@ sdk::define::operation! { CreateScimToken => super::CreateScimTokenResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateScimTokenResponse, "scaleway.iam.v1alpha1.CreateScimTokenResponse", &[], &[], false;
@@ -478,5 +478,5 @@ sdk::define::operation! { ParseSamlMetadata => super::ParseSamlMetadataResponse,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }

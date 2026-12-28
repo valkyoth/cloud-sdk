@@ -34,7 +34,7 @@ sdk::define::operation! { TransferInDomain => super::OrderResponse, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomain, "Get domain (Read).", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { GetDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Domain, "scaleway.domain.v2beta1.Domain", &[], &[&["external_domain_registration_status","transfer_registration_status"]], false;
@@ -158,7 +158,7 @@ sdk::define::operation! { UpdateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomainAuthCode, "Get a domain s authorization code (Read).", &[], &[], false;
@@ -175,7 +175,7 @@ sdk::define::operation! { GetDomainAuthCode => super::GetDomainAuthCodeResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomainAuthCodeResponse, "scaleway.domain.v2beta1.GetDomainAuthCodeResponse", &[], &[], false;
@@ -196,7 +196,7 @@ sdk::define::operation! { DisableDomainAutoRenew => super::Domain, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DisableDomainDNSSEC, "Disable a domain s DNSSEC (Destructive).", &[], &[], false;
@@ -213,7 +213,7 @@ sdk::define::operation! { DisableDomainDNSSEC => super::Domain, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableDomainAutoRenew, "Enable auto renew (BillableMutation).", &[], &[], false;
@@ -230,7 +230,7 @@ sdk::define::operation! { EnableDomainAutoRenew => super::Domain, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DSRecordInput, "scaleway.domain.v2beta1.DSRecord", &[], &[&["digest","public_key"]], false;
@@ -268,7 +268,7 @@ sdk::define::operation! { EnableDomainDNSSEC => super::Domain, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomainHosts, "List a domain s hostnames (Read).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { ListDomainHosts => super::ListDomainHostsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "hosts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomainHostsResponse, "scaleway.domain.v2beta1.ListDomainHostsResponse", &[], &[], false;
@@ -318,7 +318,7 @@ sdk::define::operation! { CreateDomainHost => super::Host, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDomainHost, "Delete a domain s hostname (Destructive).", &[], &[], false;
@@ -336,7 +336,7 @@ sdk::define::operation! { DeleteDomainHost => super::Host, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDomainHost, "Update a domain s hostname (Destructive).", &[], &[], false;
@@ -355,7 +355,7 @@ sdk::define::operation! { UpdateDomainHost => super::Host, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { LockDomainTransfer, "Lock the transfer of a domain (Mutation).", &[], &[], false;
@@ -372,7 +372,7 @@ sdk::define::operation! { LockDomainTransfer => super::Domain, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { TradeDomain, "Trade a domain s contact (BillableDestructive).", &[], &[&["new_owner_contact_id","new_owner_contact"]], false;
@@ -392,7 +392,7 @@ sdk::define::operation! { TradeDomain => super::OrderResponse, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UnlockDomainTransfer, "Unlock the transfer of a domain (Mutation).", &[], &[], false;
@@ -409,7 +409,7 @@ sdk::define::operation! { UnlockDomainTransfer => super::Domain, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RegisterExternalDomain, "Register an external domain (Mutation).", &[], &[], false;
@@ -427,7 +427,7 @@ sdk::define::operation! { RegisterExternalDomain => super::RegisterExternalDomai
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RegisterExternalDomainResponse, "scaleway.domain.v2beta1.RegisterExternalDomainResponse", &[], &[], false;
@@ -452,7 +452,7 @@ sdk::define::operation! { DeleteExternalDomain => super::DeleteExternalDomainRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteExternalDomainResponse, "scaleway.domain.v2beta1.DeleteExternalDomainResponse", &[], &[], false;
@@ -476,5 +476,5 @@ sdk::define::operation! { ListInboundTransfers => super::ListInboundTransfersRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "inbound_transfers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

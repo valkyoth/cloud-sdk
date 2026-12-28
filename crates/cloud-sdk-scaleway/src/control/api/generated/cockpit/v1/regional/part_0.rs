@@ -15,7 +15,7 @@ sdk::define::operation! { GetAlertManager => super::AlertManager, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AlertManager, "scaleway.cockpit.v1.AlertManager", &[], &[], false;
@@ -43,7 +43,7 @@ sdk::define::operation! { ListContactPoints => super::ListContactPointsResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "contact_points", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListContactPointsResponse, "scaleway.cockpit.v1.ListContactPointsResponse", &[], &[], false;
@@ -84,7 +84,7 @@ sdk::define::operation! { UpdateContactPoint => super::ContactPoint, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateContactPoint, "Create a contact point (Mutation).", &[], &[&["email"]], false;
@@ -103,7 +103,7 @@ sdk::define::operation! { CreateContactPoint => super::ContactPoint, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteContactPoint, "Delete a contact point (Destructive).", &[], &[&["email"]], false;
@@ -121,7 +121,7 @@ sdk::define::operation! { DeleteContactPoint => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -141,7 +141,7 @@ sdk::define::operation! { DisableAlertManager => super::AlertManager, sdk::schem
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DisableAlertRules, "Disable preconfigured alert rules (Destructive).", &[], &[], false;
@@ -159,7 +159,7 @@ sdk::define::operation! { DisableAlertRules => super::DisableAlertRulesResponse,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DisableAlertRulesResponse, "scaleway.cockpit.v1.DisableAlertRulesResponse", &[], &[], false;
@@ -180,7 +180,7 @@ sdk::define::operation! { EnableAlertManager => super::AlertManager, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableAlertRules, "Enable preconfigured alert rules (Mutation).", &[], &[], false;
@@ -198,7 +198,7 @@ sdk::define::operation! { EnableAlertRules => super::EnableAlertRulesResponse, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableAlertRulesResponse, "scaleway.cockpit.v1.EnableAlertRulesResponse", &[], &[], false;
@@ -219,7 +219,7 @@ sdk::define::operation! { DisableManagedAlerts => super::AlertManager, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { EnableManagedAlerts, "Enable managed alerts (Mutation).", &[], &[], false;
@@ -236,7 +236,7 @@ sdk::define::operation! { EnableManagedAlerts => super::AlertManager, sdk::schem
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { TriggerTestAlert, "Trigger a test alert (Mutation).", &[], &[], false;
@@ -253,7 +253,7 @@ sdk::define::operation! { TriggerTestAlert => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAlerts, "List alerts (Read).", &[], &[], false;
@@ -274,7 +274,7 @@ sdk::define::operation! { ListAlerts => super::ListAlertsResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAlertsResponse, "scaleway.cockpit.v1.ListAlertsResponse", &[], &[], false;
@@ -316,7 +316,7 @@ sdk::define::operation! { GetConfig => super::GetConfigResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetConfigResponse, "scaleway.cockpit.v1.GetConfigResponse", &[], &[], false;
@@ -362,7 +362,7 @@ sdk::define::operation! { ListDataSources => super::ListDataSourcesResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "data_sources", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDataSourcesResponse, "scaleway.cockpit.v1.ListDataSourcesResponse", &[], &[], false;
@@ -438,7 +438,7 @@ sdk::define::operation! { CreateDataSource => super::DataSource, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDataSource, "Delete a data source (Destructive).", &[], &[], false;
@@ -455,7 +455,7 @@ sdk::define::operation! { DeleteDataSource => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDataSource, "Get a data source (Read).", &[], &[], false;
@@ -472,5 +472,5 @@ sdk::define::operation! { GetDataSource => super::DataSource, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

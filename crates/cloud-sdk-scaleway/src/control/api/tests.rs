@@ -46,6 +46,7 @@ mod mnq;
 mod mongodb;
 mod monitoring;
 mod opensearch;
+mod pager;
 mod qaas;
 mod rabbitmq;
 mod rdb;
@@ -57,6 +58,7 @@ mod streams;
 mod validation;
 mod vault;
 mod vpc;
+mod watcher;
 
 // Only report the static contract ID and test name after a checked decode and
 // a consumed exact-wire exchange. Do not write targets, fields or payloads.

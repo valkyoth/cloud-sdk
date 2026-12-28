@@ -15,7 +15,7 @@ sdk::define::operation! { CanOrder => super::CanOrderResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CanOrderResponse, "CanOrderResponse", &[], &[], false;
@@ -46,7 +46,7 @@ sdk::define::operation! { ListInvoices => super::ListInvoicesResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "invoices", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListInvoicesResponse, "ListInvoicesResponse", &[], &[], false;
@@ -85,7 +85,7 @@ sdk::define::operation! { GetInvoice => super::Invoice, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Invoice, "Invoice", &[], &[], false;
@@ -114,7 +114,7 @@ sdk::define::operation! { DownloadInvoice => super::ScwFile, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ScwFile, "scw.File", &[], &[], false;
@@ -140,7 +140,7 @@ sdk::define::operation! { ListRefunds => super::ListRefundsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "refunds", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRefundsResponse, "ListRefundsResponse", &[], &[], false;
@@ -172,7 +172,7 @@ sdk::define::operation! { GetRefund => super::Refund, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Refund, "Refund", &[], &[], false;
@@ -200,5 +200,5 @@ sdk::define::operation! { DownloadRefund => super::ScwFile, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }

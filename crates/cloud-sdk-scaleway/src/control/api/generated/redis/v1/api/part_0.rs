@@ -15,7 +15,7 @@ sdk::define::operation! { DeleteAclRule => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Cluster, "scaleway.redis.v1.Cluster", &[], &[], false;
@@ -82,7 +82,7 @@ sdk::define::operation! { GetAclRule => super::ACLRule, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterVersions, "List available Redis versions (Read).", &[], &[], false;
@@ -104,7 +104,7 @@ sdk::define::operation! { ListClusterVersions => super::ListClusterVersionsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterVersionsResponse, "scaleway.redis.v1.ListClusterVersionsResponse", &[], &[], false;
@@ -153,7 +153,7 @@ sdk::define::operation! { ListClusters => super::ListClustersResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "clusters", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClustersResponse, "scaleway.redis.v1.ListClustersResponse", &[], &[], false;
@@ -219,7 +219,7 @@ sdk::define::operation! { CreateCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteCluster, "Delete a Redis Database Instance (Destructive).", &[], &[], false;
@@ -236,7 +236,7 @@ sdk::define::operation! { DeleteCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCluster, "Get a Redis Database Instance (Read).", &[], &[], false;
@@ -253,7 +253,7 @@ sdk::define::operation! { GetCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateCluster, "Update a Redis Database Instance (Destructive).", &[], &[], false;
@@ -274,7 +274,7 @@ sdk::define::operation! { UpdateCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddAclRules, "Add ACL rules for a cluster (Mutation).", &[], &[], false;
@@ -292,7 +292,7 @@ sdk::define::operation! { AddAclRules => super::AddAclRulesResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddAclRulesResponse, "scaleway.redis.v1.AddAclRulesResponse", &[], &[], false;
@@ -315,7 +315,7 @@ sdk::define::operation! { SetAclRules => super::SetAclRulesResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetAclRulesResponse, "scaleway.redis.v1.SetAclRulesResponse", &[], &[], false;
@@ -336,7 +336,7 @@ sdk::define::operation! { GetClusterCertificate => super::File, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -360,7 +360,7 @@ sdk::define::operation! { AddEndpoints => super::AddEndpointsResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddEndpointsResponse, "scaleway.redis.v1.AddEndpointsResponse", &[], &[], false;
@@ -383,7 +383,7 @@ sdk::define::operation! { SetEndpoints => super::SetEndpointsResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetEndpointsResponse, "scaleway.redis.v1.SetEndpointsResponse", &[], &[], false;
@@ -407,7 +407,7 @@ sdk::define::operation! { GetClusterMetrics => super::ClusterMetricsResponse, sd
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ClusterMetricsResponse, "scaleway.redis.v1.ClusterMetricsResponse", &[], &[], false;
@@ -437,7 +437,7 @@ sdk::define::operation! { MigrateCluster => super::Cluster, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RenewClusterCertificate, "Renew the TLS certificate of a cluster (Destructive).", &[], &[], false;
@@ -454,7 +454,7 @@ sdk::define::operation! { RenewClusterCertificate => super::Cluster, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddClusterSettings, "Add advanced settings (Mutation).", &[], &[], false;
@@ -472,7 +472,7 @@ sdk::define::operation! { AddClusterSettings => super::ClusterSettingsResponse, 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ClusterSettingsResponse, "scaleway.redis.v1.ClusterSettingsResponse", &[], &[], false;

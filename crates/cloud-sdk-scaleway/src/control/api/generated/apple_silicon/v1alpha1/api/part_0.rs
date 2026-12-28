@@ -27,7 +27,7 @@ sdk::define::operation! { BatchCreateServers => super::BatchCreateServersRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BatchCreateServersResponse, "scaleway.apple_silicon.v1alpha1.BatchCreateServersResponse", &[], &[], false;
@@ -116,7 +116,7 @@ sdk::define::operation! { StartConnectivityDiagnostic => super::StartConnectivit
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartConnectivityDiagnosticResponse, "scaleway.apple_silicon.v1alpha1.StartConnectivityDiagnosticResponse", &[], &[], false;
@@ -137,7 +137,7 @@ sdk::define::operation! { GetConnectivityDiagnostic => super::ConnectivityDiagno
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ConnectivityDiagnostic, "scaleway.apple_silicon.v1alpha1.ConnectivityDiagnostic", &[], &[], false;
@@ -177,7 +177,7 @@ sdk::define::operation! { ListOS => super::ListOSResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "os", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOSResponse, "scaleway.apple_silicon.v1alpha1.ListOSResponse", &[], &[], false;
@@ -199,7 +199,7 @@ sdk::define::operation! { GetOS => super::OS, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRunnerConfigurationStatus, "apple_silicon/v1alpha1/Api/UpdateRunnerConfigurationStatus (Mutation).", &[], &[], false;
@@ -216,7 +216,7 @@ sdk::define::operation! { UpdateRunnerConfigurationStatus => super::UpdateRunner
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRunnerConfigurationStatusResponse, "scaleway.apple_silicon.v1alpha1.UpdateRunnerConfigurationStatusResponse", &[], &[], false;
@@ -240,7 +240,7 @@ sdk::define::operation! { ListRunners => super::ListRunnersResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "runners", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRunnersResponse, "scaleway.apple_silicon.v1alpha1.ListRunnersResponse", &[], &[], false;
@@ -311,7 +311,7 @@ sdk::define::operation! { CreateRunner => super::Runner, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRunner, "Create a new runner configuration (Destructive).", &[], &[], false;
@@ -328,7 +328,7 @@ sdk::define::operation! { DeleteRunner => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -348,7 +348,7 @@ sdk::define::operation! { GetRunner => super::Runner, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRunner, "Create a new runner configuration (Destructive).", &[], &[], false;
@@ -366,7 +366,7 @@ sdk::define::operation! { UpdateRunner => super::Runner, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetServerType, "Get a server type (Read).", &[], &[], false;
@@ -383,7 +383,7 @@ sdk::define::operation! { GetServerType => super::ServerType, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ServerType, "scaleway.apple_silicon.v1alpha1.ServerType", &[], &[], false;
@@ -445,7 +445,7 @@ sdk::define::operation! { ListServerTypes => super::ListServerTypesResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerTypesResponse, "scaleway.apple_silicon.v1alpha1.ListServerTypesResponse", &[], &[], false;
@@ -470,7 +470,7 @@ sdk::define::operation! { ListServers => super::ListServersResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServersResponse, "scaleway.apple_silicon.v1alpha1.ListServersResponse", &[], &[], false;

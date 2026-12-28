@@ -19,7 +19,7 @@ sdk::define::operation! { ListOfferSubscriptions => super::ListOfferSubscription
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "offer_subscriptions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOfferSubscriptionsResponse, "scaleway.transactional_email.v1alpha1.ListOfferSubscriptionsResponse", &[], &[], false;
@@ -56,7 +56,7 @@ sdk::define::operation! { UpdateOfferSubscription => super::OfferSubscription, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOffers, "List the available offers. (Read).", &[], &[], false;
@@ -72,7 +72,7 @@ sdk::define::operation! { ListOffers => super::ListOffersResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOffersResponse, "scaleway.transactional_email.v1alpha1.ListOffersResponse", &[], &[], false;
@@ -108,7 +108,7 @@ sdk::define::operation! { ListPools => super::ListPoolsResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "pools", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPoolsResponse, "scaleway.transactional_email.v1alpha1.ListPoolsResponse", &[], &[], false;
@@ -139,7 +139,7 @@ sdk::define::operation! { GetProjectConsumption => super::ProjectConsumption, sd
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ProjectConsumption, "scaleway.transactional_email.v1alpha1.ProjectConsumption", &[], &[], false;
@@ -165,7 +165,7 @@ sdk::define::operation! { GetProjectSettings => super::ProjectSettings, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ProjectSettings, "scaleway.transactional_email.v1alpha1.ProjectSettings", &[], &[], false;
@@ -202,7 +202,7 @@ sdk::define::operation! { UpdateProjectSettings => super::ProjectSettings, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetStatistics, "Email statuses (Read).", &[], &[], false;
@@ -223,7 +223,7 @@ sdk::define::operation! { GetStatistics => super::Statistics, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Statistics, "scaleway.transactional_email.v1alpha1.Statistics", &[], &[], false;
@@ -254,7 +254,7 @@ sdk::define::operation! { ListWebhooks => super::ListWebhooksResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "webhooks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListWebhooksResponse, "scaleway.transactional_email.v1alpha1.ListWebhooksResponse", &[], &[], false;
@@ -292,7 +292,7 @@ sdk::define::operation! { CreateWebhook => super::Webhook, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteWebhook, "Delete a Webhook (Destructive).", &[], &[], false;
@@ -309,7 +309,7 @@ sdk::define::operation! { DeleteWebhook => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetWebhook, "Get information about a Webhook (Read).", &[], &[], false;
@@ -326,7 +326,7 @@ sdk::define::operation! { GetWebhook => super::Webhook, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateWebhook, "Update a Webhook (Destructive).", &[], &[], false;
@@ -346,7 +346,7 @@ sdk::define::operation! { UpdateWebhook => super::Webhook, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListWebhookEvents, "List Webhook triggered events (Read).", &[], &[], false;
@@ -372,7 +372,7 @@ sdk::define::operation! { ListWebhookEvents => super::ListWebhookEventsResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "webhook_events", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListWebhookEventsResponse, "scaleway.transactional_email.v1alpha1.ListWebhookEventsResponse", &[], &[], false;

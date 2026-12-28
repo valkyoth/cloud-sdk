@@ -21,7 +21,7 @@ sdk::define::operation! { ListDeployments => super::ListDeploymentsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "deployments", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDeploymentsResponse, "scaleway.searchdb.v1alpha1.ListDeploymentsResponse", &[], &[], false;
@@ -121,7 +121,7 @@ sdk::define::operation! { CreateDeployment => super::Deployment, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDeployment, "Delete a Cloud Essentials for OpenSearch deployment (Destructive).", &[], &[], false;
@@ -138,7 +138,7 @@ sdk::define::operation! { DeleteDeployment => super::Deployment, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDeployment, "Retrieve a specific Cloud Essentials for OpenSearch deployment (Read).", &[], &[], false;
@@ -155,7 +155,7 @@ sdk::define::operation! { GetDeployment => super::Deployment, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDeployment, "Update a Cloud Essentials for OpenSearch deployment (Mutation).", &[], &[], false;
@@ -174,7 +174,7 @@ sdk::define::operation! { UpdateDeployment => super::Deployment, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DownloadDeploymentCertificateAuthority, "searchdb/v1alpha1/Api/DownloadDeploymentCertificateAuthority (Read).", &[], &[], false;
@@ -191,7 +191,7 @@ sdk::define::operation! { DownloadDeploymentCertificateAuthority => super::File,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -217,7 +217,7 @@ sdk::define::operation! { UpgradeDeployment => super::Deployment, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsers, "Retrieve a list of deployment users (Read).", &[], &[], false;
@@ -238,7 +238,7 @@ sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsersResponse, "scaleway.searchdb.v1alpha1.ListUsersResponse", &[], &[], false;
@@ -269,7 +269,7 @@ sdk::define::operation! { CreateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteUser, "Delete an existing user (Destructive).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { DeleteUser => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -309,7 +309,7 @@ sdk::define::operation! { UpdateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateEndpoint, "Create a new endpoint on a deployment (BillableMutation).", &[], &[], false;
@@ -327,7 +327,7 @@ sdk::define::operation! { CreateEndpoint => super::Endpoint, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteEndpoint, "Delete an existing endpoint (Destructive).", &[], &[], false;
@@ -344,7 +344,7 @@ sdk::define::operation! { DeleteEndpoint => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypes, "Retrieve a list of available node types (Read).", &[], &[], false;
@@ -363,7 +363,7 @@ sdk::define::operation! { ListNodeTypes => super::ListNodeTypesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "node_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypesResponse, "scaleway.searchdb.v1alpha1.ListNodeTypesResponse", &[], &[], false;
@@ -410,7 +410,7 @@ sdk::define::operation! { ListVersions => super::ListVersionsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVersionsResponse, "scaleway.searchdb.v1alpha1.ListVersionsResponse", &[], &[], false;

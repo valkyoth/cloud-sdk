@@ -109,3 +109,13 @@ pub mod vpc_gw;
 pub mod vps;
 /// webhosting contracts.
 pub mod webhosting;
+mod catalogue_0;
+mod catalogue_1;
+mod catalogue_2;
+mod catalogue_3;
+pub(super) static CATALOGUE: &[&[crate::control::api::OperationInfo]] = &[
+    catalogue_0::ITEMS,
+    catalogue_1::ITEMS,
+    catalogue_2::ITEMS,
+    catalogue_3::ITEMS,
+];

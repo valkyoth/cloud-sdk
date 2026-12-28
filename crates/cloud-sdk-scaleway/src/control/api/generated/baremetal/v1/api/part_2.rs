@@ -16,7 +16,7 @@ sdk::define::operation! { UpdateServerCommitment => super::Server, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpgradeServerCommitment, "Upgrade a commitment (BillableDestructive).", &[], &[], false;
@@ -34,7 +34,7 @@ sdk::define::operation! { UpgradeServerCommitment => super::Server, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSettings, "List all settings (Read).", &[], &[], false;
@@ -54,7 +54,7 @@ sdk::define::operation! { ListSettings => super::ListSettingsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "settings", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSettingsResponse, "scaleway.baremetal.v1.ListSettingsResponse", &[], &[], false;
@@ -86,7 +86,7 @@ sdk::define::operation! { UpdateSetting => super::Setting, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateIP, "Update IP (Mutation).", &[], &[], false;
@@ -105,5 +105,5 @@ sdk::define::operation! { UpdateIP => super::IP, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

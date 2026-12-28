@@ -15,7 +15,7 @@ sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Server, "scaleway.dedibox.v1.Server", &[], &[], false;
@@ -74,7 +74,7 @@ sdk::define::operation! { GetServerBackup => super::Backup, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Backup, "scaleway.dedibox.v1.Backup", &[], &[], false;
@@ -104,7 +104,7 @@ sdk::define::operation! { GetBMCAccess => super::BMCAccess, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BMCAccess, "scaleway.dedibox.v1.BMCAccess", &[], &[], false;
@@ -132,7 +132,7 @@ sdk::define::operation! { ListServerDisks => super::ListServerDisksResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "disks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerDisksResponse, "scaleway.dedibox.v1.ListServerDisksResponse", &[], &[], false;
@@ -165,7 +165,7 @@ sdk::define::operation! { ListServerEvents => super::ListServerEventsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "events", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerEventsResponse, "scaleway.dedibox.v1.ListServerEventsResponse", &[], &[], false;
@@ -193,7 +193,7 @@ sdk::define::operation! { GetServerInstall => super::ServerInstall, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ServerInstall, "scaleway.dedibox.v1.Server.Install", &[], &[], false;
@@ -230,7 +230,7 @@ sdk::define::operation! { GetServerDefaultPartitioning => super::ServerDefaultPa
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ServerDefaultPartitioning, "scaleway.dedibox.v1.ServerDefaultPartitioning", &[], &[], false;
@@ -251,7 +251,7 @@ sdk::define::operation! { GetRaid => super::Raid, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Raid, "scaleway.dedibox.v1.Raid", &[], &[], false;
@@ -277,7 +277,7 @@ sdk::define::operation! { GetRescue => super::Rescue, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Rescue, "scaleway.dedibox.v1.Rescue", &[], &[], false;
@@ -303,7 +303,7 @@ sdk::define::operation! { ListSubscribableServerOptions => super::ListSubscribab
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "server_options", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSubscribableServerOptionsResponse, "scaleway.dedibox.v1.ListSubscribableServerOptionsResponse", &[], &[], false;
@@ -328,7 +328,7 @@ sdk::define::operation! { ListServices => super::ListServicesResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "services", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServicesResponse, "scaleway.dedibox.v1.ListServicesResponse", &[], &[], false;
@@ -352,7 +352,7 @@ sdk::define::operation! { CreateFailoverIPs => super::CreateFailoverIPsResponse,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateFailoverIPsResponse, "scaleway.dedibox.v1.CreateFailoverIPsResponse", &[], &[], false;
@@ -375,7 +375,7 @@ sdk::define::operation! { AttachFailoverIPs => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -395,7 +395,7 @@ sdk::define::operation! { DetachFailoverIPs => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteFailoverIP, "Delete a failover server (Destructive).", &[], &[], false;
@@ -412,7 +412,7 @@ sdk::define::operation! { DeleteFailoverIP => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachFailoverIPToMacAddress, "Attach a failover IP to a MAC address (Mutation).", &[], &[], false;
@@ -431,7 +431,7 @@ sdk::define::operation! { AttachFailoverIPToMacAddress => super::IP, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachFailoverIPFromMacAddress, "Detach a failover IP from a MAC address (Destructive).", &[], &[], false;
@@ -448,7 +448,7 @@ sdk::define::operation! { DetachFailoverIPFromMacAddress => super::IP, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateReverse, "Update reverse of ip (Mutation).", &[], &[], false;
@@ -466,5 +466,5 @@ sdk::define::operation! { UpdateReverse => super::IP, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

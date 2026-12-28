@@ -21,7 +21,7 @@ sdk::define::operation! { ListDatabaseBackups => super::ListDatabaseBackupsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "database_backups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabaseBackupsResponse, "scaleway.rdb.v1.ListDatabaseBackupsResponse", &[], &[], false;
@@ -60,7 +60,7 @@ sdk::define::operation! { GetDatabaseBackup => super::DatabaseBackup, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabaseEngines, "List available database engines (Read).", &[], &[], false;
@@ -80,7 +80,7 @@ sdk::define::operation! { ListDatabaseEngines => super::ListDatabaseEnginesRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "engines", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabaseEnginesResponse, "scaleway.rdb.v1.ListDatabaseEnginesResponse", &[], &[], false;
@@ -134,7 +134,7 @@ sdk::define::operation! { GetEndpoint => super::Endpoint, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Endpoint, "scaleway.rdb.v1.Endpoint", &[], &[&["ip","hostname"],&["private_network","load_balancer","direct_access"]], false;
@@ -182,7 +182,7 @@ sdk::define::operation! { ListInstances => super::ListInstancesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "instances", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInstancesResponse, "scaleway.rdb.v1.ListInstancesResponse", &[], &[], false;
@@ -285,7 +285,7 @@ sdk::define::operation! { GetInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInstanceACLRules, "List ACL rules of a Database Instance (Read).", &[], &[], false;
@@ -304,7 +304,7 @@ sdk::define::operation! { ListInstanceACLRules => super::ListInstanceACLRulesRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInstanceACLRulesResponse, "scaleway.rdb.v1.ListInstanceACLRulesResponse", &[], &[], false;
@@ -335,7 +335,7 @@ sdk::define::operation! { GetInstanceCertificate => super::File, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -365,7 +365,7 @@ sdk::define::operation! { ListDatabases => super::ListDatabasesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "databases", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatabasesResponse, "scaleway.rdb.v1.ListDatabasesResponse", &[], &[], false;
@@ -395,7 +395,7 @@ sdk::define::operation! { ListInstanceLogs => super::ListInstanceLogsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInstanceLogsResponse, "scaleway.rdb.v1.ListInstanceLogsResponse", &[], &[], false;
@@ -426,7 +426,7 @@ sdk::define::operation! { ListInstanceLogsDetails => super::ListInstanceLogsDeta
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInstanceLogsDetailsResponse, "scaleway.rdb.v1.ListInstanceLogsDetailsResponse", &[], &[], false;
@@ -455,7 +455,7 @@ sdk::define::operation! { GetInstanceMetrics => super::InstanceMetrics, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { InstanceMetrics, "scaleway.rdb.v1.InstanceMetrics", &[], &[], false;

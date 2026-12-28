@@ -20,7 +20,7 @@ sdk::define::operation! { ListElectronicAddresses => super::ListElectronicAddres
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "electronic_addresses", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListElectronicAddressesResponse, "ListElectronicAddressesResponse", &[], &[], false;
@@ -55,7 +55,7 @@ sdk::define::operation! { CreateElectronicAddress => super::ElectronicAddress, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteElectronicAddress, "billing/v2/ElectronicBillingApi/DeleteElectronicAddress (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -72,7 +72,7 @@ sdk::define::operation! { DeleteElectronicAddress => super::Empty, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -92,7 +92,7 @@ sdk::define::operation! { GetElectronicAddress => super::ElectronicAddress, sdk:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateElectronicAddress, "billing/v2/ElectronicBillingApi/UpdateElectronicAddress (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -111,5 +111,5 @@ sdk::define::operation! { UpdateElectronicAddress => super::ElectronicAddress, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }

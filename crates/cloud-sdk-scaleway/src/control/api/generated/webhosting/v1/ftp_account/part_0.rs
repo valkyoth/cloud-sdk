@@ -19,7 +19,7 @@ sdk::define::operation! { ListFtpAccounts => super::ListFtpAccountsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "ftp_accounts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFtpAccountsResponse, "scaleway.webhosting.v1.ListFtpAccountsResponse", &[], &[], false;
@@ -49,7 +49,7 @@ sdk::define::operation! { CreateFtpAccount => super::FtpAccount, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RemoveFtpAccount, "Delete a specific FTP account within your hosting plan. (Destructive).", &[], &[], false;
@@ -67,7 +67,7 @@ sdk::define::operation! { RemoveFtpAccount => super::FtpAccount, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ChangeFtpAccountPassword, "webhosting/v1/FtpAccountApi/ChangeFtpAccountPassword (Destructive).", &[], &[], false;
@@ -86,5 +86,5 @@ sdk::define::operation! { ChangeFtpAccountPassword => super::FtpAccount, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

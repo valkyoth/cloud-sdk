@@ -26,7 +26,7 @@ sdk::define::operation! { AddInstanceACLRules => super::AddInstanceACLRulesRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddInstanceACLRulesResponse, "scaleway.rdb.v1.AddInstanceACLRulesResponse", &[], &[], false;
@@ -48,7 +48,7 @@ sdk::define::operation! { SetInstanceACLRules => super::SetInstanceACLRulesRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetInstanceACLRulesResponse, "scaleway.rdb.v1.SetInstanceACLRulesResponse", &[], &[], false;
@@ -69,7 +69,7 @@ sdk::define::operation! { ApplyInstanceMaintenance => super::Maintenance, sdk::s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CloneInstance, "Clone a Database Instance (BillableMutation).", &[], &[], false;
@@ -88,7 +88,7 @@ sdk::define::operation! { CloneInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateDatabase, "Create a database in a Database Instance (Mutation).", &[], &[], false;
@@ -106,7 +106,7 @@ sdk::define::operation! { CreateDatabase => super::Database, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDatabase, "Delete a database in a Database Instance (Destructive).", &[], &[], false;
@@ -124,7 +124,7 @@ sdk::define::operation! { DeleteDatabase => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateEndpoint, "Create a new Database Instance endpoint (BillableMutation).", &[], &[], false;
@@ -142,7 +142,7 @@ sdk::define::operation! { CreateEndpoint => super::Endpoint, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PrepareInstanceLogs, "Prepare logs of a Database Instance (BillableMutation).", &[], &[], false;
@@ -161,7 +161,7 @@ sdk::define::operation! { PrepareInstanceLogs => super::PrepareInstanceLogsRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PrepareInstanceLogsResponse, "scaleway.rdb.v1.PrepareInstanceLogsResponse", &[], &[], false;
@@ -185,7 +185,7 @@ sdk::define::operation! { SetPrivilege => super::Privilege, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PurgeInstanceLogs, "Purge remote Database Instance logs (Destructive).", &[], &[], false;
@@ -203,7 +203,7 @@ sdk::define::operation! { PurgeInstanceLogs => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RenewInstanceCertificate, "Renew the TLS certificate of a Database Instance (Destructive).", &[], &[], false;
@@ -220,7 +220,7 @@ sdk::define::operation! { RenewInstanceCertificate => super::Empty, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestartInstance, "Restart Database Instance (Destructive).", &[], &[], false;
@@ -237,7 +237,7 @@ sdk::define::operation! { RestartInstance => super::Instance, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteInstanceSettings, "Delete Database Instance advanced settings (Destructive).", &[], &[], false;
@@ -255,7 +255,7 @@ sdk::define::operation! { DeleteInstanceSettings => super::DeleteInstanceSetting
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteInstanceSettingsResponse, "scaleway.rdb.v1.DeleteInstanceSettingsResponse", &[], &[], false;
@@ -277,7 +277,7 @@ sdk::define::operation! { AddInstanceSettings => super::AddInstanceSettingsRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddInstanceSettingsResponse, "scaleway.rdb.v1.AddInstanceSettingsResponse", &[], &[], false;
@@ -299,7 +299,7 @@ sdk::define::operation! { SetInstanceSettings => super::SetInstanceSettingsRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetInstanceSettingsResponse, "scaleway.rdb.v1.SetInstanceSettingsResponse", &[], &[], false;
@@ -322,7 +322,7 @@ sdk::define::operation! { CreateSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpgradeInstanceRequestMajorUpgradeWorkflow, "scaleway.rdb.v1.UpgradeInstanceRequest.MajorUpgradeWorkflow", &[], &[], false;
@@ -353,7 +353,7 @@ sdk::define::operation! { UpgradeInstance => super::Instance, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateUser, "Create a user for a Database Instance (Mutation).", &[], &[], false;
@@ -373,7 +373,7 @@ sdk::define::operation! { CreateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteUser, "Delete a user on a Database Instance (Destructive).", &[], &[], false;
@@ -391,7 +391,7 @@ sdk::define::operation! { DeleteUser => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateUser, "Update a user on a Database Instance (Destructive).", &[], &[], false;
@@ -411,7 +411,7 @@ sdk::define::operation! { UpdateUser => super::User, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ReadReplicaEndpointSpec, "scaleway.rdb.v1.ReadReplicaEndpointSpec", &[], &[&["direct_access","private_network"]], false;
@@ -451,7 +451,7 @@ sdk::define::operation! { CreateReadReplica => super::ReadReplica, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteReadReplica, "Delete a Read Replica (Destructive).", &[], &[], false;
@@ -468,5 +468,5 @@ sdk::define::operation! { DeleteReadReplica => super::ReadReplica, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

@@ -20,7 +20,7 @@ sdk::define::operation! { ListPipelinesWithStages => super::ListPipelinesWithSta
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "pipelines", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListPipelinesWithStagesResponse, "ListPipelinesWithStagesResponse", &[], &[], false;
@@ -193,7 +193,7 @@ sdk::define::operation! { SetPipelineVPCEndpoints => super::SetPipelineVPCEndpoi
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { SetPipelineVPCEndpointsResponse, "SetPipelineVPCEndpointsResponse", &[], &[], false;
@@ -231,7 +231,7 @@ sdk::define::operation! { SearchBackendStages => super::ListBackendStagesRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "stages", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListBackendStagesResponseOutput, "ListBackendStagesResponse", &[], &[], false;
@@ -257,7 +257,7 @@ sdk::define::operation! { SearchRouteRules => super::ListRouteRulesResponseOutpu
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "route_rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRouteRulesResponseOutput, "ListRouteRulesResponse", &[], &[], false;
@@ -306,7 +306,7 @@ sdk::define::operation! { SearchWafStages => super::ListWafStagesResponseOutput,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "stages", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListWafStagesResponseOutput, "ListWafStagesResponse", &[], &[], false;
@@ -332,7 +332,7 @@ sdk::define::operation! { ListVPCEndpoints => super::ListVPCEndpointsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "vpc_endpoints", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListVPCEndpointsResponse, "ListVPCEndpointsResponse", &[], &[], false;
@@ -356,7 +356,7 @@ sdk::define::operation! { CreateVPCEndpoint => super::VPCEndpoint, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteVPCEndpoint, "edge_services/v1beta1/Api/DeleteVPCEndpoint (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -373,7 +373,7 @@ sdk::define::operation! { DeleteVPCEndpoint => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetVPCEndpoint, "edge_services/v1beta1/Api/GetVPCEndpoint (Read). Experimental SDK contract.", &[], &[], false;
@@ -390,5 +390,5 @@ sdk::define::operation! { GetVPCEndpoint => super::VPCEndpoint, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }

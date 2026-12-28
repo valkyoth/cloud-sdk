@@ -18,7 +18,7 @@ sdk::define::operation! { UpdateIP => super::IP, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPatRules, "List PAT rules (Read).", &[], &[], false;
@@ -40,7 +40,7 @@ sdk::define::operation! { ListPatRules => super::ListPatRulesResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "pat_rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPatRulesResponse, "scaleway.vpc_gw.v2.ListPatRulesResponse", &[], &[], false;
@@ -79,7 +79,7 @@ sdk::define::operation! { CreatePatRule => super::PatRule, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPatRulesRequestRule, "scaleway.vpc_gw.v2.SetPatRulesRequest.Rule", &[], &[], false;
@@ -105,7 +105,7 @@ sdk::define::operation! { SetPatRules => super::SetPatRulesResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPatRulesResponse, "scaleway.vpc_gw.v2.SetPatRulesResponse", &[], &[], false;
@@ -126,7 +126,7 @@ sdk::define::operation! { DeletePatRule => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetPatRule, "Get a PAT rule (Read).", &[], &[], false;
@@ -143,7 +143,7 @@ sdk::define::operation! { GetPatRule => super::PatRule, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePatRule, "Update a PAT rule (Destructive).", &[], &[], false;
@@ -164,5 +164,5 @@ sdk::define::operation! { UpdatePatRule => super::PatRule, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

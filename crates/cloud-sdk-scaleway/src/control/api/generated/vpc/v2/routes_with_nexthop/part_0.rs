@@ -25,7 +25,7 @@ sdk::define::operation! { ListRoutesWithNexthop => super::ListRoutesWithNexthopR
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "routes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRoutesWithNexthopResponse, "scaleway.vpc.v2.ListRoutesWithNexthopResponse", &[], &[], false;

@@ -15,7 +15,7 @@ sdk::define::operation! { ActivateSqs => super::SqsInfo, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SqsInfo, "scaleway.mnq.v1beta1.SqsInfo", &[], &[], false;
@@ -41,7 +41,7 @@ sdk::define::operation! { DeactivateSqs => super::SqsInfo, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSqsCredentials, "List Queues credentials (Read).", &[], &[], false;
@@ -61,7 +61,7 @@ sdk::define::operation! { ListSqsCredentials => super::ListSqsCredentialsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "sqs_credentials", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSqsCredentialsResponse, "scaleway.mnq.v1beta1.ListSqsCredentialsResponse", &[], &[], false;
@@ -111,7 +111,7 @@ sdk::define::operation! { CreateSqsCredentials => super::SqsCredentials, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSqsCredentials, "Delete Queues credentials (Destructive).", &[], &[], false;
@@ -128,7 +128,7 @@ sdk::define::operation! { DeleteSqsCredentials => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -148,7 +148,7 @@ sdk::define::operation! { GetSqsCredentials => super::SqsCredentials, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSqsCredentials, "Update Queues credentials (Destructive).", &[], &[], false;
@@ -167,7 +167,7 @@ sdk::define::operation! { UpdateSqsCredentials => super::SqsCredentials, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSqsInfo, "Get Queues info (Read).", &[], &[], false;
@@ -184,5 +184,5 @@ sdk::define::operation! { GetSqsInfo => super::SqsInfo, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

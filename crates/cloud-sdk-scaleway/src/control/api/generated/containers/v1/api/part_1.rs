@@ -19,7 +19,7 @@ sdk::define::operation! { UpdateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetPrivateEndpointCertificateAuthority, "Get the private endpoint certificate authority. (Read).", &[], &[], false;
@@ -35,7 +35,7 @@ sdk::define::operation! { GetPrivateEndpointCertificateAuthority => super::File,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -65,7 +65,7 @@ sdk::define::operation! { ListTriggers => super::ListTriggersResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "triggers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTriggersResponse, "scaleway.containers.v1.ListTriggersResponse", &[], &[], false;
@@ -167,7 +167,7 @@ sdk::define::operation! { CreateTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteTrigger, "Delete the trigger associated with the specified ID. (Destructive).", &[], &[], false;
@@ -184,7 +184,7 @@ sdk::define::operation! { DeleteTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetTrigger, "Get the trigger associated with the specified ID. (Read).", &[], &[], false;
@@ -201,7 +201,7 @@ sdk::define::operation! { GetTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateTriggerRequestDestinationConfig, "scaleway.containers.v1.UpdateTriggerRequest.DestinationConfig", &[], &[], false;
@@ -255,5 +255,5 @@ sdk::define::operation! { UpdateTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

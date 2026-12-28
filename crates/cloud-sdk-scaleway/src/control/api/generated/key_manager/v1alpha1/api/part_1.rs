@@ -17,7 +17,7 @@ sdk::define::operation! { GenerateDataKey => super::DataKey, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DataKey, "scaleway.key_manager.v1alpha1.DataKey", &[], &[], false;
@@ -45,7 +45,7 @@ sdk::define::operation! { Sign => super::SignResponse, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SignResponse, "scaleway.key_manager.v1alpha1.SignResponse", &[], &[], false;
@@ -69,7 +69,7 @@ sdk::define::operation! { UnwrapKey => super::UnwrapKeyResponse, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UnwrapKeyResponse, "scaleway.key_manager.v1alpha1.UnwrapKeyResponse", &[], &[], false;
@@ -94,7 +94,7 @@ sdk::define::operation! { Verify => super::VerifyResponse, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { VerifyResponse, "scaleway.key_manager.v1alpha1.VerifyResponse", &[], &[], false;
@@ -118,7 +118,7 @@ sdk::define::operation! { WrapKey => super::WrapKeyResponse, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { WrapKeyResponse, "scaleway.key_manager.v1alpha1.WrapKeyResponse", &[], &[], false;

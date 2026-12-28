@@ -26,7 +26,7 @@ sdk::define::operation! { ListCharges => super::ListChargesResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "charges", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Absent }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListChargesResponse, "scaleway.billing.v2beta1.ListChargesResponse", &[], &[], false;

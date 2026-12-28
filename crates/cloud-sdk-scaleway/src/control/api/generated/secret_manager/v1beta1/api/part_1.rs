@@ -17,7 +17,7 @@ sdk::define::operation! { ListTags => super::ListTagsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "tags", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListTagsResponse, "ListTagsResponse", &[], &[], false;
@@ -42,7 +42,7 @@ sdk::define::operation! { AccessSecretVersionByPath => super::AccessSecretVersio
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AccessSecretVersionResponse, "scaleway.secret_manager.v1beta1.AccessSecretVersionResponse", &[], &[], false;
@@ -71,7 +71,7 @@ sdk::define::operation! { CreateSecretVersion => super::SecretVersion, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AccessSecretVersion, "Access a secret s version using the secret s ID (BillableDestructive).", &[], &[], false;
@@ -89,5 +89,5 @@ sdk::define::operation! { AccessSecretVersion => super::AccessSecretVersionRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

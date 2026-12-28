@@ -18,7 +18,7 @@ sdk::define::operation! { ListAlertRules => super::ListAlertRulesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "alert_rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAlertRulesResponse, "scaleway.audit_trail.v1alpha1.ListAlertRulesResponse", &[], &[], false;
@@ -50,7 +50,7 @@ sdk::define::operation! { SetEnabledAlertRules => super::SetEnabledAlertRulesRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetEnabledAlertRulesResponse, "scaleway.audit_trail.v1alpha1.SetEnabledAlertRulesResponse", &[], &[], false;
@@ -76,7 +76,7 @@ sdk::define::operation! { ListAuthenticationEvents => super::ListAuthenticationE
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "events", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Absent }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAuthenticationEventsResponse, "scaleway.audit_trail.v1alpha1.ListAuthenticationEventsResponse", &[], &[], false;

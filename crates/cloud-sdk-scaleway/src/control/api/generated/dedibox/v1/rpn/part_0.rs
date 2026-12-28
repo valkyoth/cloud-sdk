@@ -18,7 +18,7 @@ sdk::define::operation! { ListRpnServerCapabilities => super::ListRpnServerCapab
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnServerCapabilitiesResponse, "ListRpnServerCapabilitiesResponse", &[], &[], false;
@@ -56,7 +56,7 @@ sdk::define::operation! { GetRpnStatus => super::GetRpnStatusResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetRpnStatusResponse, "GetRpnStatusResponse", &[], &[], false;

@@ -16,7 +16,7 @@ sdk::define::operation! { CheckFreeDomainAvailability => super::CheckFreeDomainA
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CheckFreeDomainAvailabilityResponse, "scaleway.webhosting.v1.CheckFreeDomainAvailabilityResponse", &[], &[], false;
@@ -45,7 +45,7 @@ sdk::define::operation! { ListFreeRootDomains => super::ListFreeRootDomainsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "root_domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFreeRootDomainsResponse, "scaleway.webhosting.v1.ListFreeRootDomainsResponse", &[], &[], false;

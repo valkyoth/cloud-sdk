@@ -21,7 +21,7 @@ sdk::define::operation! { ListContainers => super::ListContainersResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "containers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListContainersResponse, "scaleway.containers.v1.ListContainersResponse", &[], &[], false;
@@ -151,7 +151,7 @@ sdk::define::operation! { CreateContainer => super::Container, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteContainer, "Delete the container associated with the specified ID. (Destructive).", &[], &[], false;
@@ -168,7 +168,7 @@ sdk::define::operation! { DeleteContainer => super::Container, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetContainer, "Get the container associated with the specified ID. (Read).", &[], &[], false;
@@ -185,7 +185,7 @@ sdk::define::operation! { GetContainer => super::Container, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateContainerRequestProbe, "scaleway.containers.v1.UpdateContainerRequest.Probe", &[], &[&["http","tcp"]], false;
@@ -244,7 +244,7 @@ sdk::define::operation! { UpdateContainer => super::Container, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RedeployContainer, "Redeploy a container (BillableDestructive).", &[], &[], false;
@@ -261,7 +261,7 @@ sdk::define::operation! { RedeployContainer => super::Container, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomains, "List all custom domains the caller can access (read permission). (Read).", &[], &[], false;
@@ -284,7 +284,7 @@ sdk::define::operation! { ListDomains => super::ListDomainsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomainsResponse, "scaleway.containers.v1.ListDomainsResponse", &[], &[], false;
@@ -321,7 +321,7 @@ sdk::define::operation! { CreateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDomain, "Delete the custom domain associated with the specified ID. (Destructive).", &[], &[], false;
@@ -338,7 +338,7 @@ sdk::define::operation! { DeleteDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomain, "Get the custom domain associated with the specified ID. (Read).", &[], &[], false;
@@ -355,7 +355,7 @@ sdk::define::operation! { GetDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDomain, "Update the domain associated with the specified ID. (Destructive).", &[], &[], false;
@@ -373,7 +373,7 @@ sdk::define::operation! { UpdateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNamespaces, "List all namespaces the caller can access (read permission). (Read).", &[], &[], false;
@@ -395,7 +395,7 @@ sdk::define::operation! { ListNamespaces => super::ListNamespacesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "namespaces", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNamespacesResponse, "scaleway.containers.v1.ListNamespacesResponse", &[], &[], false;
@@ -439,7 +439,7 @@ sdk::define::operation! { CreateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteNamespace, "Delete the namespace associated with the specified ID. (Destructive).", &[], &[], false;
@@ -456,7 +456,7 @@ sdk::define::operation! { DeleteNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetNamespace, "Get the namespace associated with the specified ID. (Read).", &[], &[], false;
@@ -473,5 +473,5 @@ sdk::define::operation! { GetNamespace => super::Namespace, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

@@ -20,7 +20,7 @@ sdk::define::operation! { ListConsumptionLimits => super::ListConsumptionLimitsR
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "consumption_limits", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListConsumptionLimitsResponse, "scaleway.generative_apis.v1.ListConsumptionLimitsResponse", &[], &[], false;
@@ -79,5 +79,5 @@ sdk::define::operation! { SetConsumptionLimits => super::ConsumptionLimitsRespon
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

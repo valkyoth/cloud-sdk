@@ -22,7 +22,7 @@ sdk::define::operation! { ListFlexibleIPs => super::ListFlexibleIPsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "flexible_ips", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFlexibleIPsResponse, "scaleway.flexible_ip.v1alpha1.ListFlexibleIPsResponse", &[], &[], false;
@@ -76,7 +76,7 @@ sdk::define::operation! { CreateFlexibleIP => super::FlexibleIP, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachFlexibleIP, "Attach an existing flexible IP to a server (Mutation).", &[], &[], false;
@@ -94,7 +94,7 @@ sdk::define::operation! { AttachFlexibleIP => super::AttachFlexibleIPsResponse, 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachFlexibleIPsResponse, "scaleway.flexible_ip.v1alpha1.AttachFlexibleIPsResponse", &[], &[], false;
@@ -116,7 +116,7 @@ sdk::define::operation! { DetachFlexibleIP => super::DetachFlexibleIPsResponse, 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachFlexibleIPsResponse, "scaleway.flexible_ip.v1alpha1.DetachFlexibleIPsResponse", &[], &[], false;
@@ -138,7 +138,7 @@ sdk::define::operation! { DeleteFlexibleIP => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -158,7 +158,7 @@ sdk::define::operation! { GetFlexibleIP => super::FlexibleIP, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateFlexibleIP, "Update an existing flexible IP (Mutation).", &[], &[], false;
@@ -178,7 +178,7 @@ sdk::define::operation! { UpdateFlexibleIP => super::FlexibleIP, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteMACAddr, "Detach a given virtual MAC address from an existing flexible IP (Destructive).", &[], &[], false;
@@ -195,7 +195,7 @@ sdk::define::operation! { DeleteMACAddr => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GenerateMACAddr, "Generate a virtual MAC address on an existing flexible IP (Mutation).", &[], &[], false;
@@ -213,7 +213,7 @@ sdk::define::operation! { GenerateMACAddr => super::FlexibleIP, sdk::schema::Spe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DuplicateMACAddr, "Duplicate a virtual MAC address to another flexible IP (Mutation).", &[], &[], false;
@@ -231,7 +231,7 @@ sdk::define::operation! { DuplicateMACAddr => super::FlexibleIP, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { MoveMACAddr, "Relocate an existing virtual MAC address to a different flexible IP (Destructive).", &[], &[], false;
@@ -249,5 +249,5 @@ sdk::define::operation! { MoveMACAddr => super::FlexibleIP, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

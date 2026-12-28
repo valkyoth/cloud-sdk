@@ -27,7 +27,7 @@ sdk::define::operation! { ListConnections => super::ListConnectionsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "connections", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListConnectionsResponse, "scaleway.s2s_vpn.v1alpha1.ListConnectionsResponse", &[], &[], false;
@@ -122,7 +122,7 @@ sdk::define::operation! { CreateConnection => super::CreateConnectionResponse, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateConnectionResponse, "scaleway.s2s_vpn.v1alpha1.CreateConnectionResponse", &[], &[], false;
@@ -144,7 +144,7 @@ sdk::define::operation! { DeleteConnection => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -164,7 +164,7 @@ sdk::define::operation! { GetConnection => super::Connection, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateConnection, "Update a connection (Destructive).", &[], &[], false;
@@ -188,7 +188,7 @@ sdk::define::operation! { UpdateConnection => super::Connection, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ChangeConnectionPskRequestSecret, "scaleway.s2s_vpn.v1alpha1.ChangeConnectionPskRequest.Secret", &[], &[], false;
@@ -212,7 +212,7 @@ sdk::define::operation! { ChangeConnectionPsk => super::ChangeConnectionPskRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ChangeConnectionPskResponse, "scaleway.s2s_vpn.v1alpha1.ChangeConnectionPskResponse", &[], &[], false;
@@ -235,7 +235,7 @@ sdk::define::operation! { DetachRoutingPolicy => super::Connection, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DisableRoutePropagation, "Disable route propagation (Destructive).", &[], &[], false;
@@ -252,7 +252,7 @@ sdk::define::operation! { DisableRoutePropagation => super::Connection, sdk::sch
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableRoutePropagation, "Enable route propagation (Mutation).", &[], &[], false;
@@ -269,7 +269,7 @@ sdk::define::operation! { EnableRoutePropagation => super::Connection, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RenewConnectionPsk, "Renew pre-shared key (Destructive).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { RenewConnectionPsk => super::RenewConnectionPskRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RenewConnectionPskResponse, "scaleway.s2s_vpn.v1alpha1.RenewConnectionPskResponse", &[], &[], false;
@@ -311,7 +311,7 @@ sdk::define::operation! { SetRoutingPolicy => super::Connection, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListCustomerGateways, "List customer gateways (Read).", &[], &[], false;
@@ -334,7 +334,7 @@ sdk::define::operation! { ListCustomerGateways => super::ListCustomerGatewaysRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "gateways", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListCustomerGatewaysResponse, "scaleway.s2s_vpn.v1alpha1.ListCustomerGatewaysResponse", &[], &[], false;
@@ -377,7 +377,7 @@ sdk::define::operation! { CreateCustomerGateway => super::CustomerGateway, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteCustomerGateway, "Delete a customer gateway (Destructive).", &[], &[], false;
@@ -394,7 +394,7 @@ sdk::define::operation! { DeleteCustomerGateway => super::Empty, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCustomerGateway, "Get a customer gateway (Read).", &[], &[], false;
@@ -411,7 +411,7 @@ sdk::define::operation! { GetCustomerGateway => super::CustomerGateway, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateCustomerGateway, "Update a customer gateway (Destructive).", &[], &[], false;
@@ -433,7 +433,7 @@ sdk::define::operation! { UpdateCustomerGateway => super::CustomerGateway, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRoutingPolicies, "List routing policies (Read).", &[], &[], false;
@@ -457,7 +457,7 @@ sdk::define::operation! { ListRoutingPolicies => super::ListRoutingPoliciesRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "routing_policies", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRoutingPoliciesResponse, "scaleway.s2s_vpn.v1alpha1.ListRoutingPoliciesResponse", &[], &[], false;

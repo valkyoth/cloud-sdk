@@ -18,7 +18,7 @@ sdk::define::operation! { ListDedicatedPools => super::ListDedicatedPoolsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "dedicated_pools", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDedicatedPoolsResponse, "scaleway.instance.v2alpha1.ListDedicatedPoolsResponse", &[], &[], false;
@@ -52,7 +52,7 @@ sdk::define::operation! { GetDedicatedPool => super::DedicatedPool, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DedicatedPool, "scaleway.instance.v2alpha1.DedicatedPool", &[], &[], false;
@@ -87,7 +87,7 @@ sdk::define::operation! { ListDedicatedPoolServerTypes => super::ListDedicatedPo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "server_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDedicatedPoolServerTypesResponse, "scaleway.instance.v2alpha1.ListDedicatedPoolServerTypesResponse", &[], &[], false;
@@ -149,7 +149,7 @@ sdk::define::operation! { ListPlacementGroups => super::ListPlacementGroupsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "placement_groups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPlacementGroupsResponse, "scaleway.instance.v2alpha1.ListPlacementGroupsResponse", &[], &[], false;
@@ -184,7 +184,7 @@ sdk::define::operation! { GetPlacementGroup => super::PlacementGroup, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPrivateNetworkInterfaces, "List private network interfaces (Read).", &[], &[], false;
@@ -208,7 +208,7 @@ sdk::define::operation! { ListPrivateNetworkInterfaces => super::ListPrivateNetw
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "private_network_interfaces", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPrivateNetworkInterfacesResponse, "scaleway.instance.v2alpha1.ListPrivateNetworkInterfacesResponse", &[], &[], false;
@@ -247,7 +247,7 @@ sdk::define::operation! { GetPrivateNetworkInterface => super::PrivateNetworkInt
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PrivateNetworkInterface, "scaleway.instance.v2alpha1.PrivateNetworkInterface", &[], &[], false;
@@ -281,7 +281,7 @@ sdk::define::operation! { GetResourceCounts => super::ResourceCounts, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResourceCounts, "scaleway.instance.v2alpha1.ResourceCounts", &[], &[], false;
@@ -320,7 +320,7 @@ sdk::define::operation! { ListSecurityGroups => super::ListSecurityGroupsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "security_groups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSecurityGroupsResponse, "scaleway.instance.v2alpha1.ListSecurityGroupsResponse", &[], &[], false;
@@ -360,7 +360,7 @@ sdk::define::operation! { GetSecurityGroup => super::SecurityGroup, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SecurityGroup, "scaleway.instance.v2alpha1.SecurityGroup", &[], &[], false;
@@ -414,7 +414,7 @@ sdk::define::operation! { ListServerTypes => super::ListServerTypesResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "server_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerTypesResponse, "scaleway.instance.v2alpha1.ListServerTypesResponse", &[], &[], false;
@@ -467,7 +467,7 @@ sdk::define::operation! { ListServers => super::ListServersResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServersResponse, "scaleway.instance.v2alpha1.ListServersResponse", &[], &[], false;

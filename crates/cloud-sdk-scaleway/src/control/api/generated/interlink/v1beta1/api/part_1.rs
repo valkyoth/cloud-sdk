@@ -22,7 +22,7 @@ sdk::define::operation! { ListRoutingPolicies => super::ListRoutingPoliciesRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "routing_policies", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRoutingPoliciesResponse, "scaleway.interlink.v1beta1.ListRoutingPoliciesResponse", &[], &[], false;
@@ -64,7 +64,7 @@ sdk::define::operation! { CreateRoutingPolicy => super::RoutingPolicy, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRoutingPolicy, "Delete a routing policy (Destructive).", &[], &[], false;
@@ -81,7 +81,7 @@ sdk::define::operation! { DeleteRoutingPolicy => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -101,7 +101,7 @@ sdk::define::operation! { GetRoutingPolicy => super::RoutingPolicy, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRoutingPolicy, "Update a routing policy (Destructive).", &[], &[], false;
@@ -122,5 +122,5 @@ sdk::define::operation! { UpdateRoutingPolicy => super::RoutingPolicy, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

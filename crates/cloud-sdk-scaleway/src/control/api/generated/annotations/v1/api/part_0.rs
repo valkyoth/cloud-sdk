@@ -15,7 +15,7 @@ sdk::define::operation! { ListAllKeysAndValues => super::ListAllKeysAndValuesRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAllKeysAndValuesResponse, "scaleway.annotations.v1.ListAllKeysAndValuesResponse", &[], &[], false;
@@ -55,7 +55,7 @@ sdk::define::operation! { ListBindings => super::ListBindingsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "bindings", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBindingsResponse, "scaleway.annotations.v1.ListBindingsResponse", &[], &[], false;
@@ -100,7 +100,7 @@ sdk::define::operation! { CreateBinding => super::Binding, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteBinding, "Detach an annotation from a resource. (Destructive).", &[], &[], false;
@@ -117,7 +117,7 @@ sdk::define::operation! { DeleteBinding => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -139,7 +139,7 @@ sdk::define::operation! { ListKeys => super::ListKeysResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListKeysResponse, "scaleway.annotations.v1.ListKeysResponse", &[], &[], false;
@@ -172,7 +172,7 @@ sdk::define::operation! { CreateKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteKey, "Delete a key definition. Fails if the key has any associated values. (Destructive).", &[], &[], false;
@@ -189,7 +189,7 @@ sdk::define::operation! { DeleteKey => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetKey, "Retrieve a specific key. (Read).", &[], &[], false;
@@ -206,7 +206,7 @@ sdk::define::operation! { GetKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateKey, "Update name or description. All associated resources will immediately display the new name. (Mutation).", &[], &[], false;
@@ -225,7 +225,7 @@ sdk::define::operation! { UpdateKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListValues, "List all values, sorted alphabetically by name. (Read).", &[], &[], false;
@@ -245,7 +245,7 @@ sdk::define::operation! { ListValues => super::ListValuesResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "values", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListValuesResponse, "scaleway.annotations.v1.ListValuesResponse", &[], &[], false;
@@ -279,7 +279,7 @@ sdk::define::operation! { CreateValue => super::Value, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteValue, "Delete a value definition. Fails if the value is currently bound to any resource. (Destructive).", &[], &[], false;
@@ -296,7 +296,7 @@ sdk::define::operation! { DeleteValue => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetValue, "Retrieve a specific value. (Read).", &[], &[], false;
@@ -313,7 +313,7 @@ sdk::define::operation! { GetValue => super::Value, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateValue, "Update name or description. (Mutation).", &[], &[], false;
@@ -332,5 +332,5 @@ sdk::define::operation! { UpdateValue => super::Value, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

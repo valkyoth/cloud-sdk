@@ -15,7 +15,7 @@ sdk::define::operation! { CheckPermissions => super::CheckPermissionsResponse, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CheckPermissionsResponse, "scaleway.iam.v1alpha1.CheckPermissionsResponse", &[], &[], false;
@@ -40,7 +40,7 @@ sdk::define::operation! { ListGracePeriods => super::ListGracePeriodsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListGracePeriodsResponse, "scaleway.iam.v1alpha1.ListGracePeriodsResponse", &[], &[], false;
@@ -71,7 +71,7 @@ sdk::define::operation! { ListJWTs => super::ListJWTsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "jwts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListJWTsResponse, "scaleway.iam.v1alpha1.ListJWTsResponse", &[], &[], false;
@@ -105,7 +105,7 @@ sdk::define::operation! { DeleteJWT => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetJWT, "Get a JWT (Read).", &[], &[], false;
@@ -122,7 +122,7 @@ sdk::define::operation! { GetJWT => super::JWT, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLogs, "List logs (Read).", &[], &[], false;
@@ -147,7 +147,7 @@ sdk::define::operation! { ListLogs => super::ListLogsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "logs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLogsResponse, "scaleway.iam.v1alpha1.ListLogsResponse", &[], &[], false;
@@ -182,7 +182,7 @@ sdk::define::operation! { GetLog => super::Log, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetOrganization, "Get your Organization s IAM information (Read).", &[], &[], false;
@@ -199,7 +199,7 @@ sdk::define::operation! { GetOrganization => super::Organization, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Organization, "scaleway.iam.v1alpha1.Organization", &[], &[], false;
@@ -227,7 +227,7 @@ sdk::define::operation! { SetOrganizationAlias => super::Organization, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateOrganizationLoginMethods, "Set your Organization s allowed login methods. (Destructive).", &[], &[], false;
@@ -248,7 +248,7 @@ sdk::define::operation! { UpdateOrganizationLoginMethods => super::Organization,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetOrganizationSaml, "Get SAML Identity Provider configuration of an Organization (Read).", &[], &[], false;
@@ -265,7 +265,7 @@ sdk::define::operation! { GetOrganizationSaml => super::Saml, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Saml, "scaleway.iam.v1alpha1.Saml", &[], &[], false;
@@ -296,7 +296,7 @@ sdk::define::operation! { EnableOrganizationSaml => super::Saml, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetOrganizationScim, "Get SCIM configuration of an Organization (Read).", &[], &[], false;
@@ -313,7 +313,7 @@ sdk::define::operation! { GetOrganizationScim => super::Scim, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Scim, "scaleway.iam.v1alpha1.Scim", &[], &[], false;
@@ -336,7 +336,7 @@ sdk::define::operation! { EnableOrganizationScim => super::Scim, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetOrganizationSecuritySettings, "Get security settings of an Organization (Read).", &[], &[], false;
@@ -353,7 +353,7 @@ sdk::define::operation! { GetOrganizationSecuritySettings => super::Organization
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { OrganizationSecuritySettings, "scaleway.iam.v1alpha1.OrganizationSecuritySettings", &[], &[], false;
@@ -383,7 +383,7 @@ sdk::define::operation! { UpdateOrganizationSecuritySettings => super::Organizat
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPermissionSets, "List permission sets (Read).", &[], &[], false;
@@ -403,7 +403,7 @@ sdk::define::operation! { ListPermissionSets => super::ListPermissionSetsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "permission_sets", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPermissionSetsResponse, "scaleway.iam.v1alpha1.ListPermissionSetsResponse", &[], &[], false;
@@ -444,7 +444,7 @@ sdk::define::operation! { ListPolicies => super::ListPoliciesResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "policies", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPoliciesResponse, "scaleway.iam.v1alpha1.ListPoliciesResponse", &[], &[], false;

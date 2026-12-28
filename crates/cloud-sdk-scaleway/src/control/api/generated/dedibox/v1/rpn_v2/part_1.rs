@@ -15,7 +15,7 @@ sdk::define::operation! { DisableRpnV2GroupCompatibility => super::Empty, sdk::s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { EnableRpnV2GroupCompatibility, "dedibox/v1/RpnV2Api/EnableRpnV2GroupCompatibility (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -33,7 +33,7 @@ sdk::define::operation! { EnableRpnV2GroupCompatibility => super::Empty, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRpnV2Members, "dedibox/v1/RpnV2Api/DeleteRpnV2Members (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { DeleteRpnV2Members => super::Empty, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { AddRpnV2Members, "dedibox/v1/RpnV2Api/AddRpnV2Members (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -69,7 +69,7 @@ sdk::define::operation! { AddRpnV2Members => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRpnV2VlanForMembers, "dedibox/v1/RpnV2Api/UpdateRpnV2VlanForMembers (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -88,5 +88,5 @@ sdk::define::operation! { UpdateRpnV2VlanForMembers => super::Empty, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }

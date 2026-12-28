@@ -58,6 +58,11 @@ pub struct PageLimits {
 }
 
 impl PageLimits {
+    #[cfg(feature = "control")]
+    pub(crate) const fn max_cursor_bytes(self) -> usize {
+        self.pages.max_state_bytes()
+    }
+
     /// Selects nonzero traversal bounds, not a per-response transport allowance.
     pub const fn new(pages: PaginationLimits, max_body_bytes: u64) -> Result<Self, ProgressError> {
         if max_body_bytes == 0 {

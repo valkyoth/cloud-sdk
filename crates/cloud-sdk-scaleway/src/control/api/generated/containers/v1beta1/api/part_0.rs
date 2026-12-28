@@ -21,7 +21,7 @@ sdk::define::operation! { ListContainers => super::ListContainersResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "containers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListContainersResponse, "scaleway.containers.v1beta1.ListContainersResponse", &[], &[], false;
@@ -156,7 +156,7 @@ sdk::define::operation! { CreateContainer => super::Container, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { DeleteContainer, "Delete a container (Destructive).", &[], &[], false;
@@ -173,7 +173,7 @@ sdk::define::operation! { DeleteContainer => super::Container, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { GetContainer, "Get a container (Read).", &[], &[], false;
@@ -190,7 +190,7 @@ sdk::define::operation! { GetContainer => super::Container, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { UpdateContainer, "Update an existing container (BillableDestructive).", &[], &[], false;
@@ -230,7 +230,7 @@ sdk::define::operation! { UpdateContainer => super::Container, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { DeployContainer, "Deploy a container (BillableDestructive).", &[], &[], false;
@@ -247,7 +247,7 @@ sdk::define::operation! { DeployContainer => super::Container, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListCrons, "List all your crons (Read).", &[], &[], false;
@@ -267,7 +267,7 @@ sdk::define::operation! { ListCrons => super::ListCronsResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "crons", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListCronsResponse, "scaleway.containers.v1beta1.ListCronsResponse", &[], &[], false;
@@ -301,7 +301,7 @@ sdk::define::operation! { CreateCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { DeleteCron, "Delete an existing cron (Destructive).", &[], &[], false;
@@ -318,7 +318,7 @@ sdk::define::operation! { DeleteCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { GetCron, "Get a cron (Read).", &[], &[], false;
@@ -335,7 +335,7 @@ sdk::define::operation! { GetCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { UpdateCron, "Update an existing cron (BillableDestructive).", &[], &[], false;
@@ -356,7 +356,7 @@ sdk::define::operation! { UpdateCron => super::Cron, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListDomains, "List all custom domains (Read).", &[], &[], false;
@@ -376,7 +376,7 @@ sdk::define::operation! { ListDomains => super::ListDomainsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListDomainsResponse, "scaleway.containers.v1beta1.ListDomainsResponse", &[], &[], false;
@@ -408,7 +408,7 @@ sdk::define::operation! { CreateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { DeleteDomain, "Delete a custom domain (Destructive).", &[], &[], false;
@@ -425,7 +425,7 @@ sdk::define::operation! { DeleteDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { GetDomain, "Get a custom domain (Read).", &[], &[], false;
@@ -442,7 +442,7 @@ sdk::define::operation! { GetDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListNamespaces, "List all your namespaces (Read).", &[], &[], false;
@@ -464,7 +464,7 @@ sdk::define::operation! { ListNamespaces => super::ListNamespacesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "namespaces", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { ListNamespacesResponse, "scaleway.containers.v1beta1.ListNamespacesResponse", &[], &[], false;

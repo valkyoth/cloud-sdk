@@ -15,7 +15,7 @@ sdk::define::operation! { DeletePrivateNetworkInterface => super::Empty, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePrivateNetworkInterface, "Update a private network interface (Mutation).", &[], &[], false;
@@ -34,7 +34,7 @@ sdk::define::operation! { UpdatePrivateNetworkInterface => super::PrivateNetwork
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachAndDeletePrivateNetworkInterface, "Detach and delete a private network interface (Destructive).", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { DetachAndDeletePrivateNetworkInterface => super::Priva
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSecurityGroupRules, "Delete rules from a security group (Destructive).", &[], &[], false;
@@ -68,7 +68,7 @@ sdk::define::operation! { DeleteSecurityGroupRules => super::Empty, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SecurityGroupRuleConfig, "scaleway.instance.v2alpha1.SecurityGroupRuleConfig", &[], &[], false;
@@ -104,7 +104,7 @@ sdk::define::operation! { AddSecurityGroupRules => super::AddSecurityGroupRulesR
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddSecurityGroupRulesResponse, "scaleway.instance.v2alpha1.AddSecurityGroupRulesResponse", &[], &[], false;
@@ -127,7 +127,7 @@ sdk::define::operation! { SetSecurityGroupRules => super::SecurityGroup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecurityGroupRule, "Update a security group rule (Destructive).", &[], &[], false;
@@ -152,7 +152,7 @@ sdk::define::operation! { UpdateSecurityGroupRule => super::SecurityGroup, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateSecurityGroup, "Create a security group (Mutation).", &[], &[], false;
@@ -177,7 +177,7 @@ sdk::define::operation! { CreateSecurityGroup => super::SecurityGroup, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSecurityGroup, "Delete a security group (Destructive).", &[], &[], false;
@@ -194,7 +194,7 @@ sdk::define::operation! { DeleteSecurityGroup => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecurityGroup, "Update a security group (Destructive).", &[], &[], false;
@@ -219,7 +219,7 @@ sdk::define::operation! { UpdateSecurityGroup => super::SecurityGroup, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateServerRequestServerVolume, "scaleway.instance.v2alpha1.CreateServerRequest.ServerVolume", &[], &[&["volume_id","new_volume"]], false;
@@ -279,7 +279,7 @@ sdk::define::operation! { CreateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteServer, "Delete an Instance (Destructive).", &[], &[&["delete_all_ips","delete_ip_ids"],&["delete_all_volumes","delete_volume_ids"],&["keep_all_private_nics","delete_private_nic_ids"]], false;
@@ -302,7 +302,7 @@ sdk::define::operation! { DeleteServer => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateServerRequestPublicNetworkInterface, "scaleway.instance.v2alpha1.UpdateServerRequest.PublicNetworkInterface", &[], &[], false;
@@ -334,7 +334,7 @@ sdk::define::operation! { UpdateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachServerFileSystem, "Attach a filesystem volume to an Instance (Mutation).", &[], &[], false;
@@ -352,7 +352,7 @@ sdk::define::operation! { AttachServerFileSystem => super::Server, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachServerIP, "Attach an IP to an Instance (Mutation).", &[], &[], false;
@@ -372,7 +372,7 @@ sdk::define::operation! { AttachServerIP => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachServerPrivateNetworkInterface, "Attach a private network interface to an Instance (Mutation).", &[], &[], false;
@@ -390,7 +390,7 @@ sdk::define::operation! { AttachServerPrivateNetworkInterface => super::Server, 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachServerVolume, "Attach a volume to an Instance (Mutation).", &[], &[], false;
@@ -410,7 +410,7 @@ sdk::define::operation! { AttachServerVolume => super::Server, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachServerFileSystem, "Detach a filesystem volume from an Instance (Destructive).", &[], &[], false;
@@ -428,7 +428,7 @@ sdk::define::operation! { DetachServerFileSystem => super::Server, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachServerIP, "Detach an IP from an Instance (Destructive).", &[], &[], false;
@@ -446,7 +446,7 @@ sdk::define::operation! { DetachServerIP => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachServerPrivateNetworkInterface, "Detach a private network interface from an Instance (Destructive).", &[], &[], false;
@@ -464,5 +464,5 @@ sdk::define::operation! { DetachServerPrivateNetworkInterface => super::Server, 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

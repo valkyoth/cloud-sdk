@@ -16,7 +16,7 @@ sdk::define::operation! { DetachServerVolume => super::DetachServerVolumeRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DetachServerVolumeResponse, "scaleway.instance.v1.DetachServerVolumeResponse", &[], &[], false;
@@ -40,7 +40,7 @@ sdk::define::operation! { CreatePrivateNIC => super::CreatePrivateNICResponse, s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreatePrivateNICResponse, "scaleway.instance.v1.CreatePrivateNICResponse", &[], &[], false;
@@ -62,7 +62,7 @@ sdk::define::operation! { DeletePrivateNIC => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePrivateNIC, "Update a private NIC (Mutation).", &[], &[], false;
@@ -81,7 +81,7 @@ sdk::define::operation! { UpdatePrivateNIC => super::PrivateNIC, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteServerUserData, "Delete user data (Destructive).", &[], &[], false;
@@ -99,7 +99,7 @@ sdk::define::operation! { DeleteServerUserData => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetServerUserData, "Add/set user data (Destructive).", &[], &[], false;
@@ -118,7 +118,7 @@ sdk::define::operation! { SetServerUserData => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Binary, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateSnapshot, "Create a snapshot from a specified volume or from a QCOW2 file (BillableMutation).", &[], &[&["organization","project"]], false;
@@ -143,7 +143,7 @@ sdk::define::operation! { CreateSnapshot => super::CreateSnapshotResponse, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateSnapshotResponse, "scaleway.instance.v1.CreateSnapshotResponse", &[], &[], false;
@@ -165,7 +165,7 @@ sdk::define::operation! { DeleteSnapshot => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSnapshot, "Update a snapshot (Mutation).", &[], &[], false;
@@ -184,7 +184,7 @@ sdk::define::operation! { UpdateSnapshot => super::UpdateSnapshotResponse, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSnapshotResponse, "scaleway.instance.v1.UpdateSnapshotResponse", &[], &[], false;
@@ -222,7 +222,7 @@ sdk::define::operation! { SetSnapshot => super::SetSnapshotResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetSnapshotResponse, "scaleway.instance.v1.SetSnapshotResponse", &[], &[], false;
@@ -245,7 +245,7 @@ sdk::define::operation! { ExportSnapshot => super::ExportSnapshotResponse, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ExportSnapshotResponse, "scaleway.instance.v1.ExportSnapshotResponse", &[], &[], false;
@@ -272,7 +272,7 @@ sdk::define::operation! { CreateVolume => super::CreateVolumeResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateVolumeResponse, "scaleway.instance.v1.CreateVolumeResponse", &[], &[], false;
@@ -304,7 +304,7 @@ sdk::define::operation! { SetVolume => super::SetVolumeResponse, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetVolumeResponse, "scaleway.instance.v1.SetVolumeResponse", &[], &[], false;
@@ -325,7 +325,7 @@ sdk::define::operation! { DeleteVolume => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateVolume, "Update a volume (BillableDestructive).", &[], &[], false;
@@ -345,7 +345,7 @@ sdk::define::operation! { UpdateVolume => super::UpdateVolumeResponse, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateVolumeResponse, "scaleway.instance.v1.UpdateVolumeResponse", &[], &[], false;
@@ -368,7 +368,7 @@ sdk::define::operation! { ApplyBlockMigration => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { PlanBlockMigration, "instance/v1/Api/PlanBlockMigration (Mutation). Experimental SDK contract.", &[&["volume_id","snapshot_id"]], &[], false;
@@ -386,7 +386,7 @@ sdk::define::operation! { PlanBlockMigration => super::MigrationPlan, sdk::schem
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { MigrationPlan, "MigrationPlan", &[], &[], false;

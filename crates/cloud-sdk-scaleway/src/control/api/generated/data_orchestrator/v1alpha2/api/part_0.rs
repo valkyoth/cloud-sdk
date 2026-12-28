@@ -24,7 +24,7 @@ sdk::define::operation! { ListWorkflowDefinitions => super::ListWorkflowDefiniti
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "workflow_definitions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListWorkflowDefinitionsResponse, "scaleway.data_orchestrator.v1alpha2.ListWorkflowDefinitionsResponse", &[], &[], false;
@@ -105,7 +105,7 @@ sdk::define::operation! { CreateWorkflowDefinition => super::WorkflowDefinition,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteWorkflowDefinition, "Delete an existing workflow definition by its unique identifier (Destructive).", &[], &[], false;
@@ -122,7 +122,7 @@ sdk::define::operation! { DeleteWorkflowDefinition => super::Empty, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -142,7 +142,7 @@ sdk::define::operation! { GetWorkflowDefinition => super::WorkflowDefinition, sd
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateWorkflowDefinitionRequestCronScheduleConfig, "scaleway.data_orchestrator.v1alpha2.UpdateWorkflowDefinitionRequest.CronScheduleConfig", &[], &[], false;
@@ -171,7 +171,7 @@ sdk::define::operation! { UpdateWorkflowDefinition => super::WorkflowDefinition,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartWorkflowDefinition, "Run an existing workflow definition using its unique identifier and create a new workflow run (BillableMutation).", &[], &[], false;
@@ -190,7 +190,7 @@ sdk::define::operation! { StartWorkflowDefinition => super::WorkflowRun, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { WorkflowRun, "scaleway.data_orchestrator.v1alpha2.WorkflowRun", &[], &[], false;
@@ -291,7 +291,7 @@ sdk::define::operation! { ListWorkflowRuns => super::ListWorkflowRunsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "workflow_runs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListWorkflowRunsResponse, "scaleway.data_orchestrator.v1alpha2.ListWorkflowRunsResponse", &[], &[], false;
@@ -313,7 +313,7 @@ sdk::define::operation! { DeleteWorkflowRun => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetWorkflowRun, "Get a workflow run by its unique identifier (Read).", &[], &[], false;
@@ -330,7 +330,7 @@ sdk::define::operation! { GetWorkflowRun => super::WorkflowRun, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PauseWorkflowRun, "Pause a workflow run using its unique identifier (Destructive).", &[], &[], false;
@@ -347,7 +347,7 @@ sdk::define::operation! { PauseWorkflowRun => super::WorkflowRun, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResumeWorkflowRun, "Resume a workflow run using its unique identifier (BillableMutation).", &[], &[], false;
@@ -364,7 +364,7 @@ sdk::define::operation! { ResumeWorkflowRun => super::WorkflowRun, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { TerminateWorkflowRun, "Terminate a workflow run using its unique identifier (Destructive).", &[], &[], false;
@@ -381,7 +381,7 @@ sdk::define::operation! { TerminateWorkflowRun => super::WorkflowRun, sdk::schem
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateWorkflowVersion, "Update an existing workflow version by its unique identifier (Destructive).", &[], &[], false;
@@ -401,5 +401,5 @@ sdk::define::operation! { UpdateWorkflowVersion => super::WorkflowVersion, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

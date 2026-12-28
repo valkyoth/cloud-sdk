@@ -103,7 +103,7 @@ sdk::define::operation! { BatchCreateServers => super::BatchCreateServersRespons
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BatchCreateServersResponse, "scaleway.baremetal.v1.BatchCreateServersResponse", &[], &[], false;
@@ -266,7 +266,7 @@ sdk::define::operation! { ListOffers => super::ListOffersResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "offers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOffersResponse, "scaleway.baremetal.v1.ListOffersResponse", &[], &[], false;
@@ -385,7 +385,7 @@ sdk::define::operation! { GetOffer => super::Offer, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOptions, "List options (Read).", &[], &[], false;
@@ -405,7 +405,7 @@ sdk::define::operation! { ListOptions => super::ListOptionsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "options", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOptionsResponse, "scaleway.baremetal.v1.ListOptionsResponse", &[], &[], false;
@@ -441,7 +441,7 @@ sdk::define::operation! { GetOption => super::Option, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOS, "List available OSes (Read).", &[], &[], false;
@@ -460,7 +460,7 @@ sdk::define::operation! { ListOS => super::ListOSResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "os", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListOSResponse, "scaleway.baremetal.v1.ListOSResponse", &[], &[], false;

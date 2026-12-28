@@ -23,7 +23,7 @@ sdk::define::operation! { ListSnapshots => super::ListSnapshotsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "snapshots", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSnapshotsResponse, "scaleway.block.v1.ListSnapshotsResponse", &[], &[], false;
@@ -83,7 +83,7 @@ sdk::define::operation! { CreateSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ImportSnapshotFromObjectStorage, "Import a snapshot from a Scaleway Object Storage bucket (BillableMutation).", &[], &[], false;
@@ -105,7 +105,7 @@ sdk::define::operation! { ImportSnapshotFromObjectStorage => super::Snapshot, sd
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSnapshot, "Delete a snapshot (Destructive).", &[], &[], false;
@@ -122,7 +122,7 @@ sdk::define::operation! { DeleteSnapshot => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -142,7 +142,7 @@ sdk::define::operation! { GetSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSnapshot, "Update a snapshot (Mutation).", &[], &[], false;
@@ -162,7 +162,7 @@ sdk::define::operation! { UpdateSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ExportSnapshotToObjectStorage, "Export a snapshot to a Scaleway Object Storage bucket (BillableMutation).", &[], &[], false;
@@ -181,7 +181,7 @@ sdk::define::operation! { ExportSnapshotToObjectStorage => super::Snapshot, sdk:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVolumeTypes, "List volume types (Read).", &[], &[], false;
@@ -199,7 +199,7 @@ sdk::define::operation! { ListVolumeTypes => super::ListVolumeTypesResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "volume_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVolumeTypesResponse, "scaleway.block.v1.ListVolumeTypesResponse", &[], &[], false;
@@ -251,7 +251,7 @@ sdk::define::operation! { ListVolumes => super::ListVolumesResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "volumes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVolumesResponse, "scaleway.block.v1.ListVolumesResponse", &[], &[], false;
@@ -309,7 +309,7 @@ sdk::define::operation! { CreateVolume => super::Volume, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteVolume, "Delete a detached volume (Destructive).", &[], &[], false;
@@ -326,7 +326,7 @@ sdk::define::operation! { DeleteVolume => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetVolume, "Get a volume (Read).", &[], &[], false;
@@ -343,7 +343,7 @@ sdk::define::operation! { GetVolume => super::Volume, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateVolume, "Update a volume (BillableDestructive).", &[], &[], false;
@@ -364,5 +364,5 @@ sdk::define::operation! { UpdateVolume => super::Volume, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

@@ -15,7 +15,7 @@ sdk::define::operation! { GetAcl => super::Acl, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Acl, "scaleway.lb.v1.Acl", &[], &[], false;
@@ -251,7 +251,7 @@ sdk::define::operation! { GetBackend => super::Backend, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetCertificate, "Get an SSL/TLS certificate (Read).", &[], &[], false;
@@ -268,7 +268,7 @@ sdk::define::operation! { GetCertificate => super::Certificate, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFailoverGroups, "List LBs failover groups (Read).", &[], &[], false;
@@ -290,7 +290,7 @@ sdk::define::operation! { ListFailoverGroups => super::ListFailoverGroupsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "failover_groups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFailoverGroupsResponse, "scaleway.lb.v1.ListFailoverGroupsResponse", &[], &[], false;
@@ -323,7 +323,7 @@ sdk::define::operation! { GetFrontend => super::Frontend, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAcls, "List ACLs for a given frontend (Read).", &[], &[], false;
@@ -344,7 +344,7 @@ sdk::define::operation! { ListAcls => super::ListAclResponse, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "acls", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAclResponse, "scaleway.lb.v1.ListAclResponse", &[], &[], false;
@@ -372,7 +372,7 @@ sdk::define::operation! { ListIPs => super::ListIpsResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "ips", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListIpsResponse, "scaleway.lb.v1.ListIpsResponse", &[], &[], false;
@@ -394,7 +394,7 @@ sdk::define::operation! { GetIp => super::Ip, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLbTypes, "List all Load Balancer offer types (Read).", &[], &[], false;
@@ -412,7 +412,7 @@ sdk::define::operation! { ListLbTypes => super::ListLbTypesResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "lb_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLbTypesResponse, "scaleway.lb.v1.ListLbTypesResponse", &[], &[], false;
@@ -452,7 +452,7 @@ sdk::define::operation! { ListLbs => super::ListLbsResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "lbs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLbsResponse, "scaleway.lb.v1.ListLbsResponse", &[], &[], false;
@@ -474,5 +474,5 @@ sdk::define::operation! { GetLb => super::Lb, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

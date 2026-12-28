@@ -43,7 +43,7 @@ sdk::define::operation! { GetOS => super::OS, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDefaultPartitioningSchema, "Get default partitioning schema (Read).", &[], &[], false;
@@ -61,7 +61,7 @@ sdk::define::operation! { GetDefaultPartitioningSchema => super::SchemaOutput, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ValidatePartitioningSchema, "Validate client partitioning schema (Mutation).", &[], &[], false;
@@ -80,7 +80,7 @@ sdk::define::operation! { ValidatePartitioningSchema => super::Empty, sdk::schem
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -108,7 +108,7 @@ sdk::define::operation! { ListServers => super::ListServersResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServersResponse, "scaleway.baremetal.v1.ListServersResponse", &[], &[], false;
@@ -140,7 +140,7 @@ sdk::define::operation! { CreateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteServer, "Delete an Elastic Metal server (BillableDestructive).", &[], &[], false;
@@ -157,7 +157,7 @@ sdk::define::operation! { DeleteServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetServer, "Get a specific Elastic Metal server (Read).", &[], &[], false;
@@ -174,7 +174,7 @@ sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateServer, "Update an Elastic Metal server (Destructive).", &[], &[], false;
@@ -197,7 +197,7 @@ sdk::define::operation! { UpdateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopBMCAccess, "Stop BMC access (Destructive).", &[], &[], false;
@@ -214,7 +214,7 @@ sdk::define::operation! { StopBMCAccess => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetBMCAccess, "Get BMC access (Read).", &[], &[], false;
@@ -231,7 +231,7 @@ sdk::define::operation! { GetBMCAccess => super::BMCAccess, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BMCAccess, "scaleway.baremetal.v1.BMCAccess", &[], &[], false;
@@ -259,7 +259,7 @@ sdk::define::operation! { StartBMCAccess => super::BMCAccess, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerEvents, "List server events (Read).", &[], &[], false;
@@ -279,7 +279,7 @@ sdk::define::operation! { ListServerEvents => super::ListServerEventsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "events", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerEventsResponse, "scaleway.baremetal.v1.ListServerEventsResponse", &[], &[], false;
@@ -326,7 +326,7 @@ sdk::define::operation! { InstallServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetServerMetrics, "Return server metrics (Read).", &[], &[], false;
@@ -343,7 +343,7 @@ sdk::define::operation! { GetServerMetrics => super::GetServerMetricsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetServerMetricsResponse, "scaleway.baremetal.v1.GetServerMetricsResponse", &[], &[], false;
@@ -370,7 +370,7 @@ sdk::define::operation! { MigrateServerToMonthlyOffer => super::Server, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteOptionServer, "Delete server option (BillableDestructive).", &[], &[], false;
@@ -388,7 +388,7 @@ sdk::define::operation! { DeleteOptionServer => super::Server, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddOptionServer, "Add server option (BillableMutation).", &[], &[], false;
@@ -407,7 +407,7 @@ sdk::define::operation! { AddOptionServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RebootServer, "Reboot an Elastic Metal server (Destructive).", &[], &[], false;
@@ -426,7 +426,7 @@ sdk::define::operation! { RebootServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartServer, "Start an Elastic Metal server (BillableMutation).", &[], &[], false;
@@ -445,7 +445,7 @@ sdk::define::operation! { StartServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopServer, "Stop an Elastic Metal server (Destructive).", &[], &[], false;
@@ -462,5 +462,5 @@ sdk::define::operation! { StopServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

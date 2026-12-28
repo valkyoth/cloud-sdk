@@ -15,7 +15,7 @@ sdk::define::operation! { ListAlgorithms => super::ListAlgorithmsResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAlgorithmsResponse, "scaleway.key_manager.v1alpha1.ListAlgorithmsResponse", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { ListKeys => super::ListKeysResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListKeysResponse, "scaleway.key_manager.v1alpha1.ListKeysResponse", &[], &[], false;
@@ -130,7 +130,7 @@ sdk::define::operation! { CreateKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteKey, "Delete a key (Destructive).", &[], &[], false;
@@ -147,7 +147,7 @@ sdk::define::operation! { DeleteKey => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -167,7 +167,7 @@ sdk::define::operation! { GetKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateKey, "Update a key (BillableMutation).", &[], &[], false;
@@ -188,7 +188,7 @@ sdk::define::operation! { UpdateKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteKeyMaterial, "Delete key material (Destructive).", &[], &[], false;
@@ -206,7 +206,7 @@ sdk::define::operation! { DeleteKeyMaterial => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DisableKey, "Disable key (Destructive).", &[], &[], false;
@@ -223,7 +223,7 @@ sdk::define::operation! { DisableKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableKey, "Enable key (BillableMutation).", &[], &[], false;
@@ -240,7 +240,7 @@ sdk::define::operation! { EnableKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ImportKeyMaterialRequestEncryptedKeyMaterial, "scaleway.key_manager.v1alpha1.ImportKeyMaterialRequest.EncryptedKeyMaterial", &[], &[], false;
@@ -266,7 +266,7 @@ sdk::define::operation! { ImportKeyMaterial => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GenerateKeyMaterialImportParameters, "Generate key material import parameters (BillableMutation).", &[], &[], false;
@@ -284,7 +284,7 @@ sdk::define::operation! { GenerateKeyMaterialImportParameters => super::Generate
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GenerateKeyMaterialImportParametersResponse, "scaleway.key_manager.v1alpha1.GenerateKeyMaterialImportParametersResponse", &[], &[], false;
@@ -307,7 +307,7 @@ sdk::define::operation! { ProtectKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetPublicKey, "Get the public key in PEM format. (BillableRead).", &[], &[], false;
@@ -324,7 +324,7 @@ sdk::define::operation! { GetPublicKey => super::PublicKey, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableRead, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PublicKey, "scaleway.key_manager.v1alpha1.PublicKey", &[], &[], false;
@@ -345,7 +345,7 @@ sdk::define::operation! { RestoreKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RotateKey, "Rotate a key (BillableDestructive).", &[], &[], false;
@@ -362,7 +362,7 @@ sdk::define::operation! { RotateKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListKeyRotations, "List key rotations (Read).", &[], &[], false;
@@ -383,7 +383,7 @@ sdk::define::operation! { ListKeyRotations => super::ListKeyRotationsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rotations", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListKeyRotationsResponse, "scaleway.key_manager.v1alpha1.ListKeyRotationsResponse", &[], &[], false;
@@ -415,7 +415,7 @@ sdk::define::operation! { UnprotectKey => super::Key, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Decrypt, "Decrypt an encrypted payload (BillableMutation).", &[], &[], false;
@@ -434,7 +434,7 @@ sdk::define::operation! { Decrypt => super::DecryptResponse, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DecryptResponse, "scaleway.key_manager.v1alpha1.DecryptResponse", &[], &[], false;
@@ -459,7 +459,7 @@ sdk::define::operation! { Encrypt => super::EncryptResponse, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EncryptResponse, "scaleway.key_manager.v1alpha1.EncryptResponse", &[], &[], false;

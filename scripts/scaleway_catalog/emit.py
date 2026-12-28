@@ -139,14 +139,35 @@ sdk::define::operation! {{ {call.model.name} => super::{call.output}, sdk::schem
     body: sdk::schema::Body::{call.body}, reply: sdk::schema::Reply::{call.reply},
     pages: {page(row["progress"])},
     risk: sdk::Risk::{effect["risk"]}, precondition: {flag(effect["precondition"])},
-    sensitive_read: {flag(effect["sensitive_read"])}, experimental: {flag(row.get("stability")=="experimental")},
+    sensitive_read: {flag(effect["sensitive_read"])}, experimental: {flag(row.get("stability")=="experimental")}, deprecated: {flag(row["deprecated"])},
 }} }}
 
 '''
 
 
+def catalogue(paths: dict[str, str], files: dict[str, bytes]):
+    """Keep the discoverable set identical to the instantiated typed markers."""
+    header = "use crate::control::api::OperationInfo;\n"
+    values = [f"    OperationInfo::of::<super::{path}>(),\n"
+              for _, path in sorted(paths.items())]
+    root = []
+    for offset in range(0, len(values), 400):
+        module = f"catalogue_{offset // 400}"
+        require(module + ".rs" not in files and module + "/mod.rs" not in files,
+                "reserved catalogue module name")
+        root.append(f"mod {module};\n")
+        chunk = "".join(values[offset:offset + 400])
+        files[module+".rs"] = (HEADER + header + "pub(super) static ITEMS: &[OperationInfo] = &[\n"
+                              + chunk + "];\n").encode()
+    indices = "".join(f"    catalogue_{n}::ITEMS,\n" for n in range(len(root)))
+    root.append("pub(super) static CATALOGUE: &[&[crate::control::api::OperationInfo]] = &[\n"
+                + indices + "];\n")
+    files["mod.rs"] += "".join(root).encode()
+
+
 def render(projections: dict[tuple, Projection]) -> dict[str,bytes]:
     files, modules, patterns, identifiers = {}, {}, set(), set()
+    paths = {}
     for path, block in sorted(projections.items()):
         root = PurePosixPath()
         for part in path:
@@ -159,6 +180,7 @@ def render(projections: dict[tuple, Projection]) -> dict[str,bytes]:
             entry = descriptor(model,patterns)
             if name in calls:
                 entry += operation(calls[name],identifiers)
+                paths[calls[name].wire["id"]] = "::".join((*path, name))
             require(entry.count("\n")<480,"oversized model")
             if lines.count("\n")+entry.count("\n")>480:
                 contents.append(lines)
@@ -176,5 +198,7 @@ def render(projections: dict[tuple, Projection]) -> dict[str,bytes]:
         require(str(name) not in files,"ambiguous generated module")
         decl = "".join(f'/// {part.replace("_"," ")} contracts.\npub mod {part};\n' for part in sorted(names))
         files[str(name)] = (HEADER+decl).encode()
+    require(len(paths) == len(identifiers) and len(paths) > 0, "missing catalogue entry")
+    catalogue(paths, files)
     files.update(compile_patterns(patterns))
     return files

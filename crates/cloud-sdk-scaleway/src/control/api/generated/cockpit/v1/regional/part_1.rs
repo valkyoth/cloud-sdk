@@ -20,7 +20,7 @@ sdk::define::operation! { UpdateDataSource => super::DataSource, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListExporters, "List data exports (Read).", &[], &[], false;
@@ -41,7 +41,7 @@ sdk::define::operation! { ListExporters => super::ListExportersResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "exporters", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListExportersResponse, "scaleway.cockpit.v1.ListExportersResponse", &[], &[], false;
@@ -105,7 +105,7 @@ sdk::define::operation! { CreateExporter => super::Exporter, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteExporter, "Delete a data export (Destructive).", &[], &[], false;
@@ -122,7 +122,7 @@ sdk::define::operation! { DeleteExporter => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetExporter, "Get a data export (Read).", &[], &[], false;
@@ -139,7 +139,7 @@ sdk::define::operation! { GetExporter => super::Exporter, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateExporter, "Update a data export (BillableDestructive).", &[], &[&["datadog_destination","otlp_destination"]], false;
@@ -161,7 +161,7 @@ sdk::define::operation! { UpdateExporter => super::Exporter, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProducts, "List Scaleway products (Read).", &[], &[], false;
@@ -180,7 +180,7 @@ sdk::define::operation! { ListProducts => super::ListProductsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "products_list", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProductsResponse, "scaleway.cockpit.v1.ListProductsResponse", &[], &[], false;
@@ -210,7 +210,7 @@ sdk::define::operation! { GetRulesCount => super::GetRulesCountResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetRulesCountResponse, "scaleway.cockpit.v1.GetRulesCountResponse", &[], &[], false;
@@ -243,7 +243,7 @@ sdk::define::operation! { ListTokens => super::ListTokensResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "tokens", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTokensResponse, "scaleway.cockpit.v1.ListTokensResponse", &[], &[], false;
@@ -278,7 +278,7 @@ sdk::define::operation! { CreateToken => super::Token, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteToken, "Delete a token (Destructive).", &[], &[], false;
@@ -295,7 +295,7 @@ sdk::define::operation! { DeleteToken => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetToken, "Get a token (Read).", &[], &[], false;
@@ -312,7 +312,7 @@ sdk::define::operation! { GetToken => super::Token, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetUsageOverview, "Get data source usage overview (Read).", &[], &[], false;
@@ -330,7 +330,7 @@ sdk::define::operation! { GetUsageOverview => super::UsageOverview, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UsageOverview, "scaleway.cockpit.v1.UsageOverview", &[], &[], false;

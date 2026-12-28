@@ -16,7 +16,7 @@ sdk::define::operation! { RemoveBackendServers => super::Backend, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddBackendServers, "Add a set of backend servers to a given backend (Mutation).", &[], &[], false;
@@ -34,7 +34,7 @@ sdk::define::operation! { AddBackendServers => super::Backend, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetBackendServers, "Define all backend servers for a given backend (Destructive).", &[], &[], false;
@@ -52,7 +52,7 @@ sdk::define::operation! { SetBackendServers => super::Backend, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteCertificate, "Delete an SSL/TLS certificate (Destructive).", &[], &[], false;
@@ -69,7 +69,7 @@ sdk::define::operation! { DeleteCertificate => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateCertificate, "Update an SSL/TLS certificate (Mutation).", &[], &[], false;
@@ -87,7 +87,7 @@ sdk::define::operation! { UpdateCertificate => super::Certificate, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteFrontend, "Delete a frontend (Destructive).", &[], &[], false;
@@ -104,7 +104,7 @@ sdk::define::operation! { DeleteFrontend => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateFrontend, "Update a frontend (Destructive).", &[], &[], false;
@@ -130,7 +130,7 @@ sdk::define::operation! { UpdateFrontend => super::Frontend, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateAcl, "Create an ACL for a given frontend (Mutation).", &[], &[], false;
@@ -152,7 +152,7 @@ sdk::define::operation! { CreateAcl => super::Acl, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AclSpec, "scaleway.lb.v1.AclSpec", &[], &[], false;
@@ -179,7 +179,7 @@ sdk::define::operation! { SetAcls => super::SetAclsResponse, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetAclsResponse, "scaleway.lb.v1.SetAclsResponse", &[], &[], false;
@@ -205,7 +205,7 @@ sdk::define::operation! { CreateIp => super::Ip, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ReleaseIp, "Delete an IP address (Destructive).", &[], &[], false;
@@ -222,7 +222,7 @@ sdk::define::operation! { ReleaseIp => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateIp, "Update an IP address (Destructive).", &[], &[], false;
@@ -242,7 +242,7 @@ sdk::define::operation! { UpdateIp => super::Ip, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSubscriber, "Delete a subscriber (Destructive).", &[], &[], false;
@@ -259,7 +259,7 @@ sdk::define::operation! { DeleteSubscriber => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SubscribeToLb, "Subscribe a subscriber to alerts for a given Load Balancer (Mutation).", &[], &[], false;
@@ -277,7 +277,7 @@ sdk::define::operation! { SubscribeToLb => super::Lb, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UnsubscribeFromLb, "Unsubscribe a subscriber from alerts for a given Load Balancer (Destructive).", &[], &[], false;
@@ -294,7 +294,7 @@ sdk::define::operation! { UnsubscribeFromLb => super::Lb, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateLb, "Create a Load Balancer (BillableMutation).", &[], &[&["organization_id","project_id"]], false;
@@ -322,7 +322,7 @@ sdk::define::operation! { CreateLb => super::Lb, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteLb, "Delete a Load Balancer (Destructive).", &[], &[], false;
@@ -340,7 +340,7 @@ sdk::define::operation! { DeleteLb => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateLb, "Update a Load Balancer (Destructive).", &[], &[], false;
@@ -361,7 +361,7 @@ sdk::define::operation! { UpdateLb => super::Lb, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachIpamIP, "Attach a public IPAM IP address to a Load Balancer (Mutation).", &[], &[], false;
@@ -379,7 +379,7 @@ sdk::define::operation! { AttachIpamIP => super::Lb, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AttachPrivateNetwork, "Attach a Load Balancer to a Private Network (Mutation).", &[], &[], false;
@@ -398,7 +398,7 @@ sdk::define::operation! { AttachPrivateNetwork => super::PrivateNetwork, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { HealthCheckInput, "scaleway.lb.v1.HealthCheck", &[], &[&["tcp_config","mysql_config","pgsql_config","ldap_config","redis_config","http_config","https_config"]], false;
@@ -454,7 +454,7 @@ sdk::define::operation! { CreateBackend => super::Backend, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateCertificateRequestLetsencryptConfig, "scaleway.lb.v1.CreateCertificateRequest.LetsencryptConfig", &[], &[], false;

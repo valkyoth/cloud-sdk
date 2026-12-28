@@ -19,7 +19,7 @@ sdk::define::operation! { ListApplications => super::ListApplicationsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "applications", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListApplicationsResponse, "scaleway.qaas.v1alpha1.ListApplicationsResponse", &[], &[], false;
@@ -50,7 +50,7 @@ sdk::define::operation! { GetApplication => super::Application, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBookings, "List all bookings according the filter (Read).", &[], &[], false;
@@ -71,7 +71,7 @@ sdk::define::operation! { ListBookings => super::ListBookingsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "bookings", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBookingsResponse, "scaleway.qaas.v1alpha1.ListBookingsResponse", &[], &[], false;
@@ -106,7 +106,7 @@ sdk::define::operation! { GetBooking => super::Booking, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateBooking, "Update booking information (Mutation).", &[], &[], false;
@@ -124,7 +124,7 @@ sdk::define::operation! { UpdateBooking => super::Booking, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListJobs, "List all jobs within a project or session (Read).", &[], &[&["session_id","project_id"]], false;
@@ -146,7 +146,7 @@ sdk::define::operation! { ListJobs => super::ListJobsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "jobs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListJobsResponse, "scaleway.qaas.v1alpha1.ListJobsResponse", &[], &[], false;
@@ -197,7 +197,7 @@ sdk::define::operation! { CreateJob => super::Job, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteJob, "Delete a job (Destructive).", &[], &[], false;
@@ -214,7 +214,7 @@ sdk::define::operation! { DeleteJob => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -234,7 +234,7 @@ sdk::define::operation! { GetJob => super::Job, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateJob, "Update job information (Mutation).", &[], &[], false;
@@ -253,7 +253,7 @@ sdk::define::operation! { UpdateJob => super::Job, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CancelJob, "Cancel a job (Destructive).", &[], &[], false;
@@ -270,7 +270,7 @@ sdk::define::operation! { CancelJob => super::Job, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetJobCircuit, "Get a job circuit (Read).", &[], &[], false;
@@ -287,7 +287,7 @@ sdk::define::operation! { GetJobCircuit => super::JobCircuitOutput, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { JobCircuitOutput, "scaleway.qaas.v1alpha1.JobCircuit", &[], &[&["perceval_circuit","qiskit_circuit"]], false;
@@ -312,7 +312,7 @@ sdk::define::operation! { ListJobResults => super::ListJobResultsResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "job_results", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListJobResultsResponse, "scaleway.qaas.v1alpha1.ListJobResultsResponse", &[], &[], false;
@@ -344,7 +344,7 @@ sdk::define::operation! { ListModels => super::ListModelsResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "models", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListModelsResponse, "scaleway.qaas.v1alpha1.ListModelsResponse", &[], &[], false;
@@ -375,7 +375,7 @@ sdk::define::operation! { CreateModel => super::Model, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetModel, "Get model information (Read).", &[], &[], false;
@@ -392,7 +392,7 @@ sdk::define::operation! { GetModel => super::Model, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPlatforms, "List all available platforms (Read).", &[], &[], false;
@@ -416,7 +416,7 @@ sdk::define::operation! { ListPlatforms => super::ListPlatformsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "platforms", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPlatformsResponse, "scaleway.qaas.v1alpha1.ListPlatformsResponse", &[], &[], false;

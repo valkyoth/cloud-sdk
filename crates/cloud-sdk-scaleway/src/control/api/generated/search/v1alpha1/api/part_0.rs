@@ -26,7 +26,7 @@ sdk::define::operation! { SearchResources => super::SearchResourcesResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "resources", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Absent }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SearchResourcesResponse, "scaleway.search.v1alpha1.SearchResourcesResponse", &[], &[], false;

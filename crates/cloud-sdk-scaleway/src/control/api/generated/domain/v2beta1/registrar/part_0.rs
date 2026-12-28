@@ -145,7 +145,7 @@ sdk::define::operation! { BuyDomains => super::OrderResponse, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { OrderResponse, "scaleway.domain.v2beta1.OrderResponse", &[], &[], false;
@@ -177,7 +177,7 @@ sdk::define::operation! { CheckContactsCompatibility => super::CheckContactsComp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CheckContactsCompatibilityResponse, "scaleway.domain.v2beta1.CheckContactsCompatibilityResponse", &[], &[], false;
@@ -229,7 +229,7 @@ sdk::define::operation! { ListContacts => super::ListContactsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "contacts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListContactsResponse, "scaleway.domain.v2beta1.ListContactsResponse", &[], &[], false;
@@ -371,7 +371,7 @@ sdk::define::operation! { CreateContact => super::Contact, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetContact, "Get a contact (Read).", &[], &[], false;
@@ -388,7 +388,7 @@ sdk::define::operation! { GetContact => super::Contact, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateContact, "Update contact (Mutation).", &[], &[], false;
@@ -425,7 +425,7 @@ sdk::define::operation! { UpdateContact => super::Contact, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomains, "List domains (Read).", &[], &[], false;
@@ -450,7 +450,7 @@ sdk::define::operation! { ListDomains => super::ListDomainsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomainsResponse, "scaleway.domain.v2beta1.ListDomainsResponse", &[], &[], false;

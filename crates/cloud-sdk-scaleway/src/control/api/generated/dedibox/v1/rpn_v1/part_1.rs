@@ -16,7 +16,7 @@ sdk::define::operation! { UpdateRpnGroupName => super::RpnGroup, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { RpnGroupInvite, "dedibox/v1/RpnV1Api/RpnGroupInvite (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -35,7 +35,7 @@ sdk::define::operation! { RpnGroupInvite => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { LeaveRpnGroup, "dedibox/v1/RpnV1Api/LeaveRpnGroup (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -53,7 +53,7 @@ sdk::define::operation! { LeaveRpnGroup => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRpnGroupMembers, "dedibox/v1/RpnV1Api/DeleteRpnGroupMembers (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -71,7 +71,7 @@ sdk::define::operation! { DeleteRpnGroupMembers => super::RpnGroup, sdk::schema:
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { AddRpnGroupMembers, "dedibox/v1/RpnV1Api/AddRpnGroupMembers (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -90,7 +90,7 @@ sdk::define::operation! { AddRpnGroupMembers => super::RpnGroup, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { AcceptRpnInvite, "dedibox/v1/RpnV1Api/AcceptRpnInvite (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -107,7 +107,7 @@ sdk::define::operation! { AcceptRpnInvite => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { RefuseRpnInvite, "dedibox/v1/RpnV1Api/RefuseRpnInvite (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -124,5 +124,5 @@ sdk::define::operation! { RefuseRpnInvite => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }

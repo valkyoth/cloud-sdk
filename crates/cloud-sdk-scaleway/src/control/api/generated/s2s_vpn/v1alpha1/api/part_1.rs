@@ -20,7 +20,7 @@ sdk::define::operation! { CreateRoutingPolicy => super::RoutingPolicy, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRoutingPolicy, "Delete a routing policy (Destructive).", &[], &[], false;
@@ -37,7 +37,7 @@ sdk::define::operation! { DeleteRoutingPolicy => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetRoutingPolicy, "Get routing policy (Read).", &[], &[], false;
@@ -54,7 +54,7 @@ sdk::define::operation! { GetRoutingPolicy => super::RoutingPolicy, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateRoutingPolicy, "Update a routing policy (Destructive).", &[], &[], false;
@@ -75,7 +75,7 @@ sdk::define::operation! { UpdateRoutingPolicy => super::RoutingPolicy, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVpnGatewayTypes, "List VPN gateway types (Read).", &[], &[], false;
@@ -93,7 +93,7 @@ sdk::define::operation! { ListVpnGatewayTypes => super::ListVpnGatewayTypesRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "gateway_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVpnGatewayTypesResponse, "scaleway.s2s_vpn.v1alpha1.ListVpnGatewayTypesResponse", &[], &[], false;
@@ -132,7 +132,7 @@ sdk::define::operation! { ListVpnGateways => super::ListVpnGatewaysResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "gateways", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVpnGatewaysResponse, "scaleway.s2s_vpn.v1alpha1.ListVpnGatewaysResponse", &[], &[], false;
@@ -217,7 +217,7 @@ sdk::define::operation! { CreateVpnGateway => super::VpnGateway, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteVpnGateway, "Delete a VPN gateway (Destructive).", &[], &[], false;
@@ -234,7 +234,7 @@ sdk::define::operation! { DeleteVpnGateway => super::VpnGateway, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetVpnGateway, "Get a VPN gateway (Read).", &[], &[], false;
@@ -251,7 +251,7 @@ sdk::define::operation! { GetVpnGateway => super::VpnGateway, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateVpnGateway, "Update a VPN gateway (Mutation).", &[], &[], false;
@@ -270,5 +270,5 @@ sdk::define::operation! { UpdateVpnGateway => super::VpnGateway, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

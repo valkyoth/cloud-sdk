@@ -8,16 +8,19 @@ use cloud_sdk::{Method, ServiceId, operation::OperationId};
 use core::fmt;
 
 pub mod archives;
+mod catalogue;
 mod define;
 mod dispatch;
 mod fields;
 mod input;
 mod intent;
 mod output;
+mod pager;
 mod response;
 mod schema;
 mod special;
 mod validation;
+mod watcher;
 mod wire;
 
 #[cfg(test)]
@@ -25,6 +28,7 @@ mod tests;
 
 #[rustfmt::skip]
 mod generated;
+pub use catalogue::{OperationInfo, Pagination, find_operation, operations};
 pub use dispatch::{Authorized, CallError, Prepared, Reviewed};
 pub use fields::{
     Array, Bytes, DataType, Decimal, Dictionary, Field, Item, Object, Point, Structured, Text,
@@ -33,8 +37,10 @@ pub use generated::*;
 pub use input::Record;
 pub use intent::*;
 pub use output::{Entries, List, Observed, Presence, View};
+pub use pager::{PageError, PageStorage, ReadPager};
 pub use response::{ControlResponse, Page};
 pub use special::Measurement;
+pub use watcher::{JobObservation, JobPolling, JobWatch, JobWatchError};
 
 use input::{Assigned, Part};
 use schema::{Definition, Member, Rule};
@@ -106,6 +112,9 @@ pub trait Operation: Model + schema::Source {
     const RISK: Risk;
     /// True for customer SDK contracts without a listed public HTTP schema.
     const EXPERIMENTAL: bool;
+    /// True if the source marks this individual operation deprecated.
+    /// The SDK does not switch wire versions automatically.
+    const DEPRECATED: bool;
 
     /// Admit only a location in this operation's source contract.
     fn route(locality: Locality) -> Result<ControlPlane> {

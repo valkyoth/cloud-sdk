@@ -15,7 +15,7 @@ sdk::define::operation! { GetIPv6Block => super::IPv6Block, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { IPv6Block, "IPv6Block", &[], &[], false;
@@ -42,7 +42,7 @@ sdk::define::operation! { GetIPv6BlockQuotas => super::GetIPv6BlockQuotasRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { GetIPv6BlockQuotasResponse, "GetIPv6BlockQuotasResponse", &[], &[], false;
@@ -69,7 +69,7 @@ sdk::define::operation! { ListIPv6Blocks => super::ListIPv6BlocksResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListIPv6BlocksResponse, "ListIPv6BlocksResponse", &[], &[], false;
@@ -91,7 +91,7 @@ sdk::define::operation! { ListIPv6BlockSubnetsAvailable => super::ListIPv6BlockS
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListIPv6BlockSubnetsAvailableResponse, "ListIPv6BlockSubnetsAvailableResponse", &[], &[], false;
@@ -118,7 +118,7 @@ sdk::define::operation! { CreateIPv6Block => super::IPv6Block, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteIPv6Block, "dedibox/v1/IPv6BlockApi/DeleteIPv6Block (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -135,7 +135,7 @@ sdk::define::operation! { DeleteIPv6Block => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -156,7 +156,7 @@ sdk::define::operation! { UpdateIPv6Block => super::IPv6Block, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CreateIPv6BlockSubnet, "dedibox/v1/IPv6BlockApi/CreateIPv6BlockSubnet (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -175,5 +175,5 @@ sdk::define::operation! { CreateIPv6BlockSubnet => super::IPv6Block, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }

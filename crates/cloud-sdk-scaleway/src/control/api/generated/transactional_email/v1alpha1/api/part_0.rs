@@ -21,7 +21,7 @@ sdk::define::operation! { ListBlocklists => super::ListBlocklistsResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "blocklists", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBlocklistsResponse, "scaleway.transactional_email.v1alpha1.ListBlocklistsResponse", &[], &[], false;
@@ -58,7 +58,7 @@ sdk::define::operation! { BulkCreateBlocklists => super::BulkCreateBlocklistsRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BulkCreateBlocklistsResponse, "scaleway.transactional_email.v1alpha1.BulkCreateBlocklistsResponse", &[], &[], false;
@@ -79,7 +79,7 @@ sdk::define::operation! { DeleteBlocklist => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -104,7 +104,7 @@ sdk::define::operation! { ListDomains => super::ListDomainsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomainsResponse, "scaleway.transactional_email.v1alpha1.ListDomainsResponse", &[], &[], false;
@@ -191,7 +191,7 @@ sdk::define::operation! { CreateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomain, "Get information about a domain (Read).", &[], &[], false;
@@ -208,7 +208,7 @@ sdk::define::operation! { GetDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDomain, "Update a domain (Destructive).", &[], &[], false;
@@ -226,7 +226,7 @@ sdk::define::operation! { UpdateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CheckDomain, "Domain DNS check (Mutation).", &[], &[], false;
@@ -243,7 +243,7 @@ sdk::define::operation! { CheckDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RevokeDomain, "Delete a domain (Destructive).", &[], &[], false;
@@ -260,7 +260,7 @@ sdk::define::operation! { RevokeDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomainLastStatus, "Display SPF, DKIM, DMARC and MX records status and potential errors (Read).", &[], &[], false;
@@ -277,7 +277,7 @@ sdk::define::operation! { GetDomainLastStatus => super::DomainLastStatus, sdk::s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DomainLastStatus, "scaleway.transactional_email.v1alpha1.DomainLastStatus", &[], &[], false;
@@ -348,7 +348,7 @@ sdk::define::operation! { ListEmails => super::ListEmailsResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "emails", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListEmailsResponse, "scaleway.transactional_email.v1alpha1.ListEmailsResponse", &[], &[], false;
@@ -424,7 +424,7 @@ sdk::define::operation! { CreateEmail => super::CreateEmailResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateEmailResponse, "scaleway.transactional_email.v1alpha1.CreateEmailResponse", &[], &[], false;
@@ -445,7 +445,7 @@ sdk::define::operation! { GetEmail => super::Email, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CancelEmail, "Cancel an email (Destructive).", &[], &[], false;
@@ -462,5 +462,5 @@ sdk::define::operation! { CancelEmail => super::Email, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

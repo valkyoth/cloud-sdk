@@ -18,7 +18,7 @@ sdk::define::operation! { CreateServer => super::Service, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteServer, "Delete a baremetal server (Destructive).", &[], &[], false;
@@ -35,7 +35,7 @@ sdk::define::operation! { DeleteServer => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateServer, "Update a baremetal server (Destructive).", &[], &[], false;
@@ -54,7 +54,7 @@ sdk::define::operation! { UpdateServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateServerBackup, "dedibox/v1/Api/UpdateServerBackup (Destructive).", &[], &[], false;
@@ -74,7 +74,7 @@ sdk::define::operation! { UpdateServerBackup => super::Backup, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopBMCAccess, "Stop BMC (Baseboard Management Controller) access for a given baremetal server (Destructive).", &[], &[], false;
@@ -91,7 +91,7 @@ sdk::define::operation! { StopBMCAccess => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartBMCAccess, "Start BMC (Baseboard Management Controller) access for a given baremetal server (Mutation).", &[], &[], false;
@@ -109,7 +109,7 @@ sdk::define::operation! { StartBMCAccess => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CancelServerInstall, "Cancels the current (running) server installation (Destructive).", &[], &[], false;
@@ -126,7 +126,7 @@ sdk::define::operation! { CancelServerInstall => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { InstallPartition, "scaleway.dedibox.v1.InstallPartition", &[], &[], false;
@@ -162,7 +162,7 @@ sdk::define::operation! { InstallServer => super::ServerInstall, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RebootServer, "Reboot a baremetal server (Destructive).", &[], &[], false;
@@ -179,7 +179,7 @@ sdk::define::operation! { RebootServer => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopRescue, "Stop rescue on baremetal server (Destructive).", &[], &[], false;
@@ -196,7 +196,7 @@ sdk::define::operation! { StopRescue => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartRescue, "Start in rescue baremetal server (Destructive).", &[], &[], false;
@@ -214,7 +214,7 @@ sdk::define::operation! { StartRescue => super::Rescue, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StartServer, "Start a baremetal server (BillableMutation).", &[], &[], false;
@@ -231,7 +231,7 @@ sdk::define::operation! { StartServer => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { StopServer, "Stop a baremetal server (Destructive).", &[], &[], false;
@@ -248,7 +248,7 @@ sdk::define::operation! { StopServer => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SubscribeServerOption, "Subscribe server option (BillableMutation).", &[], &[], false;
@@ -266,7 +266,7 @@ sdk::define::operation! { SubscribeServerOption => super::Service, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SubscribeStorageOptions, "Subscribe storage server option (BillableMutation).", &[], &[], false;
@@ -284,7 +284,7 @@ sdk::define::operation! { SubscribeStorageOptions => super::SubscribeStorageOpti
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SubscribeStorageOptionsResponse, "scaleway.dedibox.v1.SubscribeStorageOptionsResponse", &[], &[], false;
@@ -306,7 +306,7 @@ sdk::define::operation! { UpdateServerTags => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatableRaidArray, "scaleway.dedibox.v1.UpdatableRaidArray", &[], &[], false;
@@ -330,7 +330,7 @@ sdk::define::operation! { UpdateRaid => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteService, "Delete a specific service (BillableDestructive).", &[], &[], false;
@@ -347,7 +347,7 @@ sdk::define::operation! { DeleteService => super::Service, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetService, "Get a specific service (Mutation).", &[], &[], false;
@@ -364,5 +364,5 @@ sdk::define::operation! { GetService => super::Service, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

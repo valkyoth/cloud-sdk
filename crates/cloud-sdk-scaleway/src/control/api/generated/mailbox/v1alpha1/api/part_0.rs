@@ -20,7 +20,7 @@ sdk::define::operation! { ListAliases => super::ListAliasesResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "aliases", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListAliasesResponse, "scaleway.mailbox.v1alpha1.ListAliasesResponse", &[], &[], false;
@@ -54,7 +54,7 @@ sdk::define::operation! { CreateAlias => super::Alias, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteAlias, "Delete an alias by its ID. (Destructive).", &[], &[], false;
@@ -71,7 +71,7 @@ sdk::define::operation! { DeleteAlias => super::Alias, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetAlias, "Get an alias by its ID. (Read).", &[], &[], false;
@@ -88,7 +88,7 @@ sdk::define::operation! { GetAlias => super::Alias, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateAlias, "Update an alias by its ID. (Mutation).", &[], &[], false;
@@ -106,7 +106,7 @@ sdk::define::operation! { UpdateAlias => super::Alias, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BatchCreateMailboxesRequestMailboxParameters, "scaleway.mailbox.v1alpha1.BatchCreateMailboxesRequest.MailboxParameters", &[], &[], false;
@@ -131,7 +131,7 @@ sdk::define::operation! { BatchCreateMailboxes => super::BatchCreateMailboxesRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { BatchCreateMailboxesResponse, "scaleway.mailbox.v1alpha1.BatchCreateMailboxesResponse", &[], &[], false;
@@ -173,7 +173,7 @@ sdk::define::operation! { ListDomains => super::ListDomainsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "domains", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDomainsResponse, "scaleway.mailbox.v1alpha1.ListDomainsResponse", &[], &[], false;
@@ -211,7 +211,7 @@ sdk::define::operation! { CreateDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDomain, "Delete a domain by its ID. (Destructive).", &[], &[], false;
@@ -228,7 +228,7 @@ sdk::define::operation! { DeleteDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomain, "Get a domain by its ID. (Read).", &[], &[], false;
@@ -245,7 +245,7 @@ sdk::define::operation! { GetDomain => super::Domain, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomainRecords, "Get domain records by its ID. (Read).", &[], &[], false;
@@ -262,7 +262,7 @@ sdk::define::operation! { GetDomainRecords => super::GetDomainRecordsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDomainRecordsResponse, "scaleway.mailbox.v1alpha1.GetDomainRecordsResponse", &[], &[], false;
@@ -307,7 +307,7 @@ sdk::define::operation! { ValidateDomainRecords => super::Empty, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -333,7 +333,7 @@ sdk::define::operation! { ListForwardings => super::ListForwardingsResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "forwardings", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListForwardingsResponse, "scaleway.mailbox.v1alpha1.ListForwardingsResponse", &[], &[], false;
@@ -365,7 +365,7 @@ sdk::define::operation! { CreateForwarding => super::Forwarding, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteForwarding, "Delete a forwarding rule by its ID. (Destructive).", &[], &[], false;
@@ -382,7 +382,7 @@ sdk::define::operation! { DeleteForwarding => super::Forwarding, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetForwarding, "Get a forwarding rule by its ID. (Read).", &[], &[], false;
@@ -399,7 +399,7 @@ sdk::define::operation! { GetForwarding => super::Forwarding, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateForwarding, "Update a forwarding rule s destination email address by its ID. (Destructive).", &[], &[], false;
@@ -417,7 +417,7 @@ sdk::define::operation! { UpdateForwarding => super::Forwarding, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListMailboxes, "List mailboxes in an organization. (Read).", &[], &[], false;
@@ -440,7 +440,7 @@ sdk::define::operation! { ListMailboxes => super::ListMailboxesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "mailboxes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListMailboxesResponse, "scaleway.mailbox.v1alpha1.ListMailboxesResponse", &[], &[], false;
@@ -462,5 +462,5 @@ sdk::define::operation! { DeleteMailbox => super::Mailbox, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

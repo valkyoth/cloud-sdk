@@ -20,7 +20,7 @@ sdk::define::operation! { ListPrivileges => super::ListPrivilegesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "privileges", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPrivilegesResponse, "scaleway.rdb.v1.ListPrivilegesResponse", &[], &[], false;
@@ -52,7 +52,7 @@ sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "users", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUsersResponse, "scaleway.rdb.v1.ListUsersResponse", &[], &[], false;
@@ -79,7 +79,7 @@ sdk::define::operation! { GetInstanceLog => super::InstanceLog, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypes, "List available node types (Read).", &[], &[], false;
@@ -98,7 +98,7 @@ sdk::define::operation! { ListNodeTypes => super::ListNodeTypesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "node_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypesResponse, "scaleway.rdb.v1.ListNodeTypesResponse", &[], &[], false;
@@ -151,7 +151,7 @@ sdk::define::operation! { GetReadReplica => super::ReadReplica, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSnapshots, "List snapshots (Read).", &[], &[], false;
@@ -174,7 +174,7 @@ sdk::define::operation! { ListSnapshots => super::ListSnapshotsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "snapshots", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSnapshotsResponse, "scaleway.rdb.v1.ListSnapshotsResponse", &[], &[], false;
@@ -216,7 +216,7 @@ sdk::define::operation! { GetSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateDatabaseBackup, "Create a database backup (BillableMutation).", &[], &[], false;
@@ -236,7 +236,7 @@ sdk::define::operation! { CreateDatabaseBackup => super::DatabaseBackup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDatabaseBackup, "Delete a database backup (Destructive).", &[], &[], false;
@@ -253,7 +253,7 @@ sdk::define::operation! { DeleteDatabaseBackup => super::DatabaseBackup, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDatabaseBackup, "Update a database backup (BillableDestructive).", &[], &[], false;
@@ -272,7 +272,7 @@ sdk::define::operation! { UpdateDatabaseBackup => super::DatabaseBackup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ExportDatabaseBackup, "Export a database backup (BillableMutation).", &[], &[], false;
@@ -289,7 +289,7 @@ sdk::define::operation! { ExportDatabaseBackup => super::DatabaseBackup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreDatabaseBackup, "Restore a database backup (BillableDestructive).", &[], &[], false;
@@ -308,7 +308,7 @@ sdk::define::operation! { RestoreDatabaseBackup => super::DatabaseBackup, sdk::s
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteEndpoint, "Delete a Database Instance endpoint (Destructive).", &[], &[], false;
@@ -325,7 +325,7 @@ sdk::define::operation! { DeleteEndpoint => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -346,7 +346,7 @@ sdk::define::operation! { MigrateEndpoint => super::Endpoint, sdk::schema::Spec 
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { InstanceSettingInput, "scaleway.rdb.v1.InstanceSetting", &[], &[], false;
@@ -412,7 +412,7 @@ sdk::define::operation! { CreateInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteInstance, "Delete a Database Instance (Destructive).", &[], &[], false;
@@ -429,7 +429,7 @@ sdk::define::operation! { DeleteInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { LogsPolicyInput, "scaleway.rdb.v1.LogsPolicy", &[], &[], false;
@@ -460,7 +460,7 @@ sdk::define::operation! { UpdateInstance => super::Instance, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteInstanceACLRules, "Delete ACL rules of a Database Instance (Destructive).", &[], &[], false;
@@ -478,5 +478,5 @@ sdk::define::operation! { DeleteInstanceACLRules => super::DeleteInstanceACLRule
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

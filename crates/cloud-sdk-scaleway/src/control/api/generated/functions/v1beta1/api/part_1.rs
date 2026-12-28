@@ -21,7 +21,7 @@ sdk::define::operation! { CreateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteNamespace, "Delete an existing namespace (Destructive).", &[], &[], false;
@@ -38,7 +38,7 @@ sdk::define::operation! { DeleteNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetNamespace, "Get a namespace (Read).", &[], &[], false;
@@ -55,7 +55,7 @@ sdk::define::operation! { GetNamespace => super::Namespace, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateNamespace, "Update an existing namespace (Destructive).", &[], &[], false;
@@ -76,7 +76,7 @@ sdk::define::operation! { UpdateNamespace => super::Namespace, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFunctionRuntimes, "List function runtimes (Read).", &[], &[], false;
@@ -92,7 +92,7 @@ sdk::define::operation! { ListFunctionRuntimes => super::ListFunctionRuntimesRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFunctionRuntimesResponse, "scaleway.functions.v1beta1.ListFunctionRuntimesResponse", &[], &[], false;
@@ -131,7 +131,7 @@ sdk::define::operation! { ListTokens => super::ListTokensResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "tokens", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTokensResponse, "scaleway.functions.v1beta1.ListTokensResponse", &[], &[], false;
@@ -167,7 +167,7 @@ sdk::define::operation! { CreateToken => super::Token, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { DeleteToken, "Delete a token (Destructive).", &[], &[], false;
@@ -184,7 +184,7 @@ sdk::define::operation! { DeleteToken => super::Token, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetToken, "Get a token (Read).", &[], &[], false;
@@ -201,7 +201,7 @@ sdk::define::operation! { GetToken => super::Token, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTriggers, "List all triggers (Read).", &[&["function_id","namespace_id","project_id"]], &[], false;
@@ -223,7 +223,7 @@ sdk::define::operation! { ListTriggers => super::ListTriggersResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "triggers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTriggersResponse, "scaleway.functions.v1beta1.ListTriggersResponse", &[], &[], false;
@@ -293,7 +293,7 @@ sdk::define::operation! { CreateTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteTrigger, "Delete a trigger (Destructive).", &[], &[], false;
@@ -310,7 +310,7 @@ sdk::define::operation! { DeleteTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetTrigger, "Get a trigger (Read).", &[], &[], false;
@@ -327,7 +327,7 @@ sdk::define::operation! { GetTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateTrigger, "Update a trigger (Mutation).", &[], &[], false;
@@ -346,5 +346,5 @@ sdk::define::operation! { UpdateTrigger => super::Trigger, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

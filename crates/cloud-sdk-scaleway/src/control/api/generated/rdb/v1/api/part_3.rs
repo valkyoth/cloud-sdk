@@ -16,7 +16,7 @@ sdk::define::operation! { CreateReadReplicaEndpoint => super::ReadReplica, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { PromoteReadReplica, "Promote a Read Replica (BillableDestructive).", &[], &[], false;
@@ -33,7 +33,7 @@ sdk::define::operation! { PromoteReadReplica => super::Instance, sdk::schema::Sp
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ResetReadReplica, "Resync a Read Replica (BillableDestructive).", &[], &[], false;
@@ -50,7 +50,7 @@ sdk::define::operation! { ResetReadReplica => super::ReadReplica, sdk::schema::S
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSnapshot, "Delete a Database Instance snapshot (Destructive).", &[], &[], false;
@@ -67,7 +67,7 @@ sdk::define::operation! { DeleteSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSnapshot, "Update a Database Instance snapshot (BillableDestructive).", &[], &[], false;
@@ -86,7 +86,7 @@ sdk::define::operation! { UpdateSnapshot => super::Snapshot, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateInstanceFromSnapshot, "Create a new Database Instance from a snapshot (BillableMutation).", &[], &[], false;
@@ -107,5 +107,5 @@ sdk::define::operation! { CreateInstanceFromSnapshot => super::Instance, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

@@ -18,7 +18,7 @@ sdk::define::operation! { ListBackendStats => super::ListBackendStatsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "backend_servers_stats", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBackendStatsResponse, "scaleway.lb.v1.ListBackendStatsResponse", &[], &[], false;
@@ -53,7 +53,7 @@ sdk::define::operation! { ListBackends => super::ListBackendsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "backends", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListBackendsResponse, "scaleway.lb.v1.ListBackendsResponse", &[], &[], false;
@@ -79,7 +79,7 @@ sdk::define::operation! { ListCertificates => super::ListCertificatesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "certificates", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListCertificatesResponse, "scaleway.lb.v1.ListCertificatesResponse", &[], &[], false;
@@ -105,7 +105,7 @@ sdk::define::operation! { ListFrontends => super::ListFrontendsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "frontends", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListFrontendsResponse, "scaleway.lb.v1.ListFrontendsResponse", &[], &[], false;
@@ -130,7 +130,7 @@ sdk::define::operation! { ListLbPrivateNetworks => super::ListLbPrivateNetworksR
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "private_network", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListLbPrivateNetworksResponse, "scaleway.lb.v1.ListLbPrivateNetworksResponse", &[], &[], false;
@@ -172,7 +172,7 @@ sdk::define::operation! { GetLbStats => super::LbStats, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: true,
 } }
 
 sdk::define::model! { LbStats, "scaleway.lb.v1.LbStats", &[], &[], false;
@@ -196,7 +196,7 @@ sdk::define::operation! { ListRoutes => super::ListRoutesResponse, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "routes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListRoutesResponse, "scaleway.lb.v1.ListRoutesResponse", &[], &[], false;
@@ -236,7 +236,7 @@ sdk::define::operation! { GetRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSubscriber, "List all subscribers (Read).", &[], &[], false;
@@ -258,7 +258,7 @@ sdk::define::operation! { ListSubscriber => super::ListSubscriberResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "subscribers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSubscriberResponse, "scaleway.lb.v1.ListSubscriberResponse", &[], &[], false;
@@ -280,7 +280,7 @@ sdk::define::operation! { GetSubscriber => super::Subscriber, sdk::schema::Spec 
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteAcl, "Delete an ACL (Destructive).", &[], &[], false;
@@ -297,7 +297,7 @@ sdk::define::operation! { DeleteAcl => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -345,7 +345,7 @@ sdk::define::operation! { UpdateAcl => super::Acl, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteBackend, "Delete a backend of a given Load Balancer (Destructive).", &[], &[], false;
@@ -362,7 +362,7 @@ sdk::define::operation! { DeleteBackend => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateBackend, "Update a backend of a given Load Balancer (Destructive).", &[], &[], false;
@@ -399,7 +399,7 @@ sdk::define::operation! { UpdateBackend => super::Backend, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { HealthCheckTcpConfigInput, "scaleway.lb.v1.HealthCheck.TcpConfig", &[], &[], false;
@@ -468,5 +468,5 @@ sdk::define::operation! { UpdateHealthCheck => super::HealthCheck, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

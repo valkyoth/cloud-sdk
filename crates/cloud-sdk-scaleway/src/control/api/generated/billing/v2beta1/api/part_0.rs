@@ -21,7 +21,7 @@ sdk::define::operation! { ListConsumptions => super::ListConsumptionsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "consumptions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListConsumptionsResponse, "scaleway.billing.v2beta1.ListConsumptionsResponse", &[], &[], false;
@@ -68,7 +68,7 @@ sdk::define::operation! { ListDiscounts => super::ListDiscountsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "discounts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDiscountsResponse, "scaleway.billing.v2beta1.ListDiscountsResponse", &[], &[], false;
@@ -122,7 +122,7 @@ sdk::define::operation! { ExportInvoices => super::File, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "content", kind: sdk::schema::Collection::File, total: sdk::schema::Total::Absent }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;
@@ -151,7 +151,7 @@ sdk::define::operation! { ListInvoices => super::ListInvoicesResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "invoices", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInvoicesResponse, "scaleway.billing.v2beta1.ListInvoicesResponse", &[], &[], false;
@@ -193,7 +193,7 @@ sdk::define::operation! { GetInvoice => super::Invoice, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDiscountLines, "List discount lines (Read).", &[], &[], false;
@@ -212,7 +212,7 @@ sdk::define::operation! { ListDiscountLines => super::ListDiscountLinesResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "discount_lines", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDiscountLinesResponse, "scaleway.billing.v2beta1.ListDiscountLinesResponse", &[], &[], false;
@@ -242,7 +242,7 @@ sdk::define::operation! { DownloadInvoice => super::File, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInvoiceLines, "List invoice lines (Read).", &[], &[], false;
@@ -261,7 +261,7 @@ sdk::define::operation! { ListInvoiceLines => super::ListInvoiceLinesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 1000, name: "invoice_lines", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListInvoiceLinesResponse, "scaleway.billing.v2beta1.ListInvoiceLinesResponse", &[], &[], false;
@@ -306,7 +306,7 @@ sdk::define::operation! { RedeemCoupon => super::Discount, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTaxes, "Get monthly consumption taxes (Read).", &[], &[], false;
@@ -327,7 +327,7 @@ sdk::define::operation! { ListTaxes => super::ListTaxesResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "taxes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTaxesResponse, "scaleway.billing.v2beta1.ListTaxesResponse", &[], &[], false;

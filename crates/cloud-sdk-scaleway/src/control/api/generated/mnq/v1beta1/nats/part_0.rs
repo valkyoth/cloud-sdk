@@ -18,7 +18,7 @@ sdk::define::operation! { ListNatsAccounts => super::ListNatsAccountsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "nats_accounts", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNatsAccountsResponse, "scaleway.mnq.v1beta1.ListNatsAccountsResponse", &[], &[], false;
@@ -51,7 +51,7 @@ sdk::define::operation! { CreateNatsAccount => super::NatsAccount, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteNatsAccount, "Delete a NATS account (Destructive).", &[], &[], false;
@@ -68,7 +68,7 @@ sdk::define::operation! { DeleteNatsAccount => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -88,7 +88,7 @@ sdk::define::operation! { GetNatsAccount => super::NatsAccount, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateNatsAccount, "Update the name of a NATS account (Mutation).", &[], &[], false;
@@ -106,7 +106,7 @@ sdk::define::operation! { UpdateNatsAccount => super::NatsAccount, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNatsCredentials, "List NATS credentials (Read).", &[], &[], false;
@@ -127,7 +127,7 @@ sdk::define::operation! { ListNatsCredentials => super::ListNatsCredentialsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "nats_credentials", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNatsCredentialsResponse, "scaleway.mnq.v1beta1.ListNatsCredentialsResponse", &[], &[], false;
@@ -166,7 +166,7 @@ sdk::define::operation! { CreateNatsCredentials => super::NatsCredentials, sdk::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteNatsCredentials, "Delete NATS credentials (Destructive).", &[], &[], false;
@@ -183,7 +183,7 @@ sdk::define::operation! { DeleteNatsCredentials => super::Empty, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetNatsCredentials, "Get NATS credentials (Read).", &[], &[], false;
@@ -200,5 +200,5 @@ sdk::define::operation! { GetNatsCredentials => super::NatsCredentials, sdk::sch
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }

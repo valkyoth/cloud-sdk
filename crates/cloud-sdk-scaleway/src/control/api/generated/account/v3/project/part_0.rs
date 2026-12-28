@@ -20,7 +20,7 @@ sdk::define::operation! { ListProjects => super::ListProjectsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "projects", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProjectsResponse, "scaleway.account.v3.ListProjectsResponse", &[], &[], false;
@@ -105,7 +105,7 @@ sdk::define::operation! { CreateProject => super::Project, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteProject, "Delete an existing Project (Destructive).", &[], &[], false;
@@ -122,7 +122,7 @@ sdk::define::operation! { DeleteProject => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -142,7 +142,7 @@ sdk::define::operation! { GetProject => super::Project, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateProject, "Update Project (Mutation).", &[], &[], false;
@@ -161,7 +161,7 @@ sdk::define::operation! { UpdateProject => super::Project, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteProjectWithResources, "Delete an existing Project with all its resources (Destructive).", &[], &[], false;
@@ -179,7 +179,7 @@ sdk::define::operation! { DeleteProjectWithResources => super::Project, sdk::sch
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { QualificationInput, "scaleway.account.v3.Qualification", &[], &[&["host_website","host_application","deploy_software","set_scaleway_environment","ai_machine","container","archive_data","share_data","other_use_case"]], false;
@@ -256,7 +256,7 @@ sdk::define::operation! { SetProjectQualification => super::ProjectQualification
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ProjectQualification, "scaleway.account.v3.ProjectQualification", &[], &[], false;

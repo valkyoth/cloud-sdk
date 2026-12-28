@@ -31,7 +31,7 @@ sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Server, "scaleway.instance.v2alpha1.Server", &[], &[], false;
@@ -126,7 +126,7 @@ sdk::define::operation! { ListServerCompatibleTypes => super::ListServerCompatib
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "server_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListServerCompatibleTypesResponse, "scaleway.instance.v2alpha1.ListServerCompatibleTypesResponse", &[], &[], false;
@@ -151,7 +151,7 @@ sdk::define::operation! { ListUserDataKeys => super::ListUserDataKeysResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListUserDataKeysResponse, "scaleway.instance.v2alpha1.ListUserDataKeysResponse", &[], &[], false;
@@ -174,7 +174,7 @@ sdk::define::operation! { GetServerCloudInit => super::UserData, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UserData, "scaleway.instance.v2alpha1.UserData", &[], &[], false;
@@ -197,7 +197,7 @@ sdk::define::operation! { GetUserData => super::UserData, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTemplates, "List templates (Read).", &[], &[], false;
@@ -223,7 +223,7 @@ sdk::define::operation! { ListTemplates => super::ListTemplatesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "templates", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTemplatesResponse, "scaleway.instance.v2alpha1.ListTemplatesResponse", &[], &[], false;
@@ -264,7 +264,7 @@ sdk::define::operation! { GetTemplate => super::Template, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Template, "scaleway.instance.v2alpha1.Template", &[], &[], false;
@@ -317,7 +317,7 @@ sdk::define::operation! { CheckTemplate => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -339,7 +339,7 @@ sdk::define::operation! { ListTemplateUserDataKeys => super::ListTemplateUserDat
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "keys", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListTemplateUserDataKeysResponse, "scaleway.instance.v2alpha1.ListTemplateUserDataKeysResponse", &[], &[], false;
@@ -362,7 +362,7 @@ sdk::define::operation! { GetTemplateCloudInit => super::UserData, sdk::schema::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetTemplateUserData, "Get template user data (Read).", &[], &[], false;
@@ -380,7 +380,7 @@ sdk::define::operation! { GetTemplateUserData => super::UserData, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDedicatedPool, "Update a Dedicated Pool (Mutation).", &[], &[], false;
@@ -399,7 +399,7 @@ sdk::define::operation! { UpdateDedicatedPool => super::DedicatedPool, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreatePlacementGroup, "Create a placement group (Mutation).", &[], &[], false;
@@ -419,7 +419,7 @@ sdk::define::operation! { CreatePlacementGroup => super::PlacementGroup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeletePlacementGroup, "Delete a placement group (Destructive).", &[], &[], false;
@@ -436,7 +436,7 @@ sdk::define::operation! { DeletePlacementGroup => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePlacementGroup, "Update a placement group (Mutation).", &[], &[], false;
@@ -456,7 +456,7 @@ sdk::define::operation! { UpdatePlacementGroup => super::PlacementGroup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreatePrivateNetworkInterface, "Create a private network interface (Mutation).", &[], &[], false;
@@ -478,5 +478,5 @@ sdk::define::operation! { CreatePrivateNetworkInterface => super::PrivateNetwork
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

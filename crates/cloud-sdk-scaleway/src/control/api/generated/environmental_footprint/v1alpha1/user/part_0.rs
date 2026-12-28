@@ -22,7 +22,7 @@ sdk::define::operation! { GetImpactData => super::ImpactDataResponse, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ImpactDataResponse, "scaleway.environmental_footprint.v1alpha1.ImpactDataResponse", &[], &[], false;
@@ -79,7 +79,7 @@ sdk::define::operation! { GetImpactReportAvailability => super::ImpactReportAvai
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ImpactReportAvailability, "scaleway.environmental_footprint.v1alpha1.ImpactReportAvailability", &[], &[], false;
@@ -103,7 +103,7 @@ sdk::define::operation! { DownloadImpactReport => super::File, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { File, "scaleway.std.File", &[], &[], false;

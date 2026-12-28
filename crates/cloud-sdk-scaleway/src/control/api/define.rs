@@ -74,6 +74,8 @@ macro_rules! operation {
                 <Self as $crate::control::api::schema::Source>::SPEC.risk;
             const EXPERIMENTAL: bool =
                 <Self as $crate::control::api::schema::Source>::SPEC.experimental;
+            const DEPRECATED: bool =
+                <Self as $crate::control::api::schema::Source>::SPEC.deprecated;
         }
     };
 }

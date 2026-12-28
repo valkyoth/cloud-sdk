@@ -18,7 +18,7 @@ sdk::define::operation! { ListRpnCapableSanServers => super::ListRpnCapableSanSe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "san_servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnCapableSanServersResponse, "ListRpnCapableSanServersResponse", &[], &[], false;
@@ -243,7 +243,7 @@ sdk::define::operation! { ListRpnCapableServers => super::ListRpnCapableServersR
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "servers", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnCapableServersResponse, "ListRpnCapableServersResponse", &[], &[], false;
@@ -335,7 +335,7 @@ sdk::define::operation! { ListRpnGroups => super::ListRpnGroupsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rpn_groups", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnGroupsResponse, "ListRpnGroupsResponse", &[], &[], false;
@@ -369,7 +369,7 @@ sdk::define::operation! { GetRpnGroup => super::RpnGroup, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnGroupMembers, "dedibox/v1/RpnV1Api/ListRpnGroupMembers (Read). Experimental SDK contract.", &[], &[], false;
@@ -390,7 +390,7 @@ sdk::define::operation! { ListRpnGroupMembers => super::ListRpnGroupMembersRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "members", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnGroupMembersResponse, "ListRpnGroupMembersResponse", &[], &[], false;
@@ -427,7 +427,7 @@ sdk::define::operation! { ListRpnInvites => super::ListRpnInvitesResponse, sdk::
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "members", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnInvitesResponse, "ListRpnInvitesResponse", &[], &[], false;
@@ -452,7 +452,7 @@ sdk::define::operation! { CreateRpnGroup => super::RpnGroup, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { DeleteRpnGroup, "dedibox/v1/RpnV1Api/DeleteRpnGroup (Destructive). Experimental SDK contract.", &[], &[], false;
@@ -469,7 +469,7 @@ sdk::define::operation! { DeleteRpnGroup => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;

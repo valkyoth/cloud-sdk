@@ -17,7 +17,7 @@ sdk::define::operation! { ListClusterVersions => super::ListClusterVersionsRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "clusters", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListClusterVersionsResponse, "scaleway.datalab.v1beta1.ListClusterVersionsResponse", &[], &[], false;
@@ -62,7 +62,7 @@ sdk::define::operation! { ListDatalabs => super::ListDatalabsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "datalabs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListDatalabsResponse, "scaleway.datalab.v1beta1.ListDatalabsResponse", &[], &[], false;
@@ -149,7 +149,7 @@ sdk::define::operation! { CreateDatalab => super::Datalab, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteDatalab, "datalab/v1beta1/Api/DeleteDatalab (Destructive).", &[], &[], false;
@@ -166,7 +166,7 @@ sdk::define::operation! { DeleteDatalab => super::Datalab, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetDatalab, "datalab/v1beta1/Api/GetDatalab (Read).", &[], &[], false;
@@ -183,7 +183,7 @@ sdk::define::operation! { GetDatalab => super::Datalab, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateDatalab, "datalab/v1beta1/Api/UpdateDatalab (BillableDestructive).", &[], &[], false;
@@ -204,7 +204,7 @@ sdk::define::operation! { UpdateDatalab => super::Datalab, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypes, "datalab/v1beta1/Api/ListNodeTypes (Read).", &[], &[], false;
@@ -225,7 +225,7 @@ sdk::define::operation! { ListNodeTypes => super::ListNodeTypesResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "node_types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNodeTypesResponse, "scaleway.datalab.v1beta1.ListNodeTypesResponse", &[], &[], false;
@@ -266,7 +266,7 @@ sdk::define::operation! { ListNotebookVersions => super::ListNotebookVersionsRes
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "notebooks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListNotebookVersionsResponse, "scaleway.datalab.v1beta1.ListNotebookVersionsResponse", &[], &[], false;

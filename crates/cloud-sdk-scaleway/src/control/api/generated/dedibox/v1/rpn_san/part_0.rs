@@ -18,7 +18,7 @@ sdk::define::operation! { ListRpnSans => super::ListRpnSansResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rpn_sans", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListRpnSansResponse, "ListRpnSansResponse", &[], &[], false;
@@ -59,7 +59,7 @@ sdk::define::operation! { GetRpnSan => super::RpnSan, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { RpnSan, "RpnSan", &[], &[], false;
@@ -269,7 +269,7 @@ sdk::define::operation! { ListAvailableIPs => super::ListIPsResponse, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListIPsResponse, "ListIPsResponse", &[], &[], false;
@@ -322,7 +322,7 @@ sdk::define::operation! { ListIPs => super::ListIPsResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { CreateRpnSan, "dedibox/v1/RpnSanApi/CreateRpnSan (BillableMutation). Experimental SDK contract.", &[], &[], false;
@@ -340,7 +340,7 @@ sdk::define::operation! { CreateRpnSan => super::Service, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json2xx,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Service, "Service", &[], &[], false;
@@ -369,7 +369,7 @@ sdk::define::operation! { DeleteRpnSan => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -390,7 +390,7 @@ sdk::define::operation! { RemoveIP => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { AddIP, "dedibox/v1/RpnSanApi/AddIP (Mutation). Experimental SDK contract.", &[], &[], false;
@@ -408,5 +408,5 @@ sdk::define::operation! { AddIP => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty2xx,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }

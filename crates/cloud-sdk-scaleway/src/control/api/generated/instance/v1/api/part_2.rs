@@ -25,7 +25,7 @@ sdk::define::operation! { ListVolumes => super::ListVolumesResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PerPage, maximum: 100, name: "volumes", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Header }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVolumesResponse, "scaleway.instance.v1.ListVolumesResponse", &[], &[], false;
@@ -46,7 +46,7 @@ sdk::define::operation! { GetVolume => super::GetVolumeResponse, sdk::schema::Sp
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetVolumeResponse, "scaleway.instance.v1.GetVolumeResponse", &[], &[], false;
@@ -67,7 +67,7 @@ sdk::define::operation! { CheckBlockMigrationOrganizationQuotas => super::Empty,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -104,7 +104,7 @@ sdk::define::operation! { CreateImage => super::CreateImageResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateImageResponse, "scaleway.instance.v1.CreateImageResponse", &[], &[], false;
@@ -185,7 +185,7 @@ sdk::define::operation! { SetImage => super::SetImageResponse, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetImageResponse, "scaleway.instance.v1.SetImageResponse", &[], &[], false;
@@ -206,7 +206,7 @@ sdk::define::operation! { DeleteImage => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { VolumeImageUpdateTemplate, "scaleway.instance.v1.VolumeImageUpdateTemplate", &[], &[], false;
@@ -233,7 +233,7 @@ sdk::define::operation! { UpdateImage => super::UpdateImageResponse, sdk::schema
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateImageResponse, "scaleway.instance.v1.UpdateImageResponse", &[], &[], false;
@@ -258,7 +258,7 @@ sdk::define::operation! { CreateIp => super::CreateIpResponse, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreateIpResponse, "scaleway.instance.v1.CreateIpResponse", &[], &[], false;
@@ -279,7 +279,7 @@ sdk::define::operation! { ReleaseIpToIpam => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteIp, "Delete a flexible IP (Destructive).", &[], &[], false;
@@ -296,7 +296,7 @@ sdk::define::operation! { DeleteIp => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateIp, "Update a flexible IP (BillableDestructive).", &[], &[], false;
@@ -317,7 +317,7 @@ sdk::define::operation! { UpdateIp => super::UpdateIpResponse, sdk::schema::Spec
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateIpResponse, "scaleway.instance.v1.UpdateIpResponse", &[], &[], false;
@@ -343,7 +343,7 @@ sdk::define::operation! { CreatePlacementGroup => super::CreatePlacementGroupRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { CreatePlacementGroupResponse, "scaleway.instance.v1.CreatePlacementGroupResponse", &[], &[], false;
@@ -364,7 +364,7 @@ sdk::define::operation! { DeletePlacementGroup => super::Empty, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePlacementGroup, "Update a placement group (Mutation).", &[], &[], false;
@@ -385,7 +385,7 @@ sdk::define::operation! { UpdatePlacementGroup => super::UpdatePlacementGroupRes
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePlacementGroupResponse, "scaleway.instance.v1.UpdatePlacementGroupResponse", &[], &[], false;
@@ -412,7 +412,7 @@ sdk::define::operation! { SetPlacementGroup => super::SetPlacementGroupResponse,
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPlacementGroupResponse, "scaleway.instance.v1.SetPlacementGroupResponse", &[], &[], false;
@@ -434,7 +434,7 @@ sdk::define::operation! { UpdatePlacementGroupServers => super::UpdatePlacementG
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdatePlacementGroupServersResponse, "scaleway.instance.v1.UpdatePlacementGroupServersResponse", &[], &[], false;
@@ -456,7 +456,7 @@ sdk::define::operation! { SetPlacementGroupServers => super::SetPlacementGroupSe
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { SetPlacementGroupServersResponse, "scaleway.instance.v1.SetPlacementGroupServersResponse", &[], &[], false;

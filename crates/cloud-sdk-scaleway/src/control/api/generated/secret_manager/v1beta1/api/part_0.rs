@@ -25,7 +25,7 @@ sdk::define::operation! { ListSecrets => super::ListSecretsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "secrets", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSecretsResponse, "scaleway.secret_manager.v1beta1.ListSecretsResponse", &[], &[], false;
@@ -91,7 +91,7 @@ sdk::define::operation! { CreateSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteSecret, "Delete a secret (Destructive).", &[], &[], false;
@@ -108,7 +108,7 @@ sdk::define::operation! { DeleteSecret => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -128,7 +128,7 @@ sdk::define::operation! { GetSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UpdateSecret, "Update metadata of a secret (Destructive).", &[], &[], false;
@@ -150,7 +150,7 @@ sdk::define::operation! { UpdateSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { AddSecretOwner, "Allow a product to use the secret (Mutation).", &[], &[], false;
@@ -168,7 +168,7 @@ sdk::define::operation! { AddSecretOwner => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ProtectSecret, "Enable secret protection (Mutation).", &[], &[], false;
@@ -185,7 +185,7 @@ sdk::define::operation! { ProtectSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreSecret, "Restore a secret (BillableDestructive).", &[], &[], false;
@@ -202,7 +202,7 @@ sdk::define::operation! { RestoreSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { UnprotectSecret, "Disable secret protection (Destructive).", &[], &[], false;
@@ -219,7 +219,7 @@ sdk::define::operation! { UnprotectSecret => super::Secret, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSecretVersions, "List versions of a secret using the secret s ID (Read).", &[], &[], false;
@@ -239,7 +239,7 @@ sdk::define::operation! { ListSecretVersions => super::ListSecretVersionsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "versions", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSecretVersionsResponse, "scaleway.secret_manager.v1beta1.ListSecretVersionsResponse", &[], &[], false;
@@ -283,7 +283,7 @@ sdk::define::operation! { DeleteSecretVersion => super::Empty, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetSecretVersion, "Get metadata of a secret s version using the secret s ID (Read).", &[], &[], false;
@@ -301,7 +301,7 @@ sdk::define::operation! { GetSecretVersion => super::SecretVersion, sdk::schema:
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EphemeralPropertiesInput, "scaleway.secret_manager.v1beta1.EphemeralProperties", &[], &[], false;
@@ -328,7 +328,7 @@ sdk::define::operation! { UpdateSecretVersion => super::SecretVersion, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DisableSecretVersion, "Disable a version (Destructive).", &[], &[], false;
@@ -346,7 +346,7 @@ sdk::define::operation! { DisableSecretVersion => super::SecretVersion, sdk::sch
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EnableSecretVersion, "Enable a version (BillableMutation).", &[], &[], false;
@@ -364,7 +364,7 @@ sdk::define::operation! { EnableSecretVersion => super::SecretVersion, sdk::sche
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableMutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { RestoreSecretVersion, "Restore a version (BillableDestructive).", &[], &[], false;
@@ -382,7 +382,7 @@ sdk::define::operation! { RestoreSecretVersion => super::SecretVersion, sdk::sch
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSecretTypes, "secret_manager/v1beta1/Api/ListSecretTypes (Read). Experimental SDK contract.", &[], &[], false;
@@ -401,7 +401,7 @@ sdk::define::operation! { ListSecretTypes => super::ListSecretTypesResponse, sdk
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "types", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListSecretTypesResponse, "ListSecretTypesResponse", &[], &[], false;
@@ -429,7 +429,7 @@ sdk::define::operation! { BrowseSecrets => super::BrowseSecretsResponse, sdk::sc
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json2xx,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "items", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: true,
+    sensitive_read: true, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { BrowseSecretsResponse, "BrowseSecretsResponse", &[], &[], false;

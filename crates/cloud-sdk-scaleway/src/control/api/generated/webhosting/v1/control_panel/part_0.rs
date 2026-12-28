@@ -16,7 +16,7 @@ sdk::define::operation! { ListControlPanels => super::ListControlPanelsResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "control_panels", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: true,
+    sensitive_read: false, experimental: true, deprecated: false,
 } }
 
 sdk::define::model! { ListControlPanelsResponse, "scaleway.webhosting.v1.ListControlPanelsResponse", &[], &[], false;

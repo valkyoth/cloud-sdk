@@ -15,7 +15,7 @@ sdk::define::operation! { DeleteExportJob => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetLastEventsOverview, "audit_trail/v1alpha1/Api/GetLastEventsOverview (Read).", &[], &[], false;
@@ -33,7 +33,7 @@ sdk::define::operation! { GetLastEventsOverview => super::EventsOverview, sdk::s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { EventsOverview, "scaleway.audit_trail.v1alpha1.EventsOverview", &[], &[], false;
@@ -54,7 +54,7 @@ sdk::define::operation! { ListProducts => super::ListProductsResponse, sdk::sche
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListProductsResponse, "scaleway.audit_trail.v1alpha1.ListProductsResponse", &[], &[], false;
@@ -92,7 +92,7 @@ sdk::define::operation! { ListSystemEvents => super::ListSystemEventsResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageToken, maximum: 100, name: "events", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Absent }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSystemEventsResponse, "scaleway.audit_trail.v1alpha1.ListSystemEventsResponse", &[], &[], false;
@@ -117,7 +117,7 @@ sdk::define::operation! { TestCustomAlertRule => super::TestCustomAlertRuleRespo
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { TestCustomAlertRuleResponse, "scaleway.audit_trail.v1alpha1.TestCustomAlertRuleResponse", &[], &[], false;
@@ -138,7 +138,7 @@ sdk::define::operation! { GetTrail => super::Trail, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Trail, "scaleway.audit_trail.v1alpha1.Trail", &[], &[], false;
@@ -170,5 +170,5 @@ sdk::define::operation! { UpdateTrail => super::Trail, sdk::schema::Spec {
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::BillableDestructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }

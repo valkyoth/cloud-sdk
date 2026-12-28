@@ -24,7 +24,7 @@ sdk::define::operation! { ListIngressRules => super::ListIngressRulesResponse, s
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "rules", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListIngressRulesResponse, "scaleway.vpc.v2.ListIngressRulesResponse", &[], &[], false;
@@ -63,7 +63,7 @@ sdk::define::operation! { GetIngressRule => super::IngressRule, sdk::schema::Spe
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPrivateNetworks, "List Private Networks (Read).", &[], &[], false;
@@ -90,7 +90,7 @@ sdk::define::operation! { ListPrivateNetworks => super::ListPrivateNetworksRespo
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "private_networks", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListPrivateNetworksResponse, "scaleway.vpc.v2.ListPrivateNetworksResponse", &[], &[], false;
@@ -141,7 +141,7 @@ sdk::define::operation! { GetPrivateNetwork => super::PrivateNetwork, sdk::schem
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetRoute, "Get a Route (Read).", &[], &[], false;
@@ -158,7 +158,7 @@ sdk::define::operation! { GetRoute => super::Route, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Route, "scaleway.vpc.v2.Route", &[], &[], false;
@@ -198,7 +198,7 @@ sdk::define::operation! { ListSubnets => super::ListSubnetsResponse, sdk::schema
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "subnets", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSubnetsResponse, "scaleway.vpc.v2.ListSubnetsResponse", &[], &[], false;
@@ -229,7 +229,7 @@ sdk::define::operation! { ListVPCConnectors => super::ListVPCConnectorsResponse,
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "vpc_connectors", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVPCConnectorsResponse, "scaleway.vpc.v2.ListVPCConnectorsResponse", &[], &[], false;
@@ -273,7 +273,7 @@ sdk::define::operation! { GetVPCConnector => super::VPCConnector, sdk::schema::S
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSubnetOverlaps, "List subnet overlaps (Read).", &[], &[], false;
@@ -293,7 +293,7 @@ sdk::define::operation! { ListSubnetOverlaps => super::ListSubnetOverlapsRespons
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "subnet_overlaps", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListSubnetOverlapsResponse, "scaleway.vpc.v2.ListSubnetOverlapsResponse", &[], &[], false;
@@ -331,7 +331,7 @@ sdk::define::operation! { ListVPCs => super::ListVPCsResponse, sdk::schema::Spec
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: Some(sdk::schema::Pages { style: sdk::schema::Paging::PageSize, maximum: 100, name: "vpcs", kind: sdk::schema::Collection::Array, total: sdk::schema::Total::Body }),
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { ListVPCsResponse, "scaleway.vpc.v2.ListVPCsResponse", &[], &[], false;
@@ -371,7 +371,7 @@ sdk::define::operation! { GetVPC => super::VPC, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetAcl, "Get ACL Rules for VPC (Read).", &[], &[], false;
@@ -389,7 +389,7 @@ sdk::define::operation! { GetAcl => super::GetAclResponse, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Read, precondition: false,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { GetAclResponse, "scaleway.vpc.v2.GetAclResponse", &[], &[], false;
@@ -428,7 +428,7 @@ sdk::define::operation! { CreateIngressRule => super::IngressRule, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { DeleteIngressRule, "Delete an ingress rule (Destructive).", &[], &[], false;
@@ -445,7 +445,7 @@ sdk::define::operation! { DeleteIngressRule => super::Empty, sdk::schema::Spec {
     body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: false, experimental: false,
+    sensitive_read: false, experimental: false, deprecated: false,
 } }
 
 sdk::define::model! { Empty, "Empty", &[], &[], false;
@@ -470,5 +470,5 @@ sdk::define::operation! { UpdateIngressRule => super::IngressRule, sdk::schema::
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Destructive, precondition: true,
-    sensitive_read: true, experimental: false,
+    sensitive_read: true, experimental: false, deprecated: false,
 } }
