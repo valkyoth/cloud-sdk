@@ -65,6 +65,7 @@ pub(super) fn text(rule: &Rule, text: &str, outbound: bool) -> Result<()> {
         Kind::Duration => scalar::Duration::parse(text).is_ok(),
         Kind::Base64 => base64_ng::ct::STANDARD.validate(text.as_bytes()),
         Kind::Uuid => ResourceId::new(text).is_ok(),
+        Kind::UuidOrDetach => text.is_empty() || ResourceId::new(text).is_ok(),
         Kind::Srn => Srn::parse(text).is_ok(),
         Kind::Ip => text.parse::<core::net::IpAddr>().is_ok(),
         Kind::Cidr => valid_network(text),

@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod gateways;
+pub use gateways::GatewayReview;
 pub mod images;
 mod storage;
 mod vpc;
@@ -47,6 +49,7 @@ contracts! {
     21..=22 => storage,
     28 => images,
     30..=31 => vpc,
+    32 => gateways,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -85,6 +88,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Gateways(GatewayReview<'a>),
     Vpc(vpc::Review<'a>),
     Images(images::RegistryReview<'a>),
     Storage(&'a StorageReview<'a>),

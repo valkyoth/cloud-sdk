@@ -31,3 +31,5 @@ pub mod registry;
 pub mod search;
 /// vpc contracts.
 pub mod vpc;
+/// vpc gw contracts.
+pub mod vpc_gw;

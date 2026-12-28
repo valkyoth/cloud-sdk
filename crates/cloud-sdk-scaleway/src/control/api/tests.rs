@@ -21,6 +21,7 @@ mod account;
 mod commercial;
 mod compute;
 mod filesystems;
+mod gateways;
 mod iam;
 mod iam_security;
 mod images;

@@ -85,6 +85,11 @@ class Projection(Types):
         require(not null and node["type"]=="object" and not node.get("additionalProperties"),
                 "unreviewed root object")
         self.properties(model,schema,node,True,set(REQUIRED.get(key,"").split()) | presence)
+        if key == "vpc_gw/v2/Api/UpdateIP":
+            gateway, = (f for f in model.fields if f.name == "gateway_id")
+            require(gateway.kind.kind == "Uuid" and "Empty string to detach" in gateway.help,
+                    "review gateway IP detach semantics")
+            gateway.kind.kind = "UuidOrDetach"
         return model,"Json"
 
     def operation(self, entry: dict, schema: dict, row: dict, wire: dict):

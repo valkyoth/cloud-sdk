@@ -42,6 +42,7 @@ pub(super) enum Kind {
     Duration,
     Base64,
     Uuid,
+    UuidOrDetach,
     Srn,
     Ip,
     Cidr,

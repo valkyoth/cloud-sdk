@@ -107,7 +107,19 @@ fn target(
                 if matches!(item, Part::Text("" | "." | "..")) {
                     return Err(ContractError::Value);
                 }
-                component(item, writer)?;
+                // This one validated IPv4 CIDR spans the final two components.
+                // Never relax separator handling for ordinary path values.
+                if key == "ip_range"
+                    && path
+                        == "/vpc-gw/v2/zones/{zone}/gateways/{gateway_id}/bastion-allowed-ips/{ip_range}"
+                {
+                    let (ip, prefix) = item.text()?.split_once('/').ok_or(ContractError::Value)?;
+                    writer.percent_encoded(ip)?;
+                    writer.byte(b'/')?;
+                    writer.percent_encoded(prefix)?;
+                } else {
+                    component(item, writer)?;
+                }
             }
             (literal, _) => writer.string(literal)?,
         }
