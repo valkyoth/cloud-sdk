@@ -10,7 +10,9 @@ trusted implementation that enforces the endpoint and authentication contract.
 Each binding lives under `cloud_sdk_scaleway::control::<product>::<version>::<interface>`.
 The operation provides `request(...)` for compulsory fields, constants
 for the remaining fields, `route(locality)`, `RISK` and `EXPERIMENTAL`.
-Nested input structures use `object(...)`. Names and types are checked by
+Nested input structures use `object(...)`. The generator combines schema
+requirements, [reviewed SDK fields](SCALEWAY_REQUIRED.md) and stricter
+product-specific requirements such as explicit scope. Names and types are checked by
 Rust; wire constraints and cross-field or scope checks run before dispatch.
 
 ```rust

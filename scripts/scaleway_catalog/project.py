@@ -8,6 +8,7 @@ from scaleway_compatibility import require
 from scaleway_ownership import operation_key
 from scaleway_pagination import deref
 from scaleway_control_wire import file_modes, query_plan
+from scaleway_required import required_fields
 
 from .decisions import REQUIRED
 from .schema import Model, Property, Type, Types, snake, unwrap
@@ -46,7 +47,8 @@ class Projection(Types):
         for e,s,o,wire in rows:
             self.operation(e,s,o,wire)
 
-    def inputs(self, schema: dict, key: str, template: str, method: str, op: dict) -> tuple[Model,str]:
+    def inputs(self, schema: dict, key: str, template: str, method: str, op: dict,
+               presence: frozenset[str] = frozenset()) -> tuple[Model,str]:
         name = op["operationId"]
         model = Model(name, op.get("summary") or key, builder="request")
         path = schema["paths"][template]
@@ -82,7 +84,7 @@ class Projection(Types):
         node,_,null = unwrap(schema,body)
         require(not null and node["type"]=="object" and not node.get("additionalProperties"),
                 "unreviewed root object")
-        self.properties(model,schema,node,True,set(REQUIRED.get(key,"").split()))
+        self.properties(model,schema,node,True,set(REQUIRED.get(key,"").split()) | presence)
         return model,"Json"
 
     def operation(self, entry: dict, schema: dict, row: dict, wire: dict):
@@ -93,7 +95,8 @@ class Projection(Types):
         require(wire["id"]==key and wire["auth"]=="X-Auth-Token" and wire["method"]==method
                 and wire["path"]==path and op["operationId"]==row["operation_id"]
                 and wire["authority"]=="api.scaleway.com","wrong operation or audience")
-        call, mode = self.inputs(schema,key,path,method,op)
+        presence = required_fields(entry,schema,row,op)
+        call, mode = self.inputs(schema,key,path,method,op,frozenset(presence))
         query = query_plan(entry, schema, row)
         call.groups.extend(query["exclusive"])
         call.mandatory.extend(query["mandatory"])
