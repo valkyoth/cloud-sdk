@@ -16,8 +16,8 @@ select these two namespaces on `https://api.scaleway.com`:
   9 operations in `control::mnq::v1beta1::nats`, Paris and Amsterdam. Schema
   SHA-256 `0256529ebdd0685b3ab1286f34ecaff0f494e056b1ddcb505b63fdf86f646e60`.
 
-The pinned [Kafka](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/kafka/v1alpha1/kafka_sdk.go)
-and [NATS](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/mnq/v1beta1/mnq_sdk.go)
+The pinned [Kafka](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/kafka/v1alpha1/kafka_sdk.go)
+and [NATS](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/mnq/v1beta1/mnq_sdk.go)
 sources inform projection, not transmission. A Kafka CA is a standard Base64
 `File`. The similarly named NATS model contains **literal text**.
 

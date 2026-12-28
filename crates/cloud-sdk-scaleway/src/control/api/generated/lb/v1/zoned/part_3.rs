@@ -220,7 +220,7 @@ sdk::define::model! { TransferToIpam, "lb/v1/ZonedApi/TransferToIpam (Destructiv
 }
 sdk::define::constructor! { TransferToIpam, request; ip_id: sdk::Text = IP_ID }
 
-// lb/v1/ZonedApi/TransferToIpam 411fbdc8adfe874ef193bd0e4044ef2e552697fc4353df5863d93d2573c110ba
+// lb/v1/ZonedApi/TransferToIpam fefc3880436636b561abfc3aa3a40dead2da1ee9c35224619100870803490630
 sdk::define::operation! { TransferToIpam => super::IpamIPOutput, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/TransferToIpam", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_transfer_to_ipam"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,

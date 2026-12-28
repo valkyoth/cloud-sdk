@@ -1,7 +1,7 @@
 # Scaleway Go SDK control-plane supplement
 
-**2026-12-28, C4 source evidence only.** Against the C1 documentation build
-`v1.9503.0`, the [pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/38737a87b19ff8b28890d249267979fbbcd2b663)
+**2026-12-28, source evidence only.** Against the C1 documentation build
+`v1.9503.0`, the [pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5)
 adds 18 public experimental Artifact Registry requests. This is not a
 runtime implementation, a change to the catalog, an eligibility decision
 for a customer, or a release waiver.
@@ -9,7 +9,7 @@ for a customer, or a release waiver.
 ## Replay
 
 Use the December C1 source lock and fetch policy for revision
-`38737a87b19ff8b28890d249267979fbbcd2b663`. Run C1 first: it verifies the
+`12bf62aead45535f1a6f537530fa84e81b78a2e5`. Run C1 first: it verifies the
 catalog and builds the offline YAML parser also used for historical
 Reseller. The supplement uses Python's standard library and local Git,
 not a Go toolchain. The following commands do not fetch anything:
@@ -57,7 +57,7 @@ Under [provider-drift/scaleway/sdk](../provider-drift/scaleway/sdk/):
   C1 recursive tree, the historical record and the ordered release and
   Go source records (URL, SHA-256, byte length). `sources/<sha256>.gz`
   contains 67 archives of original bytes. The SDK sources are unmodified
-  [Scaleway Go SDK](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/LICENSE)
+  [Scaleway Go SDK](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/LICENSE)
   evidence under [Apache-2.0](../LICENSE-APACHE). The derived JSON files
   are local projections, not upstream documents.
 - [routes.json](../provider-drift/scaleway/sdk/routes.json) lists each source
@@ -89,24 +89,27 @@ match does not establish identical schemas, deployment or support.
 | --- | ---: | --- |
 | `catalog-supported` | 1,439 | Already in C1. |
 | `catalog-private` | 8 | Test service, not promoted. |
-| `catalog-unresolved` | 2 | VPC next-hop and Web Hosting control panel, still unlisted. |
+| `catalog-unresolved` | 2 | VPC next-hop and Web Hosting control-panel reads: unlisted in discovery, admitted as experimental at C30 and C61. |
 | `deprecated-regional` | 53 | Legacy Load Balancer API only. |
-| `public-experimental` | 18 | Only these become supplemental C3 contracts. |
-| `unresolved` | 137 | Retain the initial comparison; see the [subsequent customer scope decisions](SCALEWAY_SDK_EXPERIMENTAL.md). |
+| `public-experimental` | 18 | Artifact Registry contracts from this first projection (C28). |
+| `unresolved` | 137 | The [second SDK review](SCALEWAY_SDK_EXPERIMENTAL.md) admits 122 as experimental and excludes 15. |
 
 Of 1,657 generated requests, 1,449 match the 1,544 catalog operations.
-The 95 catalog-only operations (21 supported, 74 unresolved) remain
-catalog evidence. The 137 unresolved SDK routes comprise Billing v2 (16),
-DataViz v1alpha1 (19), VPS v1 (12) and 90 in cataloged families.
-See [scope research](SCALEWAY_SCOPE_RESEARCH.md) for individual findings.
+The 95 catalog-only operations comprise 21 listed contracts and 74
+`unlisted-only` rows retained for drift, not execution. The raw labels above
+are not effective dispositions. The 137 routes in the second review comprise
+Billing v2 (16), DataViz v1alpha1 (19), VPS v1 (12) and 90 in cataloged
+families. The first three groups and 75 of the 90 were admitted.
+See the [operation comparison](SCALEWAY_SCOPE_RESEARCH.md#beyond-family-matching).
 
-- [Resource v1](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/resource/v1/resource_sdk.go#L41)
-  defines `ResourceType`, consumed by [Audit Trail](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/audit_trail/v1alpha1/audit_trail_sdk.go#L1784).
+- [Resource v1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/resource/v1/resource_sdk.go#L41)
+  defines `ResourceType`, consumed by [Audit Trail](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/audit_trail/v1alpha1/audit_trail_sdk.go#L1784).
   It has no generated service. Standard models and Instance metadata also
   have zero requests in their generated files.
-- [Regional LB](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/lb/v1/lb_sdk.go#L7119)
+- [Regional LB](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/lb/v1/lb_sdk.go#L7119)
   is deprecated in favor of the [zoned API](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/changelog/may2023/2023-05-22-load-balancers-deprecated-regional-api-is-deprecated.mdx).
-  The separate zoned `TransferToIpam` remains unresolved.
+  The separate [zoned `TransferToIpam`](SCALEWAY_LB.md#c36-mutations)
+  is experimental at C36. It is not the listed `MoveRegionalIpamIP`.
 - [September Reseller v1](../provider-drift/scaleway/sdk/sources/a506856983c5b86e29353faececaa78fa0081e43b3f3b4f7cbd516d406abbf07.gz)
   explicitly names [Partner v1](https://www.scaleway.com/en/developers/api/partner-api/v1/schema.yml)
   as successor. Replay checks all seven organization method, path and ID
@@ -127,17 +130,17 @@ not a decision on customer SDK eligibility. See
 The source URL is the pinned Go file, not a YAML URL. Do not send it to
 C1's schema loader or append it to the accepted inventory. The 18 keys
 are `artifactregistry/v1alpha1/Api/<operationId>`, owner 28, disposition
-`supported` in the C3 **source denominator** only. The field graph has
-428 reachable declarations across the 18 contracts. Regenerate the C3
-ledger explicitly after integration. No execution links, approvals or
-implementation status are supplied here.
+`supported` in the C3 **source denominator**, with experimental stability.
+The field graph has 428 reachable declarations across the 18 contracts.
+For execution requirements see [registry control](SCALEWAY_IMAGES.md).
+The projection itself supplies neither execution evidence nor approval.
 
 ### Wire contract
 
-The [generated API](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/artifactregistry/v1alpha1/artifactregistry_sdk.go#L925)
+The [generated API](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/artifactregistry/v1alpha1/artifactregistry_sdk.go#L925)
 uses `https://api.scaleway.com/artifact-registry/v1alpha1/regions/{region}`,
-the [standard token header](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/internal/auth/token.go#L12)
-and advertises only [it-mil](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/scw/locality.go#L99).
+the [standard token header](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/internal/auth/token.go#L12)
+and advertises only [it-mil](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/locality.go#L99).
 All path fields are nonempty. The table gives paths relative to that base.
 
 | Path | Methods | Additional input |
@@ -157,12 +160,12 @@ All path fields are nonempty. The table gives paths relative to that base.
   `name`; artifacts instead have `tags_filter` defaulting to `all`.
   Enforce `x-exactly-one-query` for ListRegistries; OpenAPI required
   flags on separate parameters cannot express that relation.
-- [Query encoding](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/parameter/query.go#L14)
+- [Query encoding](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/parameter/query.go#L14)
   omits nil pointers and repeats slice keys (`style: form`, `explode: true`).
   Requiring a nonempty DELETE selection is a **client guard**, marked
   `x-requirement-source`. Go itself serializes zero slice elements as no
   keys. Do not infer server validation, maximum sizes or safe retries.
-- [JSON encoding](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/scw/request.go#L41)
+- [JSON encoding](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/request.go#L41)
   applies only to the five `SetBody` calls. Non-omitted request fields
   are required on the wire. Optional description and KMS ID pointers
   distinguish absence from an explicit empty string, not an instruction
@@ -174,9 +177,9 @@ All path fields are nonempty. The table gives paths relative to that base.
   `x-go-field` and `x-go-json` retain the original bindings. Response
   pointer timestamps and key IDs admit null. No response property is
   asserted mandatory solely from Go's ability to decode it. Preserve
-  unknown future enum values. [Sizes in bytes](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/scw/custom_types.go#L175)
+  unknown future enum values. [Sizes in bytes](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/custom_types.go#L175)
   and list totals require unsigned 64-bit precision.
-- [SDK success handling](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/scw/errors.go#L84)
+- [SDK success handling](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/errors.go#L84)
   establishes `2XX`, not specific success or per-operation error codes.
   `DeleteArtifacts` has no response target; that does not prove a 204.
   Other deletes decode a resource. Wait helpers are not extra HTTP

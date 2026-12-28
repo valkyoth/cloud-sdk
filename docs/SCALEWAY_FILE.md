@@ -1,6 +1,6 @@
 # Scaleway File Storage
 
-Use the regional [File Storage API](https://www.scaleway.com/en/developers/api/file/)
+Use the regional [File Storage API](https://www.scaleway.com/en/developers/api/file-storage/v1alpha1/schema.yml)
 under `control::file::v1alpha1::api`. The pinned service covers filesystems,
 filesystem types, snapshots and attachment listing. It exposes no export,
 mount or permission-changing endpoint. These are control operations, not

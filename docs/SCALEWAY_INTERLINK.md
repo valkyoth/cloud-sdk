@@ -19,7 +19,7 @@ pins documentation build `v1.9503.0` and these public schema snapshots:
 Both use `api.scaleway.com`, regional routes and the operation-level region
 set `fr-par`, `it-mil`, `nl-ams` and `pl-waw`. The InterLink overview omits
 Amsterdam; the actual parameter enum and [pinned SDK sources](../provider-drift/scaleway/sdk/sources.json)
-at `38737a87b19ff8b28890d249267979fbbcd2b663` agree on four regions.
+at `12bf62aead45535f1a6f537530fa84e81b78a2e5` agree on four regions.
 VPN gateway SRNs are zonal; the reported zone must belong to the region.
 
 Use `AccountScope::OrganizationProject` and the matching `PROJECT_ID` for

@@ -3,7 +3,7 @@
 Enable [typed control](SCALEWAY_CONTROL.md). C57 covers the 15
 [MessageQ v1alpha1](https://www.scaleway.com/en/developers/api/messageq/v1alpha1/schema.yml)
 operations in `control::messageq::v1alpha1::api`. The pinned schema and
-[locked SDK declarations](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/messageq/v1alpha1/messageq_sdk.go)
+[locked SDK declarations](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/messageq/v1alpha1/messageq_sdk.go)
 agree on `https://api.scaleway.com/messageq/v1alpha1/regions/fr-par`.
 No other region or automatic migration is enabled. No third-party SDK
 runs at request time.

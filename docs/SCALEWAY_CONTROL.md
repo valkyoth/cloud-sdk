@@ -11,6 +11,14 @@ show how to move between product scopes. A
 [function archive transfer](SCALEWAY_FUNCTION_ARCHIVES.md) has its own
 destination, credential and approval; it does not deploy the code.
 
+The [reviewed inventory](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision)
+admits 1,591 control operations on `api.scaleway.com`. Of these, 142 are
+experimental: two corroborated unlisted reads, 18
+[Artifact Registry operations](SCALEWAY_SDK_SUPPLEMENT.md) and 122
+[other SDK operations](SCALEWAY_SDK_EXPERIMENTAL.md).
+Admission is not an implementation count or a guarantee of entitlement.
+Neither a version suffix nor an SDK method name determines admission.
+
 ## Typed fields
 
 Each binding lives under `cloud_sdk_scaleway::control::<product>::<version>::<interface>`.
@@ -55,9 +63,10 @@ bodies, credentials or sensitive callback arguments.
   `execute_blocking`, `execute_async` or `execute_local_async`. Read
   [execution and delivery](SCALEWAY_CONTROL_EXECUTION.md) before handling
   cancellation, server errors or retries.
-- `Intent::default()` opts into neither protected reads nor
-  [experimental customer contracts](SCALEWAY_SDK_EXPERIMENTAL.md). Use
-  `sensitive()` or `experimental()` deliberately for the selected request.
+- `Intent::default()` opts into neither protected reads nor experimental
+  operations. Use `sensitive()` and `experimental()` independently as
+  required. Product policy can require both even for a listed operation,
+  as with [IoT Cloud Twins](SCALEWAY_IOT.md#diagnostics-and-twins).
   Neither supplies cost or destructive authority. Product approvals never
   accumulate: for example, accepting a contract replaces an earlier
   [IAM change review](SCALEWAY_IAM.md), and vice versa.

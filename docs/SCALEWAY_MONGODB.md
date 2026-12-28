@@ -227,4 +227,4 @@ The exact-exchange fixtures cover both tracks in all three modes without
 live service calls. The pinned schemas are [v1](https://www.scaleway.com/en/developers/api/managed-database-mongodb/v1/schema.yml)
 and [v1alpha1](https://www.scaleway.com/en/developers/api/managed-database-mongodb/v1alpha1/schema.yml);
 the offline SDK cross-check uses `api/mongodb/{track}/mongodb_sdk.go` at
-`38737a87b19ff8b28890d249267979fbbcd2b663`.
+`12bf62aead45535f1a6f537530fa84e81b78a2e5`.

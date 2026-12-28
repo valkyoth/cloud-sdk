@@ -18,7 +18,7 @@ component names and quickstart steps identify the pinned public documents:
   SHA-256 `1d79cf49a39c30e82bf688f0aa6839eb28915d09529d015d7fb11798bfb57fd7`.
 - [Domain names, RegistrarApi](https://www.scaleway.com/en/developers/api/domains-and-dns/registrar/v2beta1/schema.yml)
   SHA-256 `be5eaf5b8c4fbca4cdefc01ee17d5166ac50e9b591789687b93c27081c04342d`.
-- [Go domain SDK, 38737a87](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/domain/v2beta1/domain_sdk.go)
+- [Go domain SDK, 12bf62ae](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/domain/v2beta1/domain_sdk.go)
   corroborates the service paths, generated request models, repeated filters
   and map values such as `Tld.Offers` and `Tld.Specifications`. See also
   [Python v2beta1 types, 39bcd444](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async/domain/v2beta1/types.py).

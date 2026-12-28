@@ -469,7 +469,7 @@ sdk::define::model! { ParseSamlMetadata, "iam/v1alpha1/Api/ParseSamlMetadata (Mu
 }
 sdk::define::constructor! { ParseSamlMetadata, request; file: sdk::Object<super::InputScwFile> = FILE }
 
-// iam/v1alpha1/Api/ParseSamlMetadata def2333a7dc62ccb210aeb86124472dadc3bc2de28603474d30f25f29263c07f
+// iam/v1alpha1/Api/ParseSamlMetadata a26f52a44474554253ae44f7182802c14728fe3323085776989583b70ad7c9c2
 sdk::define::operation! { ParseSamlMetadata => super::ParseSamlMetadataResponse, sdk::schema::Spec {
     key: "iam/v1alpha1/Api/ParseSamlMetadata", owner: 16, operation: cloud_sdk::operation_id!("iam_v1alpha1_api_parse_saml_metadata"),
     service: cloud_sdk::service_id!("iam"), version: sdk::ApiVersion::V1Alpha1,

@@ -13,7 +13,7 @@ assign exactly 36 IoT Hub v1 requests to C58, under
 `https://api.scaleway.com/iot/v1/regions/fr-par`. The pinned
 [public schema](https://www.scaleway.com/en/developers/api/iot/v1/schema.yml)
 has SHA-256 `2debca27ad3b65022bd2b2799e1d2e1abb2ccef4125089624db5fe576a0e1432`.
-The pinned [Go model](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/iot/v1/iot_sdk.go)
+The pinned [Go model](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/iot/v1/iot_sdk.go)
 supplements types such as filter arrays and twin maps; no external SDK sends requests.
 
 - 9 hub and authority operations, 10 device and certificate operations.

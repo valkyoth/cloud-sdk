@@ -23,7 +23,7 @@ Registry operations and 53 deprecated regional LB operations. This leaves
 stay intact. Neither these classifications nor this supplement alter C1.
 
 All 137 match the [pinned Python client](https://github.com/scaleway/scaleway-sdk-python/tree/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async)
-and [pinned Go client](https://github.com/scaleway/scaleway-sdk-go/tree/38737a87b19ff8b28890d249267979fbbcd2b663/api)
+and [pinned Go client](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5/api)
 by method and path, ignoring only placeholder spelling. SDKs may share a
 generator, so agreement is corroboration, not independent evidence of
 deployment, official support, current availability or entitlement. No
@@ -83,26 +83,21 @@ destination; use `--evidence DIR` to check an existing candidate. The
 default command reconstructs all 18 schemas, the index and the table,
 then requires exact bytes and membership. There is no network mode.
 
-For C3, append these pairs **once** to the existing Artifact Registry
-supplement in `scaleway_scope.reviewed`, passing the raw inventory, not
-the classified result:
+For C3, [`scaleway_scope.reviewed`](../scripts/scaleway_scope.py) checks
+the raw inventory digest, classifies the catalog and supplies both SDK
+supplements. Do not append the same schemas again. The 122 operations
+have `experimental=True` and source disposition `supported`. The graph
+records `x-sdk-stage`, `x-direct-http-support`, `x-review` and
+`x-preconditions` per operation. They contribute 5,986 reachable
+declarations; 32 use page and size and one uses a page token.
 
-```python
-from scaleway_sdk_experimental import experimental_schemas
-
-supplements = [(artifact | {"experimental": True}, model)]
-supplements.extend(experimental_schemas(control, DIRECTORY, SDK))
-return classify(control, report, read_routes()), supplements
-```
-
-Each entry sets `experimental=True` and C3's source-in-scope disposition
-`supported`. The graph also records `x-sdk-stage`, `x-direct-http-support`,
-`x-review` and `x-preconditions` per operation. The 122 entries contribute
-5,986 reachable declarations; 32 use page and size and one uses a page
-token. The classified control total including the earlier supplements is
-1,687 contracts: 1,605 in scope (142 experimental), 74 unlisted-only,
-eight private. This does not count data-plane contracts. Rebuild the C3
-ledger explicitly after integration. No execution links are created.
+The [ledger](SCALEWAY_COVERAGE.md) admits **1,591** contracts on
+`api.scaleway.com`: 1,449 listed and 142 experimental (two unlisted
+reads, 18 Artifact Registry and these 122). The other 74 unlisted-only
+and eight private operations have no binding. The **1,605** in-scope
+contracts from these sources include 14 on `api.scaleway.ai` (11 listed
+operations plus three streaming variants). They are not control methods.
+Source admission alone creates no execution links.
 
 ## How projection works
 
@@ -130,7 +125,7 @@ ledger explicitly after integration. No execution links are created.
   [ScwFile](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-core/scaleway_core/bridge/scwfile.py)
   and [ServiceInfo](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-core/scaleway_core/bridge/serviceinfo.py)
   from the supplied pinned tarball. The matching
-  [Go definitions](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/scw/custom_types.go)
+  [Go definitions](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/custom_types.go)
   have Git blob ID `0f1ec3d4667582dc8e3661578b9331b25fe41278` in the C1 tree.
 
 ## Implementation caveats
@@ -172,7 +167,7 @@ ledger explicitly after integration. No execution links are created.
   management API. Require legacy eligibility, a plan and matching
   `validation_key` before applying; Python requires that key even though
   Go tags it `omitempty`. Do not switch to a different migration workflow.
-- Preserve the irreversible boundary on VPC custom-route propagation and
-  zoned LB IP transfer. Verify authority, explicit intent and uncertain
-  delivery before any future mutation implementation. The restrictions
-  in this review are evidence for implementers, not executable permits.
+- For irreversible [VPC custom-route propagation](SCALEWAY_VPC.md#changes-c31)
+  and [zoned LB IP transfer](SCALEWAY_LB.md#c36-mutations), check the
+  product preconditions and reconcile uncertain delivery before acting
+  again. This source review does not authorize either change.

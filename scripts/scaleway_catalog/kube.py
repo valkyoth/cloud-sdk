@@ -1,6 +1,6 @@
 """Reviewed additions to the Kubernetes v1 input contract."""
 
-# The pinned Go SDK (38737a87) defaults placement and supports a zero
+# The pinned Go SDK (12bf62ae) defaults placement and supports a zero
 # size. Never infer these choices, which affect exposure and charges.
 # Keep the schema's exactly-one project/organization selector. An empty
 # replacement must be explicitly supplied; it cannot be inferred from {}.

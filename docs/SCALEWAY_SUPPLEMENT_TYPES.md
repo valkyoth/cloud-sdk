@@ -181,7 +181,7 @@ name, filename, certificate type, or a `content` property alone.
   invoices, refunds, contracts, a DNS zone export and the footprint report.
 
 Source provenance: official OpenAPI URLs are in each original entry;
-[Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/38737a87b19ff8b28890d249267979fbbcd2b663/api),
+[Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5/api),
 [Python](https://github.com/scaleway/scaleway-sdk-python/tree/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async)
 and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/tree/9656ffc7c4dc9633a9fe9f5c4a768028a1201535/packages_generated)
 are pinned. Handwritten bridge and utility files were inspected in the

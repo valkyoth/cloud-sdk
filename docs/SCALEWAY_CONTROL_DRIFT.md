@@ -2,8 +2,8 @@
 
 This is the control-plane component of the Scaleway drift gate, not a release
 qualification or a support claim. It never writes an accepted lock, changes
-the [C1 follow-ups](../provider-drift/scaleway/followups.json), reads cloud
-credentials, or calls a cloud resource API.
+the [September follow-ups](../provider-drift/scaleway/followups.json),
+reads cloud credentials, or calls a cloud resource API.
 
 ## Commands
 
@@ -40,10 +40,10 @@ python3 scripts/scaleway_control_drift.py --fetch --capture /tmp/scw-control-can
 python3 scripts/scaleway_control_drift.py --compare /tmp/scw-control-candidate
 ~~~
 
-- Exit 0: offline reconstruction and exact checkpoint approval succeeded,
+- Exit 0: offline reconstruction and exact scope review succeeded,
   or a complete comparison found neither changes nor unresolved candidates.
 - Exit 1: a complete comparison requires review. This includes raw byte changes,
-  build churn and unresolved candidates, even when C1 permits a checkpoint.
+  build churn and unresolved baseline candidates.
 - Exit 2: evidence, parsing, retrieval, reporting or arguments are incomplete
   or invalid. A partial report is not a successful observation.
 
@@ -51,9 +51,10 @@ The December 2026 lock has 95 sources, 91 schemas and 1,544 operations.
 The [December scope decisions](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision)
 classify the 17 raw discrepancies by exact source digest. JavaScript and
 Python SDK head changes also require review. The previous September waiver
-does not apply. This is not a statement of executable coverage.
-An identical live comparison would still exit 1.
-The offline command does not claim freshness.
+does not apply. The effective baseline has **zero** unresolved candidates.
+An identical, complete comparison exits 0; the raw discovery count alone
+does not trigger exit 1. Offline success establishes neither freshness nor
+complete execution coverage.
 
 ## How To Read Drift
 

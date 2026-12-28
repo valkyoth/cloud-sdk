@@ -16,12 +16,28 @@ belong to the explicitly fake testing service. This includes all documented
 versions and is not an implemented operation count. The separate Object
 Storage link is covered by the [protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md).
 
+### Same-day source refresh
+
+The C76 comparison on 2026-12-28 caught changed asset names and hydration
+timestamps for the same documentation build and a
+[Go SDK revision change](https://github.com/scaleway/scaleway-sdk-go/compare/38737a87b19ff8b28890d249267979fbbcd2b663...12bf62aead45535f1a6f537530fa84e81b78a2e5).
+The only changed SDK file was its lint workflow. A new capture at 14:07 UTC
+verified all 91 schema bodies and all 65 generated Go files byte for byte.
+No application credential or cloud operation was involved.
+
+The new source URLs affect 140 SDK-backed contracts. The scope, fields,
+requiredness decisions, policy and execution labels were compared with
+the prior lock. The 1,878 ledger rows retain their prior classifications;
+only source URLs and corresponding fingerprints changed. Generated Rust
+changes are limited to evidence comments. No new API was admitted.
+
 In addition to the complete Go tree and Billing discrepancy, the
 [Go supplement](SCALEWAY_SDK_SUPPLEMENT.md) compares 65 generated files
-at `38737a87b19ff8b28890d249267979fbbcd2b663`. The
+at `12bf62aead45535f1a6f537530fa84e81b78a2e5`. The
 [Python and JavaScript index](../provider-drift/scaleway/clients/index.json)
 retains the selected generated sources and upstream licenses. These clients
-are independent cross-checks, not additional trusted origins for API execution.
+may share a generator. Matching routes corroborate a binding, not a
+direct HTTP support guarantee or another trusted origin for execution.
 
 - [Source and operation inventory](../provider-drift/scaleway/inventory.json).
 - Raw evidence is stored in `provider-drift/scaleway/sources/<sha256>.gz`.
@@ -58,7 +74,9 @@ python3 scripts/check_scaleway_inventory.py --qualify
 
 The checkpoint command independently replays the SDK supplement, compares
 customer SDK routes, and applies the exact reviewed source digest. The raw
-snapshot retains all 17 discovery discrepancies. A change to the review
+snapshot retains all 17 discovery discrepancies (12 unlisted schemas
+and five SDK packages). The [September allowance](SCALEWAY_SCOPE_RESEARCH.md#september-follow-ups)
+covered 20 candidates on an older digest. A change to the review
 inputs cannot inherit the prior decisions by matching product names.
 
 ```sh
@@ -131,15 +149,16 @@ per-family evidence, limits and discrepancies. In particular:
   flows, VPC NIC-expanded views, RDB encryption key, domain suggestions and
   Web Hosting Dedibox migration. This does not classify them as private.
 - The 1,657 Go routes include 208 outside the documentation catalog. Python
-  independently matches all 208. Exclude 53 deprecated regional load-balancer
+  matches all 208 by method and path. Exclude 53 deprecated regional load-balancer
   routes. Include the 18 Artifact Registry operations with product-access
   restrictions and 122 [experimental customer contracts](SCALEWAY_SDK_EXPERIMENTAL.md).
   The remaining 15 are recorded but excluded, including internal, installer,
   console and platform sign-in flows. Billing v2, DataViz v1alpha1 and VPS v1
   are separate SDK contracts. Resource v1 is a shared Audit Trail model.
-- The Python SDK lacks the next-hop list. JavaScript also spells one zoned
-  load-balancer migration differently. Only the OpenAPI/Go/Python path is
-  eligible; no redirect, fallback, or replay to the JavaScript spelling.
+- Python and JavaScript lack the next-hop list. JavaScript also spells
+  `MoveRegionalIpamIP` as a different path. Only the OpenAPI/Go/Python
+  path is eligible; no redirect, fallback or replay to the JavaScript
+  spelling. The experimental `TransferToIpam` is a separate operation.
 - Reseller v1 explicitly names Partner as its successor. Billing consumption
   requires a separate contract and is not an alias.
 

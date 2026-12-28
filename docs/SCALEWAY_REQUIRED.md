@@ -1,7 +1,7 @@
 # Scaleway control body presence
 
 Review date: 2026-12-28. Basis: [control inventory](../provider-drift/scaleway/inventory.json),
-documentation build `v1.9503.0` observed at 08:14 UTC, plus the admitted experimental
+documentation build `v1.9503.0` observed at 14:07 UTC, plus the admitted experimental
 schemas. This is a conservative input contract for this SDK. It does not claim that
 the service rejects every other payload. No service requests were made.
 
@@ -79,7 +79,7 @@ No checked-in copy of that regenerated output is needed.
 
 [Static replay](../scripts/scaleway_required_sdk.py) uses these official sources:
 
-- [Go](https://github.com/scaleway/scaleway-sdk-go/tree/38737a87b19ff8b28890d249267979fbbcd2b663)
+- [Go](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5)
   via [archived sources](../provider-drift/scaleway/sdk): exact method and route,
   `SetBody(req)`, JSON names, pointers, `omitempty`, union comments and assignments.
 - [Python](https://github.com/scaleway/scaleway-sdk-python/tree/39bcd4445c87f6c4d66e0f9f293434580f2269de)

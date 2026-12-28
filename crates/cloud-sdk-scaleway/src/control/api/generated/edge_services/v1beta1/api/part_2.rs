@@ -390,7 +390,7 @@ sdk::define::model! { CheckDomain, "edge_services/v1beta1/Api/CheckDomain (Mutat
 }
 sdk::define::constructor! { CheckDomain, request; project_id: sdk::Text = PROJECT_ID, fqdn: sdk::Text = FQDN, cname: sdk::Text = CNAME }
 
-// edge_services/v1beta1/Api/CheckDomain 281ebe3e83cce47fa5c30271b19e0698f866409164bb40f0b81a7f6273e63a96
+// edge_services/v1beta1/Api/CheckDomain e17c6dd111e419de0a42bf0979207485f6b7a43e90c3cd9bd6ae0df14a14337c
 sdk::define::operation! { CheckDomain => super::CheckDomainResponse, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/CheckDomain", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_check_domain"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -422,7 +422,7 @@ sdk::define::model! { CheckLBOrigin, "edge_services/v1beta1/Api/CheckLBOrigin (M
 }
 sdk::define::constructor! { CheckLBOrigin, request; lb: sdk::Object<super::InputScalewayLB> = LB }
 
-// edge_services/v1beta1/Api/CheckLBOrigin 53197c48d5e79080f787681a72cd4e493f50c84f4df405e9fd6ec13dfc74c3f6
+// edge_services/v1beta1/Api/CheckLBOrigin 2c8083030c07b582a2c3a1aefe9834e80c3a020381ae78eca219c706a726887d
 sdk::define::operation! { CheckLBOrigin => super::CheckLBOriginResponse, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/CheckLBOrigin", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_check_lb_origin"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -453,7 +453,7 @@ sdk::define::model! { CheckPEMChain, "edge_services/v1beta1/Api/CheckPEMChain (M
 }
 sdk::define::constructor! { CheckPEMChain, request; project_id: sdk::Text = PROJECT_ID, fqdn: sdk::Text = FQDN }
 
-// edge_services/v1beta1/Api/CheckPEMChain 901914bbc38543b2e46cb92c3646c045be362d1866f9a10fb8d0d5848663e09a
+// edge_services/v1beta1/Api/CheckPEMChain 14fdcc55b1c6f80272987efcf944f79d29938ac7aa22a17af3b9cc7ad1240678
 sdk::define::operation! { CheckPEMChain => super::CheckPEMChainResponse, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/CheckPEMChain", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_check_pem_chain"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,

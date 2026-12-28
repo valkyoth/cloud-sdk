@@ -9,7 +9,7 @@ is no credential discovery, local cryptographic engine or secondary call.
 - [Secret Manager v1beta1](https://www.scaleway.com/en/developers/api/secret-manager/v1beta1/schema.yml):
   `control::secret_manager::v1beta1::api`, 19 administration operations.
   `BrowseSecrets`, `ListSecretTypes` and `ListTags` follow the pinned
-  [SDK projection](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/secret/v1beta1/secret_sdk.go)
+  [SDK projection](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/secret/v1beta1/secret_sdk.go)
   and additionally need `Intent::experimental()`. No external SDK runs.
 
 ## Review and dispatch

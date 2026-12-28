@@ -7,7 +7,7 @@ sdk::define::model! { ListLocations, "vps/v1/VpsApi/ListLocations (Read). Experi
 }
 sdk::define::constructor! { ListLocations, request;  }
 
-// vps/v1/VpsApi/ListLocations e7dd9bf04eb1648d4dbf335f35b7281538c9903595971d62fbac9908ecd52dda
+// vps/v1/VpsApi/ListLocations 11836a9594695d72bb7411dedb1b0942bf0c4363bdbf068c2fdc26a1853ffe09
 sdk::define::operation! { ListLocations => super::ListLocationsResponse, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ListLocations", owner: 39, operation: cloud_sdk::operation_id!("vps_v1_vps_api_list_locations"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -39,7 +39,7 @@ sdk::define::model! { ListOffers, "vps/v1/VpsApi/ListOffers (Read). Experimental
 }
 sdk::define::constructor! { ListOffers, request;  }
 
-// vps/v1/VpsApi/ListOffers 9ca7af28c03a7e82679bc1ca0c9beed141bc99c78b2f87ef6539a75a4d18cb9b
+// vps/v1/VpsApi/ListOffers 63d95a2636bf107808fd500ad9e917d88e074c89574c098ac8197ecf06c4f736
 sdk::define::operation! { ListOffers => super::ListOffersResponse, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ListOffers", owner: 39, operation: cloud_sdk::operation_id!("vps_v1_vps_api_list_offers"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -81,7 +81,7 @@ sdk::define::model! { GetOffer, "vps/v1/VpsApi/GetOffer (Read). Experimental SDK
 }
 sdk::define::constructor! { GetOffer, request; offer_id: sdk::Text = OFFER_ID }
 
-// vps/v1/VpsApi/GetOffer 675231a1857e9f6f867fa59111e9fe52ef02ff1732f1a2087522645abd624deb
+// vps/v1/VpsApi/GetOffer 65d80e9d21c5fc0c4bdd4fdb851d80d6e99cf4588334e0748a4c12c40bca1c14
 sdk::define::operation! { GetOffer => super::Offer, sdk::schema::Spec {
     key: "vps/v1/VpsApi/GetOffer", owner: 39, operation: cloud_sdk::operation_id!("vps_v1_vps_api_get_offer"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -99,7 +99,7 @@ sdk::define::model! { ListOS, "vps/v1/VpsApi/ListOS (Read). Experimental SDK con
 }
 sdk::define::constructor! { ListOS, request;  }
 
-// vps/v1/VpsApi/ListOS 4ed45e6aefb70e7bc0d52eaa36cfb0800bdb65b9a642a80fdad5f8291aaaf04a
+// vps/v1/VpsApi/ListOS acaf6f97cc35e64ed50d81a04b171367c14f1586ac3de5dda70ec796803697ed
 sdk::define::operation! { ListOS => super::ListOSResponse, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ListOS", owner: 39, operation: cloud_sdk::operation_id!("vps_v1_vps_api_list_os"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -132,7 +132,7 @@ sdk::define::model! { ListServers, "vps/v1/VpsApi/ListServers (Read). Experiment
 }
 sdk::define::constructor! { ListServers, request;  }
 
-// vps/v1/VpsApi/ListServers 272ded383faeda9d936f0ff536eeb7ad47e0497413533551ed700fa2de4ef732
+// vps/v1/VpsApi/ListServers 3ea549089ddee6c09bb7a9b9576dcf5d8dbe8154a7b94dca4076c1b73cddf794
 sdk::define::operation! { ListServers => super::ListServersResponse, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ListServers", owner: 39, operation: cloud_sdk::operation_id!("vps_v1_vps_api_list_servers"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -167,7 +167,7 @@ sdk::define::model! { GetServer, "vps/v1/VpsApi/GetServer (Read). Experimental S
 }
 sdk::define::constructor! { GetServer, request; server_id: sdk::Text = SERVER_ID }
 
-// vps/v1/VpsApi/GetServer 5c6dad9b8335c46f2669acbc0840e3e50edffaa342efec778f9bab60bd4167d2
+// vps/v1/VpsApi/GetServer d5a43b3998d93aba28db53d91cb19a96594338ccd82c024bc88a3a4dff21bda9
 sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     key: "vps/v1/VpsApi/GetServer", owner: 39, operation: cloud_sdk::operation_id!("vps_v1_vps_api_get_server"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -189,7 +189,7 @@ sdk::define::model! { CreateServer, "vps/v1/VpsApi/CreateServer (BillableMutatio
 }
 sdk::define::constructor! { CreateServer, request; project_id: sdk::Text = PROJECT_ID, offer_id: sdk::Text = OFFER_ID, os_id: sdk::Text = OS_ID, location_id: sdk::Text = LOCATION_ID, hostname: sdk::Text = HOSTNAME }
 
-// vps/v1/VpsApi/CreateServer 6bd7f1ff127d42323c341cfdb568339f2b0d499a829cf161ab5c228d98f1684a
+// vps/v1/VpsApi/CreateServer d9a021101072b14b02e6d68c2bd0a7cfaa741c7a9c0abd9182e72e98064620c4
 sdk::define::operation! { CreateServer => super::Server, sdk::schema::Spec {
     key: "vps/v1/VpsApi/CreateServer", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_create_server"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -206,7 +206,7 @@ sdk::define::model! { DeleteServer, "vps/v1/VpsApi/DeleteServer (BillableDestruc
 }
 sdk::define::constructor! { DeleteServer, request; server_id: sdk::Text = SERVER_ID }
 
-// vps/v1/VpsApi/DeleteServer d371357c57f3e9364b8890d2f0441dea3fa7738308706bc7536a983f1ff14532
+// vps/v1/VpsApi/DeleteServer 0809eb982850d65f519ea1061e4582a9e015398034e399f84d8c48b1e866534c
 sdk::define::operation! { DeleteServer => super::Server, sdk::schema::Spec {
     key: "vps/v1/VpsApi/DeleteServer", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_delete_server"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -224,7 +224,7 @@ sdk::define::model! { ChangeServerHostname, "vps/v1/VpsApi/ChangeServerHostname 
 }
 sdk::define::constructor! { ChangeServerHostname, request; server_id: sdk::Text = SERVER_ID, hostname: sdk::Text = HOSTNAME }
 
-// vps/v1/VpsApi/ChangeServerHostname b973bacfa9fe29465f28043cf0ba462f2ff1c46f237dceee2d5c1d57a3c42bd2
+// vps/v1/VpsApi/ChangeServerHostname 55241446be343f2c506fc9184677ec3d2a37606ee808d429e685bed640020b86
 sdk::define::operation! { ChangeServerHostname => super::Server, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ChangeServerHostname", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_change_server_hostname"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -242,7 +242,7 @@ sdk::define::model! { ChangeServerPassword, "vps/v1/VpsApi/ChangeServerPassword 
 }
 sdk::define::constructor! { ChangeServerPassword, request; server_id: sdk::Text = SERVER_ID, password: sdk::Text = PASSWORD }
 
-// vps/v1/VpsApi/ChangeServerPassword df00d7496dfb532b79c4d70ce9b9f15af122da92756dcade18d0023cf00087ee
+// vps/v1/VpsApi/ChangeServerPassword c46eb34ec03d132b0974e570c2a497c2bcfd49520dd894c78fc3d3b12536555c
 sdk::define::operation! { ChangeServerPassword => super::Server, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ChangeServerPassword", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_change_server_password"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -260,7 +260,7 @@ sdk::define::model! { ManageServerPower, "vps/v1/VpsApi/ManageServerPower (Billa
 }
 sdk::define::constructor! { ManageServerPower, request; server_id: sdk::Text = SERVER_ID, action: sdk::Text = ACTION }
 
-// vps/v1/VpsApi/ManageServerPower 780d2b8e5f4f937046864bc57a33bd0aba666de93593166ab3ebd2b2c20faf82
+// vps/v1/VpsApi/ManageServerPower 65377b8faee7ec8571c68dc625abf839283126436612ce2533da2e78fb2e87ab
 sdk::define::operation! { ManageServerPower => super::Server, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ManageServerPower", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_manage_server_power"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,
@@ -279,7 +279,7 @@ sdk::define::model! { ReinstallServer, "vps/v1/VpsApi/ReinstallServer (Destructi
 }
 sdk::define::constructor! { ReinstallServer, request; server_id: sdk::Text = SERVER_ID, os_id: sdk::Text = OS_ID }
 
-// vps/v1/VpsApi/ReinstallServer b10a562313925135516ce4a8843151ac327fb93a293f9ac1c24ce4994395e7e1
+// vps/v1/VpsApi/ReinstallServer da5b158f0458bc42b316a47a7067ee1a4dd232425ae4ec7201707b1761173c7b
 sdk::define::operation! { ReinstallServer => super::Server, sdk::schema::Spec {
     key: "vps/v1/VpsApi/ReinstallServer", owner: 40, operation: cloud_sdk::operation_id!("vps_v1_vps_api_reinstall_server"),
     service: cloud_sdk::service_id!("vps"), version: sdk::ApiVersion::V1,

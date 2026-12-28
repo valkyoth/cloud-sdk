@@ -12,7 +12,7 @@ sdk::define::model! { ListDeployments, "dataviz/v1alpha1/Api/ListDeployments (Re
 }
 sdk::define::constructor! { ListDeployments, request;  }
 
-// dataviz/v1alpha1/Api/ListDeployments 9bf9f28af18f20d010ea328aabe966361edc28c5abf2059b9c5ad56c360b5f49
+// dataviz/v1alpha1/Api/ListDeployments 4828a8872d57278c242a064d34ab9989773c8337b1e4345fc96dc0d25c1be343
 sdk::define::operation! { ListDeployments => super::ListDeploymentsResponse, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/ListDeployments", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_list_deployments"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -109,7 +109,7 @@ sdk::define::model! { CreateDeployment, "dataviz/v1alpha1/Api/CreateDeployment (
 }
 sdk::define::constructor! { CreateDeployment, request; project_id: sdk::Text = PROJECT_ID, name: sdk::Text = NAME, tags: sdk::Array<sdk::Text> = TAGS, node_count: u32 = NODE_COUNT, node_type: sdk::Text = NODE_TYPE, endpoints: sdk::Array<sdk::Object<super::InputEndpointSpec>> = ENDPOINTS, version: sdk::Text = VERSION }
 
-// dataviz/v1alpha1/Api/CreateDeployment fc658eb8ec303e9190e37bb32b7cfff3daabbd52a045be685ceb3e0fdf8e0d0b
+// dataviz/v1alpha1/Api/CreateDeployment dc79bb769ef8f624bb248666de5e656dd205367d98a91ba405118c7707a1b949
 sdk::define::operation! { CreateDeployment => super::Deployment, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/CreateDeployment", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_create_deployment"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -126,7 +126,7 @@ sdk::define::model! { DeleteDeployment, "dataviz/v1alpha1/Api/DeleteDeployment (
 }
 sdk::define::constructor! { DeleteDeployment, request; deployment_id: sdk::Text = DEPLOYMENT_ID }
 
-// dataviz/v1alpha1/Api/DeleteDeployment 875e09f747ad8e02bc8ae14d856a44b8552082186bc257247db03a140cdd765c
+// dataviz/v1alpha1/Api/DeleteDeployment dc7a7f4a733cd8e93c695a7e2becd821328387d8ec572d1fc87139d8cd6d179f
 sdk::define::operation! { DeleteDeployment => super::Deployment, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/DeleteDeployment", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_delete_deployment"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -143,7 +143,7 @@ sdk::define::model! { GetDeployment, "dataviz/v1alpha1/Api/GetDeployment (Read).
 }
 sdk::define::constructor! { GetDeployment, request; deployment_id: sdk::Text = DEPLOYMENT_ID }
 
-// dataviz/v1alpha1/Api/GetDeployment d542b4c4eb92233ad8f03bba68ff4d9b194ce76a327c56b21727e295bfb9d652
+// dataviz/v1alpha1/Api/GetDeployment c299a00af6bf9f9b171db92090d2ef77e6fb5b89fb3df64579f3f6dc1bacf7db
 sdk::define::operation! { GetDeployment => super::Deployment, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/GetDeployment", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_get_deployment"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -162,7 +162,7 @@ sdk::define::model! { UpdateDeployment, "dataviz/v1alpha1/Api/UpdateDeployment (
 }
 sdk::define::constructor! { UpdateDeployment, request; deployment_id: sdk::Text = DEPLOYMENT_ID }
 
-// dataviz/v1alpha1/Api/UpdateDeployment df0ea60ea64ab410fb9db7caa7f98da248abf671b5fab88a9b0b252ecf30f9cd
+// dataviz/v1alpha1/Api/UpdateDeployment d8d46e339b8344f23ff65240a4cdcbf9a867e7172fc3c6a97e4719ee9f8a3076
 sdk::define::operation! { UpdateDeployment => super::Deployment, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/UpdateDeployment", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_update_deployment"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -179,7 +179,7 @@ sdk::define::model! { DownloadDeploymentCertificateAuthority, "dataviz/v1alpha1/
 }
 sdk::define::constructor! { DownloadDeploymentCertificateAuthority, request; deployment_id: sdk::Text = DEPLOYMENT_ID }
 
-// dataviz/v1alpha1/Api/DownloadDeploymentCertificateAuthority 5b5f85ccf7a8c070c05821186a0ce11820310f5f36b8572ef46c6009a33a32a7
+// dataviz/v1alpha1/Api/DownloadDeploymentCertificateAuthority aaabd3d6e3a95cf347c2c0520f1466a37d1f4bfaa07bc92441f9ad53af334b34
 sdk::define::operation! { DownloadDeploymentCertificateAuthority => super::ScwFile, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/DownloadDeploymentCertificateAuthority", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_download_deployment_certificate_authority"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -206,7 +206,7 @@ sdk::define::model! { ListCertificates, "dataviz/v1alpha1/Api/ListCertificates (
 }
 sdk::define::constructor! { ListCertificates, request; deployment_id: sdk::Text = DEPLOYMENT_ID }
 
-// dataviz/v1alpha1/Api/ListCertificates 6e00b6d20fa707d6435891abe6a83cb955da63f0c41d2fa3cb0ed678cd565357
+// dataviz/v1alpha1/Api/ListCertificates 03e76436d3f77c12f0932b38574477d34069ef874d1c4a3c66cc079d7d8c6084
 sdk::define::operation! { ListCertificates => super::ListCertificatesResponse, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/ListCertificates", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_list_certificates"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -240,7 +240,7 @@ sdk::define::model! { CreateCertificate, "dataviz/v1alpha1/Api/CreateCertificate
 }
 sdk::define::constructor! { CreateCertificate, request; deployment_id: sdk::Text = DEPLOYMENT_ID, name: sdk::Text = NAME, content: sdk::Text = CONTENT }
 
-// dataviz/v1alpha1/Api/CreateCertificate 1255cf452993df8fe4da378c33a3b86aec4718c8d51c07626d708a4a562904c9
+// dataviz/v1alpha1/Api/CreateCertificate 18dbd69ac8df23d460ffd230813863dfe6dcd5bcb0a5f0f90fd9d621083b56e9
 sdk::define::operation! { CreateCertificate => super::Certificate, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/CreateCertificate", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_create_certificate"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -258,7 +258,7 @@ sdk::define::model! { DeleteCertificate, "dataviz/v1alpha1/Api/DeleteCertificate
 }
 sdk::define::constructor! { DeleteCertificate, request; deployment_id: sdk::Text = DEPLOYMENT_ID, certificate_id: sdk::Text = CERTIFICATE_ID }
 
-// dataviz/v1alpha1/Api/DeleteCertificate db8883637b9321729d4d427a55fd599689f01eae21616dfaa20066684fe1283c
+// dataviz/v1alpha1/Api/DeleteCertificate 5ec7aaa4ab46d169ed5e2907a51fbe48cfc22e6d2ab29538525701d9d0302718
 sdk::define::operation! { DeleteCertificate => super::Empty, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/DeleteCertificate", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_delete_certificate"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -279,7 +279,7 @@ sdk::define::model! { GetCertificate, "dataviz/v1alpha1/Api/GetCertificate (Read
 }
 sdk::define::constructor! { GetCertificate, request; deployment_id: sdk::Text = DEPLOYMENT_ID, certificate_id: sdk::Text = CERTIFICATE_ID }
 
-// dataviz/v1alpha1/Api/GetCertificate 612bad65c861d7e269cb0bf23ec6beabdabf18f100175f546ac80d0c179080ca
+// dataviz/v1alpha1/Api/GetCertificate a7768a20530bed1c5db1d33aed6f7e297facc46d9f0a7404cdbfc523f2c009c6
 sdk::define::operation! { GetCertificate => super::Certificate, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/GetCertificate", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_get_certificate"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -298,7 +298,7 @@ sdk::define::model! { UpgradeDeployment, "dataviz/v1alpha1/Api/UpgradeDeployment
 }
 sdk::define::constructor! { UpgradeDeployment, request; deployment_id: sdk::Text = DEPLOYMENT_ID }
 
-// dataviz/v1alpha1/Api/UpgradeDeployment a1a78ee8fe0c13f95cf09894d2620b0b2902dae13ae033068767a1eeba4b0e24
+// dataviz/v1alpha1/Api/UpgradeDeployment 563430d1b86ff0d36c90d0d57ae361d78e533bcf3284534c22194eceeed4b4bf
 sdk::define::operation! { UpgradeDeployment => super::Deployment, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/UpgradeDeployment", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_upgrade_deployment"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -319,7 +319,7 @@ sdk::define::model! { ListUsers, "dataviz/v1alpha1/Api/ListUsers (Read). Experim
 }
 sdk::define::constructor! { ListUsers, request; deployment_id: sdk::Text = DEPLOYMENT_ID }
 
-// dataviz/v1alpha1/Api/ListUsers 04f39f28b9c1198f091ae47052f904382418123103600daad3d637f82d4bf178
+// dataviz/v1alpha1/Api/ListUsers 2acaaab4956c70899fcccdec4c033c4941ad61831978dfe60208a40fa3c204e2
 sdk::define::operation! { ListUsers => super::ListUsersResponse, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/ListUsers", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_list_users"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -350,7 +350,7 @@ sdk::define::model! { CreateUser, "dataviz/v1alpha1/Api/CreateUser (Mutation). E
 }
 sdk::define::constructor! { CreateUser, request; deployment_id: sdk::Text = DEPLOYMENT_ID, username: sdk::Text = USERNAME, password: sdk::Text = PASSWORD }
 
-// dataviz/v1alpha1/Api/CreateUser 68214c06147a698fb86c9a5f356fadc97e73b67f1ca0d64d95e31d88978e350b
+// dataviz/v1alpha1/Api/CreateUser eae88eeae2964fd781c5ac7a86dd872f8b948cda6621b722ef4fb0c1ee6b1529
 sdk::define::operation! { CreateUser => super::User, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/CreateUser", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_create_user"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -368,7 +368,7 @@ sdk::define::model! { DeleteUser, "dataviz/v1alpha1/Api/DeleteUser (Destructive)
 }
 sdk::define::constructor! { DeleteUser, request; deployment_id: sdk::Text = DEPLOYMENT_ID, username: sdk::Text = USERNAME }
 
-// dataviz/v1alpha1/Api/DeleteUser aa6b23ff9cf01c64c581e4a0bf52722570fa107618a4493a1d660fffdde2fbb2
+// dataviz/v1alpha1/Api/DeleteUser b55eb6b1507de7062c5b5d60a7e4805de79a65025243f593dae4664005de4929
 sdk::define::operation! { DeleteUser => super::Empty, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/DeleteUser", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_delete_user"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -387,7 +387,7 @@ sdk::define::model! { UpdateUser, "dataviz/v1alpha1/Api/UpdateUser (Destructive)
 }
 sdk::define::constructor! { UpdateUser, request; deployment_id: sdk::Text = DEPLOYMENT_ID, username: sdk::Text = USERNAME, password: sdk::Text = PASSWORD }
 
-// dataviz/v1alpha1/Api/UpdateUser ba712833684f5baaf0fc44b636a91bb95d3e408cca6ba4cae76dee95e72a29fa
+// dataviz/v1alpha1/Api/UpdateUser 58ffa1048ab06dbb897f9c888a90479c317d8bcd9ffda386e2538b816c6a1f96
 sdk::define::operation! { UpdateUser => super::User, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/UpdateUser", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_update_user"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -405,7 +405,7 @@ sdk::define::model! { CreateEndpoint, "dataviz/v1alpha1/Api/CreateEndpoint (Muta
 }
 sdk::define::constructor! { CreateEndpoint, request; deployment_id: sdk::Text = DEPLOYMENT_ID, endpoint_spec: sdk::Object<super::InputEndpointSpec> = ENDPOINT_SPEC }
 
-// dataviz/v1alpha1/Api/CreateEndpoint 96a325d3b429e7f5f51a730e844f493f9081d99d36f906406975d6bacac6a60c
+// dataviz/v1alpha1/Api/CreateEndpoint 305cef87bab11212231c61f3114b2a4e8e898611ae05eac2aec07c88655aca81
 sdk::define::operation! { CreateEndpoint => super::Endpoint, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/CreateEndpoint", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_create_endpoint"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -422,7 +422,7 @@ sdk::define::model! { DeleteEndpoint, "dataviz/v1alpha1/Api/DeleteEndpoint (Dest
 }
 sdk::define::constructor! { DeleteEndpoint, request; endpoint_id: sdk::Text = ENDPOINT_ID }
 
-// dataviz/v1alpha1/Api/DeleteEndpoint 0291c8ddd1e6da4549808fb560f68590dfbda1fd2e9b96522420810837510425
+// dataviz/v1alpha1/Api/DeleteEndpoint 7d910b84687f4654dfd8fd82dbc9eea53979d5502c76566e3761603f83c01e69
 sdk::define::operation! { DeleteEndpoint => super::Empty, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/DeleteEndpoint", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_delete_endpoint"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,
@@ -441,7 +441,7 @@ sdk::define::model! { ListNodeTypes, "dataviz/v1alpha1/Api/ListNodeTypes (Read).
 }
 sdk::define::constructor! { ListNodeTypes, request;  }
 
-// dataviz/v1alpha1/Api/ListNodeTypes 4d5ad0ee3ebb12eb0221396ac8c6cecfe35dddbf890321c557afd380e6909da4
+// dataviz/v1alpha1/Api/ListNodeTypes 0023439639e303d13e08e19e686b38ba14bd0b763419bea6e1369e45f0df83ea
 sdk::define::operation! { ListNodeTypes => super::ListNodeTypesResponse, sdk::schema::Spec {
     key: "dataviz/v1alpha1/Api/ListNodeTypes", owner: 64, operation: cloud_sdk::operation_id!("dataviz_v1alpha1_api_list_node_types"),
     service: cloud_sdk::service_id!("dataviz"), version: sdk::ApiVersion::V1Alpha1,

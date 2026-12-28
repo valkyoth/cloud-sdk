@@ -363,7 +363,7 @@ sdk::define::model! { StartSpotServer, "instance/v2alpha1/Api/StartSpotServer (B
 }
 sdk::define::constructor! { StartSpotServer, request; server_id: sdk::Text = SERVER_ID }
 
-// instance/v2alpha1/Api/StartSpotServer 69fb742a764b94c04b31552910510146fb058598ac6a773c8c393029d2df62e6
+// instance/v2alpha1/Api/StartSpotServer dac62d1b5e11b68500af89f34018f6798328c09770d675c1d5cf126ce824f9c8
 sdk::define::operation! { StartSpotServer => super::ServerOutput, sdk::schema::Spec {
     key: "instance/v2alpha1/Api/StartSpotServer", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_start_spot_server"),
     service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,

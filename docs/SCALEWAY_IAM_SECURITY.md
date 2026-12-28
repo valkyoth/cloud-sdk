@@ -81,10 +81,11 @@ the resource. On cancellation retain the authorized dispatch, inspect
 independent evidence. A checked HTTP response can still fail product checks.
 Do not retry or reuse permits. A new action needs new review.
 
-Creation of an [API key](https://www.scaleway.com/en/developers/api/iam/api-keys/)
-or a [SCIM token](https://www.scaleway.com/en/docs/iam/how-to/manage-users-with-scim/)
-is a one-time delivery workflow. Inspect the protected field without logging
-it, perform the approved handoff and drop the response promptly:
+Creating an API key or SCIM token through the [IAM API](https://www.scaleway.com/en/developers/api/iam/v1alpha1/schema.yml)
+is a one-time delivery workflow. This does not enable the separate
+[SCIM provisioning protocol](SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
+Inspect the protected field without logging it, perform the approved
+handoff and drop the response promptly:
 
 ```rust
 use cloud_sdk_scaleway::control::{ContractError, ControlResponse};

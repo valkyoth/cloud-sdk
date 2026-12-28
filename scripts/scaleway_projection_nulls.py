@@ -74,7 +74,7 @@ DECISIONS = {
 
 def go_evidence(key: str, decision: Decision, entry: dict, source: dict, row: dict, name: str) -> dict:
     """Parse the pinned Go request structure. Omitting a key never proves a JSON null."""
-    require(go.REVISION == "38737a87b19ff8b28890d249267979fbbcd2b663",
+    require(go.REVISION == "12bf62aead45535f1a6f537530fa84e81b78a2e5",
             f"{key}: refresh reviewed Go null evidence")
     package = Types(entry, source).package
     request = package.request(row)

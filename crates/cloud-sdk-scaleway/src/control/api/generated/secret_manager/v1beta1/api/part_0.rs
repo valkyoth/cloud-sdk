@@ -392,7 +392,7 @@ sdk::define::model! { ListSecretTypes, "secret_manager/v1beta1/Api/ListSecretTyp
 }
 sdk::define::constructor! { ListSecretTypes, request; project_id: sdk::Text = PROJECT_ID }
 
-// secret_manager/v1beta1/Api/ListSecretTypes 0bb432f68e03d8cd78817d0d2f48d38645667536ab526e1df152de3f47d60f75
+// secret_manager/v1beta1/Api/ListSecretTypes 7322192702d4c98d258275f7efe573929d1a32e36bcfa01994a9a9495d4d6a13
 sdk::define::operation! { ListSecretTypes => super::ListSecretTypesResponse, sdk::schema::Spec {
     key: "secret_manager/v1beta1/Api/ListSecretTypes", owner: 68, operation: cloud_sdk::operation_id!("secret_manager_v1beta1_api_list_secret_types"),
     service: cloud_sdk::service_id!("secret-manager"), version: sdk::ApiVersion::V1Beta1,
@@ -420,7 +420,7 @@ sdk::define::model! { BrowseSecrets, "secret_manager/v1beta1/Api/BrowseSecrets (
 }
 sdk::define::constructor! { BrowseSecrets, request; prefix: sdk::Text = PREFIX }
 
-// secret_manager/v1beta1/Api/BrowseSecrets 21ba1db794e1313580b5b20f879dfe63dc0d46eb3395e0fcf384bdc3e595d8dd
+// secret_manager/v1beta1/Api/BrowseSecrets a3d7b19ba98b725966c57873cce47bf6161d1ebf1b1c41d3cc42e56256bd260c
 sdk::define::operation! { BrowseSecrets => super::BrowseSecretsResponse, sdk::schema::Spec {
     key: "secret_manager/v1beta1/Api/BrowseSecrets", owner: 68, operation: cloud_sdk::operation_id!("secret_manager_v1beta1_api_browse_secrets"),
     service: cloud_sdk::service_id!("secret-manager"), version: sdk::ApiVersion::V1Beta1,

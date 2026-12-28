@@ -53,14 +53,14 @@ All control bases are exactly `https://api.scaleway.com`, effective port 443,
 base path `/`. Paths begin with `/{service}/{version}`, optionally followed by
 `/regions/{region}` or `/zones/{zone}`. No host is derived from a control
 locality. Versions include pre-GA suffixes. The route ceiling is the union of
-supported path parameter enums in the December v1.9503.0 source candidate
+supported path parameter enums in the [December v1.9503.0 inventory](SCALEWAY_SOURCE_INVENTORY.md)
 and reviewed experimental supplements. The VPC next-hop list is bounded
 to the four VPC v2 regions; Artifact Registry alpha is Milan-only.
 This excludes the separate AI server, unlisted-only, private and superseded rows.
-The MNQ console helper lacks a region enum: its upper bound is the documented
-MNQ pair, not evidence that any particular helper call should be enabled.
-For example, some Apple silicon operations allow fewer zones than the
-service. A ledger refresh must recheck the ceiling and narrow every operation.
+The listed MNQ `ConsoleApi/GetProtocols` read lacks a region enum: its
+upper bound is the documented MNQ pair. A `ConsoleApi` name alone neither
+admits nor excludes an operation. Individual operations can have narrower
+localities, as on Apple silicon. Recheck these limits on ledger refresh.
 
 `ControlPlane::target` uses nonempty unreserved segments and an optional
 `CanonicalQuery`; `Destination::bind` checks the routing prefix and explicit
@@ -90,8 +90,9 @@ port 443 and root bases. Regional data routes produce a neutral
 
 Control-plane availability does not follow from these data-plane rules.
 For example, Milan distribution support does not widen the locked registry
-management API. The unlisted consumption-limits control schema is not
-admitted by the Generative API constructor. Dedicated deployment URLs,
+management API. The listed `GET` and `PATCH` operations on
+`/generative-apis/v1/consumption-limits` use the global control authority
+and `X-Auth-Token`, not `Destination::generative`. Dedicated deployment URLs,
 website endpoints, Grafana links and other returned application addresses
 are not supported credential authorities.
 
@@ -104,8 +105,9 @@ are not supported credential authorities.
   and its reviewed product/kind pairs. The partition is `scw.eu`, not a
   general DNS suffix policy. `verify_scope` compares service, exact resource
   locality, parent and leaf kind. Compare the complete SRN to check the ID.
-  SRNs do not carry the project. Bucket and object SRNs are global even
-  though S3 HTTP endpoints are regional. Only canonical unreserved names,
+  Some SRNs include a project parent (for example Cockpit Grafana), but
+  a valid SRN does not prove project membership. Bucket and object SRNs
+  are global even though S3 HTTP endpoints are regional. Only canonical unreserved names,
   slash-delimited object keys without empty/dot segments, and positive
   decimal secret revisions are supported here. The parser caps SRNs at 2048
   bytes and object keys at 1024. Do not normalize other keys to fit this subset.

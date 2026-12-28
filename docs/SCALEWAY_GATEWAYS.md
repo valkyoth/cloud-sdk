@@ -71,7 +71,7 @@ let request = CreateGatewayNetwork::request(
   refresh. Recheck the existing allowlist: adding a narrow range does
   not remove a wider one. Delete uses the validated IPv4 network and
   prefix as separate final path components, matching the
-  [pinned SDK](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/vpcgw/v2/vpcgw_sdk.go).
+  [pinned SDK](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/vpcgw/v2/vpcgw_sdk.go).
 - For PAT changes, verify the existing rules, target reachability and
   active bastion port, then supply `pat_listener(Some(port))` or
   `pat_listener(None)` when disabled. This client accepts RFC 1918 targets

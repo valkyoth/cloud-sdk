@@ -21,10 +21,10 @@ from scaleway_source_fetch import InventoryError, MAX_SOURCE
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "provider-drift/scaleway"
 SDK = DIRECTORY / "sdk"
-REVISION = "38737a87b19ff8b28890d249267979fbbcd2b663"
+REVISION = "12bf62aead45535f1a6f537530fa84e81b78a2e5"
 REPO = "https://api.github.com/repos/scaleway/scaleway-sdk-go"
 TREE = {"url": f"{REPO}/git/trees/{REVISION}?recursive=1", "size_bytes": 102974,
-        "sha256": "fec7815ca4713c5ae47bf5c6c58b90908b3b5dc16b8ff9e7e0f812d5cd175cf4"}
+        "sha256": "23a9ac31d2f6a99e6a35cddca8ac81ae0500d324bafd3a61f06e3c380040e04e"}
 RAW = f"https://raw.githubusercontent.com/scaleway/scaleway-sdk-go/{REVISION}/"
 ART = "api/artifactregistry/v1alpha1/artifactregistry_sdk.go"
 RESELLER = {"url": "https://www.scaleway.com/en/developers/api/reseller/v1/schema.yml",

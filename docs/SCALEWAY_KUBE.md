@@ -9,7 +9,7 @@ The [pinned inventory](../provider-drift/scaleway/inventory.json) covers 34
 operations on `https://api.scaleway.com/k8s/v1/regions/{region}`. The
 [official v1 schema](https://www.scaleway.com/en/developers/api/kubernetes/v1/schema.yml)
 (snapshot `v1.9503.0`, SHA-256 `0b4aa5f607e8de24563d028688efd893473fb195e6add15c1be735b8e951347f`)
-defines the routes and models. The [pinned SDK source](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/k8s/v1/k8s_sdk.go)
+defines the routes and models. The [pinned SDK source](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/k8s/v1/k8s_sdk.go)
 supplements field shapes, including binary pool user data. It is not a transport.
 Use an explicit `Region` (Paris, Amsterdam, Warsaw or Milan per the operations,
 not an inferred region from the overview). Check current regional availability.

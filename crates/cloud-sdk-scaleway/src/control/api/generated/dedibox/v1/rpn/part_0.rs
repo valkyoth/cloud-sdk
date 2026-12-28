@@ -9,7 +9,7 @@ sdk::define::model! { ListRpnServerCapabilities, "dedibox/v1/RpnApi/ListRpnServe
 }
 sdk::define::constructor! { ListRpnServerCapabilities, request;  }
 
-// dedibox/v1/RpnApi/ListRpnServerCapabilities 07039a38642eed7542f611b75021d30becca407ae5627041d95db95c27ad8bdc
+// dedibox/v1/RpnApi/ListRpnServerCapabilities 3154789d55b7e2620e45e832d9b9b5a8c29f1a5469e93fed1f9b4b113e93b860
 sdk::define::operation! { ListRpnServerCapabilities => super::ListRpnServerCapabilitiesResponse, sdk::schema::Spec {
     key: "dedibox/v1/RpnApi/ListRpnServerCapabilities", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_api_list_rpn_server_capabilities"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -47,7 +47,7 @@ sdk::define::model! { GetRpnStatus, "dedibox/v1/RpnApi/GetRpnStatus (Read). Expe
 }
 sdk::define::constructor! { GetRpnStatus, request;  }
 
-// dedibox/v1/RpnApi/GetRpnStatus 3a75567c156936d5c82e85890a133e954a612b872eb33a458224685005902120
+// dedibox/v1/RpnApi/GetRpnStatus f3cbbf7be242f5d8440063cfa04706801fd9b449ecc71453629411e8b4444f12
 sdk::define::operation! { GetRpnStatus => super::GetRpnStatusResponse, sdk::schema::Spec {
     key: "dedibox/v1/RpnApi/GetRpnStatus", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_api_get_rpn_status"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,

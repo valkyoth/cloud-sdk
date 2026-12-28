@@ -15,7 +15,7 @@ public contracts:
 | --- | ---: | --- |
 | `cockpit::v1::global` | 11 | Global [Cockpit schema](https://www.scaleway.com/en/developers/api/cockpit/global/v1/schema.yml), SHA-256 `8bcf201f896b11a8e693aeb339905915716ebd28f78f4e2231092eb3c1fffbfc` |
 | `cockpit::v1::regional` | 31 | Paris, Amsterdam, Warsaw, Milan [Cockpit schema](https://www.scaleway.com/en/developers/api/cockpit/regional/v1/schema.yml), SHA-256 `c8a8058de4ac680890e4cab26197196084991e6b44a6c1adc9a5701a0b53c360` |
-| `dataviz::v1alpha1::api` | 19 | Paris only, experimental [pinned SDK model](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/dataviz/v1alpha1/dataviz_sdk.go#L1027), SHA-256 `11ff94257246b50b453104a4247bc31dff3ff274d753fe049479718f631dc53d` |
+| `dataviz::v1alpha1::api` | 19 | Paris only, experimental [pinned SDK model](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/dataviz/v1alpha1/dataviz_sdk.go#L1027), SHA-256 `11ff94257246b50b453104a4247bc31dff3ff274d753fe049479718f631dc53d` |
 
 The [experimental contract](SCALEWAY_SDK_EXPERIMENTAL.md) does not assert
 a public OpenAPI status code for DataViz. The pinned source distinguishes

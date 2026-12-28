@@ -359,7 +359,7 @@ sdk::define::model! { ApplyBlockMigration, "instance/v1/Api/ApplyBlockMigration 
 }
 sdk::define::constructor! { ApplyBlockMigration, request; validation_key: sdk::Text = VALIDATION_KEY }
 
-// instance/v1/Api/ApplyBlockMigration a51627a1cc1bca507003860f6d2ab917851e94ccafa9107d39bdc8cb65a415de
+// instance/v1/Api/ApplyBlockMigration 30f00f2279159e5bc827acf4304c447205f56131e43dbd614662839123b19d19
 sdk::define::operation! { ApplyBlockMigration => super::Empty, sdk::schema::Spec {
     key: "instance/v1/Api/ApplyBlockMigration", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_apply_block_migration"),
     service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
@@ -377,7 +377,7 @@ sdk::define::model! { PlanBlockMigration, "instance/v1/Api/PlanBlockMigration (M
 }
 sdk::define::constructor! { PlanBlockMigration, request;  }
 
-// instance/v1/Api/PlanBlockMigration 6d357241f2d545efa0b1171ab2ca172a3bb5c2a943713286fc5f76ab5a3bc0ad
+// instance/v1/Api/PlanBlockMigration 4753c70c4ab4ed8e4fbbe0eb258c9abc79cbee051773079ae948c8e4908558df
 sdk::define::operation! { PlanBlockMigration => super::MigrationPlan, sdk::schema::Spec {
     key: "instance/v1/Api/PlanBlockMigration", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_plan_block_migration"),
     service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,

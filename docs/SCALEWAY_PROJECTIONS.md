@@ -168,7 +168,7 @@ reviewed concrete-value requirements. No input signature is widened.
   [Project guide](https://www.scaleway.com/en/docs/organizations-and-projects/project/add-resources-project/)
   does not support moving resources between projects.
 
-The audit reads the [pinned Go declarations](https://github.com/scaleway/scaleway-sdk-go/tree/38737a87b19ff8b28890d249267979fbbcd2b663/api)
+The audit reads the [pinned Go declarations](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5/api)
 without executing them. `omitempty` on the report date, both process IDs
 and the DNS name permits omission of an unset pointer, not evidence for an
 explicit null. The four restrictions are SDK policy, not a claim that the
