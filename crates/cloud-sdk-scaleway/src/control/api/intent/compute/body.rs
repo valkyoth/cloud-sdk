@@ -104,7 +104,11 @@ impl<'a> BodyFields<'a> {
                 Part::Bool(false) if field == "protected" && s.path("server_id").is_some() => {
                     review.require(ComputeEffect::RemoveProtection)?
                 }
-                Part::Unsigned(bytes) if field == "size" => aligned(*bytes)?,
+                Part::Unsigned(bytes)
+                    if field == "size" && s.destination.service().as_str() == "instance" =>
+                {
+                    aligned(*bytes)?
+                }
                 _ => {}
             }
         }
@@ -133,6 +137,11 @@ impl<'a> BodyFields<'a> {
             }
             "id" | "server" | "public_ip" | "placement_group" | "security_group"
             | "base_snapshot" | "root_volume" | "from_server" => id(value),
+            "load_balancer_id"
+                if value.is_empty() && s.destination.service().as_str() == "autoscaling" =>
+            {
+                review.require(ComputeEffect::Replace)
+            }
             _ if field.ends_with("_id") => id(value),
             "name" | "commercial_type" | "server_type" | "image" | "image_label" => name(value),
             "ip_range" | "source_ip_range" | "destination_ip_range" => network::cidr(value),

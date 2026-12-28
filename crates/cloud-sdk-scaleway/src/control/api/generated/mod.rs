@@ -3,6 +3,8 @@
 pub mod account;
 /// annotations contracts.
 pub mod annotations;
+/// autoscaling contracts.
+pub mod autoscaling;
 /// billing contracts.
 pub mod billing;
 /// iam contracts.

@@ -1,5 +1,7 @@
 use super::*;
 use crate::identity::{BucketName, Region, Zone};
+use autoscaling::v1alpha2::api::GetGroup;
+use cloud_sdk::operation::{CurrencyCode, PlanCost};
 use instance::v1::api::PlanBlockMigration;
 
 /// Side effects that need a separate explicit decision, in addition to C13.
@@ -25,6 +27,9 @@ pub enum ComputeEffect {
     Resize,
     /// Legacy block migration eligibility and a complete review of all affected resources.
     LegacyMigration,
+    /// Delegate Instance management, including the managed IAM application and
+    /// Cockpit metrics token used by Autoscaling.
+    ManagedScaling,
 }
 
 /// Independent, current power observation. Unknown and transitional states are
@@ -49,8 +54,8 @@ pub enum ServerPower {
 #[derive(Default, Clone, Copy)]
 #[must_use]
 pub struct ComputeIntent<'a> {
-    binding: Option<(&'static str, AccountScope<'a>, Zone)>,
-    path: &'a [&'a str],
+    pub(super) binding: Option<(&'static str, AccountScope<'a>, Zone)>,
+    pub(super) path: &'a [&'a str],
     effects: &'a [ComputeEffect],
     pub(super) server: Option<(ServerPower, bool, bool)>,
     pub(super) action: Option<&'a str>,
@@ -59,6 +64,8 @@ pub struct ComputeIntent<'a> {
     pub(super) smtp: Option<bool>,
     pub(super) object: Option<(BucketName<'a>, Region, &'a str)>,
     pub(super) migration: Option<&'a ControlResponse<PlanBlockMigration>>,
+    pub(super) group: Option<&'a ControlResponse<GetGroup>>,
+    pub(super) capacity: Option<(&'a str, u32)>,
 }
 
 impl<'a> Intent<'a> {
@@ -136,6 +143,40 @@ impl<'a> ComputeIntent<'a> {
     pub const fn migration(mut self, plan: &'a ControlResponse<PlanBlockMigration>) -> Self {
         self.migration = Some(plan);
         self
+    }
+
+    /// Supply the last checked group observation for an update, refresh or delete.
+    pub const fn group(mut self, current: &'a ControlResponse<GetGroup>) -> Self {
+        self.group = Some(current);
+        self
+    }
+
+    /// Confirm the template and upper bound on group size, not a price quote.
+    pub const fn capacity(mut self, template: &'a str, maximum: u32) -> Self {
+        self.capacity = Some((template, maximum));
+        self
+    }
+
+    /// Compute the cost of the reviewed maximum plus ancillary charges.
+    /// Supply independent integer prices in the same currency, scale and
+    /// billing interval. Submit the result separately in the C13 decision.
+    pub fn capacity_cost(
+        &self,
+        currency: CurrencyCode,
+        scale: u8,
+        per_instance: u128,
+        ancillary: u128,
+        ceiling: u128,
+    ) -> Result<PlanCost> {
+        let (_, maximum) = self.capacity.ok_or(ContractError::Intent)?;
+        if maximum == 0 || per_instance == 0 {
+            return Err(ContractError::Value);
+        }
+        let observed = per_instance
+            .checked_mul(u128::from(maximum))
+            .and_then(|v| v.checked_add(ancillary))
+            .ok_or(ContractError::Limit)?;
+        PlanCost::new(currency, scale, observed, ceiling).map_err(|_| ContractError::Limit)
     }
 
     pub(super) fn require(&self, effect: ComputeEffect) -> Result<()> {

@@ -7,7 +7,13 @@ use crate::identity::Zone;
 use alloc::{format, string::String};
 use cloud_sdk::transport::{DeliveryClassified, DeliveryPhase, HeaderSensitivity, ResponseHeaders};
 
+mod alpha_network;
 mod alpha_reads;
+mod alpha_servers;
+mod alpha_templates;
+mod alpha_volumes;
+mod autoscale;
+mod invalid_alpha;
 mod invalid_mutations;
 mod invalid_reads;
 mod v1_disks;

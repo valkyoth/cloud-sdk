@@ -382,3 +382,101 @@ sdk::define::operation! { GetTemplateUserData => super::UserData, sdk::schema::S
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
+
+sdk::define::model! { UpdateDedicatedPool, "Update a Dedicated Pool (Mutation).", &[], &[], false;
+    DEDICATED_POOL_ID: sdk::Text = ("dedicated_pool_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path dedicated_pool_id (required). ID of the Dedicated Pool to update.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. New name for the Dedicated Pool.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. New tags for the Dedicated Pool.");
+}
+sdk::define::constructor! { UpdateDedicatedPool, request; dedicated_pool_id: sdk::Text = DEDICATED_POOL_ID }
+
+// instance/v2alpha1/Api/UpdateDedicatedPool 2e465caf1864fb82b9fae9aeda7beb10957e44e9974e4bc3d46ed9e62be400da
+sdk::define::operation! { UpdateDedicatedPool => super::DedicatedPool, sdk::schema::Spec {
+    key: "instance/v2alpha1/Api/UpdateDedicatedPool", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_update_dedicated_pool"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Patch, template: "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { CreatePlacementGroup, "Create a placement group (Mutation).", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Project ID of the placement group.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name of the placement group.");
+    POLICY_TYPE: sdk::Text = ("policy_type", Body, true, sdk::Rule { choices: &["unknown_policy_type","low_latency","max_availability"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_type (required). Policy type of the placement group.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags of the placement group.");
+}
+sdk::define::constructor! { CreatePlacementGroup, request; project_id: sdk::Text = PROJECT_ID, name: sdk::Text = NAME, policy_type: sdk::Text = POLICY_TYPE }
+
+// instance/v2alpha1/Api/CreatePlacementGroup a9617fa8a2dff92139fea6b4e695882da5b69c71aee615dc299bcb4daff02fad
+sdk::define::operation! { CreatePlacementGroup => super::PlacementGroup, sdk::schema::Spec {
+    key: "instance/v2alpha1/Api/CreatePlacementGroup", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_create_placement_group"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Post, template: "/instance/v2alpha1/zones/{zone}/placement-groups",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: false,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DeletePlacementGroup, "Delete a placement group (Destructive).", &[], &[], false;
+    PLACEMENT_GROUP_ID: sdk::Text = ("placement_group_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path placement_group_id (required). UUID of the placement group you want to delete.");
+}
+sdk::define::constructor! { DeletePlacementGroup, request; placement_group_id: sdk::Text = PLACEMENT_GROUP_ID }
+
+// instance/v2alpha1/Api/DeletePlacementGroup 058c429fade14060b8cd0ff9c31a0958b7c6b3465438c6180190a93ef8db6dba
+sdk::define::operation! { DeletePlacementGroup => super::Empty, sdk::schema::Spec {
+    key: "instance/v2alpha1/Api/DeletePlacementGroup", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_delete_placement_group"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Delete, template: "/instance/v2alpha1/zones/{zone}/placement-groups/{placement_group_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdatePlacementGroup, "Update a placement group (Mutation).", &[], &[], false;
+    PLACEMENT_GROUP_ID: sdk::Text = ("placement_group_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path placement_group_id (required). UUID of the placement group.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. Name of the placement group.");
+    POLICY_TYPE: sdk::Text = ("policy_type", Body, false, sdk::Rule { choices: &["unknown_policy_type","low_latency","max_availability"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_type. Policy type of the placement group.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. Tags of the placement group.");
+}
+sdk::define::constructor! { UpdatePlacementGroup, request; placement_group_id: sdk::Text = PLACEMENT_GROUP_ID }
+
+// instance/v2alpha1/Api/UpdatePlacementGroup 84b8f91bcfcda582297f426cf0d286da6426acb2eeb0dafe7ec973a46c5d4687
+sdk::define::operation! { UpdatePlacementGroup => super::PlacementGroup, sdk::schema::Spec {
+    key: "instance/v2alpha1/Api/UpdatePlacementGroup", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_update_placement_group"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Patch, template: "/instance/v2alpha1/zones/{zone}/placement-groups/{placement_group_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { CreatePrivateNetworkInterface, "Create a private network interface (Mutation).", &[], &[], false;
+    PRIVATE_NETWORK_ID: sdk::Text = ("private_network_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body private_network_id (required). ID of the Private Network to attach to.");
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Project ID for the private network interface.");
+    SERVER_ID: sdk::Text = ("server_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body server_id. ID of the Instance to attach the interface to.");
+    SECURITY_GROUP_ID: sdk::Text = ("security_group_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body security_group_id. ID of the security group to associate with the interface.");
+    IP_IDS: sdk::Array<sdk::Text> = ("ip_ids", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body ip_ids. List of IP IDs to attach to the interface.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags to assign to the private network interface.");
+}
+sdk::define::constructor! { CreatePrivateNetworkInterface, request; private_network_id: sdk::Text = PRIVATE_NETWORK_ID, project_id: sdk::Text = PROJECT_ID }
+
+// instance/v2alpha1/Api/CreatePrivateNetworkInterface 58d6d028eca53b6ff85488763ad4e09b8a50cf85fe8459e95e1e1e9afa7f30e4
+sdk::define::operation! { CreatePrivateNetworkInterface => super::PrivateNetworkInterface, sdk::schema::Spec {
+    key: "instance/v2alpha1/Api/CreatePrivateNetworkInterface", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_create_private_network_interface"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Post, template: "/instance/v2alpha1/zones/{zone}/private-network-interfaces",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: false,
+    sensitive_read: false, experimental: false,
+} }

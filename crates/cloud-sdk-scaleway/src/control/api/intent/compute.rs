@@ -7,16 +7,22 @@ use crate::wire::json::Kind as Json;
 mod alpha;
 mod approval;
 mod body;
+mod current;
 mod filters;
 mod legacy;
 mod network;
 mod resources;
+mod scaling;
 mod v1;
 
 pub use approval::{ComputeEffect, ComputeIntent, ServerPower};
 use body::BodyFields;
 
 pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
+    if spec.service.as_str() == "autoscaling" && spec.version == ApiVersion::V1Alpha2 {
+        filters::validate(s, spec, action(spec)?)?;
+        return scaling::request(s, spec, intent);
+    }
     if spec.service.as_str() != "instance" {
         return Err(ContractError::Route);
     }
@@ -30,11 +36,17 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result
         }
         (ApiVersion::V1, _) => legacy::request(s, action, approval::review(s, spec, intent)?),
         (ApiVersion::V2Alpha1, Method::Get) => alpha::scope(s, action),
+        (ApiVersion::V2Alpha1, _) => {
+            current::request(s, action, approval::review(s, spec, intent)?)
+        }
         _ => Err(ContractError::Route),
     }
 }
 
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
+    if spec.service.as_str() == "autoscaling" && spec.version == ApiVersion::V1Alpha2 {
+        return scaling::response(s, action(spec)?, data);
+    }
     if spec.service.as_str() != "instance" {
         return Err(ContractError::Route);
     }
@@ -43,6 +55,7 @@ pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> 
         (ApiVersion::V1, Method::Get) => v1::read(s, action, data),
         (ApiVersion::V1, _) => legacy::response(s, action, data),
         (ApiVersion::V2Alpha1, Method::Get) => alpha::read(s, action, data),
+        (ApiVersion::V2Alpha1, _) => current::response(s, action, data),
         _ => Err(ContractError::Route),
     }
 }

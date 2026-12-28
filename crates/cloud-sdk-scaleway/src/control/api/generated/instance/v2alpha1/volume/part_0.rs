@@ -156,3 +156,165 @@ sdk::define::operation! { GetVolume => super::Volume, sdk::schema::Spec {
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
+
+sdk::define::model! { CreateSnapshot, "Create a snapshot from a specified volume (BillableMutation).", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Project ID of the snapshot.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name of the snapshot.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags associated with the snapshot.");
+    BASE_VOLUME_ID: sdk::Text = ("base_volume_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body base_volume_id (required). ID of the base volume.");
+    PUBLIC: bool = ("public", Body, true, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body public (required). Whether the snapshot should be public.");
+}
+sdk::define::constructor! { CreateSnapshot, request; project_id: sdk::Text = PROJECT_ID, name: sdk::Text = NAME, base_volume_id: sdk::Text = BASE_VOLUME_ID, public: bool = PUBLIC }
+
+// instance/v2alpha1/VolumeApi/CreateSnapshot 068db95e2c6d3e3a2978b9a8dee2e8b5c51602f771f258bbaceaf2dad5dd625c
+sdk::define::operation! { CreateSnapshot => super::Snapshot, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/CreateSnapshot", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_create_snapshot"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Post, template: "/instance/v2alpha1/zones/{zone}/snapshots",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { ImportSnapshotFromObjectStorage, "Import a snapshot from Object Storage (BillableMutation).", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Project ID of the snapshot.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name of the snapshot.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags associated with the snapshot.");
+    BUCKET: sdk::Text = ("bucket", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body bucket (required). Object Storage bucket name.");
+    OBJECT_KEY: sdk::Text = ("object_key", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body object_key (required). Object key.");
+    SIZE: u64 = ("size", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body size. Size of the imported snapshot in bytes. (in bytes)");
+    VOLUME_TYPE: sdk::Text = ("volume_type", Body, true, sdk::Rule { choices: &["unknown_volume_type","l_ssd"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body volume_type (required). Volume type of the snapshot.");
+}
+sdk::define::constructor! { ImportSnapshotFromObjectStorage, request; project_id: sdk::Text = PROJECT_ID, name: sdk::Text = NAME, bucket: sdk::Text = BUCKET, object_key: sdk::Text = OBJECT_KEY, volume_type: sdk::Text = VOLUME_TYPE }
+
+// instance/v2alpha1/VolumeApi/ImportSnapshotFromObjectStorage 3f11561a50eeacbaaf1bb2da96caa280e115d5b6fa71a7e75be333d4aa41bee5
+sdk::define::operation! { ImportSnapshotFromObjectStorage => super::Snapshot, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/ImportSnapshotFromObjectStorage", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_import_snapshot_from_object_storage"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Post, template: "/instance/v2alpha1/zones/{zone}/snapshots/import-from-object-storage",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DeleteSnapshot, "Delete a snapshot (Destructive).", &[], &[], false;
+    SNAPSHOT_ID: sdk::Text = ("snapshot_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path snapshot_id (required). ID of the snapshot to delete.");
+}
+sdk::define::constructor! { DeleteSnapshot, request; snapshot_id: sdk::Text = SNAPSHOT_ID }
+
+// instance/v2alpha1/VolumeApi/DeleteSnapshot cd501c6af7f8389d90e4bdf5119fe3775082976b3ab21c989602aa6636acdbf2
+sdk::define::operation! { DeleteSnapshot => super::Empty, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/DeleteSnapshot", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_delete_snapshot"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Delete, template: "/instance/v2alpha1/zones/{zone}/snapshots/{snapshot_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { UpdateSnapshot, "Update a snapshot (Mutation).", &[], &[], false;
+    SNAPSHOT_ID: sdk::Text = ("snapshot_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path snapshot_id (required). ID of the snapshot to update.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. New name for the snapshot.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. New tags for the snapshot.");
+    PUBLIC: bool = ("public", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body public. Whether the snapshot should be public.");
+}
+sdk::define::constructor! { UpdateSnapshot, request; snapshot_id: sdk::Text = SNAPSHOT_ID }
+
+// instance/v2alpha1/VolumeApi/UpdateSnapshot c444b4fc5005aa030ccfb89c039fe3fcfff4c47a4192abc86e890a6ceb1b7fc3
+sdk::define::operation! { UpdateSnapshot => super::Snapshot, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/UpdateSnapshot", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_update_snapshot"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Patch, template: "/instance/v2alpha1/zones/{zone}/snapshots/{snapshot_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { ExportSnapshotToObjectStorage, "Export a snapshot to Object Storage (BillableMutation).", &[], &[], false;
+    SNAPSHOT_ID: sdk::Text = ("snapshot_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path snapshot_id (required). ID of the snapshot to export.");
+    BUCKET: sdk::Text = ("bucket", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body bucket (required). Object Storage bucket name.");
+    OBJECT_KEY: sdk::Text = ("object_key", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body object_key (required). Object key.");
+}
+sdk::define::constructor! { ExportSnapshotToObjectStorage, request; snapshot_id: sdk::Text = SNAPSHOT_ID, bucket: sdk::Text = BUCKET, object_key: sdk::Text = OBJECT_KEY }
+
+// instance/v2alpha1/VolumeApi/ExportSnapshotToObjectStorage 77abb1fd79e2f6114058fa62f6e500946b985a1457cc4847b77817778b9f3603
+sdk::define::operation! { ExportSnapshotToObjectStorage => super::Snapshot, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/ExportSnapshotToObjectStorage", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_export_snapshot_to_object_storage"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Post, template: "/instance/v2alpha1/zones/{zone}/snapshots/{snapshot_id}/export-to-object-storage",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { CreateVolume, "Create a volume (BillableMutation).", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Project ID to which the volume belongs.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Volume name.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags associated with the volume.");
+    SIZE: u64 = ("size", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body size. Volume size in bytes. (in bytes)");
+    BASE_SNAPSHOT_ID: sdk::Text = ("base_snapshot_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body base_snapshot_id. ID of the base snapshot used for this volume.");
+    VOLUME_TYPE: sdk::Text = ("volume_type", Body, true, sdk::Rule { choices: &["unknown_volume_type","l_ssd","scratch"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body volume_type (required). Type of the volume.");
+}
+sdk::define::constructor! { CreateVolume, request; project_id: sdk::Text = PROJECT_ID, name: sdk::Text = NAME, volume_type: sdk::Text = VOLUME_TYPE }
+
+// instance/v2alpha1/VolumeApi/CreateVolume 5bf546cba1c95b70dabad76e4256f5dae02b6db2ebbf48a27c4a4f1fb8695a77
+sdk::define::operation! { CreateVolume => super::Volume, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/CreateVolume", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_create_volume"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Post, template: "/instance/v2alpha1/zones/{zone}/volumes",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DeleteVolume, "Delete a volume (Destructive).", &[], &[], false;
+    VOLUME_ID: sdk::Text = ("volume_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path volume_id (required). ID of the volume to delete.");
+}
+sdk::define::constructor! { DeleteVolume, request; volume_id: sdk::Text = VOLUME_ID }
+
+// instance/v2alpha1/VolumeApi/DeleteVolume 7342a2033075455ef701dd90d5444cee861425e41fd81ae3f261d77050c94c86
+sdk::define::operation! { DeleteVolume => super::Empty, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/DeleteVolume", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_delete_volume"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Delete, template: "/instance/v2alpha1/zones/{zone}/volumes/{volume_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdateVolume, "Update a volume (BillableDestructive).", &[], &[], false;
+    VOLUME_ID: sdk::Text = ("volume_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path volume_id (required). ID of the volume to update.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. New name for the volume.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. New tags for the volume.");
+    SIZE: u64 = ("size", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body size. New size for the volume. (in bytes)");
+}
+sdk::define::constructor! { UpdateVolume, request; volume_id: sdk::Text = VOLUME_ID }
+
+// instance/v2alpha1/VolumeApi/UpdateVolume d9747e7fc76c54aad4cc2bc5c08cb1ca4544acefd0ccb364fa1297bfe7d8ed7b
+sdk::define::operation! { UpdateVolume => super::Volume, sdk::schema::Spec {
+    key: "instance/v2alpha1/VolumeApi/UpdateVolume", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_volume_api_update_volume"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
+    method: sdk::Method::Patch, template: "/instance/v2alpha1/zones/{zone}/volumes/{volume_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
