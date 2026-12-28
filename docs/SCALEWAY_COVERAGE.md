@@ -65,7 +65,8 @@ paths, bodies or provider data are included. These are offline tests, not
 evidence of access to a live customer account.
 
 `python3 scripts/check_scaleway_protocol_execution.py` replays the
-[Object Storage](SCALEWAY_STORAGE.md) exercises in a fresh test process.
+[Object Storage](SCALEWAY_STORAGE.md) and [Registry](SCALEWAY_REGISTRY.md)
+exercises in independent test processes.
 The inventory joins reviewed operation digests from the Rust descriptors
 to the source ledger. Each independent producer must account for its
 entire set. Duplicate contributions, mismatched versions and skipped

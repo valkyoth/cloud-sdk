@@ -1,16 +1,49 @@
 #!/usr/bin/env python3
 """Replay each data-plane evidence producer in a fresh offline test process."""
 
+from functools import partial
+from pathlib import Path
+import re
 import subprocess
 import sys
 
+from provider_drift_model import read_bounded_bytes
 from scaleway_compatibility import require
-from scaleway_inventory import ROOT
+from scaleway_inventory import ROOT, load_json
 from scaleway_s3_inventory import execution_links as s3_links
+
+TABLES = ROOT / "crates/cloud-sdk-scaleway/src"
+LEDGER = ROOT / "provider-drift/scaleway/contracts.jsonl"
+
+
+def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = LEDGER) -> dict:
+    """Compare the exact table consumed by the Rust test with the reviewed source rows."""
+    data = read_bounded_bytes(tables / name / "tests/evidence.tsv", name, 128 * 1024)
+    observed, ids = {}, set()
+    for line in data.decode("ascii").splitlines():
+        key, method, operation, digest = line.split("\t")
+        require(key and key not in observed, f"{name} duplicate fixture key")
+        require(operation not in ids and re.fullmatch(r"[a-z0-9_]+", operation),
+                f"{name} duplicate or malformed operation ID")
+        require(re.fullmatch(r"[0-9a-f]{64}", digest), f"{name} malformed digest")
+        ids.add(operation)
+        observed[key] = (method, digest)
+    expected = {}
+    source = read_bounded_bytes(ledger, "Scaleway ledger", 16 * 1024 * 1024)
+    for row in map(load_json, source.splitlines()):
+        if row["owner"] != owner:
+            continue
+        key = row["id"]
+        require(key not in expected, f"{name} duplicate ledger identity")
+        expected[key] = (row["method"], row["contract_sha256"])
+    require(observed and expected == observed, f"{name} protocol evidence drift")
+    return {key: {"owner": owner, "contract_sha256": digest, "modes": ["blocking", "send", "local"]}
+            for key, (_, digest) in observed.items()}
 
 # Accepted evidence cannot rely on another test populating the same counters.
 SUITES = (
     ("s3", "storage::tests::coverage::every_supported_contract_executes", 57, s3_links),
+    ("registry", "registry::tests::all_routes_execute", 9, partial(fixture_links, "registry", 29)),
 )
 
 

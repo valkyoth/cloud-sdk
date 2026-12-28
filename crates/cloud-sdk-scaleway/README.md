@@ -126,6 +126,10 @@ support without selecting a network client.
 for prepared S3, SQS and SNS requests without an implicit clock or credential
 lookup. Presigned URLs grant access and must be kept out of logs.
 
+`registry` enables the [Distribution v2 client](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_REGISTRY.md)
+for digest-checked pulls and explicit upload sessions, separately from
+registry administration under `control`.
+
 `s3` enables the [Object Storage API](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_STORAGE.md)
 with explicit regional addressing, signed operation checks and no implicit
 transport or automatic retry.

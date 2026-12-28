@@ -54,6 +54,23 @@ class ProtocolEvidence(unittest.TestCase):
             with patch.object(check, "SUITES", suites), self.assertRaises(InventoryError):
                 check.combined({}, replay=False)
 
+    def test_observed_route_method_and_ledger_binding(self):
+        relative = Path("registry/tests/evidence.tsv")
+        rows = (check.TABLES / relative).read_bytes().splitlines()
+        first = rows[0]
+        self.assertEqual(len(check.fixture_links("registry", 29)), 9)
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / relative
+            path.parent.mkdir(parents=True)
+            for mutation in [None, first + b"\n" + first, first.replace(b"/1", b"/999"),
+                             first.replace(b"registry_check", b"registry_get_blob"),
+                             first.replace(b"\tGET\t", b"\tPUT\t"),
+                             first[:-1], first[:-1] + b"0", b"malformed"]:
+                changed = rows[1:] if mutation is None else [mutation] + rows[1:]
+                path.write_bytes(b"\n".join(changed))
+                with self.assertRaises(ValueError):
+                    check.fixture_links("registry", 29, tables=Path(work))
+
     def test_real_s3_bindings_are_pinned_to_the_reviewed_contract(self):
         self.assertEqual(len(execution_links()), 57)
         rows = (INVENTORY.parent.parent / "contracts.jsonl").read_bytes().splitlines()

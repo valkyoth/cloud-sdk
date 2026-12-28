@@ -13,6 +13,8 @@ pub mod credentials;
 pub mod endpoint;
 pub mod identity;
 pub mod progress;
+#[cfg(feature = "registry")]
+pub mod registry;
 pub mod service;
 #[cfg(feature = "sigv4")]
 pub mod signing;
@@ -21,6 +23,8 @@ pub mod storage;
 #[cfg(feature = "alloc")]
 pub mod transfer;
 pub mod wire;
+#[cfg(all(test, feature = "registry"))]
+mod witness;
 pub mod workflow;
 
 pub use identity::{SCALEWAY_PROVIDER_ID, Scaleway};
