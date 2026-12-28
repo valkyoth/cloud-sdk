@@ -19,7 +19,7 @@ const MAX_YAML_EVENTS: usize = 10_000;
 const MAX_YAML_DEPTH: usize = 64;
 const ALLOWED_ACTIONS: [&str; 1] = ["actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"];
 const ALLOWED_EXPRESSIONS: [&str; 4] = ["matrix.os", "matrix.rust", "matrix.target", "runner.temp"];
-const ALLOWED_RUN_COMMANDS: [&str; 18] = [
+const ALLOWED_RUN_COMMANDS: [&str; 19] = [
     "rustup target add \"$TARGET\"",
     "scripts/check_platform_matrix.sh --portable \"$TARGET\"",
     "scripts/check_platform_matrix.sh --native",
@@ -44,6 +44,7 @@ cargo deny --manifest-path tools/prepared-coverage-check/Cargo.toml \
     "scripts/check_rustsec_advisories.sh",
     "scripts/check_sbom_freshness.sh",
     "scripts/check_hetzner_api_surface.sh --fetch",
+    "cargo fetch --locked --manifest-path tools/prepared-coverage-check/Cargo.toml\npython3 scripts/check_scaleway_drift.py --fetch",
 ];
 const ALLOWED_ENVIRONMENT: [(&str, &str); 9] = [
     ("CARGO_TERM_COLOR", "always"),

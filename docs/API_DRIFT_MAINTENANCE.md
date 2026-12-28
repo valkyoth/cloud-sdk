@@ -14,8 +14,9 @@ procedure.
 
 ## Monitoring
 
-The read-only `Hetzner API Drift` GitHub workflow runs every Monday and can be
-started manually. The same complete check is one local command:
+The read-only `Provider API Drift` GitHub workflow runs every Monday and can be
+started manually. [Scaleway](SCALEWAY_CONTROL_DRIFT.md) is compared in an
+independent job. The complete Hetzner check is one local command:
 
 ```bash
 scripts/check_hetzner_api_surface.sh --fetch

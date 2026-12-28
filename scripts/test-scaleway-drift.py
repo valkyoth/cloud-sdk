@@ -3,6 +3,7 @@
 
 import hashlib
 import json
+from pathlib import Path
 import subprocess
 import unittest
 from unittest.mock import patch
@@ -52,6 +53,16 @@ class PublicDocument(unittest.TestCase):
 
 
 class ProtocolDrift(unittest.TestCase):
+    def test_existing_read_only_workflow_checks_sources_without_capture(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/hetzner-api-drift.yml").read_text(encoding="utf-8")
+        self.assertIn("permissions:\n  contents: read", workflow)
+        self.assertIn("  compare-scaleway:\n", workflow)
+        self.assertIn("          cargo fetch --locked --manifest-path tools/prepared-coverage-check/Cargo.toml\n"
+                      "          python3 scripts/check_scaleway_drift.py --fetch\n", workflow)
+        for forbidden in ("--capture", "--write", "secrets.", "scaleway_live"):
+            self.assertNotIn(forbidden, workflow)
+
     def test_only_fixed_repo_and_revision(self):
         approved_url(REF)
         approved_url(f"{REPO}/git/trees/{DOC_REV}?recursive=1")

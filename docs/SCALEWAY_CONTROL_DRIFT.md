@@ -7,6 +7,12 @@ reads cloud credentials, or calls a cloud resource API.
 
 ## Commands
 
+The existing read-only [Provider API Drift workflow](../.github/workflows/hetzner-api-drift.yml)
+compares Scaleway separately from Hetzner on its weekly or manual run.
+It cannot apply a change. For a fresh checkout, first run
+`cargo fetch --locked --manifest-path tools/prepared-coverage-check/Cargo.toml`
+to cache the dependencies for the offline parser build.
+
 From the repository root, run `python3 scripts/check_scaleway_drift.py` for
 the combined offline gate. Add `--fetch` to observe both the live control
 plane and the [data planes](SCALEWAY_PROTOCOL_INVENTORY.md). Use `--release`
