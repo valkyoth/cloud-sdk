@@ -64,7 +64,10 @@ fn push<T>(out: &mut Vec<T>, item: T, max: usize) -> Result<(), Error> {
     if out.len() >= max {
         return Err(Error::Limit);
     }
-    out.try_reserve(1).map_err(|_| Error::Allocation)?;
+    let extra = 1;
+    #[cfg(test)]
+    let extra = crate::allocation::Site::Json.additional(out, extra);
+    out.try_reserve(extra).map_err(|_| Error::Allocation)?;
     out.push(item);
     Ok(())
 }

@@ -42,6 +42,8 @@ pub(super) fn confirm<'a>(
         .and_then(|len| len.checked_add(4096))
         .ok_or(PlanError::Limit)?;
     let mut scratch = Vec::new();
+    #[cfg(test)]
+    let size = crate::allocation::Site::Fingerprint.additional(&scratch, size);
     scratch
         .try_reserve_exact(size)
         .map_err(|_| PlanError::Allocation)?;

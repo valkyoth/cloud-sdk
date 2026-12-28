@@ -28,6 +28,8 @@ impl Storage {
     ) -> Result<Self> {
         let n = measure_snapshot_bounded(value, limit, ContractError::Limit, encode)?;
         let mut bytes = Self(Vec::new());
+        #[cfg(test)]
+        let n = crate::allocation::Site::Snapshot.additional(&bytes.0, n);
         bytes
             .0
             .try_reserve_exact(n)

@@ -51,6 +51,29 @@ fn observe(
 }
 
 #[test]
+fn allocation_failure_preserves_http_evidence_without_a_partial_error_document() {
+    for mode in 0..3 {
+        let error = crate::allocation::Site::Json
+            .fail_after(1, || observe(mode, Risk::Read, ERROR, JSON, b"3"));
+        let Some(provider) = error.provider() else {
+            unreachable!("HTTP evidence lost")
+        };
+        assert_eq!(provider.status(), BUSY);
+        assert_eq!(
+            provider.retry_after(),
+            Ok(Some(RetryAfter::Delay(DelaySeconds::new(3))))
+        );
+        assert!(provider.request_id_present());
+        assert_eq!(
+            provider.document().err(),
+            Some(ErrorBodyError::Document(CodecError::Allocation))
+        );
+        assert_eq!(provider.kind(), None);
+        assert!(!format!("{error:?}").contains("private"));
+    }
+}
+
+#[test]
 fn admitted_provider_evidence_survives_storage_cleanup_in_all_modes() {
     for mode in 0..3 {
         for risk in [Risk::Read, Risk::BillableDestructive] {
