@@ -33,6 +33,7 @@ mod interlink;
 mod kube;
 mod lb;
 mod metal;
+mod mongodb;
 mod rdb;
 mod redis;
 mod serverless;

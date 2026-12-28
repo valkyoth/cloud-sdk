@@ -36,9 +36,12 @@ from .rdb import REQUIRED as RDB
 
 from .redis import REQUIRED as REDIS
 
+from .mongodb import REQUIRED as MONGODB
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **MONGODB,
     **REDIS,
     **RDB,
     **SERVERLESS,

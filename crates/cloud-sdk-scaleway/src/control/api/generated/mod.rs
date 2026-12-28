@@ -41,6 +41,8 @@ pub mod k8s;
 pub mod lb;
 /// marketplace contracts.
 pub mod marketplace;
+/// mongodb contracts.
+pub mod mongodb;
 /// partner contracts.
 pub mod partner;
 /// product catalog contracts.
