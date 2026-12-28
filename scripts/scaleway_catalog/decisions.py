@@ -34,9 +34,12 @@ from .serverless import REQUIRED as SERVERLESS
 
 from .rdb import REQUIRED as RDB
 
+from .redis import REQUIRED as REDIS
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **REDIS,
     **RDB,
     **SERVERLESS,
     **KUBE,

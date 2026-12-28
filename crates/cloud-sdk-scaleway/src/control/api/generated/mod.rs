@@ -47,6 +47,8 @@ pub mod partner;
 pub mod product_catalog;
 /// rdb contracts.
 pub mod rdb;
+/// redis contracts.
+pub mod redis;
 /// registry contracts.
 pub mod registry;
 /// s2s vpn contracts.

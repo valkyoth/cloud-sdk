@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod redis;
+pub use redis::{RedisEffect, RedisReview};
 mod kube;
 mod rdb;
 pub use rdb::{RdbChange, RdbEvidence, RdbReview};
@@ -75,6 +77,7 @@ contracts! {
     42 => kube,
     43..=45 => serverless,
     46..=47 => rdb,
+    48 => redis,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -113,6 +116,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Redis(&'a RedisReview<'a>),
     Rdb(&'a RdbReview<'a>),
     Serverless(serverless::ServerlessReview<'a>),
     Kube(&'a KubeReview<'a>),

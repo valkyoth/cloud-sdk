@@ -34,6 +34,7 @@ mod kube;
 mod lb;
 mod metal;
 mod rdb;
+mod redis;
 mod serverless;
 mod storage;
 mod validation;

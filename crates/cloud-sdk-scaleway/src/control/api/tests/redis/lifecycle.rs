@@ -1,0 +1,148 @@
+use super::*;
+
+fn order() -> Result<Record<'static, CreateCluster>> {
+    CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", "example-only", 3)?
+        .with(CreateCluster::NAME, "cache")?
+        .with(CreateCluster::TLS_ENABLED, true)
+}
+
+#[test]
+fn create_requires_a_catalog_selection_and_handles_the_default_public_endpoint() -> Result<()> {
+    let versions = versions()?;
+    let nodes = catalog(stock())?;
+    let base = create(&versions, &nodes);
+    let request = order()?;
+    approved(&base).rejects(&request, ContractError::Intent);
+    approved(&base.effects(&[PublicEndpoint])).rejects(&request, ContractError::Intent);
+    let evidence = base.effects(&[PublicEndpoint, WidenAcl]);
+    let body = format!(
+        concat!(
+            r#"{{"project_id":"{}","name":"cache","version":"7.0.5","node_type":"RED1-micro","#,
+            r#""user_name":"cache-user","password":"example-only","cluster_size":3,"tls_enabled":true}}"#
+        ),
+        PROJECT
+    );
+    assert_eq!(format!("{request:?}"), "Record([redacted])");
+    let _ = approved(&evidence).exchange(
+        request,
+        Method::Post,
+        &format!("{BASE}/clusters"),
+        Some(&body),
+        &cluster(),
+    );
+    Ok(())
+}
+
+#[test]
+fn explicit_acl_and_settings_are_nested_on_the_paid_order() -> Result<()> {
+    let versions = versions()?;
+    let nodes = catalog(stock())?;
+    let evidence = create(&versions, &nodes).effects(&[PublicEndpoint]);
+    let rule = ACLRuleSpec::object()?
+        .with(ACLRuleSpec::DESCRIPTION, "office")?
+        .with(ACLRuleSpec::IP_CIDR, "192.0.2.0/24")?;
+    let timeout = ClusterSettingInput::object()?
+        .with(ClusterSettingInput::NAME, "timeout")?
+        .with(ClusterSettingInput::VALUE, "60")?;
+    let public = EndpointSpecPublicNetworkSpec::object()?;
+    let endpoint = EndpointSpec::object()?.with(EndpointSpec::PUBLIC_NETWORK, &public)?;
+    let specs = [&endpoint];
+    let rules = [&rule];
+    let settings = [&timeout];
+    let request = CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", "example-only", 3)?
+        .with(CreateCluster::NAME, "cache")?
+        .with(CreateCluster::TAGS, &["cache", "tier 2"])?
+        .with(CreateCluster::ACL_RULES, &rules)?
+        .with(CreateCluster::ENDPOINTS, &specs)?
+        .with(CreateCluster::TLS_ENABLED, true)?
+        .with(CreateCluster::CLUSTER_SETTINGS, &settings)?;
+    let body = format!(
+        concat!(
+            r#"{{"project_id":"{}","name":"cache","version":"7.0.5","tags":["cache","tier 2"],"#,
+            r#""node_type":"RED1-micro","user_name":"cache-user","password":"example-only","cluster_size":3,"#,
+            r#""acl_rules":[{{"ip_cidr":"192.0.2.0/24","description":"office"}}],"endpoints":[{{"public_network":{{}}}}],"#,
+            r#""tls_enabled":true,"cluster_settings":[{}]}}"#
+        ),
+        PROJECT, CURRENT
+    );
+    let _ = approved(&evidence).exchange(
+        request,
+        Method::Post,
+        &format!("{BASE}/clusters"),
+        Some(&body),
+        &cluster(),
+    );
+    Ok(())
+}
+
+#[test]
+fn credential_change_and_deletion_cannot_share_approval() -> Result<()> {
+    let old = read(&cluster())?;
+    let review = RedisReview::for_cluster::<UpdateCluster>(&old);
+    let patch = UpdateCluster::request(ID)?
+        .with(UpdateCluster::TAGS, &[])?
+        .with(UpdateCluster::NAME, "new")?
+        .with(UpdateCluster::USER_NAME, "new-user")?
+        .with(UpdateCluster::PASSWORD, "replacement-example")?;
+    let path = format!("{BASE}/clusters/{ID}");
+    approved(&review).rejects(&patch, ContractError::Intent);
+    let evidence = review.effects(&[ChangeCredentials]);
+    let response = cluster()
+        .replace(r#""name":"cache""#, r#""name":"new""#)
+        .replace("cache-user", "new-user")
+        .replace(r#"["cache","tier 2"]"#, "[]");
+    let _ = approved(&evidence).exchange(
+        patch,
+        Method::Patch,
+        &path,
+        Some(r#"{"name":"new","tags":[],"user_name":"new-user","password":"replacement-example"}"#),
+        &response,
+    );
+    let delete = DeleteCluster::request(ID)?;
+    approved(&evidence).rejects(&delete, ContractError::Intent);
+    let review = RedisReview::for_cluster::<DeleteCluster>(&old);
+    approved(&review).rejects(&delete, ContractError::Intent);
+    let _ = approved(&review.effects(&[DataLoss])).exchange(
+        delete,
+        Method::Delete,
+        &path,
+        None,
+        &cluster().replace("ready", "deleting"),
+    );
+    Ok(())
+}
+
+#[test]
+fn version_vertical_and_horizontal_migrations_are_exclusive() -> Result<()> {
+    let old = read(&cluster())?;
+    let evidence = RedisReview::for_cluster::<MigrateCluster>(&old);
+    let versions = versions()?;
+    let nodes = catalog(stock())?;
+    let path = format!("{BASE}/clusters/{ID}/migrate");
+    let _ = approved(&evidence.versions(&versions)).exchange(
+        MigrateCluster::request(ID)?.with(MigrateCluster::VERSION, "7.2.0")?,
+        Method::Post,
+        &path,
+        Some(r#"{"version":"7.2.0"}"#),
+        &cluster()
+            .replace(VERSION, "7.2.0")
+            .replace(r#"["7.2.0"]"#, "[]"),
+    );
+    let _ = approved(&evidence.nodes(&nodes)).exchange(
+        MigrateCluster::request(ID)?.with(MigrateCluster::NODE_TYPE, "RED1-small")?,
+        Method::Post,
+        &path,
+        Some(r#"{"node_type":"RED1-small"}"#),
+        &cluster().replace(SKU, "RED1-small"),
+    );
+    let request = MigrateCluster::request(ID)?.with(MigrateCluster::CLUSTER_SIZE, 4)?;
+    approved(&evidence).rejects(&request, ContractError::Intent);
+    let _ = approved(&evidence.effects(&[ScaleWithoutRenewal])).exchange(
+        request,
+        Method::Post,
+        &path,
+        Some(r#"{"cluster_size":4}"#),
+        &cluster().replace(r#""cluster_size":3"#, r#""cluster_size":4"#),
+    );
+    Ok(())
+}
