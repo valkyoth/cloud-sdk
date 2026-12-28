@@ -75,6 +75,9 @@ def base_packages() -> dict[str, dict]:
     packages["cloud-sdk-reqwest"]["dependencies"] = [{"name": "cloud-sdk"}]
     packages["cloud-sdk-testkit"]["dependencies"] = [{"name": "cloud-sdk"}]
     packages["cloud-sdk-cratesio"]["dependencies"] = [{"name": "cloud-sdk"}]
+    packages["cloud-sdk-scaleway"]["dependencies"] = [
+        {"name": name} for name in ("cloud-sdk", "cloud-sdk-sanitization", "cloud-sdk-reqwest")
+    ]
     return packages
 
 

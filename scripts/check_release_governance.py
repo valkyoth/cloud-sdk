@@ -344,25 +344,31 @@ def check_live_github(config: dict, query=gh_json) -> None:
     print("Live GitHub release controls match the reviewed governance baseline.")
 
 
-def check_live_crates_io(config: dict) -> None:
+def check_live_crates_io(config: dict, *, published: str | None = None) -> None:
     required = config["ownership"]["required_crates_io_owner"]
     entries = load_toml(ROOT / "release-crates.toml")["crates"]
-    for package in config["packages"]["publishable"]:
+    packages = config["packages"]["publishable"]
+    if published is not None:
+        if published not in packages:
+            raise GovernanceError("ownership verification requires an allowed package")
+        packages = (published,)
+    for package in packages:
         try:
             output = subprocess.check_output(
-                ["cargo", "owner", "--list", package], cwd=ROOT, text=True,
-                stderr=subprocess.PIPE,
+                ["cargo", "owner", "--list", "--registry", "crates-io", package],
+                cwd=ROOT, text=True, stderr=subprocess.PIPE, timeout=60,
             )
         except subprocess.CalledProcessError as error:
             missing = (
                 "the remote server responded with an error (status 404 Not Found): "
                 f"crate `{package}` does not exist"
             )
-            if entries.get(package, {}).get("previous_version") == "none" and missing in (error.stderr or ""):
+            if (published is None and entries.get(package, {}).get("previous_version") == "none"
+                    and missing in (error.stderr or "")):
                 print(f"{package}: initial publication; namespace absent, verify owner immediately after upload")
                 continue
             raise
-        owners = tuple(line.strip().split()[0] for line in output.splitlines() if line)
+        owners = tuple(line.split()[0] for line in output.splitlines() if line.strip())
         if required not in owners:
             raise GovernanceError(f"{package}: required crates.io owner is absent")
         print(f"{package}: {len(owners)} crates.io owner(s) verified")
@@ -370,7 +376,10 @@ def check_live_crates_io(config: dict) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--live", action="store_true")
+    group.add_argument("--verify-owner", metavar="PACKAGE",
+                       help="require an indexed package to exist and have the expected owner")
     args = parser.parse_args()
     try:
         config = load_toml(CONFIG)
@@ -379,6 +388,8 @@ def main() -> int:
         if args.live:
             check_live_github(config)
             check_live_crates_io(config)
+        elif args.verify_owner is not None:
+            check_live_crates_io(config, published=args.verify_owner)
     except (GovernanceError, OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
         print(f"release governance: {error}", file=sys.stderr)
         return 1

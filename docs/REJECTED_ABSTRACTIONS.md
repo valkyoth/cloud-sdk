@@ -1,5 +1,13 @@
 # Rejected Abstractions Digest
 
+## v1.2.0
+
+No SDK-wide provider enum, resource-discovering client, implicit clock,
+process-wide credential search, transparent mutation retry or generic
+compatible-service fallback. Separate protocol features preserve the
+transport-free default; local control bindings stay in the same
+[provider](SCALEWAY_SERVICES.md).
+
 ## crates.io Commit 11
 
 No new provider helper crate, mandatory HTTP dependency, archive extractor or

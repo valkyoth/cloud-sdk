@@ -2,6 +2,13 @@
 This document consolidates release dependency reviews. Earlier complete snapshots remain available from their signed Git tags and repository history.
 Add future release sections here instead of creating another version-named file. Current policies live in the focused documents linked from each release note and in the release roadmap.
 
+## v1.2.0
+
+The [Scaleway dependency review](SCALEWAY_DEPENDENCIES.md) records all four
+lockfile deltas against v1.1.4. Provider protocols and native transports are
+opt-in. The fuzz harness, Unix credential-file tests and schema conversion tools
+are not runtime dependencies.
+
 ## v1.1.4
 
 The four graphs refresh TLS, HTTP, runtime, serialization and build dependencies. SPDX 0.13.8 restores MSRV compatibility. No new direct runtime dependency.

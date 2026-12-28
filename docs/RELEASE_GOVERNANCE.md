@@ -1,6 +1,6 @@
 # Release Governance
 
-Status: reviewed for the stable v1.0 release process.
+Status: stable release process, including the first Scaleway candidate.
 
 This document defines how a maintainer verifies, recovers, reproduces, and
 releases the exact reviewed source. It does not claim organizationally
@@ -19,6 +19,7 @@ Only these packages may ever reach the publisher:
 4. `cloud-sdk-testkit`
 5. `cloud-sdk-hetzner`
 6. `cloud-sdk-cratesio`
+7. `cloud-sdk-scaleway`
 
 The OVHcloud probe, fuzz package, feature-unification harness, and coverage
 tool must set `publish = false`. A new manifest fails governance checks until
@@ -30,7 +31,8 @@ selection from `release-crates.toml`, and invokes only `cargo publish --locked
 An internal milestone must select no crate. At a public checkpoint, cumulative
 Git changes from the preceding public tag and dependency closure determine
 which allowed packages need version changes. The facade always follows the
-workspace release tag and publishes last among packages that depend on it.
+workspace release tag. Dependencies publish before dependants: when all are
+selected, sanitization goes first, then the facade and then its consumers.
 
 ## GitHub Review
 
@@ -122,11 +124,14 @@ Suspected compromise:
 
 ## Ownership And Repository Recovery
 
-The 2026-08-19 crates.io review found the required `eldryoth` owner on all five
-packages published for `1.0.0`. It is currently the only listed owner, so loss
-of that account has no independent owner fallback. The unpublished
-`cloud-sdk-cratesio` candidate has no crates.io ownership claim yet; its owner
-must be verified before its first public release. Recovery depends on crates.io
+The six packages published for `1.1.4` require the reviewed `eldryoth`
+owner. A single owner provides no independent recovery fallback. The
+unpublished `cloud-sdk-scaleway` has no ownership claim until its first
+publication. Check the registry before publication; only that package can
+be absent. Verify the owner immediately after publication using
+`scripts/check_release_governance.py --verify-owner cloud-sdk-scaleway`.
+The publisher performs this check after confirming the first archive checksum,
+including on resume. Recovery depends on crates.io
 account recovery or crates.io support and proof of control over the public
 repository. This limitation must not be described as redundant ownership.
 
@@ -156,7 +161,7 @@ artifacts. It does not make external account configuration part of Git.
 `scripts/check_release_provenance.py` refuses a dirty source tree, clones the
 exact commit twice without local hard links, and from each clone:
 
-- creates all six allowed `.crate` archives with `--locked --no-verify`;
+- creates all seven allowed `.crate` archives with `--locked --no-verify`;
 - resolves unpublished in-train first-party versions through an explicit,
   package-specific local patch inventory while retaining registry dependency
   declarations in the resulting archives;

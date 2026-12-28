@@ -27,7 +27,7 @@ Checked: 2026-12-28 for maintenance pins; prior admissions below retain their re
 | `webpki-roots` | `1.0.12` | deterministic Mozilla trust-root snapshot | disabled |
 | `aws-lc-rs` | `1.20.0` | rustls cryptographic provider | transitive |
 | `aws-lc-sys` | `0.48.0` | bundled native AWS-LC implementation | disabled |
-| `cloud-sdk-sanitization` | `1.1.4` | mandatory core and adapter-owned secret-buffer cleanup | disabled |
+| `cloud-sdk-sanitization` | `1.2.0` | mandatory core and adapter-owned secret-buffer cleanup | disabled |
 | `sanitization` | `2.2.2` | reviewed volatile cleanup primitive | disabled |
 
 Tokio registry SHA-256: `a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec`.

@@ -17,9 +17,17 @@ requirements and pentest evidence model remain in the
 4. Candidate and internal stages select no crates for publication. Candidate
    packages share the selected post-1.0 version; historical internal stages
    retain published supporting-crate versions. Public stages cumulatively
-   classify every changed package and publish the facade last.
+   classify every changed package and publish in dependency order.
 5. Run `scripts/checks.sh`, the version-specific release gate prerequisites,
    `cargo deny check`, and `cargo audit`.
+
+For `1.2.0` run `scripts/check_scaleway_candidate.sh` on a clean commit
+after installing the [release tools](SCALEWAY_QUALIFICATION.md). It checks
+the proposed seven-package order without selecting or uploading packages.
+For public promotion, refresh the repository and core READMEs together
+and replace the provider's branch-only instructions and links. Stage and
+selection changes require explicit approval. The final gate is
+`scripts/release_1_2_gate.sh`, not the pre-review check.
 
 ## Pentest
 

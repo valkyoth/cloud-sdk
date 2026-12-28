@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T18:06:10Z",
+    "created": "2026-12-28T18:17:14Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/reqwest-feature-unification-9a0561c5-64f1-4cd0-bfe2-da9d39eeb32f",
+  "documentNamespace": "https://spdx.org/spdxdocs/reqwest-feature-unification-c273ee5f-440d-4d2d-8c03-7e0d51ca1a6c",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud_sdk_reqwest_feature_unification_test",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "c7f6596754aafc4990cba930f74c60ca8d4e47c5"
+          "checksumValue": "e5235618256bfcf47df1e267dd3820580a25b628"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -289,22 +289,22 @@
       "versionInfo": "0.10.2"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-1.2.0",
       "description": "no_std-first provider-neutral cloud SDK foundations.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "description": "Optional provider-neutral reqwest transport boundary for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-reqwest",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-reqwest-feature-unification-test-0.0.0",
@@ -314,13 +314,13 @@
       "versionInfo": "0.0.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0",
       "description": "Provider-neutral mandatory cleanup and secret-sanitization boundary for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-sanitization",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
       "SPDXID": "SPDXRef-Package-cmake-0.1.58",
@@ -3416,104 +3416,104 @@
       "relatedSpdxElement": "SPDXRef-Package-rand--core-0.10.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-subtle-2.6.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-aws-lc-rs-1.20.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-base64-ng-2.1.4"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-bytes-1.12.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-1.6.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-body-util-0.1.5"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-1.13.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-rustls-0.27.11"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.22"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-reqwest-0.13.5"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustls-0.23.49"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustls-platform-verifier-0.7.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-service-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-webpki-roots-1.0.12"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-feature-unification-test-0.0.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-feature-unification-test-0.0.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-feature-unification-test-0.0.0",
@@ -3531,7 +3531,7 @@
       "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sanitization-2.2.2"
     },

@@ -27,9 +27,10 @@
 
 | API | Status | Last Checked |
 | :--- | :--- | :---: |
-| [Hetzner Cloud](https://docs.hetzner.cloud/reference/cloud) | ✅ Ready to use | 2026/12/25 |
-| [Hetzner Robot](https://robot.hetzner.com/doc/webservice/en.html) | ✅ Ready to use | 2026/12/25 |
-| [crates.io](https://crates.io) | ✅ Ready to use | 2026/12/25 |
+| [Hetzner Cloud](https://docs.hetzner.cloud/reference/cloud) | ✅ Ready to use | 2026/12/28 |
+| [Hetzner Robot](https://robot.hetzner.com/doc/webservice/en.html) | ✅ Ready to use | 2026/12/28 |
+| [crates.io](https://crates.io) | ✅ Ready to use | 2026/12/28 |
+| [Scaleway](https://www.scaleway.com/en/developers/api/) | `1.2.0` review candidate | 2026/12/28 |
 
 # cloud-sdk
 
@@ -46,9 +47,10 @@ fit their environment. The project emphasizes validated inputs, bounded
 memory use, caller-controlled behavior, cross-platform compatibility,
 security review, and reproducible release evidence.
 
-Version `1.1.4` supports Hetzner Cloud and Robot through `cloud-sdk-hetzner`,
-and the reviewed public crates.io API and Cargo Registry Web API through
-`cloud-sdk-cratesio`. Each provider documents its exact scope and security boundaries.
+Use `cloud-sdk-hetzner` for Hetzner Cloud and Robot,
+`cloud-sdk-cratesio` for crates.io and Cargo's registry protocol, or
+`cloud-sdk-scaleway` for Scaleway control and data APIs. Each provider
+documents its scope, authorization requirements and supported wire formats.
 
 ## Cost And Production Warning
 
@@ -79,7 +81,7 @@ please report it so it can be fixed.
 | Release evidence | complete local and GitHub gates, reproducible packages and SBOMs, and a full-project pentest for stable 1.0 |
 | Platform support | explicit tiers and targets in [`docs/PLATFORM_SUPPORT.md`](https://github.com/valkyoth/cloud-sdk/blob/main/docs/PLATFORM_SUPPORT.md) |
 | Crate versions | tracked in [`docs/CRATE_VERSION_MATRIX.md`](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATE_VERSION_MATRIX.md) |
-| Stable scope | provider-neutral foundation plus complete claimed Hetzner Cloud, DNS, Security, Console Storage Box, Server Metadata, and Robot support |
+| Provider scope | [Hetzner](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_MATRIX.md), [crates.io](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md) and [Scaleway](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md) have separate contracts |
 
 ## Provider Roadmap
 
@@ -87,12 +89,11 @@ please report it so it can be fixed.
 | --- | --- | --- |
 | [`Hetzner Cloud & Robot`](https://www.hetzner.com/) | `1.0.0` | stable in [`cloud-sdk-hetzner`](https://crates.io/crates/cloud-sdk-hetzner) |
 | [`crates.io`](https://crates.io/) | `1.1.0` | supported: 53 source-locked public operations and Cargo Registry Web API compatibility through [`cloud-sdk-cratesio`](https://crates.io/crates/cloud-sdk-cratesio) |
-| [`Scaleway`](https://www.scaleway.com/en/developers/api/) | in development, unpublished | [Public API roadmap](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/scaleway-commit-plan.md), including alpha/beta and HTTP data planes |
+| [`Scaleway`](https://www.scaleway.com/en/developers/api/) | `1.2.0` | [`cloud-sdk-scaleway`](https://github.com/valkyoth/cloud-sdk/tree/scaleway/crates/cloud-sdk-scaleway): control, storage, messaging, observability and AI; explicitly experimental SDK-backed interfaces |
 | [`DigitalOcean`](https://docs.digitalocean.com/reference/api/) | planned | full public API roadmap, including preview APIs, Paperspace and supported HTTP data planes |
 | [`OVHcloud`](https://docs.ovhcloud.com/en/) full provider | later candidate | follows a dedicated v1/v2 and product-scope plan |
 
-The probe exists to test the shared architecture against a materially different
-API. Published providers receive their own source lock, threat model, API
+Each provider has its own source lock, threat model, API
 matrix, release plan, tests, and pentest gates.
 
 ## Rust Version Support
@@ -840,7 +841,8 @@ assert_eq!(value, Some("\"line\\n\\\"quoted\\\"\""));
 | Crate | Default `std`? | Purpose |
 | --- | --- | --- |
 | [`cloud-sdk`](https://crates.io/crates/cloud-sdk) | no | Provider-neutral domains, prepared operations, checked responses, and bounded streaming policy. |
-| [`cloud-sdk-cratesio`](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-cratesio) | no | Unreleased crates.io provider identity and reviewed API-domain boundaries. |
+| [`cloud-sdk-cratesio`](https://crates.io/crates/cloud-sdk-cratesio) | no | crates.io public API, downloads and Cargo registry operations. |
+| [`cloud-sdk-scaleway`](https://github.com/valkyoth/cloud-sdk/tree/scaleway/crates/cloud-sdk-scaleway) | no | Typed Scaleway requests and responses with opt-in protocol features. |
 | [`cloud-sdk-hetzner`](https://crates.io/crates/cloud-sdk-hetzner) | no | Hetzner provider APIs and provider-specific documentation. |
 | [`cloud-sdk-reqwest`](https://crates.io/crates/cloud-sdk-reqwest) | no | Provider-neutral optional blocking and async reqwest/rustls transports; transport-free by default. |
 | [`cloud-sdk-testkit`](https://crates.io/crates/cloud-sdk-testkit) | no | Provider-neutral mock transports, stream fixtures, prepared-request records, response fixtures, and adversarial corpus. |
@@ -860,9 +862,11 @@ For Hetzner, see the
 [`cloud-sdk-hetzner` crate](https://crates.io/crates/cloud-sdk-hetzner), the
 [API matrix](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_MATRIX.md),
 and the
-[source-lock policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SPEC_LOCK.md),
-and the
+[source-lock policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SPEC_LOCK.md) and the
 [API drift maintenance runbook](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_DRIFT_MAINTENANCE.md).
+For Scaleway, start with the [client examples](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CLIENT.md)
+and [coverage ledger](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md).
+Checked dates refer to source comparisons, not live operations on customer accounts.
 
 ## Verification
 

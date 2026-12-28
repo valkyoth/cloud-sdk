@@ -23,7 +23,9 @@ scripts/test-release-provenance.py
 scripts/test-latest-tools.py
 scripts/test-rustsec-advisories.py
 scripts/test-dependency-review.py
-scripts/check_dependency_review.py v1.1.4 0.0.0 docs/SCALEWAY_DEPENDENCIES.md
+scripts/check_dependency_review.py v1.1.4 1.2.0 docs/SCALEWAY_DEPENDENCIES.md
+python3 scripts/test-scaleway-selection.py
+python3 scripts/test-scaleway-qualification.py
 scripts/test-exact-dependency-pins.py
 scripts/check_exact_dependency_pins.py
 scripts/check_review_digests.py

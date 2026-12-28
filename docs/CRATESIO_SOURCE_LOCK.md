@@ -1,8 +1,8 @@
 # crates.io Source Lock
 
-Status: the full provider was published in `1.1.0`. The current `1.1.4`
-maintenance candidate refreshes reviewed upstream evidence and requires pentest
-and GitHub acceptance before publication. Earlier checkpoint records below
+Status: the full provider was published in `1.1.0`. The `1.2.0` Scaleway
+candidate retains the published `1.1.4` crates.io implementation and
+reruns source-lock and drift checks. Earlier checkpoint records below
 describe their historical scope, not outstanding implementation work.
 See the [catalog contract](CRATESIO_CATALOG_POLICY.md),
 [discovery contract](CRATESIO_DISCOVERY_POLICY.md), [request policy](CRATESIO_REQUEST_POLICY.md),

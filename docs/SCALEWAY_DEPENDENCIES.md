@@ -1,10 +1,10 @@
 # Scaleway Dependency Review
 
-## v0.0.0
+## v1.2.0
 
-Branch-only evidence relative to `v1.1.4`. The provider is not published.
-The placeholder version is not a proposed release. Before publication,
-review all four lockfiles again against the then-current mainline release.
+Candidate evidence relative to published `v1.1.4`. All seven SDK packages
+target `1.2.0`. The lockfile identity table includes internal version and
+dependency changes. Public selection remains disabled during review.
 
 The provider adds a path package using the existing core and the workspace's
 optional Serde. S3 also uses Serde JSON, otherwise only a dev dependency.
@@ -79,13 +79,20 @@ uses nightly-2026-12-28; the provider MSRV remains 1.92.0.
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `9455a997b70a6217bc14fb42b37ca996a46912b3378153fb0f962ed77b46c370` |
+| `Cargo.lock` | `cloud-sdk` | `b38bf9fd1de1776f04a64fbf7a2d5e20373009ae88171a3545006a367e47ff44` | `4649f0e2eb0f3a71d55da807b5922facf600df15fe191096d4acce120dbbb65d` |
+| `Cargo.lock` | `cloud-sdk-cratesio` | `c41404e8e1e8396a88196c46a073efbe21629c6693e8c2b2565de66401cd09ad` | `be6c72706d3f7c3a0ff26f5a4da1318262f974b281084b923115d26cb0d7e5fc` |
+| `Cargo.lock` | `cloud-sdk-hetzner` | `ec5aa71fbc7f7147db4c4097aa7ad63de5e3ab301f3a54f38540d984409807ff` | `52b5cf330b619084112f6159b9150c459bbab400b7e7b16721d0dc18fdf969fb` |
+| `Cargo.lock` | `cloud-sdk-reqwest` | `d10aa563e9ebd2511d0056b0a21d67ed6208c277a2bfc814c08097156b117a8c` | `0252f79be64b923c934d0a946fe2bcfff0a91c8360f678cc00c66049ff572d8a` |
+| `Cargo.lock` | `cloud-sdk-sanitization` | `a39e4a1c31bda2b6acf94f1baf4d8ba0dfd23c4002f21868493110ba20805e03` | `1ba6d596f9278b24b5a53683fccb179d5bb457d3f71fc4439fbc9804dbf9b06e` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `6b87896087e1e06c543611e02784b4493c6f51e1c8384f70264f3b1100cf518f` |
+| `Cargo.lock` | `cloud-sdk-testkit` | `4bbcb31a2bf6d0ac407cd25db1fe3454bbbd8d3d0d03f352fbababb00b635448` | `a8c42496d4d86538fd93cc19e36d702ec67733f9c25cdf2f632870e0c50b4573` |
 | `Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
 | `Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
 | `Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |
 | `Cargo.lock` | `displaydoc` | `cd14c2070244619a68f1c4eb48350adedab72589df99c15dffd81378bb241f25` | `0b6cf482d6f1898827c40bad23de98ecd5b4dc3176830b61209eb2714afc9c54` |
 | `Cargo.lock` | `hmac` | `-` | `7298628d34e7a552fe324acf6f6acfc9ca617d4b889abb5f839b3ccdc7140c6c` |
 | `Cargo.lock` | `jni-macros` | `68c4f9c55aea41853b25cb6d87c18911bdc2e896ed60c7f89ecc78a93e82cebd` | `ec028b22a4d2fc8e5d5fc78a199f1723f892418950cae23bd3d45bb53f50139a` |
+| `Cargo.lock` | `ovhcloud-v2-probe` | `3f8f5cb0c1b2e86520f0638935ca1721153fdf9fb83959e9ef269cf1e5800732` | `530a189230af86340a43338bee1d7b4ed1b0df975806a313716bdb14aa3761ab` |
 | `Cargo.lock` | `pacn` | `-` | `f0754ed727573f217796f5a6d2cb6b7795a82f5e0030467906535ae62ace9f67` |
 | `Cargo.lock` | `prost` | `-` | `18d90dbe08c8512d7da8a1b0188857e2c10a129ead75a7c6a23bbff958941cbe` |
 | `Cargo.lock` | `serde_derive` | `5b6a1e63ce41c1154c7b2374304852217ffafc652d5aba9c2376afc48704f68f` | `d7c0f5a79fb1c7ed85ba845af1c4c6f3deb3fef6083866970d63c91a335329da` |
@@ -99,9 +106,14 @@ uses nightly-2026-12-28; the provider MSRV remains 1.92.0.
 | `Cargo.lock` | `zerofrom-derive` | `0d1e826a7da730a4b9fc4622b73845d4844235e75bcdde4645b1d13cd60c3f3c` | `10e91c4cddb1ae08eaf192d7554d30aabad77fe68b3ebf28a7a6de1379c4458f` |
 | `Cargo.lock` | `zerovec-derive` | `a406f12b48b6c1b371cf53362935a62ace1a9b1b04efbc894526fefb38c20057` | `865f8be6d0aa3225d00a31ce33563911d3d5f0ee8acf1f9d4414d4d2b3014b54` |
 | `fuzz/Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
+| `fuzz/Cargo.lock` | `cloud-sdk` | `c3ffc01965d32acb6f0b97d3b3dfdb283a9f9030ec3d7b8727e4c5d51c188380` | `dca1e0e0d257def206cb4d6058e35c703289ebcada33acf6547965d54f707b67` |
+| `fuzz/Cargo.lock` | `cloud-sdk-cratesio` | `0f972d4146fe5fd514fbd9fc08158bba6b0af8057ffc48ba1ab2da7d41bc2523` | `3811255c7666c693caca3cb9151f0bd29d787ce503aa5cca310ede536c894ef3` |
 | `fuzz/Cargo.lock` | `cloud-sdk-fuzz` | `31e6aca85a9aa36388f20cf7fc4d6daa172a8c533a397ff2cba52d816c947f07` | `1935c696f5154579e32b2d714ad5a6228880275b01b0ee5340ba638f360f08fa` |
-| `fuzz/Cargo.lock` | `cloud-sdk-scaleway` | `-` | `8197cebaef41e58a3810109eb2920ade17f5a554e99f492d7b0546dd82291002` |
-| `fuzz/Cargo.lock` | `cloud-sdk-testkit` | `-` | `4bbcb31a2bf6d0ac407cd25db1fe3454bbbd8d3d0d03f352fbababb00b635448` |
+| `fuzz/Cargo.lock` | `cloud-sdk-hetzner` | `3776de716037639fe4c95aa687f25fde2436bb53bdf03b3a6f2cac9c606bdaa3` | `dc43073384e7d6dbbe8862874306693510ed97f44759e3822d78b881a3262159` |
+| `fuzz/Cargo.lock` | `cloud-sdk-reqwest` | `ef111615cc9dc7a953b737e8116bd5dc13b685a017ef3112386c24a6253f4e01` | `6affef3562a547e63f6b4174b0811bd26d869296651a64be3811aafbbad8ae00` |
+| `fuzz/Cargo.lock` | `cloud-sdk-sanitization` | `a39e4a1c31bda2b6acf94f1baf4d8ba0dfd23c4002f21868493110ba20805e03` | `1ba6d596f9278b24b5a53683fccb179d5bb457d3f71fc4439fbc9804dbf9b06e` |
+| `fuzz/Cargo.lock` | `cloud-sdk-scaleway` | `-` | `14ca36410778cacc43fbf38199dda10fc8eab746b85fa27329954ce27b8558d2` |
+| `fuzz/Cargo.lock` | `cloud-sdk-testkit` | `-` | `a8c42496d4d86538fd93cc19e36d702ec67733f9c25cdf2f632870e0c50b4573` |
 | `fuzz/Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
 | `fuzz/Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
 | `fuzz/Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |
@@ -121,6 +133,9 @@ uses nightly-2026-12-28; the provider MSRV remains 1.92.0.
 | `fuzz/Cargo.lock` | `zerofrom-derive` | `0d1e826a7da730a4b9fc4622b73845d4844235e75bcdde4645b1d13cd60c3f3c` | `10e91c4cddb1ae08eaf192d7554d30aabad77fe68b3ebf28a7a6de1379c4458f` |
 | `fuzz/Cargo.lock` | `zerovec-derive` | `a406f12b48b6c1b371cf53362935a62ace1a9b1b04efbc894526fefb38c20057` | `865f8be6d0aa3225d00a31ce33563911d3d5f0ee8acf1f9d4414d4d2b3014b54` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `async-trait` | `9cd6f3adc55b731ef5c10db95a29f69cffa8773b921d13a438795fae8c55d3dd` | `bd6e97a94f4fbb513ad918086dc735c978b7d5cbc797b213416273c4be243310` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk` | `c3ffc01965d32acb6f0b97d3b3dfdb283a9f9030ec3d7b8727e4c5d51c188380` | `dca1e0e0d257def206cb4d6058e35c703289ebcada33acf6547965d54f707b67` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk-reqwest` | `eeb74dbbe23c61a353f351b80ea23e6db8b4b2bca8a97bc23a63a21f245ede6a` | `04534087a835e62c9708dd739c63e0be9eaab3284277f1fb6dd25a4ff068ded2` |
+| `tests/reqwest-feature-unification/Cargo.lock` | `cloud-sdk-sanitization` | `a39e4a1c31bda2b6acf94f1baf4d8ba0dfd23c4002f21868493110ba20805e03` | `1ba6d596f9278b24b5a53683fccb179d5bb457d3f71fc4439fbc9804dbf9b06e` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `displaydoc` | `cd14c2070244619a68f1c4eb48350adedab72589df99c15dffd81378bb241f25` | `0b6cf482d6f1898827c40bad23de98ecd5b4dc3176830b61209eb2714afc9c54` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `futures-macro` | `2d81472dc886d1c8acb36234bfb634b02cccc60c2b5d55f6f8fe0a7ad13a0ea5` | `6b732f774bead1bf9930351eac9baa599b1cb69041cfa61b5364e77fd6d2ae07` |
 | `tests/reqwest-feature-unification/Cargo.lock` | `jni-macros` | `68c4f9c55aea41853b25cb6d87c18911bdc2e896ed60c7f89ecc78a93e82cebd` | `ec028b22a4d2fc8e5d5fc78a199f1723f892418950cae23bd3d45bb53f50139a` |

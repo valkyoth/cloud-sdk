@@ -1,52 +1,59 @@
 [release]
-version = "1.1.4"
-milestone = "1.1.4"
-baseline = "1.1.3"
-review_baseline = "1.1.3"
-cumulative_milestones = ["1.1.4"]
+version = "1.2.0"
+milestone = "1.2.0"
+baseline = "1.1.4"
+review_baseline = "1.1.4"
+cumulative_milestones = ["1.2.0"]
 policy = "independent"
-stage = "public"
+stage = "candidate"
 exceptional = false
 exception_reason = ""
 
 [crates."cloud-sdk"]
-previous_version = "1.1.3"
-version = "1.1.4"
-change = "metadata"
-publish = true
-reason = "Synchronize maintenance documentation and reviewed dependency pins."
+previous_version = "1.1.4"
+version = "1.2.0"
+change = "code"
+publish = false
+reason = "Support observed response headers and explicitly authorized transfers."
 
 [crates."cloud-sdk-cratesio"]
-previous_version = "1.1.3"
-version = "1.1.4"
-change = "code"
-publish = true
-reason = "Handle reduced crate metadata defaults and notable files."
+previous_version = "1.1.4"
+version = "1.2.0"
+change = "metadata"
+publish = false
+reason = "Align documented dependency versions with the 1.2.0 workspace."
 
 [crates."cloud-sdk-hetzner"]
-previous_version = "1.1.3"
-version = "1.1.4"
+previous_version = "1.1.4"
+version = "1.2.0"
 change = "code"
-publish = true
-reason = "Support floating IP filtering and load balancer type sorting."
+publish = false
+reason = "Keep the Storage Box model compatible with the supported compiler and lints."
 
 [crates."cloud-sdk-reqwest"]
-previous_version = "1.1.3"
-version = "1.1.4"
-change = "metadata"
-publish = true
-reason = "Refresh transport dependency pins and synchronized workspace versions."
+previous_version = "1.1.4"
+version = "1.2.0"
+change = "code"
+publish = false
+reason = "Provide bounded prepared uploads, downloads and streaming responses."
 
 [crates."cloud-sdk-sanitization"]
-previous_version = "1.1.3"
-version = "1.1.4"
+previous_version = "1.1.4"
+version = "1.2.0"
 change = "metadata"
-publish = true
-reason = "Refresh sanitization and synchronized workspace dependency metadata."
+publish = false
+reason = "Align package documentation with the 1.2.0 workspace."
 
 [crates."cloud-sdk-testkit"]
-previous_version = "1.1.3"
-version = "1.1.4"
+previous_version = "1.1.4"
+version = "1.2.0"
 change = "metadata"
-publish = true
-reason = "Publish synchronized 1.1.4 documentation and workspace dependencies; no first-party runtime change."
+publish = false
+reason = "Align dev tooling and documentation with the 1.2.0 workspace."
+
+[crates."cloud-sdk-scaleway"]
+previous_version = "none"
+version = "1.2.0"
+change = "code"
+publish = false
+reason = "First publication of the Scaleway provider and its optional protocols."

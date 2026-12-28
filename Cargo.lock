@@ -116,7 +116,7 @@ dependencies = [
 
 [[package]]
 name = "cloud-sdk"
-version = "1.1.4"
+version = "1.2.0"
 dependencies = [
  "cloud-sdk-sanitization",
  "serde_json",
@@ -125,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "cloud-sdk-cratesio"
-version = "1.1.4"
+version = "1.2.0"
 dependencies = [
  "base64-ng",
  "cloud-sdk",
@@ -140,7 +140,7 @@ dependencies = [
 
 [[package]]
 name = "cloud-sdk-hetzner"
-version = "1.1.4"
+version = "1.2.0"
 dependencies = [
  "base64-ng",
  "cloud-sdk",
@@ -156,7 +156,7 @@ dependencies = [
 
 [[package]]
 name = "cloud-sdk-reqwest"
-version = "1.1.4"
+version = "1.2.0"
 dependencies = [
  "aws-lc-rs",
  "aws-lc-sys",
@@ -179,14 +179,14 @@ dependencies = [
 
 [[package]]
 name = "cloud-sdk-sanitization"
-version = "1.1.4"
+version = "1.2.0"
 dependencies = [
  "sanitization",
 ]
 
 [[package]]
 name = "cloud-sdk-scaleway"
-version = "0.0.0"
+version = "1.2.0"
 dependencies = [
  "base64-ng",
  "cloud-sdk",
@@ -206,7 +206,7 @@ dependencies = [
 
 [[package]]
 name = "cloud-sdk-testkit"
-version = "1.1.4"
+version = "1.2.0"
 dependencies = [
  "cloud-sdk",
 ]
@@ -773,7 +773,7 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 
 [[package]]
 name = "ovhcloud-v2-probe"
-version = "1.1.4"
+version = "1.2.0"
 dependencies = [
  "cloud-sdk",
  "cloud-sdk-reqwest",

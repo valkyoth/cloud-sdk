@@ -49,7 +49,7 @@ for dependency in \
     'hyper-rustls v0.27.11' \
     'hyper-util v0.1.22' \
     'reqwest v0.13.5' \
-    'cloud-sdk-sanitization v1.1.4' \
+    'cloud-sdk-sanitization v1.2.0' \
     'sanitization v2.2.2' \
     'rustls v0.23.49'; do
     if ! printf '%s\n' "$blocking_tree" | grep -Fq "$dependency"; then
@@ -75,7 +75,7 @@ for dependency in \
     'hyper-util v0.1.22' \
     'reqwest v0.13.5' \
     'tokio v1.55.1' \
-    'cloud-sdk-sanitization v1.1.4' \
+    'cloud-sdk-sanitization v1.2.0' \
     'sanitization v2.2.2' \
     'rustls v0.23.49'; do
     if ! printf '%s\n' "$async_tree" | grep -Fq "$dependency"; then

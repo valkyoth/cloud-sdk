@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare all six package archives built from two clean clones of HEAD."""
+"""Reproduce the canonical SBOMs and package archives in two clean clones of HEAD."""
 
 import hashlib
 import os
@@ -11,8 +11,9 @@ import tomllib
 from check_cratesio_archives import inspect
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = ("cloud-sdk", "cloud-sdk-sanitization", "cloud-sdk-testkit",
-            "cloud-sdk-reqwest", "cloud-sdk-hetzner", "cloud-sdk-cratesio")
+PACKAGES = ("cloud-sdk-sanitization", "cloud-sdk", "cloud-sdk-reqwest",
+            "cloud-sdk-testkit", "cloud-sdk-hetzner", "cloud-sdk-cratesio",
+            "cloud-sdk-scaleway")
 
 
 def git(root, *arguments):
@@ -51,7 +52,14 @@ def packages(root, target):
     return results
 
 
-def reproduce(root=ROOT, builder=packages):
+def check_sboms(clone):
+    # Each independently regenerated graph must equal the same committed
+    # canonical document. The freshness gate also checks graph completeness.
+    subprocess.run(["scripts/check_sbom_freshness.sh"], cwd=clone,
+                   env=dict(os.environ, CARGO_NET_OFFLINE="true"), check=True)
+
+
+def reproduce(root=ROOT, builder=packages, verify_sboms=check_sboms):
     reviewed = clean_head(root)
     results = []
     with tempfile.TemporaryDirectory(prefix="cloud-sdk-candidate-clones-") as temporary:
@@ -62,6 +70,7 @@ def reproduce(root=ROOT, builder=packages):
             subprocess.run(["git", "checkout", "--detach", reviewed], cwd=clone, check=True)
             if clean_head(clone) != reviewed:
                 raise ValueError("candidate clone differs from reviewed HEAD")
+            verify_sboms(clone)
             results.append(builder(clone, Path(temporary) / f"target-{index}"))
             if clean_head(clone) != reviewed:
                 raise ValueError("package creation modified a candidate clone")
@@ -77,7 +86,7 @@ def main():
         reviewed, results = reproduce()
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"candidate reproduction failed: {error}") from error
-    print(f"Two clean clones reproduced all six packages at {reviewed}:")
+    print(f"Two clean clones reproduced four canonical SBOMs and {len(results)} packages at {reviewed}:")
     for name, (digest, members) in results.items():
         print(f"  {name}: {digest} ({len(members)} files)")
     print("Archive reproduction only; packaged compile verification is a separate gate.")

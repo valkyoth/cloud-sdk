@@ -66,12 +66,12 @@ EXPECTED_WORKSPACE_DEPENDENCIES = {
     "spdx": {"version": "=0.13.8", "default-features": False},
     "cloud-sdk-sanitization": {
         "path": "crates/cloud-sdk-sanitization",
-        "version": "1.1.4",
+        "version": "1.2.0",
         "default-features": False,
     },
     "cloud-sdk": {
         "path": "crates/cloud-sdk",
-        "version": "1.1.4",
+        "version": "1.2.0",
         "default-features": False,
     },
     "serde": {
@@ -165,7 +165,7 @@ def validate(root: Path) -> None:
     package = manifest.get("package", {})
     if package.get("name") != "cloud-sdk-cratesio":
         raise BoundaryError("provider package name changed")
-    if package.get("version") != "1.1.4":
+    if package.get("version") != "1.2.0":
         raise BoundaryError("provider candidate version changed")
     for field, expected in EXPECTED_AUTO_TARGETS.items():
         if package.get(field) is not expected:

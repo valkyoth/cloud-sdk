@@ -37,12 +37,12 @@ publishable = [
     "cloud-sdk-testkit",
     "cloud-sdk-hetzner",
     "cloud-sdk-cratesio",
+    "cloud-sdk-scaleway",
 ]
 excluded = [
     "cloud-sdk-fuzz",
     "cloud-sdk-prepared-coverage-check",
     "cloud-sdk-reqwest-feature-unification-test",
-    "cloud-sdk-scaleway",
     "ovhcloud-v2-probe",
 ]
 

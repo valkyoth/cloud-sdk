@@ -1,5 +1,13 @@
 # Threat Model Delta Digest
 
+## v1.2.0
+
+The [Scaleway review](SCALEWAY_QUALIFICATION.md) separates experimental,
+sensitive and billable operations. Credentials and presigned URLs have distinct
+destinations; user-controlled input and returned URLs do not authorize a new
+target. Trusted transports, clocks, revoked keys, service cost and ambiguous
+delivery remain explicit caller boundaries.
+
 ## crates.io Commit 11
 
 The static archive path cannot inherit API credentials or an arbitrary response

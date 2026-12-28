@@ -10,7 +10,7 @@ Checked: 2026-12-01.
 | --- | --- | --- | --- | --- |
 | `serde` | `1.0.230` | optional normal dependency | MIT OR Apache-2.0 | disabled |
 | `serde_json` | `1.0.157` | optional request/envelope Serde implementation and test parser | MIT OR Apache-2.0 | disabled; `alloc` only |
-| `cloud-sdk-sanitization` | `1.1.4` | mandatory cleanup plus bounded fallible protected-string growth | MIT OR Apache-2.0 | disabled; `alloc` only |
+| `cloud-sdk-sanitization` | `1.2.0` | mandatory cleanup plus bounded fallible protected-string growth | MIT OR Apache-2.0 | disabled; `alloc` only |
 | `sanitization` | `2.2.2` | transitive volatile byte cleanup | MIT OR Apache-2.0 | disabled |
 
 Serde and serde_json are sourced from crates.io and maintained by the Serde

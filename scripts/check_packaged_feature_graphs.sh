@@ -28,4 +28,4 @@ cargo package --locked -p cloud-sdk-scaleway --allow-dirty --all-features \
     --config 'patch.crates-io.cloud-sdk-sanitization.path="crates/cloud-sdk-sanitization"'
 scripts/check_packaged_reqwest_tests.sh
 
-printf '%s\n' "Release packages and the unpublished Scaleway package passed Cargo verification."
+printf '%s\n' "All seven SDK packages passed Cargo verification."

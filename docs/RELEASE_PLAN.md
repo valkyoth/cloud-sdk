@@ -4,10 +4,11 @@ Status: completed historical plan.
 
 The stable `v1.0.0` release completed this plan. The `v1.1.0` crates.io provider
 release completed [`cratesio-commit-plan.md`](cratesio-commit-plan.md).
-Future Scaleway work follows the authoritative
-[`scaleway-commit-plan.md`](scaleway-commit-plan.md): full public API coverage,
-including alpha/beta and supported HTTP data planes, using pentested numbered
-checkpoints and green GitHub CI/CodeQL without intermediate tags.
+The `1.2.0` Scaleway candidate follows the
+[80-checkpoint plan](scaleway-commit-plan.md) for documented control
+operations and supported HTTP data planes, including alpha/beta interfaces.
+It uses local checks at every checkpoint, one final independent review and
+GitHub CI/CodeQL acceptance without intermediate tags.
 
 DigitalOcean follows its authoritative
 [`digitalocean-commit-plan.md`](digitalocean-commit-plan.md): full current public

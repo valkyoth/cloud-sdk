@@ -49,6 +49,7 @@ PUBLISH_ORDER = (
     "cloud-sdk-testkit",
     "cloud-sdk-hetzner",
     "cloud-sdk-cratesio",
+    "cloud-sdk-scaleway",
 )
 
 
@@ -306,6 +307,9 @@ def publish_sequence(args, steps, plan, expected_head, *, prior=()) -> None:
             transport.upload(command, ROOT, package, version, checksum, verify_state=verify_state)
         transport.wait_index(package, version, checksum)
         print(f"Verified {package} {version} in the crates.io index.", flush=True)
+        if plan["crates"][package].get("previous_version") == "none":
+            verify_state()
+            run(["scripts/check_release_governance.py", "--verify-owner", package], dry_run=False)
 
 
 def main() -> int:

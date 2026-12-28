@@ -201,6 +201,34 @@ class TransportTests(unittest.TestCase):
                                              prior=names[:1] if resume else ())
                 self.assertEqual(upload.call_count, 0 if resume else 1)
 
+    def test_first_publication_verifies_owner_after_index_even_on_resume(self):
+        names = ("cloud-sdk", "cloud-sdk-reqwest")
+        plan = {"crates": {name: {"version": "1.2.0", "previous_version": "none"} for name in names}}
+        for resume in (False, True):
+            events = []
+
+            def invoke(command, *, dry_run):
+                if "--verify-owner" in command:
+                    self.assertFalse(dry_run)
+                    self.assertEqual(command, ["scripts/check_release_governance.py",
+                                               "--verify-owner", names[0]])
+                    events.append("owner")
+                    raise RuntimeError("owner verification failed")
+
+            args = SimpleNamespace(version="1.2.0", dry_run=False)
+            with self.subTest(resume=resume), patch.object(release, "run", side_effect=invoke), \
+                    patch.object(release, "package_checksum", return_value=DIGEST), \
+                    patch.object(tx, "wait_index", side_effect=lambda *a: events.append("indexed")), \
+                    patch.object(tx, "upload") as upload:
+                with self.assertRaisesRegex(RuntimeError, "owner verification"):
+                    release.publish_sequence(args, names[1:] if resume else names, plan, "head",
+                                             prior=names[:1] if resume else ())
+                self.assertEqual(events, ["indexed", "owner"])
+                self.assertEqual(upload.call_count, 0 if resume else 1)
+                args.dry_run = True
+                release.publish_sequence(args, names, plan, "head")
+                self.assertEqual(events, ["indexed", "owner"])
+
     def test_digest_comes_from_a_fresh_package(self):
         targets = []
         def pack(command, *, dry_run):

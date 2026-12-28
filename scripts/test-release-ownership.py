@@ -20,14 +20,14 @@ class OwnershipTests(unittest.TestCase):
     missing = ("the remote server responded with an error (status 404 Not Found): "
                "crate `cloud-sdk-cratesio` does not exist")
 
-    def check(self, previous, output=None, error=None):
+    def check(self, previous, output=None, error=None, published=None):
         plan = {"crates": {"cloud-sdk-cratesio": {"previous_version": previous}}}
         with patch.object(checker, "load_toml", return_value=plan), \
                 patch.object(checker.subprocess, "check_output", return_value=output, side_effect=error) as call:
-            checker.check_live_crates_io(self.config)
+            checker.check_live_crates_io(self.config, published=published)
             call.assert_called_once_with(
-                ["cargo", "owner", "--list", "cloud-sdk-cratesio"],
-                cwd=checker.ROOT, text=True, stderr=subprocess.PIPE,
+                ["cargo", "owner", "--list", "--registry", "crates-io", "cloud-sdk-cratesio"],
+                cwd=checker.ROOT, text=True, stderr=subprocess.PIPE, timeout=60,
             )
 
     def test_initial_absence_only(self):
@@ -36,6 +36,17 @@ class OwnershipTests(unittest.TestCase):
         for previous in (None, "1.0.0", "unknown"):
             with self.assertRaises(subprocess.CalledProcessError):
                 self.check(previous, error=error)
+
+    def test_post_upload_requires_existence_and_ownership(self):
+        package = "cloud-sdk-cratesio"
+        self.check("none", output="  \neldryoth (owner)\n", published=package)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.check("none", error=subprocess.CalledProcessError(101, [], stderr=self.missing),
+                       published=package)
+        with self.assertRaises(checker.GovernanceError):
+            self.check("none", output="someone-else\n", published=package)
+        with self.assertRaisesRegex(checker.GovernanceError, "allowed package"):
+            self.check("none", output="eldryoth\n", published="unrelated-crate")
 
     def test_initial_publication_does_not_hide_other_failures(self):
         for stderr in ("timeout", "403 Forbidden", "500 Service Unavailable", "404 Not Found",

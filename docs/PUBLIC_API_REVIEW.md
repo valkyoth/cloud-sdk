@@ -3,170 +3,149 @@ This document consolidates release API reviews. Earlier complete snapshots remai
 
 Add future release sections here instead of creating another version-named file. Current policies live in the focused documents linked from each release note and in the release roadmap.
 
+## v1.2.0
+
+The [service index](SCALEWAY_SERVICES.md) records typed operation scope, versions
+and exceptions. Observed headers, transfer authorization and event streaming
+extend the neutral contracts. Compare both default and all-feature public APIs of
+the six existing packages against v1.1.4; Scaleway has no previous crate
+baseline.
+
 ## v0.27.0
-**Status:** historical reviewed snapshot  
 **Topics:** Scope; Findings And Decisions; Feature Review; Deferred Work  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.27.0/docs/PUBLIC_API_REVIEW_0.27.0.md)
 
 ## v0.32.0
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Provider Ownership; Compatibility Evidence; Breaking Changes; Rejected Alternatives; Security Notes  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.32.0/docs/PUBLIC_API_REVIEW_0.32.0.md)
 
 ## v0.33.0
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Adapter Contract; Provider Migration; Rejected Alternatives; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.33.0/docs/PUBLIC_API_REVIEW_0.33.0.md)
 
 ## v0.34.0
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Authority Contract; Open Provider Model; Egress Boundary; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.34.0/docs/PUBLIC_API_REVIEW_0.34.0.md)
 
 ## v0.35.0
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Canonical Grammar; Adapter Contract; Scratch Buffer Boundary; Future Signing Boundary; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.35.0/docs/PUBLIC_API_REVIEW_0.35.0.md)
 
 ## v0.36.0
-**Status:** historical reviewed snapshot  
 **Topics:** Implementation Decision; Ownership Policy; Duplicate And Grammar Policy; Bounds; Compatibility; Deferred Work  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.36.0/docs/PUBLIC_API_REVIEW_0.36.0.md)
 
 ## v0.37.0
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Ownership And Lifetimes; Failure Semantics; Compatibility; Deferred Work  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.37.0/docs/PUBLIC_API_REVIEW_0.37.0.md)
 
 ## v0.38.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Owned State; Request-Identifier Policy; Decoder Contract; Compatibility; Exclusions  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.38.0/docs/PUBLIC_API_REVIEW_0.38.0.md)
 
 ## v0.39.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Preparation Ownership; Allocation; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.39.0/docs/PUBLIC_API_REVIEW_0.39.0.md)
 
 ## v0.40.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Adapter API; Testkit API; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.40.0/docs/PUBLIC_API_REVIEW_0.40.0.md)
 
 ## v0.41.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Decision; Adapter API; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.41.0/docs/PUBLIC_API_REVIEW_0.41.0.md)
 
 ## v0.42.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Core API; Adapter API; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.42.0/docs/PUBLIC_API_REVIEW_0.42.0.md)
 
 ## v0.43.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Core API; Provider API; Adapter API; Testkit API; Compatibility Decision  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.43.0/docs/PUBLIC_API_REVIEW_0.43.0.md)
 
 ## v0.44.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Removed And Changed API; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.44.0/docs/PUBLIC_API_REVIEW_0.44.0.md)
 
 ## v0.45.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Removed And Changed API; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.45.0/docs/PUBLIC_API_REVIEW_0.45.0.md)
 
 ## v0.46.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Changed API; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.46.0/docs/PUBLIC_API_REVIEW_0.46.0.md)
 
 ## v0.47.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Compatibility; Cancellation And Cleanup; Security Boundaries  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.47.0/docs/PUBLIC_API_REVIEW_0.47.0.md)
 
 ## v0.48.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Compatibility; Security Review Focus  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.48.0/docs/PUBLIC_API_REVIEW_0.48.0.md)
 
 ## v0.49.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Lifecycle; Compatibility; Security Review Focus  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.49.0/docs/PUBLIC_API_REVIEW_0.49.0.md)
 
 ## v0.50.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added Neutral API; Added Provider API; Accepted Design; Rejected Designs; Compatibility And Semver  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.50.0/docs/PUBLIC_API_REVIEW_0.50.0.md)
 
 ## v0.51.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Changed API Behavior; Ownership And Concurrency; Failure Contract; Compatibility Boundaries  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.51.0/docs/PUBLIC_API_REVIEW_0.51.0.md)
 
 ## v0.52.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Capability Boundaries; Concurrency And Cancellation; Changed API; Error And Portability Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.52.0/docs/PUBLIC_API_REVIEW_0.52.0.md)
 
 ## v0.53.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Changed API; Security And Semver Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.53.0/docs/PUBLIC_API_REVIEW_0.53.0.md)
 
 ## v0.54.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Added API; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.54.0/docs/PUBLIC_API_REVIEW_0.54.0.md)
 
 ## v0.55.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Cumulative Core Surface; Dynamic Testkit Surface; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.55.0/docs/PUBLIC_API_REVIEW_0.55.0.md)
 
 ## v0.56.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Rust API; Tooling Contract; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.56.0/docs/PUBLIC_API_REVIEW_0.56.0.md)
 
 ## v0.57.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Rust API; Probe Contract; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.57.0/docs/PUBLIC_API_REVIEW_0.57.0.md)
 
 ## v0.58.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Core API; Reqwest API; Security Review  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.58.0/docs/PUBLIC_API_REVIEW_0.58.0.md)
 
 ## v0.59.0
 
-**Status:** historical reviewed snapshot  
 **Topics:** Cursor API; Schema API; Compatibility  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.59.0/docs/PUBLIC_API_REVIEW_0.59.0.md)
 

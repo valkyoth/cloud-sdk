@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T18:06:09Z",
+    "created": "2026-12-28T18:17:13Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-d4e33303-7130-4a87-a044-f316c257bab9",
+  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-c1eafad8-c980-4709-9296-1033c1f3f787",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud_sdk",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "09184755cafe11e3ee7b3db6456d5ff217faa9c7"
+          "checksumValue": "c67bd5085c9ee07ac28e77bc76fda45f81043a03"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -354,67 +354,67 @@
       "versionInfo": "0.10.2"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-1.2.0",
       "description": "no_std-first provider-neutral cloud SDK foundations.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "description": "no_std-first crates.io provider crate for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-cratesio",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "description": "no_std-first Hetzner provider crate for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-hetzner",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "description": "Optional provider-neutral reqwest transport boundary for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-reqwest",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0",
       "description": "Provider-neutral mandatory cleanup and secret-sanitization boundary for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-sanitization",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "description": "Typed, no_std-first Scaleway APIs for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-scaleway",
-      "versionInfo": "0.0.0"
+      "versionInfo": "1.2.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",
+      "SPDXID": "SPDXRef-Package-cloud-sdk-testkit-1.2.0",
       "description": "Provider-neutral mock transport and fixture boundary for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "cloud-sdk-testkit",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
       "SPDXID": "SPDXRef-Package-cmake-0.1.58",
@@ -1354,13 +1354,13 @@
       "versionInfo": "0.2.2"
     },
     {
-      "SPDXID": "SPDXRef-Package-ovhcloud-v2-probe-1.1.4",
+      "SPDXID": "SPDXRef-Package-ovhcloud-v2-probe-1.2.0",
       "description": "Unpublished OVHcloud v2 conformance harness for cloud-sdk.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "ovhcloud-v2-probe",
-      "versionInfo": "1.1.4"
+      "versionInfo": "1.2.0"
     },
     {
       "SPDXID": "SPDXRef-Package-pacn-0.1.0",
@@ -3141,42 +3141,42 @@
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk_cratesio",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk_hetzner",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk_reqwest",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk_sanitization",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk_scaleway",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-File-cloud_sdk_testkit",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-File-ovhcloud_v2_probe",
       "relationshipType": "GENERATED_FROM",
-      "relatedSpdxElement": "SPDXRef-Package-ovhcloud-v2-probe-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-ovhcloud-v2-probe-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-android--system--properties-0.1.7",
@@ -3279,279 +3279,279 @@
       "relatedSpdxElement": "SPDXRef-Package-rand--core-0.10.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde--json-1.0.157"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-subtle-2.6.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-base64-ng-2.1.4"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-semver-1.0.28"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde--json-1.0.157"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde-1.0.230"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sha2-0.11.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-spdx-0.13.8"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-base64-ng-2.1.4"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-md-5-0.11.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustix-1.1.7"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde--json-1.0.157"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde-1.0.230"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sha2-0.11.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-aws-lc-rs-1.20.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-aws-lc-sys-0.48.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-base64-ng-2.1.4"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-bytes-1.12.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-1.6.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-body-util-0.1.5"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-1.13.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-rustls-0.27.11"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.22"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-reqwest-0.13.5"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustls-0.23.49"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustls-platform-verifier-0.7.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-service-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-webpki-roots-1.0.12"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sanitization-2.2.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-base64-ng-2.1.4"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hmac-0.13.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-md-5-0.11.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-pacn-0.1.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-prost-0.14.6"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustix-1.1.7"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde--json-1.0.157"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-serde-1.0.230"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sha2-0.11.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-0.0.0",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-xmlparser-0.13.6"
     },
     {
-      "spdxElementId": "SPDXRef-Package-cloud-sdk-testkit-1.1.4",
+      "spdxElementId": "SPDXRef-Package-cloud-sdk-testkit-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-cmake-0.1.58",
@@ -4294,24 +4294,24 @@
       "relatedSpdxElement": "SPDXRef-Package-windows-sys-0.61.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.1.4",
+      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.1.4",
+      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.1.4",
+      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.1.4",
+      "spdxElementId": "SPDXRef-Package-ovhcloud-v2-probe-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.1.4"
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-testkit-1.2.0"
     },
     {
       "spdxElementId": "SPDXRef-Package-pkg-config-0.3.34",

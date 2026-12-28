@@ -1,7 +1,8 @@
 # Scaleway Commit Plan
 
 Status: full public Scaleway API implementation roadmap, refreshed 2026-12-28.
-Implementation is in progress on `scaleway`. Commit 1 was independently
+The [review candidate](SCALEWAY_QUALIFICATION.md) is on `scaleway`.
+Commit 1 was independently
 reviewed through `545cfae3`. The December scope review supersedes the
 September follow-up allowance. Final independent review and GitHub acceptance
 are still required.
@@ -61,7 +62,7 @@ checks generated control declarations against the accepted field graph.
 The approved scope has no unresolved discrepancies. Monitor the 74
 unlisted-only operations but never enable them on that evidence alone.
 
-The accepted release baseline is `v1.1.0` at
+The original release baseline was `v1.1.0` at
 `1f9634df50703f19dc43c8213eb0421c97255857`; Commit 1 began from
 `49ee09d7284b187d4b1d4b032de20765a6b3e524`. The intervening commits
 contain planning/documentation and branch CI setup and remain part of the first
@@ -75,6 +76,10 @@ available for Hetzner, crates.io, and shared maintenance fixes and qualified
 patch releases such as `1.1.1`. Do not merge incomplete Scaleway work into a
 maintenance release. Merge `7f95c470` includes `main` through `f2947425`
 (v1.1.4 plus publisher maintenance). Its complete repository gate passed.
+Use `v1.1.4` as the published baseline for package qualification,
+including compatibility, dependency review and the new provider. The
+final independent review includes the complete provider and merge
+resolutions, not just patches since the last checkpoint.
 
 The initial accepted release baseline is `v1.1.0`; record its full commit hash
 and the branch starting hash when starting Commit 1. Include intervening changes

@@ -1,14 +1,15 @@
 # cloud-sdk Implementation Plan
 
-Status: planning document
+Status: the `1.2.0` candidate adds Scaleway alongside the published providers.
 
 Workspace name: `cloud-sdk`
 
-Primary crates: `cloud-sdk` and `cloud-sdk-hetzner`
+Provider-neutral entry point: `cloud-sdk`
 
-Current candidate: `1.1.4`, maintaining the Hetzner and public
-crates.io APIs. For the original implementation checkpoints see
-[`cratesio-commit-plan.md`](cratesio-commit-plan.md).
+The [Scaleway plan](scaleway-commit-plan.md) follows published `1.1.4`,
+preserving Hetzner and the [public crates.io API](cratesio-commit-plan.md).
+All seven packages use `1.2.0` on this branch. Publication is disabled
+until independent review, GitHub acceptance and explicit approval.
 
 1.0 target: a serious production-ready provider-neutral `cloud-sdk` foundation
 and complete Hetzner Cloud, DNS, Console Storage Box, and Robot provider with
@@ -198,7 +199,8 @@ finite scope, access-policy boundary, and numbered checkpoints are defined in
 `cloud-sdk-scaleway` follows crates.io with a full documented public API target,
 including current GA, beta, and alpha interfaces and Scaleway-supported HTTP
 data planes. The authoritative [80-checkpoint plan](scaleway-commit-plan.md)
-starts from `v1.1.0` and assigns no release version. It includes IAM, DNS,
+began at `v1.1.0` and includes the maintenance changes through `v1.1.4`.
+It includes IAM, DNS,
 serverless, storage, messaging, observability and AI, with separate S3,
 SQS/SNS, registry, Cockpit and Generative API protocol work.
 
@@ -206,8 +208,9 @@ The finite source inventory must distinguish public contracts from private
 console/test routes, retain exact track labels, and cover every supported
 operation and field. Global/regional/zonal routing, `X-Auth-Token`, signing,
 separate data-plane origins, PATCH and pagination all receive explicit gates.
-Each checkpoint requires accepted pentest evidence and green GitHub CI/CodeQL;
-only the final approved release is tagged and published. Native application
+After Commit 1 the maintainer authorized a single full-provider review at
+the end of the branch. Local verification applies at every checkpoint;
+GitHub CI/CodeQL and independent review remain required for release. Native application
 protocol clients and unsupported upstream compatibility features remain outside
 the provider API claim, not hidden omissions from a GA-only subset.
 

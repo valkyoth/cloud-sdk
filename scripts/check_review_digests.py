@@ -69,7 +69,7 @@ def validate_digest(prefix: str, historical: set[str]) -> set[str]:
     unexpected = actual - historical - future
     if unexpected:
         raise ValueError(f"{path.name} contains unexpected versions {sorted(unexpected)}")
-    for version in historical - {"0.95.0", "1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4"}:
+    for version in historical - {"0.95.0", "1.0.0", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4", "1.2.0"}:
         source = f"/v{version}/docs/{prefix}_{version}.md"
         if source not in text:
             raise ValueError(f"{path.name} lacks signed-tag source for v{version}")
@@ -79,7 +79,7 @@ def validate_digest(prefix: str, historical: set[str]) -> set[str]:
 def main() -> int:
     try:
         future_sets = {
-            prefix: validate_digest(prefix, historical)
+            prefix: validate_digest(prefix, historical | {"1.2.0"})
             for prefix, historical in CATEGORIES.items()
         }
         expected_future = next(iter(future_sets.values()))

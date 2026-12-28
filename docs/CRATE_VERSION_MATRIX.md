@@ -1,18 +1,19 @@
 # Crate Version Matrix
 
-Status: `1.1.4` is a maintenance release based on published `1.1.3`.
-All six packages are selected for publication at `1.1.4` after the release
-gate, GitHub CI/CodeQL and explicit release approval. Scaleway remains on its
-separate development branch.
+The `1.2.0` review candidate aligns all seven packages. The first
+Scaleway publication follows its four first-party dependencies. Candidate
+mode selects **no** packages for publication; only after review can the
+public plan select the following versions in this dependency order.
 
-| Package | Published baseline | Release | Selected |
+| Package | Published baseline | Candidate | Change |
 | --- | --- | --- | --- |
-| `cloud-sdk` | `1.1.3` | `1.1.4` | Yes |
-| `cloud-sdk-hetzner` | `1.1.3` | `1.1.4` | Yes |
-| `cloud-sdk-cratesio` | `1.1.3` | `1.1.4` | Yes |
-| `cloud-sdk-reqwest` | `1.1.3` | `1.1.4` | Yes |
-| `cloud-sdk-sanitization` | `1.1.3` | `1.1.4` | Yes |
-| `cloud-sdk-testkit` | `1.1.3` | `1.1.4` | Yes |
+| `cloud-sdk-sanitization` | `1.1.4` | `1.2.0` | `metadata` |
+| `cloud-sdk` | `1.1.4` | `1.2.0` | `code` |
+| `cloud-sdk-reqwest` | `1.1.4` | `1.2.0` | `code` |
+| `cloud-sdk-testkit` | `1.1.4` | `1.2.0` | `metadata` |
+| `cloud-sdk-hetzner` | `1.1.4` | `1.2.0` | `code` |
+| `cloud-sdk-cratesio` | `1.1.4` | `1.2.0` | `metadata` |
+| `cloud-sdk-scaleway` | none | `1.2.0` | `code` |
 
 `cloud-sdk` is the provider-neutral entry point. Provider crates such as
 `cloud-sdk-hetzner` own their endpoint models in internal modules. Shared
@@ -1562,11 +1563,8 @@ the release tag, code changes receive the crate's next minor version,
 dependency-only changes receive a patch version, and unchanged crates are not
 published.
 
-After `v1.0.0`, published provider work proceeds as
-`cloud-sdk-scaleway`, then `cloud-sdk-digitalocean`, then a separately planned
-full `cloud-sdk-ovhcloud`. Workspace milestones `v1.1.0-v1.6.0` are assigned
-to Scaleway and `v1.7.0-v1.12.0` to DigitalOcean; each provider crate receives
-its independent package version when its first milestone starts. The excluded
-`v0.57.0-v0.61.0` OVHcloud API v2 probe is never converted into a published
-package; a full OVHcloud crate requires its own source lock, threat model, API
-matrix, release plan, and independent version history.
+The early milestone estimates above are historical. The crates.io provider
+shipped in `1.1.0`. The [Scaleway train](scaleway-commit-plan.md) targets
+one coordinated `1.2.0`, not a series of provider releases. Neither
+DigitalOcean nor OVHcloud has an assigned release version. The unpublished
+OVHcloud conformance probe never enters a release plan.

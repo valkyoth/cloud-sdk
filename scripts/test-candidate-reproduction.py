@@ -4,11 +4,14 @@
 from pathlib import Path
 import subprocess
 import tempfile
+from unittest.mock import patch
 
-from check_candidate_reproduction import PACKAGES, package_command, reproduce
+from check_candidate_reproduction import PACKAGES, check_sboms, package_command, reproduce
+from release_crates import PUBLISH_ORDER
 
 
 def main():
+    assert tuple(PUBLISH_ORDER) == PACKAGES
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
         subprocess.run(["git", "init", "-q", str(root)], check=True)
@@ -24,9 +27,28 @@ def main():
             clones.append(clone)
             return {name: ("digest", {"member"}) for name in PACKAGES}
 
-        reproduce(root, builder)
+        checked = []
+        reproduce(root, builder, checked.append)
+        assert checked == clones
         assert len(clones) == 2 and clones[0] != clones[1]
         assert all(not path.exists() for path in clones)
+        with patch("check_candidate_reproduction.subprocess.run") as run:
+            check_sboms(root)
+            assert run.call_args.args == (["scripts/check_sbom_freshness.sh"],)
+            assert run.call_args.kwargs["check"] is True
+            assert run.call_args.kwargs["cwd"] == root
+            assert run.call_args.kwargs["env"]["CARGO_NET_OFFLINE"] == "true"
+
+        def stale(clone):
+            if clone.name == "clone-1":
+                raise subprocess.CalledProcessError(1, ["scripts/check_sbom_freshness.sh"])
+
+        try:
+            reproduce(root, builder, stale)
+        except subprocess.CalledProcessError:
+            assert len(clones) == 3  # Stop before building in the second clone.
+        else:
+            raise AssertionError("stale SBOM accepted")
         for behavior in ("mismatch", "missing", "dirty-clone", "dirty-root"):
             calls = []
 
@@ -44,7 +66,7 @@ def main():
                 return result
 
             try:
-                reproduce(root, bad)
+                reproduce(root, bad, checked.append)
             except ValueError:
                 pass
             else:
@@ -52,7 +74,7 @@ def main():
             (root / "unexpected").unlink(missing_ok=True)
         (root / "untracked").write_text("dirty", encoding="ascii")
         try:
-            reproduce(root, builder)
+            reproduce(root, builder, checked.append)
         except ValueError:
             pass
         else:
@@ -62,7 +84,7 @@ def main():
             assert command[:6] == ["cargo", "package", "--locked", "--offline", "--no-verify", "--all-features"]
             assert "--allow-dirty" not in command
             assert "publish" not in command
-    print("6 candidate reproduction regression groups passed.")
+    print("8 candidate reproduction regression groups passed.")
 
 
 if __name__ == "__main__":
