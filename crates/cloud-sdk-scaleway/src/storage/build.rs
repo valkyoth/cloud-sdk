@@ -37,6 +37,7 @@ impl<'a> Storage<'a> {
             document: None,
             binary: None,
             version: None,
+            session: None,
             rules: Rules {
                 statuses,
                 media,

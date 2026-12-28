@@ -8,6 +8,7 @@ mod digest;
 mod document;
 mod error;
 mod execute;
+pub mod multipart;
 pub mod object;
 mod permit;
 mod request;

@@ -19,6 +19,7 @@ use core::{
 
 mod boundary;
 mod buckets;
+mod multipart;
 mod objects;
 mod pages;
 mod transfers;

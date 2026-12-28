@@ -3,7 +3,7 @@
 mod batch;
 mod form;
 mod list;
-mod mutate;
+pub(super) mod mutate;
 mod read;
 pub(super) mod write;
 

@@ -37,7 +37,7 @@ pub enum Restore {
     Extended,
 }
 
-pub(super) fn boolean(value: &str) -> Result<bool> {
+pub(in crate::storage) fn boolean(value: &str) -> Result<bool> {
     match value {
         "true" => Ok(true),
         "false" => Ok(false),

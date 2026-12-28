@@ -48,6 +48,8 @@ pub(super) enum Check<'a> {
     Preflight(super::object::Preflight<'a>),
     Copy(Option<super::object::Version<'a>>),
     Page(super::object::Listing<'a>, super::object::Page<'a>),
+    Create(super::multipart::Plan),
+    Uploads(super::multipart::UploadPage<'a>),
 }
 
 pub(super) struct Data<'a> {
@@ -62,6 +64,7 @@ pub(super) struct Data<'a> {
     pub document: Option<Text>,
     pub binary: Option<super::Bytes>,
     pub version: Option<super::object::Version<'a>>,
+    pub session: Option<&'a super::multipart::Session>,
     pub rules: Rules<'a>,
 }
 

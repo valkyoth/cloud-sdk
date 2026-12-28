@@ -141,7 +141,48 @@ borrowed immutable bytes and emits incremental aws-chunked frames. Plan
 scratch binds the decoded SHA-256, frame size, variant and encoded length
 instead of another copy of the object. `AuthorizedUpload` owns the exact
 Content-Length framing; the adapter must not double-frame or buffer it.
-EOF and final response are both required. Choose either a checksum header
-or a signed SHA-256 trailer, never both. This is not a live reader API;
+EOF and final response are both required. In signed SHA-256 trailer mode
+the adapter omits the duplicate digest header. This is not a live reader API;
 for bounded source memory, read and retire one multipart part at a time.
 The adapter and deployment must support the requested wire variant.
+
+## C26: Multipart
+
+The [Scaleway limits](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/objects/multipart-uploads.mdx)
+are not AWS's 10,000 parts. `Plan` accepts 1..1000 contiguous parts, a
+5,000,000..5,000,000,000 byte part size and a positive object length up to
+5,000,000,000,000 bytes. Only the last part may be shorter. These decimal
+limits follow the source's MB/GB/TB units. Use a larger than minimum part
+size when interoperating with endpoints enforcing a 5 MiB floor.
+
+1. Prepare `create_multipart_upload` with the exact key, plan, metadata and
+   storage class. Retain the checked `Session` and upload ID. Incomplete
+   uploads can remain billable. A lost initiation reply needs independent
+   investigation; matching a key alone cannot recover a trusted session.
+2. Use `Session::next_part` and `Plan::range`. Submit exactly one
+   `upload_part` or `upload_part_copy` at a time. The copy source must
+   be pinned by version or strong validator. Persist the request's
+   `multipart_checkpoint` **before sending**. Call `Session::record` on
+   checked success, then persist an updated `Session::checkpoint`.
+3. Both snapshots use versioned HMAC-SHA256 with a dedicated caller key.
+   Authenticate before parsing. They are **not encrypted**. Protect snapshot
+   confidentiality, keep the MAC key separate, and maintain an independent,
+   monotonic generation, trusted upload ID, destination, key and plan.
+   Use `Session::resume` with those expectations, never values extracted
+   from the snapshot. Do not fork or concurrently resume the same generation.
+4. Conditional writes apply to `complete_multipart_upload`, not initiation
+   or individual parts. No completion before every checked receipt. The
+   composite SHA-256 profile includes each part digest in the ordered
+   manifest. The result must match SHA-256 over the concatenated raw digests
+   with the part-count suffix. A signed trailer replaces the header but still
+   requires the response echo. Content-MD5 mode does not imply a verified
+   full multipart checksum. Run `python3 scripts/scaleway_s3_checksums.py`.
+5. Call `Session::confirm` with the returned terminal receipt. A missing
+   receipt, embedded error, unexpected location, bad digest or cancellation
+   leaves the session pending. `reconcile` uses only ListMultipartUploads.
+   Listing absence is inconclusive; inspect object versions independently.
+   Only after stopping earlier writers, observing the same active upload
+   and explicitly calling `reopen_after_quiescence` can work resume.
+   Replacement of an uncertain part requires destructive intent. There is
+   no implicit abort. Use `abort_multipart_upload` and confirm its receipt
+   for explicit cleanup. ListParts is not in the supported C2 matrix.

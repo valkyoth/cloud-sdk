@@ -94,7 +94,12 @@ macro_rules! upload {
         {
             return Err(Error::Limit);
         }
-        let headers = d.entries()?;
+        let mut headers = d.entries()?;
+        // C9 computes the exact same digest incrementally in the trailer.
+        // The original request still requires verification of the response echo.
+        if $spec.variant == StreamingVariant::SignedSha256Trailer {
+            headers.retain(|h| !h.name().eq_ignore_ascii_case("x-amz-checksum-sha256"));
+        }
         let errors = xml_media()?;
         let prepared = d.snapshot(&headers, &errors)?;
         let $raw = prepared.raw_response_policy();

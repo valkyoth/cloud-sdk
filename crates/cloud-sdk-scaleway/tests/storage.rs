@@ -90,3 +90,21 @@ fn guarded_upload_and_range() -> Result<(), Error> {
     assert_eq!(get.header("range"), Some("bytes=1-2"));
     Ok(())
 }
+
+#[test]
+fn initiate_known_length_multipart() -> Result<(), Error> {
+    use cloud_sdk_scaleway::storage::multipart::{Checksums, Initiate, Plan};
+    let mut scratch = EndpointStorage::new();
+    let client = bucket(&mut scratch)?;
+    let plan = Plan::new(13_000_000, 6_000_000, Checksums::CompositeSha256)?;
+    assert_eq!(plan.count(), 3);
+    assert_eq!(plan.range(3)?.length()?, 1_000_000);
+    let request = client.create_multipart_upload(
+        ObjectKey::new("archive.bin")?,
+        plan,
+        Initiate::default(),
+    )?;
+    assert_eq!(request.target(), "/archive.bin?uploads");
+    assert_eq!(request.header("x-amz-checksum-type"), Some("COMPOSITE"));
+    Ok(())
+}

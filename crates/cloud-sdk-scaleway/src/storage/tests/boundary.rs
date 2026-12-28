@@ -94,6 +94,7 @@ fn request(client: Storage<'_>) -> Request<'_, Text> {
             document: None,
             binary: None,
             version: None,
+            session: None,
             rules: request::Rules {
                 statuses: &[StatusCode::OK],
                 media: ok(execute::xml_media()).to_vec(),
