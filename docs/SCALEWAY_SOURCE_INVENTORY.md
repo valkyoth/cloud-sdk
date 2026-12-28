@@ -132,9 +132,10 @@ per-family evidence, limits and discrepancies. In particular:
   Web Hosting Dedibox migration. This does not classify them as private.
 - The 1,657 Go routes include 208 outside the documentation catalog. Python
   independently matches all 208. Exclude 53 deprecated regional load-balancer
-  routes; review the 155 remaining individually. Include the 18 Artifact
-  Registry operations with product-access restrictions, plus customer-facing
-  selections from the other 137. Billing v2, DataViz v1alpha1 and VPS v1
+  routes. Include the 18 Artifact Registry operations with product-access
+  restrictions and 122 [experimental customer contracts](SCALEWAY_SDK_EXPERIMENTAL.md).
+  The remaining 15 are recorded but excluded, including internal, installer,
+  console and platform sign-in flows. Billing v2, DataViz v1alpha1 and VPS v1
   are separate SDK contracts. Resource v1 is a shared Audit Trail model.
 - The Python SDK lacks the next-hop list. JavaScript also spells one zoned
   load-balancer migration differently. Only the OpenAPI/Go/Python path is

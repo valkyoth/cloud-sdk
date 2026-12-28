@@ -92,7 +92,7 @@ match does not establish identical schemas, deployment or support.
 | `catalog-unresolved` | 2 | VPC next-hop and Web Hosting control panel, still unlisted. |
 | `deprecated-regional` | 53 | Legacy Load Balancer API only. |
 | `public-experimental` | 18 | Only these become supplemental C3 contracts. |
-| `unresolved` | 137 | Retain exact routes for separate review. |
+| `unresolved` | 137 | Retain the initial comparison; see the [subsequent customer scope decisions](SCALEWAY_SDK_EXPERIMENTAL.md). |
 
 Of 1,657 generated requests, 1,449 match the 1,544 catalog operations.
 The 95 catalog-only operations (21 supported, 74 unresolved) remain

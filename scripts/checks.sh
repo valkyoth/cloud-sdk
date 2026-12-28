@@ -33,6 +33,7 @@ scripts/test-release-plan-structure.py
 python3 scripts/check_scaleway_inventory.py --qualify
 python3 scripts/test-scaleway-inventory.py
 python3 scripts/test-scaleway-sdk-surface.py
+python3 scripts/test-scaleway-sdk-experimental.py
 python3 scripts/test-scaleway-clients.py
 python3 scripts/check_scaleway_routes.py
 python3 scripts/test-scaleway-routes.py

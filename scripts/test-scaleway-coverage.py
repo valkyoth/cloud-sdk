@@ -142,8 +142,8 @@ class Coverage(unittest.TestCase):
     def test_real_owners_and_denominator(self):
         entries = verify()
         pages = [r["progress"] for r in entries.values() if "style" in r.get("progress", {})]
-        self.assertEqual(len(pages), 294)
-        self.assertEqual(sum(p["style"] == "PageToken" for p in pages), 23)
+        self.assertEqual(len(pages), 327)
+        self.assertEqual(sum(p["style"] == "PageToken" for p in pages), 24)
         self.assertEqual(sum(p["kind"] == "Map" for p in pages), 3)
         self.assertEqual(sum(p["maximum"] == 1000 for p in pages), 5)
         self.assertEqual(sum(p["total"] == "Header" for p in pages), 11)
@@ -153,6 +153,11 @@ class Coverage(unittest.TestCase):
         self.assertEqual(sum(r["disposition"] == "unlisted-only" for r in entries.values()), 74)
         self.assertFalse(any(r["disposition"] == "unresolved" for r in entries.values()))
         self.assertEqual(sum(r["id"].startswith("artifactregistry/") for r in entries.values()), 18)
+        extra = [r for r in entries.values() if r.get("stability") == "experimental"]
+        self.assertEqual(len(extra), 142)
+        self.assertTrue(all(r["owner"] and r["auth"] == "X-Auth-Token" for r in extra))
+        for family, count in [("vps/", 12), ("dataviz/", 19), ("billing/v2/", 16)]:
+            self.assertEqual(sum(r["id"].startswith(family) for r in extra), count)
         for operation, owner in [("ListControlPanels", 61), ("ListRoutesWithNexthop", 30)]:
             row, = [r for key, r in entries.items() if key.endswith("/" + operation)]
             self.assertEqual((row["stability"], row["owner"]), ("experimental", owner))

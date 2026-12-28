@@ -171,7 +171,7 @@ def generate(directory: Path) -> bytes:
     services = sorted({s for s, _ in catalog})
     versions = sorted({v for _, v in catalog})
     codes = sorted(set().union(*catalog.values()))
-    if (len(services), len(versions), len(codes), len(catalog)) != (53, 8, 17, 59):
+    if (len(services), len(versions), len(codes), len(catalog)) != (55, 8, 17, 62):
         raise InventoryError("review the changed service, version or locality inventory")
     for service in services:
         for version in versions:

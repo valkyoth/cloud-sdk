@@ -129,7 +129,7 @@ fn main() -> Check {
     }
     assert_eq!(
         (positive, negative, control, ai, srns),
-        (194, 7014, 5572, 11, 157),
+        (198, 7282, 5750, 11, 157),
         "review source changes before accepting new inventory totals"
     );
     println!(

@@ -67,6 +67,9 @@ def classify(control: dict, report: dict, clients: dict) -> dict:
 
 def reviewed(control: dict) -> tuple[dict, list[tuple[dict, dict]]]:
     from scaleway_sdk_surface import DIRECTORY, SDK, replay
+    from scaleway_sdk_experimental import experimental_schemas
     require(canonical_sha256(control) == CONTROL, "inventory changed; new scope review required")
     artifact, model, report = replay(control, DIRECTORY, SDK)
-    return classify(control, report, read_routes()), [(artifact | {"experimental": True}, model)]
+    supplements = [(artifact | {"experimental": True}, model)]
+    supplements.extend(experimental_schemas(control, DIRECTORY, SDK))
+    return classify(control, report, read_routes()), supplements

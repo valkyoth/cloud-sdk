@@ -135,16 +135,17 @@ fn available(
 
     let policy = match (service, version) {
         ("account", V3)
-        | ("annotations" | "partner" | "generative-apis", V1)
-        | ("marketplace", V2)
+        | ("annotations" | "partner" | "generative-apis" | "vps", V1)
+        | ("marketplace" | "billing", V2)
         | ("iam" | "environmental-footprint" | "mailbox" | "qaas" | "search", V1Alpha1)
         | ("product-catalog", V2Alpha1)
         | ("edge-services", V1Beta1)
         | ("billing" | "domain", V2Beta1) => Global,
-        ("cockpit", V1) if locality == Locality::Global => Global,
+        ("cockpit" | "dedibox", V1) if locality == Locality::Global => Global,
         ("inference" | "iot" | "mongodb", V1)
         | (
             "file"
+            | "dataviz"
             | "kafka"
             | "messageq"
             | "mongodb"

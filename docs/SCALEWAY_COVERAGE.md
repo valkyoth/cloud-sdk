@@ -29,13 +29,16 @@ shared infrastructure; 24-27 own the operations. AI streaming variants have a
 separate `/sse` suffix and owner 74. Authentication, transport and codec
 checkpoints are prerequisites, not duplicate product owners.
 
-For the December inventory the public source denominator is 1,460 OpenAPI
-operations plus two experimental customer-tool reads, 18 additional
-Artifact Registry control operations, three stream variants, 57 S3, 28 SQS/SNS, nine registry
-and 84 Cockpit method/path rows. Compatibility methods are subject to the
-[provider restrictions](SCALEWAY_PROTOCOL_INVENTORY.md). The additional 137
-SDK-only candidates are tracked in the [SDK supplement](SCALEWAY_SDK_SUPPLEMENT.md).
+For the December inventory the source denominator includes 1,460 listed
+OpenAPI operations and 142 experimental customer contracts: two unlisted
+customer-tool reads, 18 [Artifact Registry](SCALEWAY_SDK_SUPPLEMENT.md)
+control operations and 122 [other SDK contracts](SCALEWAY_SDK_EXPERIMENTAL.md).
+The three distinct streaming variants, 57 S3, 28 SQS/SNS, nine registry
+and 84 Cockpit method/path rows make 1,783 contracts to check. Compatibility
+methods are subject to [provider restrictions](SCALEWAY_PROTOCOL_INVENTORY.md).
 The 74 unlisted-only operations are explicitly tracked but non-callable.
+The experimental review also identifies 15 non-customer or excluded SDK
+operations beyond the 53 superseded regional load-balancer methods.
 
 Only regenerate with `--write` after reviewing both source inventories and
 their diffs. The implementation check requires an exact owner, contract digest
