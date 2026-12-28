@@ -66,6 +66,7 @@ impl<O: Operation> Prepared<'_, O> {
     ) -> core::result::Result<Reviewed<'a, O>, PlanError> {
         let spec = &O::SPEC;
         self.subject.check_apple_cost(spec, &decision)?;
+        self.subject.check_dns_cost(spec, &decision)?;
         let call = execute::Call {
             destination: self.subject.destination,
             target: self.wire.target().map_err(|_| PlanError::Policy)?,

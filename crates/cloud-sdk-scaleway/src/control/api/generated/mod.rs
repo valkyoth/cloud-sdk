@@ -25,6 +25,8 @@ pub mod datalab;
 pub mod datawarehouse;
 /// dedibox contracts.
 pub mod dedibox;
+/// domain contracts.
+pub mod domain;
 /// edge services contracts.
 pub mod edge_services;
 /// file contracts.

@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod dns;
+pub use dns::{DnsChange, DnsEvidence, DnsOffer, DnsReview};
 mod iot;
 pub use iot::review as iot_review;
 mod mnq;
@@ -98,6 +100,7 @@ contracts! {
     54 => mnq,
     57 => rabbitmq,
     58 => iot,
+    59 => dns,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -136,6 +139,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Dns(&'a DnsReview<'a>),
     Iot(&'a iot_review::Review<'a>),
     RabbitMq(&'a rabbitmq::RabbitMqReview<'a>),
     Messaging(

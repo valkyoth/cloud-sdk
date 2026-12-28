@@ -50,9 +50,12 @@ from .rabbitmq import REQUIRED as RABBITMQ
 
 from .iot import REQUIRED as IOT
 
+from .dns import REQUIRED as DNS
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **DNS,
     **IOT,
     **RABBITMQ,
     **MNQ,

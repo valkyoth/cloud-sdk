@@ -23,6 +23,7 @@ mod apple;
 mod commercial;
 mod compute;
 mod dedicated;
+mod dns;
 mod edge;
 mod filesystems;
 mod gateways;
