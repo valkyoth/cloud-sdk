@@ -121,6 +121,11 @@ impl<'a> MediaType<'a> {
         value: "text/plain",
     };
 
+    /// `text/event-stream`, the Server-Sent Events media type.
+    pub const EVENT_STREAM: Self = Self {
+        value: "text/event-stream",
+    };
+
     /// `application/yaml`.
     pub const APPLICATION_YAML: Self = Self {
         value: "application/yaml",

@@ -4,7 +4,7 @@ mod authorized;
 mod local_async;
 
 pub use authorized::{
-    AsyncAuthorizedRawHttpExecutor, BlockingAuthorizedRawHttpExecutor,
+    AsyncAuthorizedRawHttpExecutor, AuthorizedEventExchange, BlockingAuthorizedRawHttpExecutor,
     LocalAuthorizedRawHttpExecutor, drive_async_authorized_raw, drive_local_authorized_raw,
 };
 

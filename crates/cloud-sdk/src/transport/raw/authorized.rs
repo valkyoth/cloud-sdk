@@ -14,6 +14,23 @@ use crate::transport::{
 };
 use core::future::Future;
 
+/// One authorized POST that separates a checked event-stream head from its
+/// live body. Use only with a matching authorized raw executor and explicit
+/// `Accept: text/event-stream`. No anonymous or subsequent dispatch is allowed.
+///
+/// Status 200 stages the retained headers with an empty buffered body. Its
+/// success body limit applies to the single-use source instead of the writer.
+/// Other statuses never provide a source. Dropping the exchange or source
+/// abandons unfinished work without retry or implicit reconnection.
+pub trait AuthorizedEventExchange: BoundTransport {
+    /// Non-replayable blocking, Send or local stream for this executor.
+    type Source;
+
+    /// Consume after the success head and its metadata have been admitted.
+    /// `None` is always a failure for an expected event stream.
+    fn into_source(self) -> Option<Self::Source>;
+}
+
 /// Blocking raw execution with an explicit provider-validated credential.
 pub trait BlockingAuthorizedRawHttpExecutor: BlockingRawHttpExecutor + BoundTransport {
     /// Sends one request only when the actual destination equals `expected`.

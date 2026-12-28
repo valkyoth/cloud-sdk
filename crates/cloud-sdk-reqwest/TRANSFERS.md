@@ -108,3 +108,21 @@ fn download<T: BlockingTransferExecutor, D: BlockingStreamSink>(
   The provider owns the source, credential backing storage, sink contents
   and any additional copies it makes. The adapter cannot erase copies in
   third-party HTTP/TLS buffers or the operating system.
+
+## Authorized event POSTs
+
+For a single event-stream request, reserve `client.events()` and use the
+authorized raw traits with the expected HTTPS endpoint identity and complete
+protected Authorization value. Send a nonempty POST body, `Content-Type`
+and `Accept: text/event-stream`. No other request fields are admitted. Require
+`MediaType::EVENT_STREAM` in the raw success policy, retain `content-type`,
+and bound both the live stream and buffered error body.
+
+Only HTTP 200 with identity framing, a nonzero declared length or chunked
+transfer, and the required media type can publish a live source. Check the
+retained status and headers first: the committed success body is empty,
+**not** evidence that the event sequence completed. Call
+`AuthorizedEventExchange::into_source` to take the non-replayable source,
+then use the blocking, async or local stream traits. Dropping it abandons
+further reads. The original total deadline includes consumer backpressure.
+The adapter never reconnects or interprets event fields or terminal markers.

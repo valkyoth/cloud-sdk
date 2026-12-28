@@ -33,6 +33,7 @@ use super::{
     inspect_response_head,
 };
 
+mod events;
 mod streaming;
 pub use streaming::StreamingResponse;
 mod body;

@@ -11,6 +11,7 @@ use super::{custom_endpoint, test_timeouts};
 use crate::blocking::{RawBlockingClient, RawBlockingClientBuilder, RawHttpError, UserAgent};
 use crate::test_server::{spawn, spawn_concurrent_pair, spawn_raw_response};
 
+mod events;
 mod request_body;
 mod streaming;
 mod transfer;

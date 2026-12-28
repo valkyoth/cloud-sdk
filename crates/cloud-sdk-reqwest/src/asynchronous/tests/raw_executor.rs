@@ -13,6 +13,7 @@ use crate::test_server::{spawn, spawn_concurrent_pair, spawn_raw_response, spawn
 
 mod authorized;
 mod driver;
+mod events;
 mod precommitted;
 mod request_body;
 mod secret_target;

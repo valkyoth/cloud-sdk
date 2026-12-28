@@ -22,6 +22,7 @@ mod credentials;
 pub(crate) mod download;
 mod endpoint;
 mod error;
+mod events;
 #[cfg(test)]
 mod headers;
 mod named_header;
@@ -29,6 +30,9 @@ mod raw;
 #[cfg(feature = "fuzzing")]
 mod raw_fuzz;
 mod raw_hyper;
+pub use events::EventExchange;
+#[cfg(test)]
+pub(crate) mod event_tests;
 #[cfg(feature = "fuzzing")]
 mod raw_wire_fuzz;
 mod scope;

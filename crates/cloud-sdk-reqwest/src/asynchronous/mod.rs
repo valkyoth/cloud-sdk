@@ -4,8 +4,10 @@ mod basic_client;
 mod basic_config;
 mod client;
 mod config;
+mod events;
 mod named_header;
 mod raw;
+pub use events::AsyncEventExchange;
 mod transfer;
 mod upload;
 
