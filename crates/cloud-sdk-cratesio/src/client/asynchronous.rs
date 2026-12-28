@@ -100,7 +100,13 @@ macro_rules! execute_kind {
             DiscoveryClient::production($registry.executor, $registry.identity, $registry.maximum)
         }
         .map_err(DiscoveryExecutionError::Model)?;
-        runner::$execute(&client, $request, $buffers).await
+        runner::$execute(
+            &client,
+            $request,
+            $buffers,
+            &mut [0; crate::query::MAX_TARGET_BYTES],
+        )
+        .await
     }};
 }
 implementation!(
@@ -136,6 +142,11 @@ implementation!(
 implementation!(
     crate::accounts::cargo::CargoOwnersRequest<'r>,
     crate::accounts::cargo::CargoOwners,
+    permit
+);
+implementation!(
+    crate::accounts::personal::invitations::InvitationPermit<'r>,
+    crate::discovery::DiscoveryValue,
     permit
 );
 implementation!(

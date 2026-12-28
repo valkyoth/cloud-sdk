@@ -23,7 +23,10 @@ owned temporary credentials drop with the future. Complete bundled qualification
 remains in the [implementation ledger](CRATESIO_UNIFIED_CLIENT.md). CI uses fixtures,
 never real assertion exchange, configuration mutation, publication or revocation.
 
-Config routes use an API token (no cookie support). Exchange is anonymous JSON:
+Config routes require a non-legacy API token (no cookie support). The registry
+rejects legacy tokens on list, create and delete for both GitHub and GitLab.
+Token eligibility is determined by the registry, not inferred from token text.
+Exchange is anonymous JSON:
 the assertion is in `jwt`, never Authorization. Revoke uses the owned temporary
 token as Bearer authorization. Production and staging credentials cannot cross.
 Every action consumes a permit; there is no automatic retry or replay after

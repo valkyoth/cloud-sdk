@@ -1,6 +1,6 @@
 # Native Build Review
 
-Status: reviewed for the v1.1 candidate native transport boundary.
+Status: maintained for the v1.1.1 candidate native transport boundary.
 
 ## Boundary
 
@@ -19,16 +19,18 @@ architectures, and FreeBSD. It follows effective normal Cargo edges from the
 reqwest crate and requires the exact `cloud-sdk-reqwest -> aws-lc-rs ->
 aws-lc-sys` chain while rejecting active `ring` or FIPS backends.
 
+The 1.1.4 build inventory adds `cpufeatures 0.3.2`. Its build script invokes
+the configured Rust compiler with `--print target-features` for selected
+architectures and writes generated feature checks to Cargo's output directory.
+
 ## Cryptographic Native Code
 
-- `aws-lc-rs 1.18.1` selects bundled `aws-lc-sys 0.45.0` for admitted native
+- `aws-lc-rs 1.20.0` selects bundled `aws-lc-sys 0.48.0` for admitted native
   transport builds. The repository forces `AWS_LC_SYS_USE_SYSTEM=0`, rejects
   target-specific override variables, and tests every native Cargo entry point
-  for this policy. The patch adds fail-closed AEAD extension checks, cipher IV
-  validation, ECDH shared-secret cleanup, digest/algorithm binding, and native
-  build-environment fixes. The bundled AWS-LC source advances from commit
-  `991e67ff4cf04df4dd89e407f8b920c6936cb56a` to
-  `02561621ffa4cf17c0c4f70bc11a82df36b42ae9`.
+  for this policy. The exact bundled source archive is authenticated by Cargo's
+  registry checksum and bound into the maintenance dependency review and SBOMs.
+  This update does not authorize system-library substitution or FIPS features.
 - `ring 0.17.14` is retained in Cargo's all-target resolution through
   target-specific upstream verifier branches. It is not selected by the
   Linux, Windows, macOS, or FreeBSD transport graph, but remains pinned and

@@ -49,6 +49,7 @@ pub(super) fn find(operation_id: &str) -> Option<ResponseBinding> {
             ("cloud", "dns") => DNS_SERVICE_ID,
             ("cloud", "security") => SECURITY_SERVICE_ID,
             ("hetzner", "storage") => STORAGE_SERVICE_ID,
+            ("hetzner", "inference") => crate::identity::INFERENCE_SERVICE_ID,
             _ => return None,
         };
         Some(ResponseBinding {
@@ -86,7 +87,7 @@ mod tests {
 
     #[test]
     fn table_has_one_parseable_binding_per_active_operation() {
-        assert_eq!(TABLE.lines().skip(1).count(), 209);
+        assert_eq!(TABLE.lines().skip(1).count(), 219);
         for line in TABLE.lines().skip(1) {
             let operation = line.split('\t').nth(2);
             assert!(

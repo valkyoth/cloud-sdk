@@ -16,12 +16,13 @@ DEFAULT_OUTPUT = (
     ROOT / "crates" / "cloud-sdk-hetzner" / "src" / "serde" / "response_operations.tsv"
 )
 METHODS = ("get", "post", "put", "delete")
-EXPECTED_ACTIVE = 209
+EXPECTED_ACTIVE = 219
 ASSOCIATIONS = ROOT / "docs" / "OPERATION_ASSOCIATIONS.tsv"
 SPECIAL_KEYS = {
     "action",
     "actions",
     "folders",
+    "key",
     "meta",
     "metrics",
     "next_actions",
@@ -155,7 +156,7 @@ def operation_services() -> dict[str, str]:
         raise ValueError(f"cannot read {ASSOCIATIONS}: {error}") from error
     services = {row.get("operation_id", ""): row.get("service", "") for row in rows}
     if len(services) != EXPECTED_ACTIVE or any(
-        not operation or service not in {"cloud", "dns", "security", "storage"}
+        not operation or service not in {"cloud", "dns", "security", "storage", "inference"}
         for operation, service in services.items()
     ):
         raise ValueError("operation service lock is incomplete or invalid")

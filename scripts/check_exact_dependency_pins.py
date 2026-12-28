@@ -155,7 +155,7 @@ def main() -> int:
             for problem in problems:
                 print(f"dependency freshness: {problem}", file=sys.stderr)
             return 1
-        print("Every direct third-party workspace and auxiliary pin is current on crates.io.")
+        print("All direct pins match the registry freshness policy (including reviewed MSRV constraints).")
     print("Every direct third-party workspace and auxiliary dependency has an exact reviewed pin.")
     return 0
 

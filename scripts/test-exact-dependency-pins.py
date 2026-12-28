@@ -49,6 +49,8 @@ def main() -> None:
         }
     ).encode("ascii")
     assert pins.parse_registry_payload(payload, "rustls") == "0.23.43"
+    spdx = {"crate": {"name": "spdx", "max_stable_version": "0.13.8"}, "versions": None}
+    assert pins.parse_registry_payload(json.dumps(spdx).encode(), "spdx") == "0.13.8"
     try:
         pins.parse_registry_payload(payload, "hyper")
     except ValueError as error:

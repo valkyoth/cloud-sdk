@@ -67,6 +67,23 @@ fn storage_ip_floating_ip_paths_match_api_matrix() {
 }
 
 #[test]
+fn floating_ip_filter_is_one_encoded_parameter() {
+    for (address, expected) in [
+        ("192.0.2.1", "ip=192.0.2.1"),
+        ("2001:db8::1", "ip=2001%3Adb8%3A%3A1"),
+    ] {
+        let ip = FloatingIpAddress::new(address).unwrap_or_else(|_| unreachable!());
+        let request = super::FloatingIpListRequest::new().with_ip(ip);
+        let mut output = [0; 64];
+        let len = request
+            .write_query(&mut output)
+            .unwrap_or_else(|_| unreachable!());
+        assert_eq!(output.get(..len), Some(expected.as_bytes()));
+        assert!(request.write_query(&mut [0; 3]).is_err());
+    }
+}
+
+#[test]
 fn storage_ip_floating_ip_query_writes_filters_pagination_and_sorting() {
     let selector = LabelSelector::new("env=prod");
     assert!(selector.is_ok(), "fixture label selector must validate");

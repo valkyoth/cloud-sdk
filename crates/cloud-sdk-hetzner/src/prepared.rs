@@ -16,6 +16,7 @@ pub(crate) use operation::{
     BodyWire, EndpointWire, QueryWire, RequestShape, ResponseProfile, clear_preparation_storage,
     prepare_parts_with_policy, response_policy,
 };
+pub(crate) use wire_policy::WireGroup;
 pub(crate) use wire_policy::{authentication_policy, provider_service, raw_response_policy};
 
 #[cfg(test)]

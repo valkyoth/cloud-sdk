@@ -9,7 +9,9 @@ use cloud_sdk::transport::{
 };
 
 use crate::endpoint::{OfficialEndpointError, verify_official_endpoint};
-use crate::identity::{CloudService, DnsService, SecurityService, StorageService};
+use crate::identity::{
+    CloudService, DnsService, InferenceService, SecurityService, StorageService,
+};
 use crate::request::ApiBaseUrl;
 
 /// Marker for a client bound to one SDK-owned official endpoint.
@@ -84,6 +86,8 @@ pub type DnsClient<T> = HetznerClient<T, DnsService>;
 pub type SecurityClient<T> = HetznerClient<T, SecurityService>;
 /// Client bound to the official Hetzner Console Storage API.
 pub type StorageClient<T> = HetznerClient<T, StorageService>;
+/// Client bound to the Console inference management API, not the model execution service.
+pub type InferenceClient<T> = HetznerClient<T, InferenceService>;
 
 macro_rules! service_constructors {
     ($service:ty, $official:ident, $custom:ident, $base:expr) => {
@@ -130,6 +134,12 @@ service_constructors!(
     StorageService,
     storage,
     storage_with_custom_endpoint,
+    ApiBaseUrl::HetznerV1
+);
+service_constructors!(
+    InferenceService,
+    inference,
+    inference_with_custom_endpoint,
     ApiBaseUrl::HetznerV1
 );
 

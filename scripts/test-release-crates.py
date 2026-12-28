@@ -9,6 +9,15 @@ import importlib.util
 import io
 from pathlib import Path
 import sys
+from release_version_tests import (
+    test_internal_facade_advances_without_publication,
+    test_internal_support_crate_retains_published_version,
+    test_internal_stage_rejects_publication,
+    test_candidate_packages_share_version_without_publication,
+    test_candidate_stage_rejects_publication_and_stale_versions,
+    test_provider_code_changes_use_next_independent_minor,
+    test_stable_maintenance_accepts_only_next_patch_on_same_line,
+)
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
@@ -187,19 +196,11 @@ def test_nested_package_is_rejected_at_release_boundaries() -> None:
         plan,
     )
 
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        assert_fails(
-            "publish request contains nested cloud-sdk packages",
-            release_crates.publish,
-            nested,
-            argparse.Namespace(dry_run=False),
-        )
-    finally:
-        release_crates.run = original
-    assert commands == []
+    assert_fails(
+        "publish request contains nested cloud-sdk packages",
+        release_crates.publish_command,
+        nested,
+    )
 
 
 def test_facade_code_changes_must_use_milestone_version() -> None:
@@ -253,98 +254,6 @@ def test_facade_must_publish_for_every_public_release() -> None:
     )
 
 
-def test_internal_facade_advances_without_publication() -> None:
-    entry = {
-        "previous_version": "0.50.0",
-        "version": "0.51.0",
-        "change": "code",
-        "publish": False,
-        "reason": "test",
-    }
-    release_crates.validate_plan_entry("cloud-sdk", entry, "0.51.0", "internal")
-
-
-def test_internal_support_crate_retains_published_version() -> None:
-    entry = {
-        "previous_version": "0.38.0",
-        "version": "0.38.0",
-        "change": "code",
-        "publish": False,
-        "reason": "carry to checkpoint",
-    }
-    release_crates.validate_plan_entry(
-        "cloud-sdk-hetzner", entry, "0.51.0", "internal"
-    )
-
-
-def test_internal_stage_rejects_publication() -> None:
-    entry = {
-        "previous_version": "0.38.0",
-        "version": "0.38.0",
-        "change": "code",
-        "publish": True,
-        "reason": "test",
-    }
-    assert_fails(
-        "cannot publish at internal stage",
-        release_crates.validate_plan_entry,
-        "cloud-sdk-hetzner",
-        entry,
-        "0.51.0",
-        "internal",
-    )
-
-
-def test_candidate_packages_share_version_without_publication() -> None:
-    entry = {
-        "previous_version": "1.0.0",
-        "version": "1.1.0",
-        "change": "metadata",
-        "publish": False,
-        "reason": "development candidate",
-    }
-    release_crates.validate_plan_entry(
-        "cloud-sdk-hetzner", entry, "1.1.0", "candidate"
-    )
-
-
-def test_candidate_stage_rejects_publication_and_stale_versions() -> None:
-    entry = {
-        "previous_version": "1.0.0",
-        "version": "1.1.0",
-        "change": "metadata",
-        "publish": True,
-        "reason": "development candidate",
-    }
-    assert_fails(
-        "cannot publish at candidate stage",
-        release_crates.validate_plan_entry,
-        "cloud-sdk-hetzner",
-        entry,
-        "1.1.0",
-        "candidate",
-    )
-    entry["publish"] = False
-    entry["version"] = "1.0.0"
-    assert_fails(
-        "must match candidate version 1.1.0",
-        release_crates.validate_plan_entry,
-        "cloud-sdk-hetzner",
-        entry,
-        "1.1.0",
-        "candidate",
-    )
-
-
-def test_provider_code_changes_use_next_independent_minor() -> None:
-    entry = {
-        "previous_version": "0.7.0",
-        "version": "0.8.0",
-        "change": "code",
-        "publish": True,
-        "reason": "test",
-    }
-    release_crates.validate_plan_entry("cloud-sdk-hetzner", entry, "0.19.0")
 
 
 def test_provider_code_changes_reject_release_counter_jump() -> None:
@@ -463,49 +372,24 @@ def test_required_release_tag_rejects_unsigned_tag() -> None:
 
 
 def test_publish_command_has_no_bypass_flags() -> None:
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        release_crates.publish(
-            "cloud-sdk", argparse.Namespace(dry_run=False)
-        )
-    finally:
-        release_crates.run = original
-    assert commands == [["cargo", "publish", "--locked", "-p", "cloud-sdk"]]
+    assert release_crates.publish_command("cloud-sdk") == [
+        "cargo", "publish", "--locked", "--registry", "crates-io", "-p", "cloud-sdk"
+    ]
 
 
 def test_publish_command_rejects_retired_package() -> None:
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        for retired in release_crates.RETIRED_PACKAGES:
-            assert_fails(
-                "publish request contains retired packages",
-                release_crates.publish,
-                retired,
-                argparse.Namespace(dry_run=False),
-            )
-    finally:
-        release_crates.run = original
-    assert commands == []
+    for retired in release_crates.RETIRED_PACKAGES:
+        assert_fails(
+            "publish request contains retired packages",
+            release_crates.publish_command,
+            retired,
+        )
 
 
 def test_publish_command_rejects_unlisted_package() -> None:
-    commands: list[list[str]] = []
-    original = release_crates.run
-    release_crates.run = lambda command, *, dry_run: commands.append(command)
-    try:
-        assert_fails(
-            "outside the package allowlist",
-            release_crates.publish,
-            "serde",
-            argparse.Namespace(dry_run=False),
-        )
-    finally:
-        release_crates.run = original
-    assert commands == []
+    assert_fails(
+        "outside the package allowlist", release_crates.publish_command, "serde"
+    )
 
 
 def test_post_tag_preflight_refreshes_audit_without_rerunning_gate() -> None:
@@ -553,6 +437,7 @@ def run_tests() -> None:
         test_candidate_packages_share_version_without_publication,
         test_candidate_stage_rejects_publication_and_stale_versions,
         test_provider_code_changes_use_next_independent_minor,
+        test_stable_maintenance_accepts_only_next_patch_on_same_line,
         test_provider_code_changes_reject_release_counter_jump,
         test_initial_release_accepts_none_previous_version,
         test_dependency_only_changes_must_patch_bump,

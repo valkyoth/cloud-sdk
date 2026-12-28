@@ -82,6 +82,10 @@ cloud_model!(PrimaryIp, "primary_ip");
 cloud_model!(Server, "server");
 cloud_model!(ServerType, "server_type");
 cloud_model!(Volume, "volume");
+cloud_model!(InferenceModel, "inference_model");
+cloud_model!(InferenceTokenType, "inference_token_type");
+cloud_model!(InferenceToken, "inference_token");
+cloud_model!(InferenceTokenModel, "inference_token_model");
 
 /// Ordinary Cloud resource family with a source-complete model in v0.63.
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
@@ -113,6 +117,14 @@ pub enum CloudResourceKind {
     Volume,
     /// Resource attached to a Network (appended to preserve existing discriminants).
     NetworkMember,
+    /// Console `inference_model`.
+    InferenceModel,
+    /// Console `inference_token_type`.
+    InferenceTokenType,
+    /// Console `inference_token`.
+    InferenceToken,
+    /// Console `inference_token_model`.
+    InferenceTokenModel,
 }
 
 /// Dedicated source-complete ordinary Cloud resource.
@@ -145,6 +157,14 @@ pub enum CloudResource {
     ServerType(ServerType),
     /// Volume.
     Volume(Volume),
+    /// Console `inference_model`.
+    InferenceModel(InferenceModel),
+    /// Console `inference_token_type`.
+    InferenceTokenType(InferenceTokenType),
+    /// Console `inference_token`.
+    InferenceToken(InferenceToken),
+    /// Console `inference_token_model`.
+    InferenceTokenModel(InferenceTokenModel),
 }
 
 impl CloudResource {
@@ -164,6 +184,10 @@ impl CloudResource {
             Self::Server(value) => value.try_clone().map(Self::Server),
             Self::ServerType(value) => value.try_clone().map(Self::ServerType),
             Self::Volume(value) => value.try_clone().map(Self::Volume),
+            Self::InferenceModel(value) => value.try_clone().map(Self::InferenceModel),
+            Self::InferenceTokenType(value) => value.try_clone().map(Self::InferenceTokenType),
+            Self::InferenceToken(value) => value.try_clone().map(Self::InferenceToken),
+            Self::InferenceTokenModel(value) => value.try_clone().map(Self::InferenceTokenModel),
         }
     }
 
@@ -184,6 +208,10 @@ impl CloudResource {
             Self::Server(_) => CloudResourceKind::Server,
             Self::ServerType(_) => CloudResourceKind::ServerType,
             Self::Volume(_) => CloudResourceKind::Volume,
+            Self::InferenceModel(_) => CloudResourceKind::InferenceModel,
+            Self::InferenceTokenType(_) => CloudResourceKind::InferenceTokenType,
+            Self::InferenceToken(_) => CloudResourceKind::InferenceToken,
+            Self::InferenceTokenModel(_) => CloudResourceKind::InferenceTokenModel,
         }
     }
 
@@ -204,6 +232,10 @@ impl CloudResource {
             Self::Server(value) => value.fields(),
             Self::ServerType(value) => value.fields(),
             Self::Volume(value) => value.fields(),
+            Self::InferenceModel(value) => value.fields(),
+            Self::InferenceTokenType(value) => value.fields(),
+            Self::InferenceToken(value) => value.fields(),
+            Self::InferenceTokenModel(value) => value.fields(),
         }
     }
 
@@ -224,6 +256,10 @@ impl CloudResource {
             Self::Server(value) => value.id(),
             Self::ServerType(value) => value.id(),
             Self::Volume(value) => value.id(),
+            Self::InferenceModel(value) => value.id(),
+            Self::InferenceTokenType(value) => value.id(),
+            Self::InferenceToken(value) => value.id(),
+            Self::InferenceTokenModel(value) => value.id(),
         }
     }
 
@@ -267,6 +303,14 @@ pub(crate) fn parse_cloud_resource(
         "server" => Server::parse(value).map(CloudResource::Server),
         "server_type" => ServerType::parse(value).map(CloudResource::ServerType),
         "volume" => Volume::parse(value).map(CloudResource::Volume),
+        "inference_model" => InferenceModel::parse(value).map(CloudResource::InferenceModel),
+        "inference_token_type" => {
+            InferenceTokenType::parse(value).map(CloudResource::InferenceTokenType)
+        }
+        "inference_token" => InferenceToken::parse(value).map(CloudResource::InferenceToken),
+        "inference_token_model" => {
+            InferenceTokenModel::parse(value).map(CloudResource::InferenceTokenModel)
+        }
         _ => Err(ResponseModelError::EnvelopeMismatch),
     }
 }
@@ -304,6 +348,10 @@ fn model_for_root(root: &str) -> Option<&'static str> {
         "server" | "servers" => Some("server"),
         "server_type" | "server_types" => Some("server_type"),
         "volume" | "volumes" => Some("volume"),
+        "inference_model" | "inference_models" => Some("inference_model"),
+        "inference_token_type" | "inference_token_types" => Some("inference_token_type"),
+        "inference_token" | "inference_tokens" => Some("inference_token"),
+        "inference_token_model" | "models" => Some("inference_token_model"),
         _ => None,
     }
 }

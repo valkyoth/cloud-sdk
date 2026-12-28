@@ -85,9 +85,10 @@ def assert_ambiguous_metadata_rejected(directory: Path) -> None:
 
 def assert_endpoint_group_definition_rejected(directory: Path) -> None:
     method = (
-        "\n            fn endpoint_group(self) -> crate::EndpointGroup {\n"
-        "                <$type>::endpoint_group(self)\n            }\n\n"
+        "\n            fn endpoint_group(self) -> crate::prepared::WireGroup {\n"
+        "                <$type>::endpoint_group(self).into()\n            }\n\n"
     )
+    assert ENDPOINT_DEFINITIONS.count(method) == 1, "mutation target changed"
     result = run(
         directory,
         endpoint_definitions=ENDPOINT_DEFINITIONS.replace(method, ""),

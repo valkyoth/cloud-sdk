@@ -143,6 +143,15 @@ pub struct SourceQueryArgument<'a> {
 }
 
 impl<'a> SourceQueryArgument<'a> {
+    /// Filters inference tokens by their immutable token type.
+    #[must_use]
+    pub const fn inference_token_type(value: SourceQueryText<'a>) -> Self {
+        Self {
+            parameter: "inference_token_type",
+            value: SourceQueryValue::Text(value),
+        }
+    }
+
     /// Filters Network members by subnet; only admitted on the source-locked operation.
     #[must_use]
     pub const fn subnet(value: SourceQueryText<'a>) -> Self {

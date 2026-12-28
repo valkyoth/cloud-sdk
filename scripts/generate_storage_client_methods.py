@@ -24,15 +24,22 @@ def render() -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--inference", action="store_true", help="generate Console inference methods instead")
     args = parser.parse_args()
-    generated = render()
+    if args.inference:
+        output = OUTPUT.with_name("inference.rs")
+        generated = shared.render_service(service="inference", service_label="Inference",
+            type_prefix="Inference", service_marker="InferenceService", expected_operations=10)
+    else:
+        output = OUTPUT
+        generated = render()
     if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text(encoding="ascii") != generated:
-            raise SystemExit("Storage client methods are stale; regenerate them")
-        print(f"{EXPECTED_STORAGE_OPERATIONS} Storage client operations are current.")
+        if not output.exists() or output.read_text(encoding="ascii") != generated:
+            raise SystemExit(f"{output.name} client methods are stale; regenerate them")
+        print(f"{output.name} client methods are current.")
         return 0
-    OUTPUT.write_text(generated, encoding="ascii")
-    print(f"generated {EXPECTED_STORAGE_OPERATIONS} Storage client operations")
+    output.write_text(generated, encoding="ascii")
+    print(f"generated {output.name} client methods")
     return 0
 
 

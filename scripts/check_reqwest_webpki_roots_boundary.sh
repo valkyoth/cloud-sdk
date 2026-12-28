@@ -10,10 +10,10 @@ roots_tree="$(
 
 for dependency in \
     'reqwest v0.13.5' \
-    'rustls v0.23.45' \
-    'aws-lc-rs v1.18.1' \
-    'aws-lc-sys v0.45.0' \
-    'webpki-roots v1.0.9'; do
+    'rustls v0.23.49' \
+    'aws-lc-rs v1.20.0' \
+    'aws-lc-sys v0.48.0' \
+    'webpki-roots v1.0.12'; do
     if ! printf '%s\n' "$roots_tree" | grep -Fq "$dependency"; then
         echo "reqwest WebPKI-roots boundary: required dependency $dependency is missing" >&2
         exit 1

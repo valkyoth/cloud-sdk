@@ -2,7 +2,9 @@
 
 use super::policy::{HetznerOperation, OperationDescriptor};
 use super::types::*;
-use crate::identity::{CloudService, DnsService, SecurityService, StorageService};
+use crate::identity::{
+    CloudService, DnsService, InferenceService, SecurityService, StorageService,
+};
 
 /// Stable manifest label implemented by association marker types.
 #[doc(hidden)]
@@ -24,6 +26,7 @@ evidence_labels!(
     DnsService => "dns",
     SecurityService => "security",
     StorageService => "storage",
+    InferenceService => "inference",
     CloudEndpointPolicy => "cloud-v1",
     StorageEndpointPolicy => "console-v1",
     BearerAuthentication => "bearer",

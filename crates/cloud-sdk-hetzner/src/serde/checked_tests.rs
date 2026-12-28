@@ -19,6 +19,46 @@ pub(super) fn pagination() -> &'static str {
 }
 
 #[test]
+fn load_balancer_delete_requires_created_action_response() {
+    let body =
+        super::checked_load_balancer_tests::deletion_body(r#"[{"id":7,"type":"load_balancer"}]"#);
+    let expected = prepared(
+        "delete_load_balancer",
+        CLOUD_SERVICE_ID,
+        StatusCode::CREATED,
+    );
+    assert!(matches!(
+        decode_response(expected, response(StatusCode::CREATED, body.as_bytes()))
+            .map(|decoded| decoded.into_success()),
+        Ok(HetznerSuccess::Action(_))
+    ));
+    assert!(
+        decode_response(
+            prepared(
+                "delete_load_balancer",
+                CLOUD_SERVICE_ID,
+                StatusCode::CREATED
+            ),
+            empty_response(StatusCode::NO_CONTENT),
+        )
+        .is_err()
+    );
+    for invalid in [b"{}".as_slice(), b"", br#"{"action":null}"#] {
+        assert!(
+            decode_response(
+                prepared(
+                    "delete_load_balancer",
+                    CLOUD_SERVICE_ID,
+                    StatusCode::CREATED
+                ),
+                response(StatusCode::CREATED, invalid),
+            )
+            .is_err()
+        );
+    }
+}
+
+#[test]
 fn decodes_action_list_resource_and_paginated_resource_families() {
     let single = format!(r#"{{"action":{}}}"#, action());
     let decoded = decode_response(
@@ -351,6 +391,7 @@ fn every_source_locked_operation_decodes_its_minimal_success_envelope() {
             ("cloud", "dns") => crate::DNS_SERVICE_ID,
             ("cloud", "security") => crate::SECURITY_SERVICE_ID,
             ("hetzner", "storage") => STORAGE_SERVICE_ID,
+            ("hetzner", "inference") => crate::identity::INFERENCE_SERVICE_ID,
             _ => unreachable!("invalid response binding service"),
         };
         let status = if status_text == "201" {
@@ -370,5 +411,5 @@ fn every_source_locked_operation_decodes_its_minimal_success_envelope() {
         assert!(decoded.is_ok(), "failed {operation}: {decoded:?}");
         checked = checked.saturating_add(1);
     }
-    assert_eq!(checked, 209);
+    assert_eq!(checked, 219);
 }

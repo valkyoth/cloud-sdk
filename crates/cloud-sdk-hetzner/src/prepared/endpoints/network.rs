@@ -100,8 +100,7 @@ endpoint_wire!(
         LoadBalancerEndpoint::Get(_) | LoadBalancerEndpoint::Delete(_) => RequestShape::None,
     },
     match endpoint {
-        LoadBalancerEndpoint::Create => ResponseProfile::JsonCreated,
-        LoadBalancerEndpoint::Delete(_) => ResponseProfile::NoContent,
+        LoadBalancerEndpoint::Create | LoadBalancerEndpoint::Delete(_) => ResponseProfile::JsonCreated,
         _ => ResponseProfile::JsonOk,
     },
     match endpoint {
@@ -124,7 +123,14 @@ endpoint_wire!(
         LoadBalancerEndpoint::Create => CostIntent::MayIncurCost,
         _ => CostIntent::NoKnownCost,
     },
-    identity endpoint => { let _ = endpoint; crate::association::ExpectedResponseIdentity::None }
+    identity endpoint => match endpoint {
+        LoadBalancerEndpoint::Delete(id) => crate::association::ExpectedResponseIdentity::CloudAction {
+            id: id.get(),
+            resource_type: "load_balancer",
+            command: "delete_load_balancer",
+        },
+        _ => crate::association::ExpectedResponseIdentity::None,
+    }
 );
 
 query_wire!(LoadBalancerListRequest<'_>, request => {

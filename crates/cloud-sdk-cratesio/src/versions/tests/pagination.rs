@@ -41,10 +41,48 @@ fn pagination_binds_links_and_explicit_release_tracks() {
         &mut value,
         "/meta",
         "release_tracks",
-        json!({"1": {"highest":"1.0.0"}}),
+        json!({"1": {"highest":"1.0.0","count":1,"yanked":true,
+            "first_published":"2019-12-13T13:46:41Z","last_published":"2026-07-20T17:06:09Z"}}),
     );
     assert!(changed(request, &value).is_ok());
     assert!(changed(super::request(0), &value).is_err());
+    put(
+        &mut value,
+        "/meta/release_tracks/1",
+        "count",
+        json!(i64::MAX),
+    );
+    assert!(changed(request, &value).is_ok());
+    for field in [
+        "highest",
+        "count",
+        "yanked",
+        "first_published",
+        "last_published",
+    ] {
+        let mut missing = value.clone();
+        missing
+            .pointer_mut("/meta/release_tracks/1")
+            .fixture("track")
+            .as_object_mut()
+            .fixture("fields")
+            .remove(field)
+            .fixture("required field");
+        assert!(changed(request, &missing).is_err(), "{field}");
+    }
+    for (field, invalid) in [
+        ("count", json!(0)),
+        ("count", json!(-1)),
+        ("count", json!(1.5)),
+        ("count", json!(u64::MAX)),
+        ("yanked", json!("true")),
+        ("first_published", json!("not a timestamp")),
+        ("last_published", json!(null)),
+    ] {
+        let mut malformed = value.clone();
+        put(&mut malformed, "/meta/release_tracks/1", field, invalid);
+        assert!(changed(request, &malformed).is_err(), "{field}");
+    }
     put(
         &mut value,
         "/meta/release_tracks/1",

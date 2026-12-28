@@ -8,18 +8,18 @@ parameter-level request fidelity added in `v0.96.0`.
 Sources:
 
 - Cloud and DNS: <https://docs.hetzner.cloud/cloud.spec.json>
-- Storage Boxes: <https://docs.hetzner.cloud/hetzner.spec.json>
+- Console Storage and Inference: <https://docs.hetzner.cloud/hetzner.spec.json>
 - Robot Webservice: <https://robot.hetzner.com/doc/webservice/en.html>
 
-OpenAPI sources retrieved: 2026-09-26.
+OpenAPI sources retrieved: 2026-12-01.
 Robot source retrieved: 2026-08-14.
-Total OpenAPI source-locked operations: 222 (`cloud`: 190, `hetzner`: 32).
-Request coverage: 209 non-deprecated operations implemented; 13 deprecated
+Total OpenAPI source-locked operations: 232 (`cloud`: 190, `hetzner`: 42).
+Request coverage: 219 non-deprecated operations implemented; 13 deprecated
 operations deferred.
-Parameter coverage: all 444 path/query declarations are inventoried; all 224
-active query declarations across 48 operations are executable through the
+Parameter coverage: all 460 path/query declarations are inventoried; all 240
+active query declarations across 52 operations are executable through the
 operation-bound source query, while four deprecated Data Center query rows are
-explicit exclusions. All 91 active request-body operations remain typed.
+explicit exclusions. All 93 active request-body operations remain typed.
 
 ## Matrix Rules
 
@@ -31,8 +31,8 @@ explicit exclusions. All 91 active request-body operations remain typed.
   complete repeated-value fallback when a convenience request exposes only a
   common single-value shortcut. Metrics `type` is the reviewed comma-separated
   prose exception; ordinary arrays use repeated form parameters.
-- Status records request-model coverage. Prepared endpoint coverage for all 209 active operations and body coverage for all 91 active operations with request bodies are independently enforced by `scripts/check_prepared_operation_coverage.py`.
-- Success status, response family, root key, required fields, and checked decoder coverage for all 209 active operations are independently enforced by `scripts/check_response_operation_coverage.py` and the fetched API drift gate.
+- Status records request-model coverage. Prepared endpoints and request bodies are independently enforced by `scripts/check_prepared_operation_coverage.py`.
+- Success status, response family, root key, required fields, and checked decoder coverage are independently enforced by `scripts/check_response_operation_coverage.py` and the fetched API drift gate.
 - Non-deprecated operations must have an `implemented` request status. The release gate rejects planned or deferred active operations.
 
 ## Owner Modules
@@ -70,6 +70,7 @@ explicit exclusions. All 91 active request-body operations remain typed.
 | Storage Box Subaccounts | `cloud_sdk_hetzner::storage::storage_boxes` |
 | Storage Box Types | `cloud_sdk_hetzner::storage::storage_boxes` |
 | Storage Boxes | `cloud_sdk_hetzner::storage::storage_boxes` |
+| Inference Models, Inference Token Types, Inference Tokens | `cloud_sdk_hetzner::inference` |
 | Volume Actions | `cloud_sdk_hetzner::cloud::volumes` |
 | Volumes | `cloud_sdk_hetzner::cloud::volumes` |
 | Zone Actions | `cloud_sdk_hetzner::dns::zones` |
@@ -120,7 +121,7 @@ explicit exclusions. All 91 active request-body operations remain typed.
 | cloud | Floating IPs | DELETE | `/floating_ips/{id}` | `delete_floating_ip` | `cloud_sdk_hetzner::cloud::networks` | no | no | none | no | implemented-v0.8 |
 | cloud | Floating IPs | GET | `/floating_ips/{id}` | `get_floating_ip` | `cloud_sdk_hetzner::cloud::networks` | no | no | none | no | implemented-v0.8 |
 | cloud | Floating IPs | PUT | `/floating_ips/{id}` | `update_floating_ip` | `cloud_sdk_hetzner::cloud::networks` | no | no | none | no | implemented-v0.8 |
-| cloud | ISOs | GET | `/isos` | `list_isos` | `cloud_sdk_hetzner::cloud::images` | yes | no | none | no | implemented-v0.4 |
+| cloud | ISOs | GET | `/isos` | `list_isos` | `cloud_sdk_hetzner::cloud::images` | yes | yes | none | no | implemented-v0.4 |
 | cloud | ISOs | GET | `/isos/{id}` | `get_iso` | `cloud_sdk_hetzner::cloud::images` | no | no | none | no | implemented-v0.4 |
 | cloud | Image Actions | GET | `/images/actions` | `list_images_actions` | `cloud_sdk_hetzner::cloud::images` | yes | yes | action-list | no | implemented-v0.7 |
 | cloud | Image Actions | GET | `/images/actions/{id}` | `get_images_action` | `cloud_sdk_hetzner::cloud::images` | no | no | action-get | no | implemented-v0.7 |
@@ -148,7 +149,7 @@ explicit exclusions. All 91 active request-body operations remain typed.
 | cloud | Load Balancer Actions | POST | `/load_balancers/{id}/actions/remove_target` | `remove_load_balancer_target` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | starts-action | no | implemented-v0.11 |
 | cloud | Load Balancer Actions | POST | `/load_balancers/{id}/actions/update_service` | `update_load_balancer_service` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | starts-action | no | implemented-v0.11 |
 | cloud | Load Balancer Actions | GET | `/load_balancers/{id}/actions/{action_id}` | `get_load_balancer_action` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | resource-action-get | yes | deferred-deprecated |
-| cloud | Load Balancer Types | GET | `/load_balancer_types` | `list_load_balancer_types` | `cloud_sdk_hetzner::cloud::load_balancers` | yes | no | none | no | implemented-v0.4 |
+| cloud | Load Balancer Types | GET | `/load_balancer_types` | `list_load_balancer_types` | `cloud_sdk_hetzner::cloud::load_balancers` | yes | yes | none | no | implemented-v0.4 |
 | cloud | Load Balancer Types | GET | `/load_balancer_types/{id}` | `get_load_balancer_type` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | none | no | implemented-v0.4 |
 | cloud | Load Balancers | GET | `/load_balancers` | `list_load_balancers` | `cloud_sdk_hetzner::cloud::load_balancers` | yes | yes | none | no | implemented-v0.11 |
 | cloud | Load Balancers | POST | `/load_balancers` | `create_load_balancer` | `cloud_sdk_hetzner::cloud::load_balancers` | no | no | none | no | implemented-v0.11 |
@@ -225,7 +226,7 @@ explicit exclusions. All 91 active request-body operations remain typed.
 | cloud | Server Actions | POST | `/servers/{id}/actions/reset_password` | `reset_server_password` | `cloud_sdk_hetzner::cloud::servers` | no | no | starts-action | no | implemented |
 | cloud | Server Actions | POST | `/servers/{id}/actions/shutdown` | `shutdown_server` | `cloud_sdk_hetzner::cloud::servers` | no | no | starts-action | no | implemented |
 | cloud | Server Actions | GET | `/servers/{id}/actions/{action_id}` | `get_server_action` | `cloud_sdk_hetzner::cloud::servers` | no | no | resource-action-get | yes | deferred-deprecated |
-| cloud | Server Types | GET | `/server_types` | `list_server_types` | `cloud_sdk_hetzner::cloud::pricing` | yes | no | none | no | implemented-v0.4 |
+| cloud | Server Types | GET | `/server_types` | `list_server_types` | `cloud_sdk_hetzner::cloud::pricing` | yes | yes | none | no | implemented-v0.4 |
 | cloud | Server Types | GET | `/server_types/{id}` | `get_server_type` | `cloud_sdk_hetzner::cloud::pricing` | no | no | none | no | implemented-v0.4 |
 | cloud | Servers | GET | `/servers` | `list_servers` | `cloud_sdk_hetzner::cloud::servers` | yes | yes | none | no | implemented |
 | cloud | Servers | POST | `/servers` | `create_server` | `cloud_sdk_hetzner::cloud::servers` | no | no | none | no | implemented |
@@ -271,6 +272,16 @@ explicit exclusions. All 91 active request-body operations remain typed.
 | cloud | Zones | GET | `/zones/{id_or_name}` | `get_zone` | `cloud_sdk_hetzner::dns::zones` | no | no | none | no | implemented-v0.12 |
 | cloud | Zones | PUT | `/zones/{id_or_name}` | `update_zone` | `cloud_sdk_hetzner::dns::zones` | no | no | none | no | implemented-v0.12 |
 | cloud | Zones | GET | `/zones/{id_or_name}/zonefile` | `get_zone_zonefile` | `cloud_sdk_hetzner::dns::zones` | no | no | none | no | implemented-v0.12 |
+| hetzner | Inference Models | GET | `/inference_models` | `list_inference_models` | `cloud_sdk_hetzner::inference` | yes | no | none | no | implemented |
+| hetzner | Inference Models | GET | `/inference_models/{id}` | `get_inference_model` | `cloud_sdk_hetzner::inference` | no | no | none | no | implemented |
+| hetzner | Inference Token Types | GET | `/inference_token_types` | `list_inference_token_types` | `cloud_sdk_hetzner::inference` | yes | no | none | no | implemented |
+| hetzner | Inference Token Types | GET | `/inference_token_types/{id}` | `get_inference_token_type` | `cloud_sdk_hetzner::inference` | no | no | none | no | implemented |
+| hetzner | Inference Tokens | GET | `/inference_tokens` | `list_inference_tokens` | `cloud_sdk_hetzner::inference` | yes | yes | none | no | implemented |
+| hetzner | Inference Tokens | POST | `/inference_tokens` | `create_inference_token` | `cloud_sdk_hetzner::inference` | no | no | none | no | implemented |
+| hetzner | Inference Tokens | DELETE | `/inference_tokens/{id}` | `delete_inference_token` | `cloud_sdk_hetzner::inference` | no | no | none | no | implemented |
+| hetzner | Inference Tokens | GET | `/inference_tokens/{id}` | `get_inference_token` | `cloud_sdk_hetzner::inference` | no | no | none | no | implemented |
+| hetzner | Inference Tokens | PUT | `/inference_tokens/{id}` | `update_inference_token` | `cloud_sdk_hetzner::inference` | no | no | none | no | implemented |
+| hetzner | Inference Tokens | GET | `/inference_tokens/{id}/models` | `list_inference_token_models` | `cloud_sdk_hetzner::inference` | yes | no | none | no | implemented |
 | hetzner | Storage Box Actions | GET | `/storage_boxes/actions` | `list_storage_boxes_actions` | `cloud_sdk_hetzner::storage::storage_boxes` | yes | yes | action-list | no | implemented |
 | hetzner | Storage Box Actions | GET | `/storage_boxes/actions/{id}` | `get_storage_boxes_action` | `cloud_sdk_hetzner::storage::storage_boxes` | no | no | action-get | no | implemented |
 | hetzner | Storage Box Actions | GET | `/storage_boxes/{id}/actions` | `list_storage_box_actions` | `cloud_sdk_hetzner::storage::storage_boxes` | yes | yes | action-list | no | implemented |
@@ -332,7 +343,8 @@ reference documents 105 operation headings. `v0.42.0` source-locks the wire
 protocol and includes credential-free read, form-mutation, error, quota,
 maintenance, and empty-body fixtures. `v0.74.0` source-locks the complete
 inventory: 89 active operations and 16 deprecated Robot Storage Box operations
-that are explicitly excluded.
+that are explicitly excluded. In the November 2026 revision, two supported
+traffic-warning updates are marked deprecated, leaving 87 active operations.
 
 `v0.75.0` implements the shared bounded Robot form codec used by later active
 POST operations. This is protocol support, not endpoint coverage: no active

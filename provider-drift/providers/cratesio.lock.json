@@ -117,6 +117,32 @@
         }
       },
       {
+        "id": "operation/list_crate_owner_invitations",
+        "values": {
+          "admitted": [
+            "api_token"
+          ],
+          "fingerprint": "f0d4f707a47da40a74429ce7588e4fe04efea1e797a669a1ab8a4e34f55fbb32",
+          "observed": [
+            "cookie",
+            "api_token"
+          ]
+        }
+      },
+      {
+        "id": "operation/update_crate_owner_invitation",
+        "values": {
+          "admitted": [
+            "api_token"
+          ],
+          "fingerprint": "f0d4f707a47da40a74429ce7588e4fe04efea1e797a669a1ab8a4e34f55fbb32",
+          "observed": [
+            "cookie",
+            "api_token"
+          ]
+        }
+      },
+      {
         "id": "operation/list_crates",
         "values": {
           "admitted": [
@@ -798,6 +824,32 @@
         }
       },
       {
+        "id": "openapi/list_crate_owner_invitations",
+        "values": {
+          "cargo_contract": false,
+          "classification": "included",
+          "deprecated": false,
+          "fingerprint": "d6fee38c3f79bf4e813164a2ab95a2f8464cb0de85beb25d55677ba935bd6b35",
+          "method": "GET",
+          "path": "/api/v1/crate_owner_invitations",
+          "policy": "public-openapi",
+          "stability": "experimental"
+        }
+      },
+      {
+        "id": "openapi/update_crate_owner_invitation",
+        "values": {
+          "cargo_contract": false,
+          "classification": "included",
+          "deprecated": false,
+          "fingerprint": "7118eee9790d85dce1466587725c1ac425ba0e5f13cd2d37849afe3ca63f4926",
+          "method": "PATCH",
+          "path": "/api/v1/crate_owner_invitations/{id}",
+          "policy": "public-openapi",
+          "stability": "experimental"
+        }
+      },
+      {
         "id": "openapi/list_crates",
         "values": {
           "cargo_contract": true,
@@ -1153,12 +1205,12 @@
         "values": {
           "cargo_contract": false,
           "classification": "included",
-          "deprecated": false,
-          "fingerprint": "c497d667281bee5d4fb73f256dab385bf4d6c5ff96046b094f36d085665ab547",
+          "deprecated": true,
+          "fingerprint": "3de37159810c6e551df7ca9bc25e93d2e05e155d9febdcbfc7b142db6bcaa78c",
           "method": "PUT",
           "path": "/api/v1/me/crate_owner_invitations/{crate_id}",
           "policy": "public-openapi",
-          "stability": "experimental"
+          "stability": "deprecated-experimental"
         }
       },
       {
@@ -1617,6 +1669,50 @@
         }
       },
       {
+        "id": "request/list_crate_owner_invitations",
+        "values": {
+          "content_types": [],
+          "fingerprint": "d4c01ad2922d8d6d5499798e06a3e5ecc26d25fe01243489439c7f6b12a70152"
+        }
+      },
+      {
+        "id": "response/list_crate_owner_invitations",
+        "values": {
+          "content_types": [
+            "application/json"
+          ],
+          "fingerprint": "7e479e8d0eff51946dfaa46ffd387e5aaa2db1d5a6cae51a9dc1f1a86fa01fbe",
+          "statuses": [
+            "200",
+            "4XX",
+            "5XX"
+          ]
+        }
+      },
+      {
+        "id": "request/update_crate_owner_invitation",
+        "values": {
+          "content_types": [
+            "application/json"
+          ],
+          "fingerprint": "bcd653163e5953e16ae2f8c05c8583f39d938d2af2df0d9d952e895eee24e659"
+        }
+      },
+      {
+        "id": "response/update_crate_owner_invitation",
+        "values": {
+          "content_types": [
+            "application/json"
+          ],
+          "fingerprint": "47a8ab9e195468886e0afcf107048ec7dfe85551a1d9cd03a2bde7adc148fcdb",
+          "statuses": [
+            "200",
+            "4XX",
+            "5XX"
+          ]
+        }
+      },
+      {
         "id": "request/list_crates",
         "values": {
           "content_types": [],
@@ -1706,7 +1802,7 @@
           "content_types": [
             "application/json"
           ],
-          "fingerprint": "28a53d39b753d8bf7796fb097fc815473a0742da98055d9641074cd0bbcf8ddc"
+          "fingerprint": "4bf90d0dbe6759626d6e1b81e2305f76d267ef945b875a2e24bf4f38a8d9c966"
         }
       },
       {
@@ -2675,8 +2771,15 @@
       {
         "id": "component/1b44ff147f5230918b99b0a9c5ce266d",
         "values": {
-          "fingerprint": "10e8b126e25173171e01a45907018745c756902c60c7649c79b7a583c3441d36",
+          "fingerprint": "229b8a62ae2c1fc22aa87870ff4708fa84e48d7f04fb5b7028fad526a580728d",
           "name": "CrateOwnerInvitation"
+        }
+      },
+      {
+        "id": "component/c66328d971889e1acc9449a06024085f",
+        "values": {
+          "fingerprint": "6b731817b2f754a56eb697018638669ce5fe70e6d76beeaecccf659d6aa392ac",
+          "name": "CrateOwnerInvitationState"
         }
       },
       {
@@ -2689,7 +2792,7 @@
       {
         "id": "component/eccf816d559b427727594c81eced61da",
         "values": {
-          "fingerprint": "6558a37eb9ca3908d6e1e1153a18b12c4fc7a55969f5d798dd1dbb9d9db8e35a",
+          "fingerprint": "66469dd1a0c6242e39da190b3bd63ddc89ce52d6ef6e2dd6eaa5dca13671ea9d",
           "name": "EndpointScope"
         }
       },
@@ -2715,17 +2818,45 @@
         }
       },
       {
-        "id": "component/f9966e2fc3ccdab8769fcaec3cbe4e35",
-        "values": {
-          "fingerprint": "9f0e99aca4049c6dff07b884ae34386cd0ad5ef2a9a5119bc66372e91fa5a3fa",
-          "name": "LegacyCrateOwnerInvitation"
-        }
-      },
-      {
         "id": "component/fbebd57c48e70995d6b4f060c8637984",
         "values": {
           "fingerprint": "345e8c8186b84a15973e14923b33cdc7eaef027c201886f6b0ca08ce992399b2",
           "name": "LinkedAccount"
+        }
+      },
+      {
+        "id": "component/f4ec5f2926eda7dc4ef89aff604ec81e",
+        "values": {
+          "fingerprint": "d8098172cca98c550b4dacb35059d93339a011b105af9f4bfb155efb3ffbee0f",
+          "name": "NotableBinaryFile"
+        }
+      },
+      {
+        "id": "component/01246f740082c01f3b4a80b254712f9f",
+        "values": {
+          "fingerprint": "b3b1d7645510630f9aed01b3972522a341ac06871670adfac87e88ff9528c6f2",
+          "name": "NotableFile"
+        }
+      },
+      {
+        "id": "component/273c4e6fa85c28cba2d467cc9e0f29a0",
+        "values": {
+          "fingerprint": "f68ca8850c33738ce1aac87b7dd00f5933835a7fad7b248b62450df7f60274a4",
+          "name": "NotableFiles"
+        }
+      },
+      {
+        "id": "component/bc52131b5b1d333afdf49e79aec724e5",
+        "values": {
+          "fingerprint": "67976af285e009690607f171cb26a6973e6cc82b348a578a8dde0d72f226c443",
+          "name": "NotableFilesAnalysis"
+        }
+      },
+      {
+        "id": "component/0df3ef6cb2576ee17d45eb5b865cf387",
+        "values": {
+          "fingerprint": "0961f4b8791a56e58569d40f18f06a5bb1198012c3508af9bc5b4b01e264f9f4",
+          "name": "NotableLibraryFile"
         }
       },
       {
@@ -2745,7 +2876,7 @@
       {
         "id": "component/bd77b00d46d1e7b8c4d8ca0c11fc1646",
         "values": {
-          "fingerprint": "0e3f1bfe7b049fbe70145420204263e52c970867541ac8cfeb4a73197c0e713d",
+          "fingerprint": "c75ae27c6d10637d520075f4f77608360e982bd8d493f62c410a3242104a4e3e",
           "name": "ReleaseTrackDetails"
         }
       },
@@ -2787,7 +2918,7 @@
       {
         "id": "component/dd167905de0defcaf72de673ee44c074",
         "values": {
-          "fingerprint": "bb2dc468848c5ea3277997dd739f0ef446abd674c3be283d8995c6a2ba8ee4af",
+          "fingerprint": "c0a23c525d7cd7800d3c4676f173fa56400017bf38925a9562a9541cf459b509",
           "name": "Version"
         }
       },
@@ -2829,38 +2960,38 @@
     {
       "id": "cargo",
       "max_bytes": 524288,
-      "sha256": "2e349014e3bc95e7896f3e33ddbee2fdbb30de0a4ec58dca5dd8b1bd6f98a138",
+      "sha256": "2faee9eaa818e362e7c4bd04e2ff5723db6ead8653ce939f6d4dd03a29c29e86",
       "url": "https://doc.rust-lang.org/cargo/reference/registry-web-api.html"
     },
     {
       "id": "openapi",
       "max_bytes": 1048576,
-      "sha256": "3a4f3db90d4c43a3983fb26294216cc30ae5a5e4492838abe3bd3ab2b268b35e",
+      "sha256": "48433dd3a4d353cacd3d5a5a40dad873e80373288d90f9a80f172579fd8cfa89",
       "url": "https://crates.io/api/openapi.json"
     },
     {
       "id": "openapi-source",
       "max_bytes": 131072,
       "sha256": "05319ccd6c1fa9e0e3ac9acd86fca932ccd1100358c5e395427b6322ce4d7810",
-      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/openapi.rs"
+      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/3965bae7eec33dd062565b90869f30498bb57602/src/openapi.rs"
     },
     {
       "id": "policy",
       "max_bytes": 131072,
-      "sha256": "970a124f5d7978c62e0cf74bd85f9d15d6ef8a40b01648e25b8ca96a884d57ec",
+      "sha256": "d38d9076b203869a9ac3ebfdc83ef04773000e284d9cbc7eb09bf52a82fbb6bb",
       "url": "https://crates.io/data-access"
     },
     {
       "id": "policy-current",
       "max_bytes": 131072,
-      "sha256": "db5078a31e412c395321b95124ba5e4b3db7954e1d2a66a9a5847c3cbbaca802",
+      "sha256": "8fe0e0bec36f14e4d9b6eec885380615329d4a82dcd9e3edd083ba1f96b34689",
       "url": "https://raw.githubusercontent.com/rust-lang/crates.io/main/svelte/src/routes/data-access/%2Bpage.svelte"
     },
     {
       "id": "policy-source",
       "max_bytes": 131072,
-      "sha256": "db5078a31e412c395321b95124ba5e4b3db7954e1d2a66a9a5847c3cbbaca802",
-      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/svelte/src/routes/data-access/%2Bpage.svelte"
+      "sha256": "8fe0e0bec36f14e4d9b6eec885380615329d4a82dcd9e3edd083ba1f96b34689",
+      "url": "https://raw.githubusercontent.com/rust-lang/crates.io/3965bae7eec33dd062565b90869f30498bb57602/svelte/src/routes/data-access/%2Bpage.svelte"
     }
   ]
 }

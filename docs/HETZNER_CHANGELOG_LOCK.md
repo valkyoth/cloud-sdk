@@ -2,16 +2,40 @@
 
 Status: current operational source reviewed after stable `1.0.0`.
 
-Retrieved: 2026-09-26
+Retrieved: 2026-12-25
 
 Official source:
 <https://docs.hetzner.cloud/changelog/feed.rss>
 
 Normalized semantic SHA-256:
-`4d90c175aa281e7254db8b4304c4e2afa306cbf7e90025cf65eed9733822e094`
+`ad6f7077bd96b5747c17c7d867b51110f3b6b1f9906eb22f271ef776fa93af9b`
 
 Latest reviewed entry:
-<https://docs.hetzner.cloud/changelog#2026-09-23-primary-ips-unassigned>
+<https://docs.hetzner.cloud/changelog#2026-12-01-inference-api>
+
+The December 1 notice introduces Inference. Its ten Console management
+operations are distinct from sending model prompts. Reviewing the notice
+does not qualify the SDK implementation; the separate OpenAPI contract gate
+tracks operation coverage. Debian 11 is no longer available for new servers
+as of November 30. The SDK does not default to that image.
+
+The November review covers the new Volume assignee contract (October 27),
+removal of the legacy deprecated field (November 2), and the Fedora 43
+image deprecation (November 12). The SDK does not select an OS image by default.
+
+The October 22 maintenance review covers the October 5 load-balancer Primary IP
+selection and deletion-action changes. Creation now accepts existing IP IDs;
+deletion returns a 201 action rather than a 204 empty response. The corresponding
+request preparation, response schema and operation association are updated.
+The October 5 entry "Deleting a Load Balancer now returns an Action" names
+`delete_load_balancer` as the returned action. This digest-bound command, not
+OpenAPI's generic `start_resource` example, is required by typed deletion
+response validation together with the requested resource type and ID.
+The October 15 server subnet-type deprecation permits existing subnets until
+April 15, 2027. The October 12 Link-header deprecation does not affect the SDK's
+JSON metadata pagination. The October 1 datacenter retirement affects excluded
+deprecated operations. September 30 explicit-null TTL and DNS pointer semantics
+are already enforced. No credentialed or mutating API calls were made.
 
 The September 26 candidate review adds Network members (September 15) through
 the prepared request, bounded response model and service client layers. The

@@ -39,8 +39,8 @@ macro_rules! endpoint_wire {
                 <$type>::api_base_url(self)
             }
 
-            fn endpoint_group(self) -> crate::EndpointGroup {
-                <$type>::endpoint_group(self)
+            fn endpoint_group(self) -> crate::prepared::WireGroup {
+                <$type>::endpoint_group(self).into()
             }
 
             fn write_path(

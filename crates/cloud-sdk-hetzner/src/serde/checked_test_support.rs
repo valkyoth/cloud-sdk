@@ -69,7 +69,7 @@ pub(super) fn prepared(
     assert!(metadata.is_ok());
     let endpoint = EndpointIdentity::new(
         EndpointScheme::Https,
-        if service_id == STORAGE_SERVICE_ID {
+        if service_id == STORAGE_SERVICE_ID || service_id == crate::identity::INFERENCE_SERVICE_ID {
             "api.hetzner.com"
         } else {
             "api.hetzner.cloud"
@@ -82,6 +82,9 @@ pub(super) fn prepared(
     assert!(operation_id.is_ok());
     let endpoint = endpoint.unwrap_or_else(|_| unreachable!());
     let service = match service_id {
+        crate::identity::INFERENCE_SERVICE_ID => ProviderService::from_marker::<
+            crate::identity::InferenceService,
+        >(EndpointPolicy::fixed(endpoint)),
         STORAGE_SERVICE_ID => {
             ProviderService::from_marker::<StorageService>(EndpointPolicy::fixed(endpoint))
         }

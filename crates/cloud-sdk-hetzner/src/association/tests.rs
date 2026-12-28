@@ -21,7 +21,6 @@ use crate::cloud::servers::ServerId;
 use crate::cloud::servers::actions::{ServerActionEndpoint, ServerActionKind};
 use crate::dns::zones::ZoneEndpoint;
 use crate::dns::zones::{ZoneProtectionRequest, ZoneReference};
-use crate::endpoint::EndpointGroup;
 use crate::prepared::{
     EndpointWire, HetznerPreparationError, NoBody, NoQuery, RequestShape, ResponseProfile,
     prepare_parts_with_policy,
@@ -53,7 +52,7 @@ impl EndpointWire for WrongPathEndpoint {
         EndpointWire::api_base_url(self.0)
     }
 
-    fn endpoint_group(self) -> EndpointGroup {
+    fn endpoint_group(self) -> crate::prepared::WireGroup {
         EndpointWire::endpoint_group(self.0)
     }
 
@@ -102,7 +101,7 @@ impl EndpointWire for ChangingMethodEndpoint<'_> {
         EndpointWire::api_base_url(self.inner)
     }
 
-    fn endpoint_group(self) -> EndpointGroup {
+    fn endpoint_group(self) -> crate::prepared::WireGroup {
         EndpointWire::endpoint_group(self.inner)
     }
 
@@ -133,7 +132,7 @@ impl EndpointWire for ChangingMethodEndpoint<'_> {
 
 #[test]
 fn registry_is_complete_unique_and_stably_sorted() {
-    assert_eq!(ALL_OPERATIONS.len(), 209);
+    assert_eq!(ALL_OPERATIONS.len(), 219);
     assert!(ALL_OPERATIONS.windows(2).all(|pair| {
         let Some(left) = pair.first() else {
             return false;

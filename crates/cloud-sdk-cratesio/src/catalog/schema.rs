@@ -6,12 +6,15 @@ pub(crate) enum Node {
     Null,
     Bool,
     Integer(u64),
+    PositiveInt64,
     Text,
     Timestamp,
     Enum(&'static [&'static str]),
     Array(usize),
     Nullable(usize),
     OneOf(&'static [usize]),
+    Both(usize, usize),
+    Notable(usize, usize),
     Object(&'static [(&'static str, usize, bool)], Option<usize>),
 }
 pub(super) fn validate(value: &Value, id: usize, depth: usize) -> Result<(), Error> {
@@ -37,6 +40,11 @@ pub(crate) fn validate_table(
         Node::Integer(maximum) => {
             value.count(*maximum)?;
         }
+        Node::PositiveInt64 => {
+            if value.count(i64::MAX as u64)? == 0 {
+                return Err(Error::Value);
+            }
+        }
         Node::Text => {
             value.with_text(|_| ())?;
         }
@@ -56,6 +64,22 @@ pub(crate) fn validate_table(
         Node::Nullable(child) => {
             if !value.is_null() {
                 validate_table(value, *child, next, nodes)?;
+            }
+        }
+        Node::Both(base, extension) => {
+            validate_table(value, *base, next, nodes)?;
+            validate_table(value, *extension, next, nodes)?;
+        }
+        Node::Notable(failed, files) => {
+            if value.get("status")?.is_some() {
+                for key in ["bins", "build", "lib", "readme", "changelog"] {
+                    if value.get(key)?.is_some() {
+                        return Err(Error::Schema);
+                    }
+                }
+                validate_table(value, *failed, next, nodes)?;
+            } else {
+                validate_table(value, *files, next, nodes)?;
             }
         }
         Node::OneOf(choices) => {

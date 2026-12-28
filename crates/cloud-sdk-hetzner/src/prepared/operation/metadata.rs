@@ -18,6 +18,11 @@ pub(crate) fn operation_metadata(
             RequestSemantics::Safe,
             RetryEligibility::ExplicitPolicy,
         ),
+        OperationClass::IdempotentCostUpdate => (
+            OperationImpact::Mutation,
+            RequestSemantics::Idempotent,
+            RetryEligibility::Never,
+        ),
         OperationClass::IdempotentMutation => (
             OperationImpact::Mutation,
             RequestSemantics::Idempotent,

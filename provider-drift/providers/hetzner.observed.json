@@ -28,9 +28,9 @@
       {
         "id": "operation-policy",
         "values": {
+          "mutation_authority": "required",
           "path": "docs/OPERATION_ASSOCIATIONS.tsv",
-          "sha256": "8055983dce5b2007f917c0112999a1b66c1791d96db6adf2e3cb55f05beb4c27",
-          "mutation_authority": "required"
+          "sha256": "9e1de25edc3cb58f756d2822f03b6c72d8e913094ed5dc7b60687cb147495794"
         }
       }
     ],
@@ -80,11 +80,11 @@
           "evidence": [
             {
               "path": "crates/cloud-sdk-hetzner/src/prepared/wire_policy.rs",
-              "sha256": "418ca536c0a72bb982fb5e8023369b81a2ac3289388e2db024f296dacf603c65"
+              "sha256": "7c9d612567dca97f531ec249997204b0fdacb772c55eb4eb0a3debaf2e942d83"
             },
             {
               "path": "crates/cloud-sdk-hetzner/src/prepared/operation.rs",
-              "sha256": "8afcad8017d3700205d3b1c6e9839b80ae318cd828fcee51cffac46b4589c651"
+              "sha256": "cd6118c04cd6b38c87e0ee352723c7429c253c0aed635fd5d64d38a30a0f3d97"
             }
           ],
           "request_id": "operation_policy",
@@ -112,7 +112,7 @@
         "id": "operation-policy",
         "values": {
           "path": "docs/OPERATION_ASSOCIATIONS.tsv",
-          "sha256": "8055983dce5b2007f917c0112999a1b66c1791d96db6adf2e3cb55f05beb4c27"
+          "sha256": "9e1de25edc3cb58f756d2822f03b6c72d8e913094ed5dc7b60687cb147495794"
         }
       }
     ],
@@ -120,18 +120,18 @@
       {
         "id": "active-operation-lock",
         "values": {
-          "count": 222,
+          "active_count": 219,
+          "count": 232,
           "path": "docs/API_FINGERPRINTS.tsv",
-          "sha256": "862dc00b0b80c8f319b0c56ae41d6fbd9c01bb935453ed90e08c2c10aa97fdcb",
-          "active_count": 209
+          "sha256": "6eed0192caef4ed4833daf4909b03291f5f5d683499f4c37bb1a9cbbe42bb1ba"
         }
       },
       {
         "id": "response-binding-lock",
         "values": {
-          "count": 209,
+          "count": 219,
           "path": "crates/cloud-sdk-hetzner/src/serde/response_operations.tsv",
-          "sha256": "1f5bde6832ffa703e917a3d247c7fc5c25119621aaa8c3bd6965ab426733e84e"
+          "sha256": "f45309d4d598b8ef40725777f17b1d414ebb04c886b95e344f7f7daeeb5b1580"
         }
       }
     ],
@@ -161,13 +161,13 @@
       {
         "id": "operation-policy",
         "values": {
-          "path": "docs/OPERATION_ASSOCIATIONS.tsv",
-          "sha256": "8055983dce5b2007f917c0112999a1b66c1791d96db6adf2e3cb55f05beb4c27",
           "delivery_phases": [
             "not_sent",
             "possibly_sent",
             "response_started"
-          ]
+          ],
+          "path": "docs/OPERATION_ASSOCIATIONS.tsv",
+          "sha256": "9e1de25edc3cb58f756d2822f03b6c72d8e913094ed5dc7b60687cb147495794"
         }
       }
     ],
@@ -192,13 +192,13 @@
     {
       "id": "cloud-openapi",
       "max_bytes": 33554432,
-      "sha256": "592b22eb5a71b960d4d4b9cd13a026f8948828bf7ca7c5d88ea73ce9259b0fd5",
+      "sha256": "e0d3fd939e2594d3f68a599f9f8776eea873a9b16e591e19e58ed07c132a83e4",
       "url": "https://docs.hetzner.cloud/cloud.spec.json"
     },
     {
       "id": "storage-openapi",
       "max_bytes": 33554432,
-      "sha256": "0afcd318330d18896104f6f99459e41692956665ce45c11b8b304391a651e0f8",
+      "sha256": "09b79a37d048c8fd95b7c9f5c2ecf1ea6a34861d446e34f45f13027c78dacf8f",
       "url": "https://docs.hetzner.cloud/hetzner.spec.json"
     }
   ]

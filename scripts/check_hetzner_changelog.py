@@ -21,11 +21,11 @@ LOCK_DOCUMENT = ROOT / "docs" / "HETZNER_CHANGELOG_LOCK.md"
 SOURCE_URL = "https://docs.hetzner.cloud/changelog/feed.rss"
 SELF_URL = "https://docs.hetzner.cloud/changelog/rss"
 PINNED_SEMANTIC_SHA256 = (
-    "4d90c175aa281e7254db8b4304c4e2afa306cbf7e90025cf65eed9733822e094"
+    "ad6f7077bd96b5747c17c7d867b51110f3b6b1f9906eb22f271ef776fa93af9b"
 )
 PINNED_LATEST_GUID = (
     "https://docs.hetzner.cloud/changelog#"
-    "2026-09-23-primary-ips-unassigned"
+    "2026-12-01-inference-api"
 )
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 CONNECT_TIMEOUT_SECONDS = 10

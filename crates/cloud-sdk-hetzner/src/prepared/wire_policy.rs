@@ -9,7 +9,9 @@ use cloud_sdk::transport::{
 use crate::endpoint::{
     ApiSurface, EndpointGroup, official_endpoint_identity, official_endpoint_policy,
 };
-use crate::identity::{CloudService, DnsService, SecurityService, StorageService};
+use crate::identity::{
+    CloudService, DnsService, InferenceService, SecurityService, StorageService,
+};
 use crate::request::ApiBaseUrl;
 
 use super::{HetznerPreparationError, ResponseProfile};
@@ -25,9 +27,29 @@ const ADMITTED_RESPONSE_HEADERS: [&str; 6] = [
     "retry-after",
 ];
 
+#[derive(Clone, Copy)]
+pub(crate) enum WireGroup {
+    Resource(EndpointGroup),
+    Inference,
+}
+
+impl From<EndpointGroup> for WireGroup {
+    fn from(group: EndpointGroup) -> Self {
+        Self::Resource(group)
+    }
+}
+
 pub(crate) fn provider_service(
-    group: EndpointGroup,
+    group: impl Into<WireGroup>,
 ) -> Result<ProviderService<'static>, HetznerPreparationError> {
+    let group = match group.into() {
+        WireGroup::Resource(group) => group,
+        WireGroup::Inference => {
+            return official_endpoint_policy(ApiBaseUrl::HetznerV1)
+                .map(ProviderService::from_marker::<InferenceService>)
+                .map_err(HetznerPreparationError::InvalidOfficialEndpoint);
+        }
+    };
     let policy = official_endpoint_policy(group.api_base_url())
         .map_err(HetznerPreparationError::InvalidOfficialEndpoint)?;
     Ok(match group.surface() {

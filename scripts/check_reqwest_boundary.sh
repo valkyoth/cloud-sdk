@@ -42,16 +42,16 @@ fi
 blocking_tree=$(cargo tree -p cloud-sdk-reqwest --no-default-features \
     --features blocking-rustls --edges normal)
 for dependency in \
-    'http v1.5.0' \
-    'base64-ng v2.0.4' \
+    'http v1.6.0' \
+    'base64-ng v2.1.4' \
     'http-body-util v0.1.5' \
-    'hyper v1.11.1' \
-    'hyper-rustls v0.27.10' \
-    'hyper-util v0.1.21' \
+    'hyper v1.13.1' \
+    'hyper-rustls v0.27.11' \
+    'hyper-util v0.1.22' \
     'reqwest v0.13.5' \
-    'cloud-sdk-sanitization v1.1.0' \
-    'sanitization v2.1.0' \
-    'rustls v0.23.45'; do
+    'cloud-sdk-sanitization v1.1.4' \
+    'sanitization v2.2.2' \
+    'rustls v0.23.49'; do
     if ! printf '%s\n' "$blocking_tree" | grep -Fq "$dependency"; then
         echo "reqwest boundary: admitted dependency $dependency is missing" >&2
         exit 1
@@ -67,17 +67,17 @@ fi
 async_tree=$(cargo tree -p cloud-sdk-reqwest --no-default-features \
     --features async-rustls --edges normal)
 for dependency in \
-    'bytes v1.12.1' \
-    'base64-ng v2.0.4' \
+    'bytes v1.12.2' \
+    'base64-ng v2.1.4' \
     'http-body-util v0.1.5' \
-    'hyper v1.11.1' \
-    'hyper-rustls v0.27.10' \
-    'hyper-util v0.1.21' \
+    'hyper v1.13.1' \
+    'hyper-rustls v0.27.11' \
+    'hyper-util v0.1.22' \
     'reqwest v0.13.5' \
-    'tokio v1.53.1' \
-    'cloud-sdk-sanitization v1.1.0' \
-    'sanitization v2.1.0' \
-    'rustls v0.23.45'; do
+    'tokio v1.55.0' \
+    'cloud-sdk-sanitization v1.1.4' \
+    'sanitization v2.2.2' \
+    'rustls v0.23.49'; do
     if ! printf '%s\n' "$async_tree" | grep -Fq "$dependency"; then
         echo "reqwest boundary: admitted async dependency $dependency is missing" >&2
         exit 1

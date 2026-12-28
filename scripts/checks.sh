@@ -23,7 +23,7 @@ scripts/test-release-provenance.py
 scripts/test-latest-tools.py
 scripts/test-rustsec-advisories.py
 scripts/test-dependency-review.py
-scripts/check_dependency_review.py v1.0.0 1.1.0 docs/DEPENDENCY_REVIEW.md
+scripts/check_dependency_review.py v1.1.3 1.1.4 docs/DEPENDENCY_REVIEW.md
 scripts/test-exact-dependency-pins.py
 scripts/check_exact_dependency_pins.py
 scripts/check_review_digests.py
@@ -186,6 +186,7 @@ scripts/generate_cloud_client_methods.py --check
 scripts/generate_dns_client_methods.py --check
 scripts/generate_security_client_methods.py --check
 scripts/generate_storage_client_methods.py --check
+scripts/generate_storage_client_methods.py --inference --check
 scripts/test-cloud-client-methods.py
 scripts/test-dns-client-methods.py
 scripts/test-security-client-methods.py
@@ -205,6 +206,7 @@ scripts/test-hetzner-wire-migration.py
 scripts/release_crates.py --check
 scripts/validate-release-train.py
 scripts/test-release-crates.py
+python3 scripts/test-crates-io-transport.py
 scripts/test-release-train.py
 scripts/test-release-state.py
 cargo package -p cloud-sdk --allow-dirty \

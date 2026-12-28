@@ -1,12 +1,34 @@
 # Hetzner API Source Lock
 
-Status: current source lock reviewed for the unreleased `1.1.0` candidate.
+The December 25 snapshot adds Cloud floating IP filtering and load balancer
+type sorting (462 combined parameter declarations). Network member response
+fields and RRSet comment update constraints remain covered. Console
+lists the resource ID and the token-scoped model's parent ID as required but
+omits their property schemas. Its response examples use integer IDs; the SDK
+enforces its bounded positive resource ID policy for these fields.
 
-Retrieved: 2026-09-26
+Retrieved: 2026-12-25
 Reference page: <https://docs.hetzner.cloud/reference/cloud>
 Changelog page: <https://docs.hetzner.cloud/changelog>
 
 ## Locked Specs
+
+Volume creation and attachment now send a typed server `assignee` object, not
+the retiring `server` field. Responses include a nullable assignee. Six paths
+to legacy `deprecated` fields are gone from the derived schema; old responses
+are still checked if those fields are present. The Console spec did not change.
+
+### Reviewed Live Drift (2026-10-22)
+
+The inventory remains 222 operations, 209 active, with 444 parameter declarations.
+Load-balancer creation adds existing Primary IP selection through `public_net`.
+IPv4/IPv6 response objects now require nullable `id` and boolean `blocked` fields.
+Deletion changes from 204 with no body to 201 with an action; the operation
+association and checked response contract now follow that upstream change.
+Explicit page/per-page bounds match existing SDK validation. DNS pointer
+required/null semantics remain unchanged. Robot and Server Metadata are unchanged.
+The lock, generated request/response tables and fixtures are refreshed together.
+No authenticated or mutating API calls were used for this review.
 
 ### Reviewed Live Drift (2026-09-26)
 
@@ -68,14 +90,14 @@ Commit 8's pentest range; it is not publication authorization.
 
 | API | URL | OpenAPI | Title | Spec Version | Paths | Operations | SHA-256 | Last-Modified | ETag | Content-Length |
 | --- | --- | --- | --- | --- | ---: | ---: | --- | --- | --- | ---: |
-| `cloud` | <https://docs.hetzner.cloud/cloud.spec.json> | `3.1.2` | `Hetzner Cloud API` | `1.0.0` | 152 | 190 | `592b22eb5a71b960d4d4b9cd13a026f8948828bf7ca7c5d88ea73ce9259b0fd5` | not recorded | not recorded | 3508428 |
-| `hetzner` | <https://docs.hetzner.cloud/hetzner.spec.json> | `3.1.2` | `Hetzner API` | `1.0.0` | 23 | 32 | `0afcd318330d18896104f6f99459e41692956665ce45c11b8b304391a651e0f8` | `Tue, 08 Sep 2026 10:31:03 GMT` | `W/"7ed90-1a080923f95"` | 519568 |
+| `cloud` | <https://docs.hetzner.cloud/cloud.spec.json> | `3.1.2` | `Hetzner Cloud API` | `1.0.0` | 152 | 190 | `e0d3fd939e2594d3f68a599f9f8776eea873a9b16e591e19e58ed07c132a83e4` | not recorded | not recorded | 3539881 |
+| `hetzner` | <https://docs.hetzner.cloud/hetzner.spec.json> | `3.1.2` | `Hetzner API` | `1.0.0` | 30 | 42 | `09b79a37d048c8fd95b7c9f5c2ecf1ea6a34861d446e34f45f13027c78dacf8f` | not recorded | not recorded | 758083 |
 
-Total source-locked operations: 222 (`cloud`: 190, `hetzner`: 32).
+Total source-locked operations: 232 (`cloud`: 190, `hetzner`: 42).
 
 The rendered documentation page configures these machine-readable specs for the
 client-side API reference. `cloud.spec.json` covers the Cloud and DNS API
-surface. `hetzner.spec.json` currently covers Storage Box operations.
+surface. `hetzner.spec.json` covers Storage Box and Inference management operations.
 
 ## Drift Detection
 
@@ -83,7 +105,7 @@ Locked operation fingerprints live in `docs/API_FINGERPRINTS.tsv`. Locked
 component schema fingerprints live in `docs/API_SCHEMA_FINGERPRINTS.tsv`.
 The prose-only canonical Server Metadata routes and response fields live in
 `docs/METADATA_FINGERPRINTS.tsv`.
-The 444 effective path, query, header, and cookie parameter contracts live in
+The 446 effective path, query, header, and cookie parameter contracts live in
 `docs/API_PARAMETER_FINGERPRINTS.tsv`. Each row preserves operation ownership,
 requiredness, scalar/array and item types, format, effective OpenAPI
 style/explode encoding, enum values, bounds, and a semantic parameter digest.

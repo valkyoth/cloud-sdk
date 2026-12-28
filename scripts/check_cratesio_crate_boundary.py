@@ -62,24 +62,24 @@ CREDENTIAL_SOURCES = {
     for name in ("mod", "context", "context_tests", "kind", "material", "policy", "secret", "tests")
 }
 EXPECTED_WORKSPACE_DEPENDENCIES = {
-    "base64-ng": {"version": "=2.0.4", "default-features": False},
-    "spdx": {"version": "=0.13.5", "default-features": False},
+    "base64-ng": {"version": "=2.1.4", "default-features": False},
+    "spdx": {"version": "=0.13.8", "default-features": False},
     "cloud-sdk-sanitization": {
         "path": "crates/cloud-sdk-sanitization",
-        "version": "1.1.0",
+        "version": "1.1.4",
         "default-features": False,
     },
     "cloud-sdk": {
         "path": "crates/cloud-sdk",
-        "version": "1.1.0",
+        "version": "1.1.4",
         "default-features": False,
     },
     "serde": {
-        "version": "=1.0.229",
+        "version": "=1.0.230",
         "default-features": False,
         "features": ["alloc", "derive"],
     },
-    "serde_json": {"version": "=1.0.151", "default-features": False,
+    "serde_json": {"version": "=1.0.157", "default-features": False,
         "features": ["alloc"]},
 }
 
@@ -165,7 +165,7 @@ def validate(root: Path) -> None:
     package = manifest.get("package", {})
     if package.get("name") != "cloud-sdk-cratesio":
         raise BoundaryError("provider package name changed")
-    if package.get("version") != "1.1.0":
+    if package.get("version") != "1.1.4":
         raise BoundaryError("provider candidate version changed")
     for field, expected in EXPECTED_AUTO_TARGETS.items():
         if package.get(field) is not expected:
@@ -203,7 +203,7 @@ def validate(root: Path) -> None:
     expected_sources = {
         "lib.rs",
         *(f"client/{name}.rs" for name in ("mod", "blocking", "buffers", "tests")),
-        *(f"client/{name}.rs" for name in ("prepared", "asynchronous", "asynchronous/runner", "asynchronous/catalog", "asynchronous/tests", "asynchronous/tests/lifecycle", "asynchronous/tests/operations", "asynchronous/tests/catalog", "asynchronous/tests/secret_paths")),
+        *(f"client/{name}.rs" for name in ("prepared", "asynchronous", "asynchronous/runner", "asynchronous/catalog", "asynchronous/tests", "asynchronous/tests/lifecycle", "asynchronous/tests/operations", "asynchronous/tests/catalog", "asynchronous/tests/secret_paths", "asynchronous/tests/target_cleanup")),
         "client/asynchronous/tests/coverage.rs",
         "client/asynchronous/tests/coverage_routes.rs",
         "client/asynchronous/tests/cargo.rs",
@@ -250,7 +250,7 @@ def validate(root: Path) -> None:
         *(f"versions/{name}.rs" for name in ("mod", "request", "models", "decode", "schema_table", "client", "client/tests", "tests", "tests/pagination")),
         *(f"downloads/{name}.rs" for name in ("mod", "request", "models", "decode", "schema_table", "client", "client/tests", "tests", "artifact", "artifact/asynchronous", "artifact/tests")),
         *(f"accounts/{name}.rs" for name in ("mod", "request", "models", "decode", "schema_table", "client", "client/tests", "tests")),
-        *(f"accounts/personal/{name}.rs" for name in ("mod", "request", "permit", "decode", "schema_table", "client", "tests", "tests/execution", "tests/admission")),
+        *(f"accounts/personal/{name}.rs" for name in ("mod", "request", "permit", "decode", "schema_table", "client", "tests", "tests/execution", "tests/admission", "invitations")),
         *(f"accounts/tokens/{name}.rs" for name in ("mod", "request", "models", "decode", "schema_table", "client", "tests", "tests/execution")),
         *(f"settings/{name}.rs" for name in ("mod", "request", "decode", "schema_table", "client", "tests", "tests/execution")),
         *(f"wire/{name}.rs" for name in (

@@ -35,6 +35,7 @@ pub(super) fn validate_pattern(value: &Value, pattern: &str) -> Result<(), Respo
         return Ok(());
     }
     let validator: fn(&str) -> bool = match pattern {
+        "^[a-z0-9._-]+$" => |s| crate::inference::TokenName::new(s).is_ok(),
         "^[a-z0-9]+(-?[a-z0-9]*)*$" => valid_lowercase_identifier,
         r"^\S(.*\S)?$" => valid_trimmed_text,
         _ => return Err(ResponseModelError::SchemaMismatch),

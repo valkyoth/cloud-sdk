@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.1.4 - Candidate
+
+- Prepare for the February 2027 crates.io metadata defaults and validate notable files.
+- Add Hetzner floating IP filtering and load balancer type sorting.
+- Refresh dependencies and develop on Rust 1.101.0. See the [release notes](release-notes/RELEASE_NOTES_1.1.4.md).
+
+## 1.1.3
+
+- Update Rust to 1.100.1, Cargo Deny to 0.22.2, and refresh compatible dependencies.
+- See the [maintenance and upstream drift notes](release-notes/RELEASE_NOTES_1.1.3.md).
+
+## 1.1.2
+
+- Develop and test on Rust 1.100.0 with an MSRV of 1.92.
+- Refresh dependency pins, TLS roots, fuzz tooling and CI security tools.
+- Use Hetzner Volume assignees and track the retiring Robot traffic-warning routes.
+- Support scoped crates.io invitation listing and updates in all three execution modes.
+- See the [maintenance release notes](release-notes/RELEASE_NOTES_1.1.2.md).
+
+## 1.1.1
+
+- Refresh TLS trust roots and certificate verification, addressing
+  RUSTSEC-2026-0381 and RUSTSEC-2026-0382; thanks to the reporter of PR #14.
+- Update dependencies and develop on Rust 1.99.1 while preserving MSRV 1.92.
+- Follow Hetzner's load-balancer Primary IP and asynchronous deletion changes.
+- Refresh crates.io schema evidence; its 51-operation scope is unchanged.
+- See [maintenance release notes](release-notes/RELEASE_NOTES_1.1.1.md).
+
+## 1.1.0
+
+- Add the reviewed public crates.io API and Cargo registry workflows.
+- See [release notes](release-notes/RELEASE_NOTES_1.1.0.md).
+
+## 1.0.0
+
+- First stable provider-neutral foundation and Hetzner Cloud/Robot SDK.
+- See [release notes](release-notes/RELEASE_NOTES_1.0.0.md).
+
 ## 0.100.0 - 2026-08-19
 
 - Completed the cumulative v0.96-v0.100 request-fidelity, Server Metadata,

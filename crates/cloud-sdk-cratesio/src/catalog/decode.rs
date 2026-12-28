@@ -113,8 +113,13 @@ impl CatalogRequest<'_> {
             Parameter::Include(s) => Some(s.values()),
             _ => None,
         });
-        let selected =
-            |which| includes.is_none_or(|s| s.contains(&Include::Full) || s.contains(&which));
+        // From 2027-02-01 the implicit response omits all three expansions.
+        // Accept either complete default, never a partial or explicit mismatch.
+        let selected = |which| {
+            includes.map_or(versions.is_some(), |s| {
+                s.contains(&Include::Full) || s.contains(&which)
+            })
+        };
         if keywords.is_some() != selected(Include::Keywords)
             || categories.is_some() != selected(Include::Categories)
         {

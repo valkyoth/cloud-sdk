@@ -9,7 +9,7 @@ from pathlib import Path
 from check_api_matrix_coverage import parse_operations
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_ACTIVE = 209
+EXPECTED_ACTIVE = 219
 
 FILES = {
     "core_prepared": "crates/cloud-sdk/src/operation/prepared.rs",
@@ -49,14 +49,14 @@ REQUIRED = {
         "pub const fn max_body_bytes",
     ],
     "provider_operation": [
-        "fn endpoint_group(self) -> EndpointGroup;",
+        "fn endpoint_group(self) -> super::WireGroup;",
         "provider_service(endpoint.endpoint_group())",
         "authentication_policy(service, endpoint.api_base_url())",
         "raw_response_policy(profile)",
         "PreparedRequest::new(",
     ],
     "provider_endpoints": [
-        "fn endpoint_group(self) -> crate::EndpointGroup",
+        "fn endpoint_group(self) -> crate::prepared::WireGroup",
         "<$type>::endpoint_group(self)",
     ],
     "provider_policy": [

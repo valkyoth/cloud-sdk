@@ -120,6 +120,7 @@ impl FloatingIpEndpoint {
 /// Floating IP list request.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct FloatingIpListRequest<'a> {
+    ip: Option<FloatingIpAddress<'a>>,
     name: Option<FloatingIpName<'a>>,
     label_selector: Option<LabelSelector<'a>>,
     page: Option<Page>,
@@ -132,12 +133,20 @@ impl<'a> FloatingIpListRequest<'a> {
     #[must_use]
     pub const fn new() -> Self {
         Self {
+            ip: None,
             name: None,
             label_selector: None,
             page: None,
             per_page: None,
             sort: None,
         }
+    }
+
+    /// Filters by an exact IP address.
+    #[must_use]
+    pub const fn with_ip(mut self, ip: FloatingIpAddress<'a>) -> Self {
+        self.ip = Some(ip);
+        self
     }
 
     /// Sets exact name filtering.
@@ -178,6 +187,9 @@ impl<'a> FloatingIpListRequest<'a> {
     /// Writes the query string into a caller-owned buffer.
     pub fn write_query(self, output: &mut [u8]) -> Result<usize, FloatingIpRequestError> {
         encode_query(output, |writer, first| {
+            if let Some(ip) = self.ip {
+                writer.query_pair(first, "ip", ip.as_str())?;
+            }
             if let Some(selector) = self.label_selector {
                 writer.query_pair(first, "label_selector", selector.as_str())?;
             }

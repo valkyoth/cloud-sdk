@@ -26,7 +26,10 @@ fn external_consumer_enumerates_dynamic_metadata() -> Result<(), Box<dyn core::e
         .ok_or(DiscoveryError::Schema)?;
     meta.insert(
         "release_tracks".into(),
-        json!({"1": {"highest": "1.0.0"}, "2": {"highest": "2.0.0"}}),
+        json!({"1": {"highest": "1.0.0", "count": 42, "yanked": false,
+                     "first_published":"2019-12-13T13:46:41Z", "last_published":"2026-07-20T17:06:09Z"},
+               "2": {"highest": "2.0.0", "count": 1, "yanked": true,
+                     "first_published":"2026-07-20T17:06:09Z", "last_published":"2026-07-20T17:06:09Z"}}),
     );
     meta.insert("future_empty".into(), json!({}));
     let wire = serde_json::to_vec(&value)?;

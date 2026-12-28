@@ -3,7 +3,7 @@
 import copy
 import json
 
-from generate_cratesio_catalog import OUTPUT, PATHS, expanded_example, render
+from generate_cratesio_catalog import OUTPUT, PATHS, expanded_example, projection, render
 
 
 def rejected(call):
@@ -33,7 +33,23 @@ def document():
 
 
 def main():
+    source = document()
+    schemas = source["components"]["schemas"]
+    schemas["NotableFile"] = {"type": "object"}
+    parts = [{"$ref": "#/components/schemas/NotableFile"}, {"type": "object"}]
+    assert "Node::Both" in projection(source, {"TARGET": {"allOf": parts}})
+    for bad in (parts[:1], parts + [{}], list(reversed(parts)), [parts[0], {"type": "string"}]):
+        rejected(lambda: projection(source, {"TARGET": {"allOf": bad}}))
+    rejected(lambda: projection(source, {"TARGET": {"allOf": parts, "oneOf": []}}))
+    schemas["NotableFilesAnalysis"] = {"oneOf": [{"type": "string"}]}
+    rejected(lambda: projection(source, {"FILES": schemas["NotableFilesAnalysis"]}))
+    positive = {"type": "integer", "format": "int64", "minimum": 1}
+    assert "Node::PositiveInt64" in projection(document(), {"COUNT": positive})
+    for change in ({"minimum": True}, {"minimum": 1.0}, {"minimum": 2}, {"type": "string"},
+                   {"format": "int32"}, {"maximum": 10}, {"oneOf": []}, {"enum": [1]}):
+        rejected(lambda: projection(document(), {"COUNT": positive | change}))
     one_of_constraints()
+    enum_examples()
     source = document()
     table, fixtures = render(source)
     assert "Node::Object" in table and "Node::Integer" in table
@@ -63,7 +79,17 @@ def main():
     del mutated["paths"][PATHS["list_crates"]]
     rejected(lambda: render(mutated))
     assert {p.name for p in (OUTPUT / "fixtures").glob("*.json")} == set(fixtures)
-    print("6 catalog schema and fixture regression groups passed.")
+    print("7 catalog schema and fixture regression groups passed.")
+
+
+def enum_examples():
+    branch = {"type": "object", "required": ["provider"], "properties": {
+        "provider": {"type": "string", "enum": ["github", "gitlab"]}}}
+    assert expanded_example({"oneOf": [branch, {"type": "null"}]}, {}) == {
+        "provider": "github"}
+    assert expanded_example({"oneOf": [{"type": "null"}, branch]}, {}) is None
+    for choices in ([], None, "github", [1]):
+        rejected(lambda: expanded_example({"type": "string", "enum": choices}, {}))
 
 
 def one_of_constraints():

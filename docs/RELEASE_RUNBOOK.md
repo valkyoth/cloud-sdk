@@ -113,6 +113,25 @@ crates.io wait aborts the remaining sequence. Clean-tree checks explicitly
 request all untracked files and do not trust repository Git status display
 configuration.
 
+After the initial confirmation, each selected package gets a Cargo publish
+dry run and a fresh local archive checksum. The publisher checks the crates.io
+sparse index immediately after upload, including the last crate. It proceeds
+only when the exact version is visible, not yanked, and matches that SHA-256.
+There is no per-crate Enter prompt. The script's own `--dry-run` only prints
+the planned uploads and does not poll the registry.
+
+Missing versions are polled every ten seconds for up to 31 checks. Explicit
+HTTP 429 responses honor the registry delay (minimum 60 seconds for reads,
+120 for uploads), with at most four attempts and a ten-minute retry budget
+per upload or index confirmation. Before retrying an upload the script checks
+the index and revalidates the signed checkout. Timeouts and ambiguous upload
+errors stop the sequence rather than repeating a potentially successful write.
+
+After checking the registry, resume from the first unpublished selected crate
+with `scripts/release_crates.py --start-at PACKAGE` on the same signed tag.
+Earlier selected packages are verified against fresh archive checksums before
+any new upload. Investigate checksum mismatches instead of bypassing them.
+
 Repository checks also extract the generated `cloud-sdk-reqwest` crate and
 compile its deterministic-root tests with `--locked`. FIPS is absent and
 checked by the Brynja deferment gate. Package generation and extracted-crate compilation use fresh,
