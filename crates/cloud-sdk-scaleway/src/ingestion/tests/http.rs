@@ -2,9 +2,11 @@ use super::*;
 
 mod binding;
 mod cancellation;
+mod cost;
 mod executor;
 mod failures;
 use crate::{
+    cost::tests::approval,
     credentials::{CredentialSnapshot, Credentials, ProductToken},
     identity::{ProjectId, Region, ResourceId},
 };
@@ -90,12 +92,16 @@ impl<'a> Fixture<'a> {
     }
 
     fn call(&self) -> Submission<'_, Self> {
+        self.proposal().confirm_mutation_and_cost(approval())
+    }
+
+    fn proposal(&self) -> Proposal<'_, Self> {
         let client = valid(Client::new(self.source, self));
         let proposal = valid(client.prepare(valid(parse(self.format, self.input)), limits()));
         assert_eq!(proposal.source(), self.source);
         assert_eq!(proposal.batch().format(), self.format);
         assert_eq!(proposal.policy().kind(), StreamKind::FiniteUpload);
-        proposal.confirm_mutation_and_cost()
+        proposal
     }
 
     fn check(&self, transfer: &PreparedTransfer<'_>, raw: RawResponsePolicy<'_>) {

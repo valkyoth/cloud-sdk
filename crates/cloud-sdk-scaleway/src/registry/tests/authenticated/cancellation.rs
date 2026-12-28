@@ -187,10 +187,18 @@ fn staged_patch_and_final_put_do_not_advance_without_checked_eof() {
                 };
                 if finish {
                     let write = valid(client.finish_stream(upload, &mut source, limits()));
-                    cancel_push(write.confirm_mutation_and_cost(), local, prefix.is_none());
+                    cancel_push(
+                        write.confirm_mutation_and_cost(approval()),
+                        local,
+                        prefix.is_none(),
+                    );
                 } else {
                     let write = valid(client.append_stream(upload, 2, &mut source, limits()));
-                    cancel_push(write.confirm_mutation_and_cost(), local, prefix.is_none());
+                    cancel_push(
+                        write.confirm_mutation_and_cost(approval()),
+                        local,
+                        prefix.is_none(),
+                    );
                 }
                 let reads = prefix.map_or(0, |bytes| if bytes.is_empty() { 1 } else { 2 });
                 assert_eq!(source.reads, reads);

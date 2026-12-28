@@ -37,6 +37,8 @@ pub enum Error {
     Binding,
     /// Invalid request or transport policy.
     Policy,
+    /// The one-attempt cost review did not authorize dispatch.
+    Cost(cloud_sdk::operation::ExecutionPermitError),
     /// Capacity, allocation, parsing or arithmetic bound reached.
     Limit,
     /// Adapter failed. Inspect the outer delivery phase and status.
@@ -68,6 +70,7 @@ impl fmt::Display for Error {
             Self::Range => "invalid upload range or chunk length",
             Self::Binding => "registry binding mismatch",
             Self::Policy => "registry policy rejected the request",
+            Self::Cost(_) => "registry cost approval rejected",
             Self::Limit => "registry capacity exceeded",
             Self::Transport => "registry transport failed",
             Self::Source => "registry upload source failed",

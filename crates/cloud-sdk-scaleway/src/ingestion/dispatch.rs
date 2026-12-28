@@ -1,6 +1,8 @@
-use super::{Error, Failure, Receipt, Submission, batch::Storage, request, response};
+use super::{Error, Failure, Proposal, Receipt, Submission, batch::Storage, request, response};
 use crate::credentials::{CredentialDispatch, CredentialSnapshot, ProductToken};
+use crate::workflow::OperationPolicy;
 use cloud_sdk::{
+    Method,
     authentication::{CredentialTimestamp, MAX_SCOPE_VALUE_BYTES},
     operation::PreparedRequest,
     rate_limit::WallClockTimestamp,
@@ -58,7 +60,7 @@ impl AsyncStreamSource for Body<'_> {
 }
 
 fn authorize<'a>(
-    call: &Submission<'a, impl BoundTransport + ?Sized>,
+    call: &Proposal<'a, impl BoundTransport + ?Sized>,
     request: PreparedRequest<'a>,
     dispatch: &mut CredentialDispatch<'_, ProductToken>,
     now: CredentialTimestamp,
@@ -126,12 +128,18 @@ macro_rules! execute {
             return Err(not_sent(Error::Limit));
         }
         sanitize_bytes($scratch.as_mut_slice());
-        let source = $this.source;
-        source.destination().verify_transport($this.transport).map_err(|_| not_sent(Error::Binding))?;
-        let batch = &$this.batch;
+        let proposal = &$this.proposal;
+        let source = proposal.source;
+        source.destination().verify_transport(proposal.transport).map_err(|_| not_sent(Error::Binding))?;
+        let batch = &proposal.batch;
+        let operation = batch.format().operation();
+        let policy = OperationPolicy::new(
+            source.destination().service(), operation.id(), Method::Post,
+            request::metadata().map_err(not_sent)?,
+        );
         let mut audience = [0; MAX_SCOPE_VALUE_BYTES];
         let headers = request::headers(batch.format()).map_err(not_sent)?;
-        let prepared = request::prepare(source,batch.format().operation(),&headers,&mut audience)
+        let prepared = request::prepare(source,operation,&headers,&mut audience)
             .map_err(not_sent)?;
         let mut binding = [0; MAX_SCOPE_VALUE_BYTES];
         let scope = source.credential_scope(&mut binding).map_err(not_sent)?;
@@ -147,10 +155,16 @@ macro_rules! execute {
         let result = {
             let mut field = [0; MAX_HEADER_VALUE_BYTES];
             let mut field = SecretBuffer::new(&mut field);
-            match authorize(&$this,prepared,&mut dispatch,now,&mut field) {
+            let transfer = authorize(proposal,prepared,&mut dispatch,now,&mut field)
+                .and_then(|transfer| {
+                    $this.approval.spend(policy, source.destination(), prepared)
+                        .map_err(Error::Cost)?;
+                    Ok(transfer)
+                });
+            match transfer {
                 Err(error) => Err(not_sent(error)),
                 Ok(transfer) => {
-                    let result = $this.transport.$method(
+                    let result = proposal.transport.$method(
                         transfer,prepared.raw_response_policy(),&mut body,
                         $scratch.as_mut_slice(),response.writer(),
                     )$(.$wait)?;

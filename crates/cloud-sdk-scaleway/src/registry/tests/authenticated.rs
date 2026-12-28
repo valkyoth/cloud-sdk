@@ -3,6 +3,7 @@ use super::*;
 use cloud_sdk_sanitization::SecretBuffer;
 
 mod cancellation;
+mod cost;
 
 fn access<'a>(audience: &'a mut [u8], field: &'a mut [u8]) -> Access<'a> {
     let scope = valid(repository().destination().authentication(audience)).scope();
@@ -69,7 +70,7 @@ fn scoped_login_and_full_c10_push_pull_in_all_modes() {
         let mut audience = [0; 512];
         let mut field = *b"Basic bm9sb2dpbjpmaXh0dXJl";
         let auth = access(&mut audience, &mut field);
-        let call = valid(client.start_upload(blob)).confirm_mutation_and_cost();
+        let call = valid(client.start_upload(blob)).confirm_mutation_and_cost(approval());
         let upload = valid(match mode {
             Mode::Blocking => call.execute_blocking(auth),
             Mode::Send => send(call.execute_async(auth)),
@@ -80,12 +81,15 @@ fn scoped_login_and_full_c10_push_pull_in_all_modes() {
         let append = valid(client.append_stream(upload, 2, &mut first, limits()));
         assert_eq!(append.operation(), Operation::AppendChunk);
         assert_eq!(append.policy().framing(), StreamFraming::Declared(2));
-        let upload = valid(mode.stream(append.confirm_mutation_and_cost()));
+        let upload = valid(mode.stream(append.confirm_mutation_and_cost(approval())));
         assert_eq!(upload.offset(), 2);
         let mut last = Source(Some(b"c"));
         let close = valid(client.finish_stream(upload, &mut last, limits()));
         assert_eq!(close.repository(), repository());
-        assert_eq!(valid(mode.stream(close.confirm_mutation_and_cost())), blob);
+        assert_eq!(
+            valid(mode.stream(close.confirm_mutation_and_cost(approval()))),
+            blob
+        );
         let download = valid(Download::new(repository(), blob, limits()));
         let mut field = *b"Bearer fixture";
         let auth = access(&mut audience, &mut field);
@@ -130,7 +134,7 @@ fn no_commit_after_invalid_source_length_or_digest() {
             let upload = valid(Upload::start(repository(), blob, &path, None));
             let mut source = Source(Some(bytes));
             let call = valid(client.finish_stream(upload, &mut source, limits()));
-            let failure = invalid(mode.stream(call.confirm_mutation_and_cost()));
+            let failure = invalid(mode.stream(call.confirm_mutation_and_cost(approval())));
             assert_eq!(failure.phase(), DeliveryPhase::PossiblySent);
             assert_eq!(*failure.error(), expected);
         }

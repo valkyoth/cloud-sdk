@@ -42,7 +42,9 @@ fn generation_bound_patch_and_verified_download() {
     for mode in MODES {
         let adapter = Fixture::new(&steps);
         let upload = valid(Upload::start(repo, blob, &path, None));
-        let patch = valid(adapter.client().append_chunk(upload, b"ab")).confirm_mutation_and_cost();
+        let mut patch = valid(adapter.client().append_chunk(upload, b"ab"))
+            .confirm_mutation_and_cost(approval());
+        let cost = patch.approval.take();
         let fields = valid(patch.plan.headers());
         let mut audience = [0; 512];
         let request = valid(patch.plan.prepare(patch.body, &fields, &mut audience));
@@ -65,6 +67,7 @@ fn generation_bound_patch_and_verified_download() {
         let mut buffers = valid(dispatch::Buffers::new(request));
         let response = buffers.response();
         let mut scratch = [0xff; 8];
+        valid(patch.authorize_cost(cost, request));
         let checked = valid(match mode {
             Mode::Blocking => call.upload_body_blocking(&adapter, now, &mut scratch, response),
             Mode::Send => send(call.upload_body_async(&adapter, now, &mut scratch, response)),

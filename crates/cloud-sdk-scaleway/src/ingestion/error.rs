@@ -62,6 +62,8 @@ pub enum Error {
     Compression,
     /// The request, policy or credential header could not be prepared.
     Policy,
+    /// The one-attempt cost review did not authorize dispatch.
+    Cost(cloud_sdk::operation::ExecutionPermitError),
     /// Trusted executor failed. Check delivery phase before reconciliation.
     Transport,
     /// Incomplete upload or invalid acknowledgment. Do not infer success.
@@ -96,6 +98,7 @@ impl fmt::Display for Error {
             Self::Thrift => "invalid Jaeger batch",
             Self::Compression => "telemetry compression failed",
             Self::Policy => "Cockpit request policy rejected",
+            Self::Cost(_) => "Cockpit ingestion cost approval rejected",
             Self::Transport => "Cockpit transfer failed",
             Self::Acknowledgment => "invalid Cockpit acknowledgment",
             Self::Rejected { .. } => "Cockpit ingestion rejected",

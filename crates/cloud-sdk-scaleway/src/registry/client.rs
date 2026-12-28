@@ -1,9 +1,14 @@
 use core::fmt;
 
-use cloud_sdk::transport::{BoundTransport, MAX_RAW_RESPONSE_BODY_BYTES};
+use crate::{cost::CostApproval, workflow::OperationPolicy};
+use cloud_sdk::{
+    operation::PreparedRequest,
+    transport::{BoundTransport, MAX_RAW_RESPONSE_BODY_BYTES},
+};
 
 use super::{
-    Blob, BlobData, Digest, Error, Manifest, Metadata, Operation, Reference, Repository, Upload,
+    Blob, BlobData, Digest, Error, Failure, Manifest, Metadata, Operation, Reference, Repository,
+    Upload,
     request::{Action, Plan},
     response::{self, Decode},
     target::Target,
@@ -24,6 +29,7 @@ pub struct Call<'a, 'body, T: ?Sized, R> {
     pub(super) plan: Plan<'a>,
     pub(super) body: &'body [u8],
     pub(super) decode: Decode<'a, R>,
+    pub(super) approval: Option<CostApproval<'body>>,
 }
 
 /// An immutable proposed change. No execution method exists until the caller
@@ -50,10 +56,16 @@ impl<'a, 'body, T: ?Sized, R> Write<'a, 'body, T, R> {
         self.0.body.len()
     }
 
-    /// Confirms this immutable, single-attempt change only. This is local
-    /// intent, not IAM permission. Publishing by tag may move an existing tag.
-    pub fn confirm_mutation_and_cost(self) -> Call<'a, 'body, T, R> {
-        self.0
+    /// Consume one price review for this immutable change. The validity
+    /// interval is checked at dispatch. Publishing by tag may move an existing tag.
+    pub fn confirm_mutation_and_cost<'op>(self, approval: CostApproval<'op>) -> Call<'a, 'op, T, R>
+    where
+        'body: 'op,
+    {
+        Call {
+            approval: Some(approval),
+            ..self.0
+        }
     }
 }
 
@@ -62,6 +74,27 @@ impl<T: ?Sized, R> Call<'_, '_, T, R> {
     #[must_use]
     pub fn operation(&self) -> Operation {
         self.plan.action.operation()
+    }
+
+    pub(super) fn authorize_cost(
+        &self,
+        approval: Option<CostApproval<'_>>,
+        prepared: PreparedRequest<'_>,
+    ) -> Result<(), Failure> {
+        let op = self.operation();
+        let metadata = op.metadata().map_err(Failure::not_sent)?;
+        let destination = self.plan.repo.destination();
+        let policy = OperationPolicy::new(destination.service(), op.id(), op.method(), metadata);
+        match approval {
+            Some(approval) => approval
+                .spend(policy, destination, prepared)
+                .map_err(|error| Failure::not_sent(Error::Cost(error))),
+            None => policy
+                .bind(prepared)
+                .and_then(|bound| bound.read())
+                .map(|_| ())
+                .map_err(|_| Failure::not_sent(Error::Policy)),
+        }
     }
 }
 
@@ -97,6 +130,7 @@ impl<'a, T: BoundTransport + ?Sized> Client<'a, T> {
         decode: Decode<'a, R>,
     ) -> Call<'a, 'b, T, R> {
         Call {
+            approval: None,
             transport: self.transport,
             plan: Plan {
                 repo: self.repo,

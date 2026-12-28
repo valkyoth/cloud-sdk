@@ -59,7 +59,7 @@ pub(super) fn check_head_fetch_and_publish_exact_bytes_in_all_modes() {
         assert_eq!(write.operation(), Operation::PutManifest);
         assert_eq!(write.body_len(), MANIFEST.len());
         assert_eq!(write.repository(), repository());
-        let result = valid(mode.run(write.confirm_mutation_and_cost()));
+        let result = valid(mode.run(write.confirm_mutation_and_cost(approval())));
         assert_eq!(result, manifest.content());
         adapter.complete();
     }
@@ -368,19 +368,19 @@ fn prepared_policy_is_exact_and_never_implicitly_replayable() {
     inspect(&valid(client.head_manifest(tag)), Operation::HeadManifest);
     inspect(&valid(client.get_manifest(tag)), Operation::GetManifest);
     inspect(
-        &valid(client.start_upload(blob)).confirm_mutation_and_cost(),
+        &valid(client.start_upload(blob)).confirm_mutation_and_cost(approval()),
         Operation::StartUpload,
     );
     inspect(
-        &valid(client.append_chunk(upload(), b"a")).confirm_mutation_and_cost(),
+        &valid(client.append_chunk(upload(), b"a")).confirm_mutation_and_cost(approval()),
         Operation::AppendChunk,
     );
     inspect(
-        &valid(client.finish_upload(upload(), b"abc")).confirm_mutation_and_cost(),
+        &valid(client.finish_upload(upload(), b"abc")).confirm_mutation_and_cost(approval()),
         Operation::FinishUpload,
     );
     inspect(
-        &valid(client.put_manifest(tag, &manifest)).confirm_mutation_and_cost(),
+        &valid(client.put_manifest(tag, &manifest)).confirm_mutation_and_cost(approval()),
         Operation::PutManifest,
     );
     adapter.complete();

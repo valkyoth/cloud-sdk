@@ -64,13 +64,23 @@ recognize a built-in source just from a UUID. Keep [credential assignment](SCALE
 separate from operation selection. Do not derive the assignment from an
 incoming batch or a URL supplied by an exporter.
 
+Review the exact source, signal, records, transmitted length and possible
+partial acceptance. For each proposal supply a fresh
+`cloud_sdk_scaleway::cost::CostApproval`. Its core `PlanCost` requires a
+positive price no greater than the approved ceiling, in one currency and
+scale. Use independently established prices; do not assume zero or synthesize
+a charge. The byte and record checks below are separate application limits.
+Neither approval nor a receipt establishes the final bill or aggregate spend.
+
 ```rust
 use cloud_sdk::{
     authentication::{CredentialLifetime, CredentialTimestamp},
+    operation::{PermitClock, PermitValidity, PlanCost},
     rate_limit::WallClockTimestamp,
     transport::StreamLimits,
 };
 use cloud_sdk_scaleway::{
+    cost::CostApproval,
     credentials::{Credentials, ProductToken},
     identity::{ProjectId, Region, ResourceId},
     ingestion::{Batch, Client, Receipt, RequestTimeouts, Signal, Source},
@@ -81,6 +91,7 @@ fn submit_logs(
     project: ProjectId<'_>, assigned_id: ResourceId<'_>, target_id: ResourceId<'_>,
     token_input: &mut [u8], lifetime: CredentialLifetime, batch: Batch,
     clock: impl Fn() -> (CredentialTimestamp, WallClockTimestamp),
+    cost: PlanCost, validity: PermitValidity, permit_clock: &(dyn PermitClock + Sync),
 ) -> Result<Receipt, Box<dyn core::error::Error>> {
     let token = ProductToken::from_mut_bytes(token_input)?;
     let mut configured_host = [0; 128];
@@ -101,7 +112,8 @@ fn submit_logs(
         return Err("application ingestion budget exceeded".into());
     }
     let snapshot = owner.snapshot(scope, clock().0)?;
-    let receipt = proposal.confirm_mutation_and_cost()
+    let approval = CostApproval::new(cost, validity, permit_clock);
+    let receipt = proposal.confirm_mutation_and_cost(approval)
         .execute_blocking(&snapshot, clock, &mut [0; 8192])?;
     Ok(receipt)
 }
@@ -111,19 +123,27 @@ Retain the owner and the client for repeated **independently approved**
 attempts. Use a fresh monotonic credential time and a Unix wall-clock
 observation for HTTP dates. No implicit clock is consulted. For async
 Rustls use `source.async_adapter(timeouts)?` with a running runtime.
-The execution clock is sampled when the future runs.
+The execution clock is sampled when the future runs. The separate trusted
+`PermitClock` returns nondecreasing Unix seconds. Immediately before handing
+off the upload, the SDK checks the billable operation, scope and
+`issued_at <= now < expires_at`. An early or expired review fails with
+`Error::Cost` and `NotSent`, releases the credential reservation and sends
+no bytes. Dropping an unpolled future samples neither clock. The approval is
+consumed even on cancellation or rejection; expiry does not interrupt an
+already dispatched upload.
 
 ```rust
 # use cloud_sdk::{authentication::CredentialTimestamp, rate_limit::WallClockTimestamp,
 #     transport::AsyncTransferExecutor};
-# use cloud_sdk_scaleway::{credentials::{ProductToken, CredentialSnapshot},
+# use cloud_sdk_scaleway::{cost::CostApproval, credentials::{ProductToken, CredentialSnapshot},
 #     ingestion::{Failure, Proposal, Receipt}};
 # async fn send<T: AsyncTransferExecutor>(
 #     proposal: Proposal<'_, T>, snapshot: &CredentialSnapshot<'_, ProductToken>,
+#     approval: CostApproval<'_>,
 #     clock: impl FnOnce() -> (CredentialTimestamp, WallClockTimestamp) + Send,
 # ) -> Result<Receipt, Failure> {
 let mut scratch = [0; 8192];
-let call = proposal.confirm_mutation_and_cost();
+let call = proposal.confirm_mutation_and_cost(approval);
 let receipt = call.execute_async(snapshot, clock, &mut scratch).await?;
 # Ok(receipt)
 # }

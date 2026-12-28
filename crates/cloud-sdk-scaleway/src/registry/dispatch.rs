@@ -160,18 +160,20 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
     }
 
     /// Execute exactly once on a blocking adapter. No retry or challenge follow-up.
-    pub fn execute_blocking(self, access: Access<'_>) -> Result<R, Failure>
+    pub fn execute_blocking(mut self, access: Access<'_>) -> Result<R, Failure>
     where
         T: BlockingAuthorizedRawHttpExecutor,
         T::Error: DeliveryClassified,
     {
         let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
+        let approval = self.approval.take();
         let headers = self.plan.headers().map_err(Failure::not_sent)?;
         let (prepared, auth) = self.prepare(&headers, &mut scratch, &access)?;
         let mut buffers = Buffers::new(prepared)?;
         let mut response = buffers.response();
         let request = prepared.transport_request();
         let policy = prepared.raw_response_policy();
+        self.authorize_cost(approval, prepared)?;
         match auth {
             Some(value) => self.transport.execute_authorized(
                 self.plan.repo.destination().identity(),
@@ -194,7 +196,7 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
         reason = "make Send explicit across borrowed result lifetimes"
     )]
     pub fn execute_async(
-        self,
+        mut self,
         access: Access<'_>,
     ) -> impl core::future::Future<Output = Result<R, Failure>> + Send
     where
@@ -204,12 +206,14 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
     {
         async move {
             let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
+            let approval = self.approval.take();
             let headers = self.plan.headers().map_err(Failure::not_sent)?;
             let (prepared, auth) = self.prepare(&headers, &mut scratch, &access)?;
             let mut buffers = Buffers::new(prepared)?;
             let mut response = buffers.response();
             let request = prepared.transport_request();
             let policy = prepared.raw_response_policy();
+            self.authorize_cost(approval, prepared)?;
             match auth {
                 Some(value) => {
                     drive_async_authorized_raw(
@@ -232,18 +236,20 @@ impl<T: BoundTransport + ?Sized, R> Call<'_, '_, T, R> {
 
     /// Execute once on a local async adapter. Dropping a pending future may
     /// leave a remote mutation; local response storage is cleared on cancellation.
-    pub async fn execute_local_async(self, access: Access<'_>) -> Result<R, Failure>
+    pub async fn execute_local_async(mut self, access: Access<'_>) -> Result<R, Failure>
     where
         T: LocalAuthorizedRawHttpExecutor,
         T::Error: DeliveryClassified,
     {
         let mut scratch = [0; MAX_SCOPE_VALUE_BYTES];
+        let approval = self.approval.take();
         let headers = self.plan.headers().map_err(Failure::not_sent)?;
         let (prepared, auth) = self.prepare(&headers, &mut scratch, &access)?;
         let mut buffers = Buffers::new(prepared)?;
         let mut response = buffers.response();
         let request = prepared.transport_request();
         let policy = prepared.raw_response_policy();
+        self.authorize_cost(approval, prepared)?;
         match auth {
             Some(value) => {
                 drive_local_authorized_raw(

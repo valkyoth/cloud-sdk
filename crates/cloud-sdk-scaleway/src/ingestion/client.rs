@@ -1,5 +1,6 @@
 use super::{Batch, Error, Signal};
 use crate::{
+    cost::CostApproval,
     credentials::CredentialScope,
     endpoint::Destination,
     identity::{ProjectId, Region, ResourceId},
@@ -114,43 +115,62 @@ impl<'a, T: BoundTransport + ?Sized> Client<'a, T> {
             limits,
         )
         .map_err(|_| Error::Limit)?;
-        Ok(Proposal(Submission {
+        Ok(Proposal {
             source: self.source,
             transport: self.transport,
             batch,
             policy,
-        }))
+        })
     }
 }
 
 /// A proposed billable mutation. Review the signal, source, counts and limits
 /// before confirming. This value cannot be executed or cloned.
+///
+/// ```compile_fail
+/// use cloud_sdk::{authentication::CredentialTimestamp, rate_limit::WallClockTimestamp,
+///     transport::BlockingTransferExecutor};
+/// use cloud_sdk_scaleway::{credentials::{CredentialSnapshot, ProductToken}, ingestion::Proposal};
+/// fn unreviewed<T: BlockingTransferExecutor>(
+///     proposal: Proposal<'_, T>, token: &CredentialSnapshot<'_, ProductToken>,
+///     clock: impl FnOnce() -> (CredentialTimestamp, WallClockTimestamp),
+/// ) {
+///     let _ = proposal.execute_blocking(token, clock, &mut [0; 16]);
+/// }
+/// ```
 #[must_use]
-pub struct Proposal<'a, T: ?Sized>(Submission<'a, T>);
+pub struct Proposal<'a, T: ?Sized> {
+    pub(super) source: Source<'a>,
+    pub(super) transport: &'a T,
+    pub(super) batch: Batch,
+    pub(super) policy: StreamPolicy,
+}
 
 impl<'a, T: ?Sized> Proposal<'a, T> {
     /// Source fixed for this attempt.
     #[must_use]
     pub const fn source(&self) -> Source<'a> {
-        self.0.source
+        self.source
     }
 
     /// Batch metadata without access to the private payload.
-    #[must_use]
     pub const fn batch(&self) -> &Batch {
-        &self.0.batch
+        &self.batch
     }
 
     /// Direct upload with exact transmitted byte count.
     #[must_use]
     pub const fn policy(&self) -> StreamPolicy {
-        self.0.policy
+        self.policy
     }
 
-    /// Accept ingestion, potential partial processing and charges for this
-    /// attempt only. This is not a token grant, spending cap or retry permit.
-    pub fn confirm_mutation_and_cost(self) -> Submission<'a, T> {
-        self.0
+    /// Accept possible partial processing and consume one price review for this
+    /// exact batch. Validity is checked at handoff, even after an async delay.
+    pub fn confirm_mutation_and_cost(self, approval: CostApproval<'a>) -> Submission<'a, T> {
+        Submission {
+            proposal: self,
+            approval,
+        }
     }
 }
 
@@ -158,8 +178,6 @@ impl<'a, T: ?Sized> Proposal<'a, T> {
 /// Dropping a pending request cannot roll back already delivered records.
 #[must_use]
 pub struct Submission<'a, T: ?Sized> {
-    pub(super) source: Source<'a>,
-    pub(super) transport: &'a T,
-    pub(super) batch: Batch,
-    pub(super) policy: StreamPolicy,
+    pub(super) proposal: Proposal<'a, T>,
+    pub(super) approval: CostApproval<'a>,
 }

@@ -12,6 +12,8 @@ extern crate std;
 pub mod cockpit;
 #[cfg(feature = "alloc")]
 pub mod control;
+#[cfg(any(feature = "registry", feature = "ingestion"))]
+pub mod cost;
 #[cfg(feature = "alloc")]
 pub mod credentials;
 pub mod endpoint;

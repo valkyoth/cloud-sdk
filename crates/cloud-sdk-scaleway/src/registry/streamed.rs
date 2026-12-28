@@ -1,5 +1,6 @@
 use core::future::Future;
 
+use crate::cost::CostApproval;
 use cloud_sdk::{
     authentication::MAX_SCOPE_VALUE_BYTES,
     operation::PreparedRequest,
@@ -28,7 +29,7 @@ pub struct StreamWrite<'a, 's, T: ?Sized, S, R>(StreamCall<'a, 's, T, S, R>);
 /// A confirmed, consumed-on-attempt direct transfer. Requires a staged login.
 #[must_use]
 pub struct StreamCall<'a, 's, T: ?Sized, S, R> {
-    call: Call<'a, 'static, T, R>,
+    call: Call<'a, 's, T, R>,
     source: &'s mut S,
     check: Check,
     policy: StreamPolicy,
@@ -53,8 +54,13 @@ impl<'a, 's, T: ?Sized, S, R> StreamWrite<'a, 's, T, S, R> {
         self.0.policy
     }
 
-    /// Accepts the potential partial write and storage charges for this attempt only.
-    pub fn confirm_mutation_and_cost(self) -> StreamCall<'a, 's, T, S, R> {
+    /// Accept the potential partial write and consume this attempt's cost
+    /// review. Dispatch checks validity before the first source read.
+    pub fn confirm_mutation_and_cost(
+        mut self,
+        approval: CostApproval<'s>,
+    ) -> StreamCall<'a, 's, T, S, R> {
+        self.0.call.approval = Some(approval);
         self.0
     }
 }
@@ -168,11 +174,13 @@ macro_rules! execute {
             return Err(Failure::not_sent(Error::Limit));
         }
         let mut audience = [0; MAX_SCOPE_VALUE_BYTES];
+        let approval = $this.call.approval.take();
         let headers = $this.call.plan.headers().map_err(Failure::not_sent)?;
         let (prepared, transfer) = transfer(&$this.call, &headers, &mut audience, &$access, $this.policy)?;
         let mut buffers = Buffers::new(prepared)?;
         let mut response = buffers.response();
         let mut source = Checked::<_, $local>($this.source, &mut $this.check);
+        $this.call.authorize_cost(approval, prepared)?;
         let result = $this.call.transport.$method(
             transfer, prepared.raw_response_policy(), &mut source,
             $scratch.as_mut_slice(), response.writer(),

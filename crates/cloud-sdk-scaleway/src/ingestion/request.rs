@@ -57,6 +57,17 @@ pub(super) fn statuses(op: Operation) -> &'static [StatusCode] {
     }
 }
 
+pub(super) fn metadata() -> Result<OperationMetadata, Error> {
+    OperationMetadata::new(
+        OperationImpact::Mutation,
+        RequestSemantics::NonIdempotent,
+        RetryEligibility::Never,
+        CostIntent::MayIncurCost,
+        RequestIdPolicy::Discard,
+    )
+    .map_err(|_| Error::Policy)
+}
+
 pub(super) fn prepare<'a>(
     source: Source<'a>,
     op: Operation,
@@ -81,14 +92,6 @@ pub(super) fn prepare<'a>(
         .map_err(|_| Error::Binding)?;
     let wire = TransportRequest::new(Method::Post, bound.target())
         .with_headers(RequestHeaders::new(fields).map_err(|_| Error::Policy)?);
-    let meta = OperationMetadata::new(
-        OperationImpact::Mutation,
-        RequestSemantics::NonIdempotent,
-        RetryEligibility::Never,
-        CostIntent::MayIncurCost,
-        RequestIdPolicy::Discard,
-    )
-    .map_err(|_| Error::Policy)?;
     let response = ResponsePolicy::new(
         statuses(op),
         ContentTypePolicy::Optional(MEDIA),
@@ -116,7 +119,7 @@ pub(super) fn prepare<'a>(
     PreparedRequest::new(
         wire,
         service,
-        meta,
+        metadata()?,
         response,
         policy,
         raw,

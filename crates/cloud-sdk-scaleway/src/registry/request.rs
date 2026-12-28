@@ -113,7 +113,7 @@ impl Operation {
         matches!(self, Self::HeadBlob | Self::HeadManifest)
     }
 
-    fn metadata(self) -> Result<OperationMetadata, Error> {
+    pub(super) fn metadata(self) -> Result<OperationMetadata, Error> {
         let (impact, semantics, cost) = if self.is_write() {
             let semantics = if self == Self::PutManifest {
                 RequestSemantics::Idempotent

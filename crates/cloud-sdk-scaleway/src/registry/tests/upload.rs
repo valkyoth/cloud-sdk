@@ -36,20 +36,24 @@ pub(super) fn signed_state_rotation_inclusive_range_and_whole_upload_digest() {
         let adapter = Fixture::new(&steps);
         let client = adapter.client();
         let write = valid(client.start_upload(blob));
-        let upload = valid(mode.run(write.confirm_mutation_and_cost()));
+        let upload = valid(mode.run(write.confirm_mutation_and_cost(approval())));
         assert_eq!(upload.repository(), repository());
         assert_eq!(upload.offset(), 0);
         assert_eq!(upload.minimum_chunk_bytes(), 2);
         assert!(!format!("{upload:?}").contains("first"));
         let mut reusable = *b"ab";
-        let chunk = valid(client.append_chunk(upload, &reusable)).confirm_mutation_and_cost();
+        let chunk =
+            valid(client.append_chunk(upload, &reusable)).confirm_mutation_and_cost(approval());
         assert!(!format!("{chunk:?}").contains("_state"));
         let upload = valid(mode.run(chunk));
         assert_eq!(upload.offset(), 2);
         reusable.fill(b'c');
         let last = valid(reusable.first_chunk::<1>().ok_or(()));
         let close = valid(client.finish_upload(upload, last));
-        assert_eq!(valid(mode.run(close.confirm_mutation_and_cost())), blob);
+        assert_eq!(
+            valid(mode.run(close.confirm_mutation_and_cost(approval()))),
+            blob
+        );
         adapter.complete();
     }
 }
@@ -75,14 +79,14 @@ fn final_patch_below_minimum_then_empty_put() {
     let write = valid(client.append_chunk(upload, b"abc"));
     let upload = valid(
         write
-            .confirm_mutation_and_cost()
+            .confirm_mutation_and_cost(approval())
             .execute_blocking(Access::anonymous()),
     );
     let write = valid(client.finish_upload(upload, b""));
     assert_eq!(
         valid(
             write
-                .confirm_mutation_and_cost()
+                .confirm_mutation_and_cost(approval())
                 .execute_blocking(Access::anonymous())
         ),
         blob
@@ -147,7 +151,7 @@ fn partial_or_inconsistent_acknowledgment_never_advances() {
         let write = valid(adapter.client().append_chunk(upload, b"ab"));
         let failure = invalid(
             write
-                .confirm_mutation_and_cost()
+                .confirm_mutation_and_cost(approval())
                 .execute_blocking(Access::anonymous()),
         );
         assert_eq!(*failure.error(), error);
@@ -173,7 +177,7 @@ fn no_implicit_recovery_on_416_or_partial_send() {
         for phase in [DeliveryPhase::ResponseStarted, DeliveryPhase::PossiblySent] {
             let upload = valid(Upload::start(repository(), blob, &path, None));
             let write = valid(client.append_chunk(upload, b"a"));
-            let failure = invalid(mode.run(write.confirm_mutation_and_cost()));
+            let failure = invalid(mode.run(write.confirm_mutation_and_cost(approval())));
             assert_eq!(failure.phase(), phase);
         }
         adapter.complete();
@@ -204,7 +208,7 @@ fn deny_server_selected_operation_repository_or_origin() {
         let start = valid(adapter.client().start_upload(valid(Blob::of(b"abc"))));
         let failure = invalid(
             start
-                .confirm_mutation_and_cost()
+                .confirm_mutation_and_cost(approval())
                 .execute_blocking(Access::anonymous()),
         );
         assert_eq!(*failure.error(), Error::Location);
@@ -239,7 +243,7 @@ fn empty_blob_close_requires_its_own_pullable_location_and_matching_digest() {
     let close = || {
         let session = valid(Upload::start(repository(), blob, &session, None));
         valid(client.finish_upload(session, b""))
-            .confirm_mutation_and_cost()
+            .confirm_mutation_and_cost(approval())
             .execute_blocking(Access::anonymous())
     };
     for expected in [Error::Location, Error::Location, Error::DigestMismatch] {

@@ -196,24 +196,59 @@ including when an async future is dropped before its first poll.
 Prepare the expected digest and size independently. For a small in-memory
 blob, `Blob::of(bytes)?` computes both. For large content provide a `Blob`
 from a trusted descriptor. Each mutation requires a fresh, explicit
-confirmation and access choice. The confirmation is local single-attempt
-intent, not a proof of IAM permission, available budget or remote state.
+confirmation and access choice. This includes starting a session, each
+PATCH, a closing PUT even with an empty body, and manifest publication.
+Reads take no cost review.
+
+Use `cloud_sdk_scaleway::cost::CostApproval` for one proposed change.
+Review the repository, expected blob or document, tag, chunk and source
+before approving. Supply an independently observed positive price and
+ceiling in the same currency and scale. The core `PlanCost` constructor
+rejects zero or over-budget prices. Do not invent a price to pass the check.
+Neither approval nor success proves available funds, IAM permission or
+remote state. The SDK does not quote prices or track aggregate spend.
 
 ```rust
-# use cloud_sdk_scaleway::registry::{Access, Blob, Client, Error};
+use cloud_sdk::operation::{
+    CurrencyCode, PermitClock, PermitTimestamp, PermitValidity, PlanCost,
+};
+use cloud_sdk_scaleway::cost::CostApproval;
+
+fn approve<'a>(
+    price: u128, ceiling: u128, currency: CurrencyCode, scale: u8,
+    issued: PermitTimestamp, expires: PermitTimestamp,
+    clock: &'a (dyn PermitClock + Sync),
+) -> Result<CostApproval<'a>, Box<dyn core::error::Error>> {
+    let cost = PlanCost::new(currency, scale, price, ceiling)?;
+    let validity = PermitValidity::new(issued, expires)?;
+    Ok(CostApproval::new(cost, validity, clock))
+}
+```
+
+In the following examples the application's `review` callback knows the
+intended repository, data and pricing policy. It must decline unexpected
+steps. Each review is consumed, including on cancellation or local failure.
+
+```rust
+# use cloud_sdk_scaleway::{cost::CostApproval, registry::{Access, Blob, Client, Error, Operation}};
 # fn publish<'a>(client: &Client<'_, cloud_sdk_reqwest::blocking::RawBlockingClient>,
 #     expected_blob: Blob, prior_chunks: &[&[u8]], final_bytes: &[u8],
 #     start_access: Access<'a>, close_access: Access<'a>,
 #     mut next_access: impl FnMut() -> Result<Access<'a>, Error>,
+#     mut review: impl FnMut(Operation, usize) -> Result<CostApproval<'a>, Error>,
 # ) -> Result<(), Box<dyn core::error::Error>> {
 let start = client.start_upload(expected_blob)?;
-let mut upload = start.confirm_mutation_and_cost().execute_blocking(start_access)?;
+let cost = review(start.operation(), start.body_len())?;
+let mut upload = start.confirm_mutation_and_cost(cost).execute_blocking(start_access)?;
 for chunk in prior_chunks {
     let append = client.append_chunk(upload, chunk)?;
-    upload = append.confirm_mutation_and_cost().execute_blocking(next_access()?)?;
+    let cost = review(append.operation(), append.body_len())?;
+    upload = append.confirm_mutation_and_cost(cost).execute_blocking(next_access()?)?;
 }
 let close = client.finish_upload(upload, final_bytes)?;
-let published = close.confirm_mutation_and_cost().execute_blocking(close_access)?;
+let cost = review(close.operation(), close.body_len())?;
+let published = close.confirm_mutation_and_cost(cost).execute_blocking(close_access)?;
+assert_eq!(published, expected_blob);
 # Ok(())
 # }
 ```
@@ -236,19 +271,24 @@ a pre-staged access field, a nonempty scratch buffer and caller-supplied
 `StreamLimits`; the 8 MiB buffered cap does not apply.
 
 ```rust
-# use cloud_sdk_scaleway::registry::{Access, Client, Upload};
-# use cloud_sdk::transport::{BlockingStreamSource, StreamLimits};
+# use cloud_sdk_scaleway::{cost::CostApproval, registry::{Access, Client, Error, Operation, Upload}};
+# use cloud_sdk::transport::{BlockingStreamSource, StreamLimits, StreamPolicy};
 # fn stream<'a>(client: &Client<'a, cloud_sdk_reqwest::blocking::RawBlockingClient>,
 #     upload: Upload<'a>, chunk_length: u64, limits: StreamLimits,
 #     mut source: impl BlockingStreamSource, mut last_source: impl BlockingStreamSource,
 #     append_access: Access<'_>, close_access: Access<'_>, mut scratch: [u8; 4096],
+#     mut review: impl FnMut(Operation, StreamPolicy) -> Result<CostApproval<'a>, Error>,
 # ) -> Result<(), Box<dyn core::error::Error>> {
+let expected = upload.expected();
 let append = client.append_stream(upload, chunk_length, &mut source, limits)?;
-let upload = append.confirm_mutation_and_cost()
+let cost = review(append.operation(), append.policy())?;
+let upload = append.confirm_mutation_and_cost(cost)
     .execute_blocking(append_access, &mut scratch)?;
 let close = client.finish_stream(upload, &mut last_source, limits)?;
-let published = close.confirm_mutation_and_cost()
+let cost = review(close.operation(), close.policy())?;
+let published = close.confirm_mutation_and_cost(cost)
     .execute_blocking(close_access, &mut scratch)?;
+assert_eq!(published, expected);
 # Ok(())
 # }
 ```
@@ -275,6 +315,14 @@ what existing consumers receive. Publishing by digest requires a local
 match before any dispatch.
 
 ## Failure and reconciliation
+
+The trusted, nondecreasing Unix-seconds clock is sampled just before the
+executor call, not at confirmation or async future construction. The price
+review must be valid at that point: `issued_at <= now < expires_at`.
+`Error::Cost` is `NotSent`, with no source read or transport attempt.
+An unpolled drop never samples the clock. Expiry is not an in-flight
+timeout; keep separate transfer limits. A failed write still consumes its
+session and approval. Reconcile before making a new decision.
 
 Construction returns a payload-free `Error`. Execution returns `Failure`:
 inspect `phase()`, `observed_status()` and `error()`. HTTP rejections may
