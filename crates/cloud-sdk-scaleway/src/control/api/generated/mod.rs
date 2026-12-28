@@ -17,6 +17,8 @@ pub mod file;
 pub mod iam;
 /// instance contracts.
 pub mod instance;
+/// ipam contracts.
+pub mod ipam;
 /// marketplace contracts.
 pub mod marketplace;
 /// partner contracts.
@@ -27,3 +29,5 @@ pub mod product_catalog;
 pub mod registry;
 /// search contracts.
 pub mod search;
+/// vpc contracts.
+pub mod vpc;

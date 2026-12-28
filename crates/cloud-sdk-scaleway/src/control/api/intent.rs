@@ -5,6 +5,7 @@ use crate::identity::{AccountScope, ProjectId};
 mod account;
 pub mod images;
 mod storage;
+mod vpc;
 pub use storage::{StorageChange, StorageReview, StorageState};
 mod commercial;
 mod compute;
@@ -44,6 +45,7 @@ contracts! {
     18..=20 => compute,
     21..=22 => storage,
     28 => images,
+    30 => vpc,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
