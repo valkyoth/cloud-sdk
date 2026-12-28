@@ -107,7 +107,8 @@ fn success_contracts_require_the_exact_body_shape_and_media() {
                     &mut headers,
                 );
                 assert_eq!(result.is_ok(), valid, "{profile:?} {status:?}");
-                if let Ok(value) = result {
+                if valid {
+                    let value = ok(result);
                     assert_eq!(value.metadata().status, status);
                     assert_eq!(delivery, Delivery::Checked);
                     value

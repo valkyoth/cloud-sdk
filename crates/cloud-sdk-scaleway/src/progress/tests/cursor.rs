@@ -292,14 +292,15 @@ fn invalid_or_cancelled_page_erases_staged_state_without_committing_it() -> Resu
                 None,
             )?;
             let request = pending(pages.next_request(scope())?);
-            if let Some(error) = expected {
-                let cursor = next(b"b", &mut scratch, 2);
-                assert_eq!(
-                    request.accept(page(count, 20, Some(total)), Some(cursor), None),
-                    Err(ProgressError::Pagination(error))
-                );
-            } else {
-                drop(request);
+            match expected {
+                Some(error) => {
+                    let cursor = next(b"b", &mut scratch, 2);
+                    assert_eq!(
+                        request.accept(page(count, 20, Some(total)), Some(cursor), None),
+                        Err(ProgressError::Pagination(error))
+                    );
+                }
+                None => drop(request),
             }
             assert_eq!(pages.progress(), before);
             assert!(pages.next_request(scope()).is_err());
@@ -363,20 +364,23 @@ fn supplied_starting_token_seeds_history_and_not_progress() -> Result<(), Progre
         request.with_cursor(|v| assert_eq!(v, Some(b"initial".as_slice())));
         let cursor = repeat.then(|| next(b"initial", &mut scratch, 1));
         let result = request.accept(page(1, 21, Some(if repeat { 6 } else { 5 })), cursor, None);
-        if let Some(error) = failure {
-            assert_eq!(result, Err(ProgressError::Pagination(error)));
-            assert_eq!(pages.progress(), PageProgress::default());
-        } else {
-            assert_eq!(
-                result?,
-                PageProgress {
-                    pages: 1,
-                    items: 1,
-                    body_bytes: 21,
-                    total: Some(5),
-                    complete: true,
-                }
-            );
+        match failure {
+            Some(error) => {
+                assert_eq!(result, Err(ProgressError::Pagination(error)));
+                assert_eq!(pages.progress(), PageProgress::default());
+            }
+            None => {
+                assert_eq!(
+                    result?,
+                    PageProgress {
+                        pages: 1,
+                        items: 1,
+                        body_bytes: 21,
+                        total: Some(5),
+                        complete: true,
+                    }
+                );
+            }
         }
     }
     assert!(

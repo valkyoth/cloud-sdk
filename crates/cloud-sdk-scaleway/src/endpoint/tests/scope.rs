@@ -70,7 +70,6 @@ fn acknowledged_custom_still_requires_exact_canonical_https_dns() {
         "127.0.0.1",
         "127.0.0.0x1",
         "0x7f000001",
-        "0177.0.0.1",
         "[::1]",
         "[::ffff:127.0.0.1]",
         "xn--test.example",
@@ -80,21 +79,25 @@ fn acknowledged_custom_still_requires_exact_canonical_https_dns() {
         "rg.it-mil.scw.eu",
         "scw.eu",
         "x.example.123",
+    ] {
+        let identity = valid(EndpointIdentity::new(EndpointScheme::Https, host, 443, "/"));
+        let custom = AcknowledgedCustomEndpoint::new(
+            identity,
+            CustomEndpointAcknowledgement::trusted_operator_configuration(),
+        );
+        assert_eq!(
+            dst.with_custom_origin(custom),
+            Err(EndpointError::InvalidCustomOrigin)
+        );
+    }
+    for host in [
+        "0177.0.0.1",
         "test\u{3002}example",
         "upper.EXAMPLE",
         "bad.example.",
         "user@test.example",
     ] {
-        if let Ok(identity) = EndpointIdentity::new(EndpointScheme::Https, host, 443, "/") {
-            let custom = AcknowledgedCustomEndpoint::new(
-                identity,
-                CustomEndpointAcknowledgement::trusted_operator_configuration(),
-            );
-            assert_eq!(
-                dst.with_custom_origin(custom),
-                Err(EndpointError::InvalidCustomOrigin)
-            );
-        }
+        assert!(EndpointIdentity::new(EndpointScheme::Https, host, 443, "/").is_err());
     }
     for (scheme, base) in [
         (EndpointScheme::Http, "/"),

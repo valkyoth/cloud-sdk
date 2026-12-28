@@ -185,9 +185,10 @@ fn guarded_sources_are_wiped_on_both_paths_and_rejections_are_redacted() {
     ));
     for byte in [0, b' ', b'\t', b'\n', b'\r', b',', 0x7f, 0x80, 0xff] {
         let mut source = *b"Fixture-A.1!";
-        if let Some(last) = source.last_mut() {
-            *last = byte;
-        }
+        let Some(last) = source.last_mut() else {
+            unreachable!("empty header fixture")
+        };
+        *last = byte;
         let result = NamedHeaderToken::from_secret_buffer(SecretBuffer::new(&mut source));
         assert!(source.iter().all(|b| *b == 0));
         assert!(matches!(result, Err(NamedHeaderTokenError::InvalidByte)));

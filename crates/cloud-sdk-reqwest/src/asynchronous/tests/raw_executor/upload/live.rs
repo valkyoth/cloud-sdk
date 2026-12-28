@@ -127,17 +127,20 @@ fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
                     )
                     .await
             };
-            if let Some(code) = code {
-                let error = result.err().unwrap_or_else(|| unreachable!());
-                assert_eq!(error.observed_status(), StatusCode::new(code));
-                assert_eq!(error.phase(), DeliveryPhase::ResponseStarted);
-                assert_eq!(error.error(), &RawHttpError::RequestFailed);
-                assert!(!response.writer().is_committed());
-                assert_eq!(source.source.reads, 1);
-            } else {
-                ok(result);
-                assert!(response.writer().is_committed());
-                assert_eq!(source.source.reads, 4);
+            match code {
+                Some(code) => {
+                    let error = result.err().unwrap_or_else(|| unreachable!());
+                    assert_eq!(error.observed_status(), StatusCode::new(code));
+                    assert_eq!(error.phase(), DeliveryPhase::ResponseStarted);
+                    assert_eq!(error.error(), &RawHttpError::RequestFailed);
+                    assert!(!response.writer().is_committed());
+                    assert_eq!(source.source.reads, 1);
+                }
+                None => {
+                    ok(result);
+                    assert!(response.writer().is_committed());
+                    assert_eq!(source.source.reads, 4);
+                }
             }
             drop(response);
             assert_eq!(scratch, [0; 2]);
