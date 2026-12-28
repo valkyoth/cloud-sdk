@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod sql;
+pub use sql::SqlReview;
 mod mongodb;
 pub use mongodb::{MongoDbChange, MongoDbReview};
 mod redis;
@@ -81,6 +83,7 @@ contracts! {
     46..=47 => rdb,
     48 => redis,
     49 => mongodb,
+    50 => sql,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -119,6 +122,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Sql(SqlReview<'a>),
     MongoDb(&'a MongoDbReview<'a>),
     Redis(&'a RedisReview<'a>),
     Rdb(&'a RdbReview<'a>),

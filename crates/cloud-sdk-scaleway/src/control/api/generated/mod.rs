@@ -59,6 +59,8 @@ pub mod s2s_vpn;
 pub mod search;
 /// serverless jobs contracts.
 pub mod serverless_jobs;
+/// serverless sqldb contracts.
+pub mod serverless_sqldb;
 /// vpc contracts.
 pub mod vpc;
 /// vpc gw contracts.

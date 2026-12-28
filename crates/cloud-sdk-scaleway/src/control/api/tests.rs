@@ -37,6 +37,7 @@ mod mongodb;
 mod rdb;
 mod redis;
 mod serverless;
+mod sql;
 mod storage;
 mod validation;
 mod vpc;
