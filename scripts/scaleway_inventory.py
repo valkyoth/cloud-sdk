@@ -26,7 +26,7 @@ OWNERS = {
     "jobs": (45,), "rdb": (46, 47), "redis": (48,), "mongodb": (49,),
     "sdb": (50,), "searchdb": (51,), "kafka": (52,), "nats": (52,),
     "datawarehouse": (53,), "datalab": (53,), "data_orchestrator": (53,),
-    "mnq": (54,), "messageq": (57,),
+    "mnq": (52, 54), "messageq": (57,),
     "iot": (58,), "domain": (59,), "webhosting": (60, 61), "tem": (62,),
     "mailbox": (63,), "cockpit": (64,), "audit_trail": (67,), "environmental_footprint": (67,),
     "secret": (68, 69), "key_manager": (68, 69), "qaas": (70,),

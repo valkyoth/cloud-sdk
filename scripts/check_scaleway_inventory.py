@@ -181,13 +181,13 @@ def main() -> int:
             if rebuilt != inventory:
                 raise InventoryError("inventory differs from source-derived evidence")
         count = sum(len(entry["operations"]) for entry in inventory["entries"])
-        problems = unresolved(inventory)
-        print(f"Scaleway inventory: {len(inventory['sources'])} sources, {count} operations, {len(problems)} unresolved candidates")
+        print(f"Scaleway inventory: {len(inventory['sources'])} sources, {count} operations, "
+              f"{len(unresolved(inventory))} raw discrepancies")
         if args.qualify or args.release:
-            followups = {} if args.release or not problems else load_json((directory / "followups.json").read_bytes())
-            qualify(inventory, lock_path.read_bytes(), followups, release=args.release)
-            if problems:
-                print("Checkpoint allowance: exact maintainer-approved follow-ups; resolution required by Commit 76, never waived for release.")
+            from scaleway_scope import reviewed
+            effective, _ = reviewed(inventory)
+            qualify(effective, lock_path.read_bytes(), {}, release=args.release)
+            print("Scope decisions verified; no allowance used. Execution coverage is a separate gate.")
     except (InventoryError, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         print(f"Scaleway inventory: {error}", file=sys.stderr)
         return 1

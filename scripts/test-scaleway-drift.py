@@ -93,6 +93,13 @@ class Combined(unittest.TestCase):
         self.coverage = self.enterContext(patch.object(command.coverage, "verify", return_value={"example": {}}))
         self.control = self.enterContext(patch.object(command.control, "main", return_value=0))
         self.protocols = self.enterContext(patch.object(command.protocols, "check", return_value=0))
+        self.clients = self.enterContext(patch.object(command.clients, "live", return_value=0))
+
+    def test_customer_sdk_changes_and_incomplete_observation(self):
+        self.clients.return_value = 1
+        self.assertEqual(command.main(["--fetch"]), 1)
+        self.clients.side_effect = InventoryError()
+        self.assertEqual(command.main(["--fetch"]), 2)
 
     def test_offline_by_default(self):
         self.assertEqual(command.main([]), 0)

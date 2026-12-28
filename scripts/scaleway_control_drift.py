@@ -140,9 +140,10 @@ def baseline(directory: Path = DIRECTORY) -> tuple[dict, Profile, Profile]:
     rebuilt["observed_at"] = inventory["observed_at"]
     if canonical_bytes(rebuilt) != canonical_bytes(inventory):
         raise InventoryError("inventory differs from source-derived evidence")
-    approval = (load_json(read_bounded_bytes(directory / "followups.json", "follow-ups", MAX_SOURCE))
-                if unresolved(inventory) else {})
-    qualify(inventory, raw, approval)
+    if unresolved(inventory) or directory == DIRECTORY:
+        from scaleway_scope import reviewed
+        inventory, _ = reviewed(inventory)
+    qualify(inventory, raw, {})
     docs, entries, _ = documentation(sources.raw.__getitem__)
     pinned = load_json(sources.raw[SDK_TREE])
     sdk = tree_profile(docs.index_sha256, pinned, SDK_REVISION, entries)

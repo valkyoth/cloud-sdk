@@ -1,57 +1,52 @@
 {
   "format": 1,
-  "documentation_build": "v1.8872.0",
-  "sdk_revision": "684f67323db64f059ef53f4c53a970c0b1591a1d",
+  "documentation_build": "v1.9503.0",
+  "sdk_revision": "38737a87b19ff8b28890d249267979fbbcd2b663",
   "sources": [
     {
       "url": "https://www.scaleway.com/en/developers/api",
-      "sha256": "8482a8d7d582999ac0e3ac9cdd494ca4cdbd9a37b2b9cc18820ee0bbfcef7fd3",
-      "size_bytes": 265650
+      "sha256": "cc2c27a4679bfb6d6ea15ad7655238b3609643ba64ec040e22073fc5f2c6889d",
+      "size_bytes": 242312
     },
     {
-      "url": "https://www.scaleway.com/en/developers/assets/entry.client-BVoJscPk.js",
-      "sha256": "4daee7235af15033a8a7d6e4ad8e54a48c897c2784f437593b03577df76d1998",
-      "size_bytes": 3694080
+      "url": "https://www.scaleway.com/en/developers/assets/entry.client-B67iOhV7.js",
+      "sha256": "1126bb30d05ce55a0b9caf27f9801b90197f1e9bcab09f47112a99c17b0f457c",
+      "size_bytes": 2015643
     },
     {
-      "url": "https://api.github.com/repos/scaleway/scaleway-sdk-go/git/trees/684f67323db64f059ef53f4c53a970c0b1591a1d?recursive=1",
-      "sha256": "73d6b45b4436f1d4cb46b4c40878f4bef57ff6b2bbc4999637a908bda17bf3a7",
-      "size_bytes": 101887
+      "url": "https://api.github.com/repos/scaleway/scaleway-sdk-go/git/trees/38737a87b19ff8b28890d249267979fbbcd2b663?recursive=1",
+      "sha256": "fec7815ca4713c5ae47bf5c6c58b90908b3b5dc16b8ff9e7e0f812d5cd175cf4",
+      "size_bytes": 102974
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/test/v1/schema.yml",
-      "sha256": "e237a235b43dc4b81cda273ac21880dfced866780a04a47451063026debcad98",
-      "size_bytes": 19853
-    },
-    {
-      "url": "https://www.scaleway.com/en/developers/api/reseller/v1/schema.yml",
-      "sha256": "a506856983c5b86e29353faececaa78fa0081e43b3f3b4f7cbd516d406abbf07",
-      "size_bytes": 26333
+      "sha256": "4af290d7ee29f2824896f5ea7d39f88780d33002e7552b9200a9faf0231b354a",
+      "size_bytes": 20061
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/instance/v2alpha1/schema.yml",
-      "sha256": "b4a9b8dbf1028e508160694c9be632dfea81ce3c715797d408b3909fa2c52ff6",
-      "size_bytes": 198022
+      "sha256": "da603dfbb64e06f15fc207feae1e2fb2e7c965c1a2ac36b41ea39a91169a5870",
+      "size_bytes": 220618
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/instance/v1/schema.yml",
-      "sha256": "0060261d69766fab9064abd7cc81088b69184b6f69be9801d15c4e3758aef165",
-      "size_bytes": 260440
+      "sha256": "c4b9c551f20f3f800efc12f131f9ea72e938bc864a6e338077649509a838133a",
+      "size_bytes": 262581
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/autoscaling/v1alpha2/schema.yml",
-      "sha256": "48c5a911c68847939ba7d74984ae65c822f315ef38866d01cfbe9132b6f14675",
-      "size_bytes": 46090
+      "sha256": "ac3b2cf1ec79bf39015b2d4b2524f8e591d63da5d017f5f4ed7ce3866109ef0f",
+      "size_bytes": 45687
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/instance/volume/v2alpha1/schema.yml",
-      "sha256": "e67f80a94543795dd8bd88259ac834f637272d49d4a9e59cc6278b6ccbeb9c25",
-      "size_bytes": 37310
+      "sha256": "a2e422c987105852825ff40f516d91114efaeef3c69a7909bcdb2fd97e5f3652",
+      "size_bytes": 37996
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/elastic-metal/v1/schema.yml",
-      "sha256": "4ec43eee04226a7327eb1eeda48fd98370866659c5b95c34d78dba14fc73e9d0",
-      "size_bytes": 106138
+      "sha256": "8d81faff20d7effdce81cbb801cff67d515c1d283332c0928c913f5c1546a306",
+      "size_bytes": 119570
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/elastic-metal/private-network/v1/schema.yml",
@@ -65,8 +60,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/apple-silicon/v1alpha1/schema.yml",
-      "sha256": "258dbf513e271d99f04166a0d8e3d9aa72fe34a74c9e73a8454b2df6484abdbb",
-      "size_bytes": 69337
+      "sha256": "f2306baffdebda2ed52672577a057934c49cc8983c45e45e12b9d62c2404f91c",
+      "size_bytes": 70250
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/apple-silicon/private-network/v1alpha1/schema.yml",
@@ -75,108 +70,108 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/dedibox/v1/schema.yml",
-      "sha256": "bc58fe8ea1321ca025f93794770969d500b5d99c2eb22b6870636c8c72f108b5",
-      "size_bytes": 127130
+      "sha256": "53f73c8f43e51b72912ebd93472f45fd73e10c9987c55f020de104e6c25ac4a5",
+      "size_bytes": 132785
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/block/v1/schema.yml",
-      "sha256": "185d95b2cfb4fa7c28a52f907bb20d0dcce203c5deb95c2a0093c6baaf43fc6d",
-      "size_bytes": 57230
+      "sha256": "a53e11db3665445c020bdc5beaf6746a453cf4b1d85e975bf1bd68b47d4f4312",
+      "size_bytes": 58608
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/block/v1alpha1/schema.yml",
-      "sha256": "b7c18881978d9392274ca6fe292d6f70ca722c9947d5c4065bb73a67d2619044",
-      "size_bytes": 58103
+      "sha256": "76ea62aebb513d84ce6b25593cd22334df2321b813d4739e613b111036e62739",
+      "size_bytes": 59339
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/file-storage/v1alpha1/schema.yml",
-      "sha256": "2a12e2dfa6e17e740316e2def16a6f08b9491dcbeaba6d4f20cb6f474d216d2c",
-      "size_bytes": 24885
+      "sha256": "7ea29fabdf7456b053f649bf583fedd637fb2e8040c5b7015421ddb846182533",
+      "size_bytes": 42553
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/registry/v1/schema.yml",
-      "sha256": "a02011c11a432324db07f4420c71d054ad423ea8bbcc0786d722f023584b91b3",
-      "size_bytes": 38649
+      "sha256": "50163064a482ac1561fdd5cb0d53c3420c934b82f062f2cb0a8d02a7e2a71c4e",
+      "size_bytes": 39834
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/vpc/v2/schema.yml",
-      "sha256": "faba77d239ce11486f51ff28dab37a9457f7c369340ea38ec21e8496b9c34a57",
-      "size_bytes": 112229
+      "sha256": "9423155bd0ae29214d28478c4f558e556b0a946233f316ac0e9d2536a5d162d2",
+      "size_bytes": 112975
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/vpc/private-network-with-nics/v2/schema.yml",
-      "sha256": "1a61bdc2c2ae04b0dd11aaab68cb078a41d44d05b7ae352dd6eff12c03e0e949",
-      "size_bytes": 10337
+      "sha256": "12bc4e60a560c053d03e44f157cd0b82f929f46d855c444411a6d5a73b355f5a",
+      "size_bytes": 10478
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/vpc/routes-with-nexthop/v2/schema.yml",
-      "sha256": "c93e8f3f792cacc4e903adc6af83905429e62bd6d7bc5681e785bc7e54fcae2a",
-      "size_bytes": 8278
+      "sha256": "5818d9826b125eb35c920a5a9c4e5c7a8f865004edbddf2e340554dea727e59f",
+      "size_bytes": 8360
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/ipam/v1/schema.yml",
-      "sha256": "8dad963a38e682428c29c658a7f12e44b0bb7689b707a498fec6badb5d143e50",
-      "size_bytes": 34935
+      "sha256": "69d4e9fee0bc45da8f3e32e6014ba493a89b692738745a16502c44d46b0b5495",
+      "size_bytes": 37125
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/public-gateway/v2/schema.yml",
-      "sha256": "fde02955be9ab32100c9cfd4da8353ec7b1dbe9817e8c5d419f822c9a0e39f0a",
-      "size_bytes": 87379
+      "sha256": "2d0bd81f98568d3e667a7783d01e64315cecc8c77817ffe7647e192ec373745c",
+      "size_bytes": 88287
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/s2s-vpn/v1alpha1/schema.yml",
-      "sha256": "0dc04c1b3ba09d36e32b350d38304e2ecda685cdf4e436e70cf2ce111730aa29",
-      "size_bytes": 106718
+      "sha256": "330e63fd3f5636b0943afa7ecdcfd882f8188b3ac3752a85acd5ed7c685197cb",
+      "size_bytes": 108141
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/interlink/v1beta1/schema.yml",
-      "sha256": "960a15bafd77c2fb2c3bbef4d8d9e4401f2358a83bf42da1ffb699ec99ef9251",
-      "size_bytes": 84878
+      "sha256": "789b72b4af6b58c4ecafaff2b8703ead1b3e27762e0a026d68a69bfbe4800def",
+      "size_bytes": 85668
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/load-balancer/zoned/v1/schema.yml",
-      "sha256": "14b21ef3c9332fc13e35a8b465396464e64022eb1a1f733055b330b921975dc0",
-      "size_bytes": 196206
+      "sha256": "d487167488c358fda592fd085c112743775649dc9efb8544fe5b36081e10e7da",
+      "size_bytes": 211078
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/edge-services/v1beta1/schema.yml",
-      "sha256": "37837af6b658980dbbcd0026644cc2eda859576740ec074ecd4768021f59c6bc",
-      "size_bytes": 156134
+      "sha256": "19ba53db0eab4d575b7b825d683408593c69b892020d576696b579e2bbfab2c8",
+      "size_bytes": 165623
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/kubernetes/v1/schema.yml",
-      "sha256": "dc396cf42aee6a0ad78755f8e8e1d6c1fed33c4d1f709fb06996338ddf60c7d9",
-      "size_bytes": 151754
+      "sha256": "0b4aa5f607e8de24563d028688efd893473fb195e6add15c1be735b8e951347f",
+      "size_bytes": 153767
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/serverless-functions/v1beta1/schema.yml",
-      "sha256": "b5c95a7fe7ad4f69a610dfb554042b627f530aeafa28d872aeb7b0ef144af73a",
-      "size_bytes": 105911
+      "sha256": "2375fbe95e287141c8e56b3dc03fbfa3efe39f90e3752dd1c92df973787a7c35",
+      "size_bytes": 108695
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/serverless-containers/v1/schema.yml",
-      "sha256": "90cbdb0b234460332aa1e5d2dad7cae58d9198214d704ef2d36e33695e601efd",
-      "size_bytes": 99126
+      "sha256": "2c7e2b5eba30995410c184a825ec5ccb68111d929dddbb9e6e46e6ddd0310e47",
+      "size_bytes": 105022
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/serverless-containers/v1beta1/schema.yml",
-      "sha256": "977210ad86f8b69a7993b0768db49bae308bcebc056a1c046bb2f5b4459cc6ce",
-      "size_bytes": 111276
+      "sha256": "aa71f31a5c06d2ca921fba7f292c25e14a730bc7bcdb2530510c3ed16810caf5",
+      "size_bytes": 113632
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/serverless-jobs/v1alpha2/schema.yml",
-      "sha256": "2fad7476135325531ef0d338da45da64db917338c7f61d7f6da8e028d339fab7",
-      "size_bytes": 60448
+      "sha256": "786a71a1d542edfba1bfb7c01d2d78e0e50344d630ca3403395d2428a12f3123",
+      "size_bytes": 63370
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/serverless-jobs/v1alpha1/schema.yml",
-      "sha256": "0af6364441a9b604e5b1c769f50462e49f0df16314ba1c5a4d2e29e5d91a3980",
-      "size_bytes": 41182
+      "sha256": "f7ee0e86b52f437c8a44e571640389ca3b12e1b3aaac2a1911060b2bce5f6c46",
+      "size_bytes": 42799
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/managed-database-postgre-mysql/v1/schema.yml",
-      "sha256": "efd9b27cb7702a8afb548d02315c97a22d950152267ab7591945619c3f571a87",
-      "size_bytes": 189904
+      "sha256": "c5b65bd7bab66519cc9f7d9e8be932ae13cb9e44b14810d62b5ff9740e7c4eac",
+      "size_bytes": 192711
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/managed-database-postgre-mysql/encryption/v1/schema.yml",
@@ -185,48 +180,48 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/serverless-databases/v1alpha1/schema.yml",
-      "sha256": "126d6c4ddd35480d4b5fa494c9e2b1564ccde4326336037bf83b2ae1aaeacf35",
-      "size_bytes": 35988
+      "sha256": "05bb9c0ea6f755b0a01d37b9bc434aa11820a82281192a13e4e4498a12efc0d0",
+      "size_bytes": 36219
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/managed-database-redis/v1/schema.yml",
-      "sha256": "2f70c3af917fe4193a59bbe146eb57a49b7f31ba1d6c7a6bb07b4d78a5594790",
-      "size_bytes": 76369
+      "sha256": "556065d00d0835f3ab3047af666cca802512666ba90f9adf210a4045a48e1b47",
+      "size_bytes": 77431
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/managed-database-mongodb/v1/schema.yml",
-      "sha256": "410038b539a20ca2e93ea3ffd2a3bf42c81850c5e7829beda87d7e61202ea698",
-      "size_bytes": 83363
+      "sha256": "0ebf3302031bfc5c2d641fbcbe036a94ba2a84f5cb0dd4b08de9bb0ce77cbbc7",
+      "size_bytes": 86687
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/managed-database-mongodb/v1alpha1/schema.yml",
-      "sha256": "555ebbccd21d5c4e67434e02e638568be0ba319a9c2afd61210671da75d3d943",
-      "size_bytes": 72828
+      "sha256": "685fc63bbc337771eb7634c62afc853ddeb32cf32e63eae364faa0f9206506b8",
+      "size_bytes": 74196
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/cloud-essentials-for-opensearch/v1alpha1/schema.yml",
-      "sha256": "c540004820d503738478f2bdd801d0b5ecb5137f5cd586ade70235c3d90aefc2",
-      "size_bytes": 42276
+      "sha256": "dc331d4396981996e2fdfbdd1cf453959ff20d64d868798a911e827a659045a8",
+      "size_bytes": 44751
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/generative-apis/v1/schema.yml",
-      "sha256": "19ddcea3de98788810ffc788ff84b456d11b722635260fdc1036498e6d846fbe",
-      "size_bytes": 85700
+      "sha256": "ce65f1c0c22c1b3080fa57e1f537e3e9ef824c7c4db7b54735ae767cf60c32b4",
+      "size_bytes": 85466
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/inference/v1/schema.yml",
-      "sha256": "5febd6a85bdc8f3829d07605b2d19ed5dd695468176b5e41aca331def158e3b6",
-      "size_bytes": 57774
+      "sha256": "1f955ca3a2f2d8ac1ea6402e139b798b21be2ed5fcf10c63949b3b19139fe6a2",
+      "size_bytes": 58878
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/generative-apis-consumption-limits/v1/schema.yml",
-      "sha256": "36919a6d147ab36df24638415abcef9e8e9a3dd48568b50de4b400cf675d8159",
-      "size_bytes": 14598
+      "sha256": "3d466b6a69656cfb2e6e5c66ef86f7690cdff385112d02a88861ba743762245f",
+      "size_bytes": 15404
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/clusters-for-kafka/v1alpha1/schema.yml",
-      "sha256": "652d7d4567427e4a3b98697bfbfa4be7d528868400b0067704ed77fae7dbff08",
-      "size_bytes": 46590
+      "sha256": "a2d7b083e02db9a7635ce7486cbca9240c4b405d08e374ca1decd91d00ad27f7",
+      "size_bytes": 50498
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/messaging-and-queuing/console/v1beta1/schema.yml",
@@ -240,13 +235,13 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/data-warehouse/v1beta1/schema.yml",
-      "sha256": "be61f786338aef79cfcd229bf9fc05f89ff11095a9192a5fd2baf710ed86e68c",
-      "size_bytes": 52939
+      "sha256": "75242805fb9b2f41fc60f8b1147e419cccd3f01e2099af90f5112406601c1520",
+      "size_bytes": 55019
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/data-lab/v1beta1/schema.yml",
-      "sha256": "c3216cfd5cd75d724c5e67a74a566383ef0d59a3858a77f0b40242c80b80408a",
-      "size_bytes": 36071
+      "sha256": "8558b9b1665df4fbc607e939d0c6f156dfa206a8fe09ec1c612c55e928b3eafe",
+      "size_bytes": 37226
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/messaging-and-queuing/sqs/v1beta1/schema.yml",
@@ -259,24 +254,29 @@
       "size_bytes": 26571
     },
     {
+      "url": "https://www.scaleway.com/en/developers/api/data-orchestrator/v1alpha2/schema.yml",
+      "sha256": "5c9f57c91c011a9f61d3cad9a309fbae6e592ae014531ab358628d8a3b72a661",
+      "size_bytes": 58974
+    },
+    {
       "url": "https://www.scaleway.com/en/developers/api/iot/v1/schema.yml",
-      "sha256": "a626925d21721fc0dc7b08bb53766b0f82ad4acb96097caa1fa6a4691061eacb",
-      "size_bytes": 104248
+      "sha256": "2debca27ad3b65022bd2b2799e1d2e1abb2ccef4125089624db5fe576a0e1432",
+      "size_bytes": 105894
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/messageq/v1alpha1/schema.yml",
-      "sha256": "07eb66d0f1f8530bc6b4f50837e0254e5067bcbbf6aaf6e49128c1501b5ffa27",
-      "size_bytes": 40884
+      "sha256": "ca0f58427b258a3f660f0970fa1ce9c1b8ba625d8c66e476e44399c48472f6e9",
+      "size_bytes": 43240
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/domains-and-dns/v2beta1/schema.yml",
-      "sha256": "cba7aa9edaacc9a35753585c89017ce06ea7998cfacecef7a0a082bc34c7f2e0",
-      "size_bytes": 80423
+      "sha256": "1d79cf49a39c30e82bf688f0aa6839eb28915d09529d015d7fb11798bfb57fd7",
+      "size_bytes": 82043
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/domains-and-dns/registrar/v2beta1/schema.yml",
-      "sha256": "3820750c969194e983d6e97e38f9a0dd03b5032f7570acc8f2dd244388abdbd0",
-      "size_bytes": 116145
+      "sha256": "be5eaf5b8c4fbca4cdefc01ee17d5166ac50e9b591789687b93c27081c04342d",
+      "size_bytes": 157734
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/domains-and-dns/suggestion/v2beta1/schema.yml",
@@ -290,18 +290,18 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/webhosting/control-panel/v1/schema.yml",
-      "sha256": "f407739de0462d71685307e5b48bce8f9fca86b8b464466eb1d782ee777f0bb9",
-      "size_bytes": 8896
+      "sha256": "0d9bd2b4ba946e6437f0ddec5b7edd2a3fc0d47911000d148730092eb266c518",
+      "size_bytes": 8893
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/webhosting/database/v1/schema.yml",
-      "sha256": "096e2bc13a96b534a2a25c028723cc45c58c262c3703d9987aab722ed617a895",
-      "size_bytes": 28295
+      "sha256": "99c1ac9deb37503195399e9be8107939580a760681876c269b3d7a385d27fc87",
+      "size_bytes": 29164
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/webhosting/dedibox/v1/schema.yml",
-      "sha256": "b43003128105b9421beb2625e5d918fae7f430933f4d2bb5b28cfdef35123538",
-      "size_bytes": 20465
+      "sha256": "3a04ed4c2a0c9a9e1e02937ad08a4dafa80c6e5fde32240b89f96d8041d2ee0b",
+      "size_bytes": 20648
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/webhosting/dns/v1/schema.yml",
@@ -320,8 +320,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/webhosting/hosting/v1/schema.yml",
-      "sha256": "3d7ded4dff75421de4b62c4c95c86d8ce75b1f885ec4cc841ddb215bac14e95d",
-      "size_bytes": 59270
+      "sha256": "a0996e7bb1b32fea90ee0da382f01598aa0e62797680a9fd3e4e1e1159ee903b",
+      "size_bytes": 59627
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/webhosting/mail-account/v1/schema.yml",
@@ -340,28 +340,28 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/transactional-email/v1alpha1/schema.yml",
-      "sha256": "56891ddf1723e4138a6880ea8a60ffdf8eb82c6a3d0bd19daf3a0ef4ebdba91e",
-      "size_bytes": 118696
+      "sha256": "a0dfd560cc13e8d9ec620ffd1311cbb99e1faa7b6953930b0aa1c950bedd4297",
+      "size_bytes": 119896
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/mailbox/v1alpha1/schema.yml",
-      "sha256": "d97d6f02603dbf42023fab444d5d3905e36755cbf469b75384bc2df8442adeb9",
-      "size_bytes": 47188
+      "sha256": "30eacbbb90362bee1134ca1c03d6753189ae725a929f7655ba7e2b803530f684",
+      "size_bytes": 62872
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/audit-trail/v1alpha1/schema.yml",
-      "sha256": "74ce6e7b5af1bb76ec547d6e0567dadf1ad12d89b9c7934e825ef18950e082e4",
-      "size_bytes": 122253
+      "sha256": "53cd033a8817f7f7cf480389916182b7069eadf0e698057f18b7f662761a7f70",
+      "size_bytes": 293057
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/cockpit/global/v1/schema.yml",
-      "sha256": "b857c87f7352c2b8336ad503ec627e1e6b447a635a30e7f2df5a0ecd64ceb26e",
-      "size_bytes": 27912
+      "sha256": "8bcf201f896b11a8e693aeb339905915716ebd28f78f4e2231092eb3c1fffbfc",
+      "size_bytes": 28310
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/cockpit/regional/v1/schema.yml",
-      "sha256": "9c82d620dc451a71cd597432efc6cd6a72d3f8a0528b885c69167e4c809feb84",
-      "size_bytes": 96282
+      "sha256": "c8a8058de4ac680890e4cab26197196084991e6b44a6c1adc9a5701a0b53c360",
+      "size_bytes": 106736
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/environmental-footprint/v1alpha1/schema.yml",
@@ -370,33 +370,33 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/iam/v1alpha1/schema.yml",
-      "sha256": "8c580a07030db0a67c3f07eabdfe19e60abc564346a7673a1664f14f5d35c00d",
-      "size_bytes": 185765
+      "sha256": "6d680cf8cccad34dd869519db0855ce4c8ac5e993771b1132285522fb75f28d6",
+      "size_bytes": 193360
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/iam/unauthenticated/v1alpha1/schema.yml",
-      "sha256": "54cff0bc94008bd59f6f3dfa32c8310795e05908136da234c72d0da15826ca30",
-      "size_bytes": 29946
+      "sha256": "f7f30024b50526c267b3774c62a2b1d4c1219704557a7fccf93b4f14eb6814e1",
+      "size_bytes": 30597
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/secret-manager/v1beta1/schema.yml",
-      "sha256": "6c1da0f21bd1c123df57c8c48dbe3d7ab3178a76fdfc9f12afcf3cb72ccb6e51",
-      "size_bytes": 61447
+      "sha256": "adddca8bfec9745a28522875fa5072fbab275520ee393d487989049f64e80286",
+      "size_bytes": 61827
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/key-manager/v1alpha1/schema.yml",
-      "sha256": "67adf59f7f6fd4ab64c6584d235671ce449a345b97593c0d65a99bc904d99d50",
-      "size_bytes": 74268
+      "sha256": "30a476679cb82d2795f260f3c781b0e5323422481005cc8d659c8393e2031acb",
+      "size_bytes": 83786
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/qaas/v1alpha1/schema.yml",
-      "sha256": "263983911db2eaed219b31746e3664e8c17f5473ebb489d37bf89e42a9cf4b89",
-      "size_bytes": 90275
+      "sha256": "262b2a821df8aaaf2c8848d68b756fb432baf2760b843741c4372e6e8a68a966",
+      "size_bytes": 91972
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/contract/v3/schema.yml",
-      "sha256": "10b81147ae28801f8e89fa62226713fbed3108b8bbb675f843b5619b5c74c0ba",
-      "size_bytes": 14135
+      "sha256": "c2380f05a4b4d40c35a69d1ad764adcbe6161f55b29a6d967525e22204225c53",
+      "size_bytes": 14289
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/iso-code/v3/schema.yml",
@@ -405,13 +405,13 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/organization/v3/schema.yml",
-      "sha256": "eb9d1caf10545c84c0aae2194f45457912eab9ed8d342ef245e7539b5f644cf3",
-      "size_bytes": 41599
+      "sha256": "bd548c1db71997a51a8e3031f8d18eb839b67259fbeb778dfe27e63325776c9b",
+      "size_bytes": 41522
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/project/v3/schema.yml",
-      "sha256": "cefaad795fca6b25952788009ef2e4237affadccab0bf24dac648180c839faf0",
-      "size_bytes": 28834
+      "sha256": "97c61076f3e753d912c99b026da1f186c0265d4b048e162f932ef70e5ee97cc5",
+      "size_bytes": 30962
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/unauthenticated/v3/schema.yml",
@@ -420,23 +420,23 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/unauthenticated-user/v3/schema.yml",
-      "sha256": "163fd23122da1da2b4fb4c0d7029bc022198ee06ffcb627de41c1380f877575f",
-      "size_bytes": 58103
+      "sha256": "8e78bf081b27504a6ee89fca490ebd092f3749bf0b0eb7676df4b01c53682366",
+      "size_bytes": 56611
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/user/v3/schema.yml",
-      "sha256": "b7f2397338f87315906fa71ed55848fdb4eeb36871e392407ee46fe51bb34003",
-      "size_bytes": 60713
+      "sha256": "635cca12b6cf6610571db1f4b6696b286a6003380552476a82096df25feb6a94",
+      "size_bytes": 61987
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/annotations/v1/schema.yml",
-      "sha256": "d0e126bd8c251628c970e446a8b6d56bb5ba9bb8e41941883c36eaef2914ac91",
-      "size_bytes": 38888
+      "sha256": "0f2736665592ca272c91f052aa3372fa6986937140eabf8ce83efb8d374560cb",
+      "size_bytes": 37938
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/billing/v2beta1/schema.yml",
-      "sha256": "ada4004c54d882eae93025ae05cd4c4f6e81e4395fdc8b90ace9f4f4693a171a",
-      "size_bytes": 39422
+      "sha256": "6f9112a7b1a54c1bf5f827f38b346a56a4f6d715732f977f57aa3e77e7bbd068",
+      "size_bytes": 48665
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/billing_finops/v2beta1/schema.yml",
@@ -445,13 +445,13 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/elastic-metal-flexible-ip/v1alpha1/schema.yml",
-      "sha256": "c7f07ebf34c21c82bd7313d84b37fd318874766a638e96edf627b43e46877842",
-      "size_bytes": 38728
+      "sha256": "258e55dfeafbfdbf07c273c992923374939fc0164e13e88f1eb41e49a1e27436",
+      "size_bytes": 38805
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/marketplace/v2/schema.yml",
-      "sha256": "30179eca9c1fb6c60aa39810d809335a56c6401d387e04b2dcbb24f72b3a885c",
-      "size_bytes": 24737
+      "sha256": "e72b67b1e9c36b417ccb10644bf146fc72dbb33815a9d61550f1d76382d02390",
+      "size_bytes": 25586
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/marketplace/console/v2/schema.yml",
@@ -460,18 +460,23 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/partner-api/v1/schema.yml",
-      "sha256": "17ad48e6fa5d6e14af619a962afe4ffb05f845946fdffb0602e676f3d1e90229",
-      "size_bytes": 18962
+      "sha256": "52d1038bdbc3f670675b5470571e9284c78c2108d4aca4d1c0a3496415450c75",
+      "size_bytes": 19171
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/product-catalog/public-catalog/v2alpha1/schema.yml",
-      "sha256": "ca5996e44fb0df431c6c4edb5a9b63551794f2d7efc65a12833794d461f0a3f1",
-      "size_bytes": 68566
+      "sha256": "81da4516a1a92531ef345f6a7dd4ee3fafdcdad5644e5782807dfe77c72c1e41",
+      "size_bytes": 86935
     },
     {
-      "url": "https://raw.githubusercontent.com/scaleway/scaleway-sdk-go/684f67323db64f059ef53f4c53a970c0b1591a1d/api/billing/v2/billing_sdk.go",
-      "sha256": "fbcece3643d76e6565eccc4066ac304f1864e4762a581432f4fdbae8c5946f09",
-      "size_bytes": 24998
+      "url": "https://www.scaleway.com/en/developers/api/search/v1alpha1/schema.yml",
+      "sha256": "6903d0de0f46fa55798d41327e560351ecab6f8bdaab32185298655b8eda5313",
+      "size_bytes": 22993
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/scaleway-sdk-go/38737a87b19ff8b28890d249267979fbbcd2b663/api/billing/v2/billing_sdk.go",
+      "sha256": "74abedb61ef16fb31bbafb8f32d7bbf97015bb1c013e44709b090afd507b149b",
+      "size_bytes": 25146
     }
   ],
   "entries": [
@@ -548,94 +553,6 @@
       "schema_title": "Fake API"
     },
     {
-      "category": "Unlisted",
-      "label": "Reseller",
-      "route": "/api/reseller/",
-      "specFile": "openapi/openapi/scaleway.reseller.v1.Api.yml",
-      "visibility": "unlisted",
-      "family": "reseller",
-      "version": "v1",
-      "interface": "Api",
-      "disposition": "unresolved",
-      "reason": "Official catalog explicitly marks unlisted; reachability alone does not establish public support",
-      "operations": [
-        {
-          "method": "GET",
-          "path": "/reseller/v1/consumptions",
-          "operation_id": "ListConsumptions",
-          "deprecated": false,
-          "owner_candidates": [
-            17
-          ]
-        },
-        {
-          "method": "GET",
-          "path": "/reseller/v1/organizations",
-          "operation_id": "ListOrganizations",
-          "deprecated": true,
-          "owner_candidates": [
-            17
-          ]
-        },
-        {
-          "method": "POST",
-          "path": "/reseller/v1/organizations",
-          "operation_id": "CreateOrganization",
-          "deprecated": true,
-          "owner_candidates": [
-            17
-          ]
-        },
-        {
-          "method": "GET",
-          "path": "/reseller/v1/organizations/{organization_id}",
-          "operation_id": "GetOrganization",
-          "deprecated": true,
-          "owner_candidates": [
-            17
-          ]
-        },
-        {
-          "method": "PATCH",
-          "path": "/reseller/v1/organizations/{organization_id}",
-          "operation_id": "UpdateOrganization",
-          "deprecated": true,
-          "owner_candidates": [
-            17
-          ]
-        },
-        {
-          "method": "POST",
-          "path": "/reseller/v1/organizations/{organization_id}/lock",
-          "operation_id": "LockOrganization",
-          "deprecated": true,
-          "owner_candidates": [
-            17
-          ]
-        },
-        {
-          "method": "POST",
-          "path": "/reseller/v1/organizations/{organization_id}/request-admin-role",
-          "operation_id": "RequestAdminRole",
-          "deprecated": true,
-          "owner_candidates": [
-            17
-          ]
-        },
-        {
-          "method": "POST",
-          "path": "/reseller/v1/organizations/{organization_id}/unlock",
-          "operation_id": "UnlockOrganization",
-          "deprecated": true,
-          "owner_candidates": [
-            17
-          ]
-        }
-      ],
-      "schema_url": "https://www.scaleway.com/en/developers/api/reseller/v1/schema.yml",
-      "schema_title": "Reseller API"
-    },
-    {
       "category": "Compute",
       "label": "Instance",
       "route": "/api/instance",
@@ -646,6 +563,50 @@
       "disposition": "supported",
       "reason": "Listed in official public API catalog; all documented versions retained",
       "operations": [
+        {
+          "method": "GET",
+          "path": "/instance/v2alpha1/zones/{zone}/dedicated-pools",
+          "operation_id": "ListDedicatedPools",
+          "deprecated": false,
+          "owner_candidates": [
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}",
+          "operation_id": "GetDedicatedPool",
+          "deprecated": false,
+          "owner_candidates": [
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}",
+          "operation_id": "UpdateDedicatedPool",
+          "deprecated": false,
+          "owner_candidates": [
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/instance/v2alpha1/zones/{zone}/dedicated-pools/{dedicated_pool_id}/server-types",
+          "operation_id": "ListDedicatedPoolServerTypes",
+          "deprecated": false,
+          "owner_candidates": [
+            18,
+            19,
+            20
+          ]
+        },
         {
           "method": "GET",
           "path": "/instance/v2alpha1/zones/{zone}/placement-groups",
@@ -2152,7 +2113,7 @@
     },
     {
       "category": "Compute",
-      "label": "Instance Scaling Groups",
+      "label": "Instance Autoscaling Groups",
       "route": "/api/autoscaling",
       "specFile": "openapi/openapi/scaleway.autoscaling.v1alpha2.Api.yml",
       "family": "autoscaling",
@@ -2216,9 +2177,9 @@
           ]
         },
         {
-          "method": "GET",
-          "path": "/autoscaling/v1alpha2/zones/{zone}/logs",
-          "operation_id": "ListLogs",
+          "method": "POST",
+          "path": "/autoscaling/v1alpha2/zones/{zone}/groups/{group_id}/refresh",
+          "operation_id": "RefreshGroup",
           "deprecated": false,
           "owner_candidates": [
             20
@@ -2671,6 +2632,26 @@
           "method": "POST",
           "path": "/baremetal/v1/zones/{zone}/servers/{server_id}/stop",
           "operation_id": "StopServer",
+          "deprecated": false,
+          "owner_candidates": [
+            37,
+            38
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/baremetal/v1/zones/{zone}/servers/{server_id}/update-commitment",
+          "operation_id": "UpdateServerCommitment",
+          "deprecated": false,
+          "owner_candidates": [
+            37,
+            38
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/baremetal/v1/zones/{zone}/servers/{server_id}/upgrade-commitment",
+          "operation_id": "UpgradeServerCommitment",
           "deprecated": false,
           "owner_candidates": [
             37,
@@ -3914,6 +3895,51 @@
           "method": "PATCH",
           "path": "/file/v1alpha1/regions/{region}/filesystems/{filesystem_id}",
           "operation_id": "UpdateFileSystem",
+          "deprecated": false,
+          "owner_candidates": [
+            22
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/file/v1alpha1/regions/{region}/snapshots",
+          "operation_id": "ListSnapshots",
+          "deprecated": false,
+          "owner_candidates": [
+            22
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/file/v1alpha1/regions/{region}/snapshots",
+          "operation_id": "CreateSnapshot",
+          "deprecated": false,
+          "owner_candidates": [
+            22
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/file/v1alpha1/regions/{region}/snapshots/{snapshot_id}",
+          "operation_id": "DeleteSnapshot",
+          "deprecated": false,
+          "owner_candidates": [
+            22
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/file/v1alpha1/regions/{region}/snapshots/{snapshot_id}",
+          "operation_id": "GetSnapshot",
+          "deprecated": false,
+          "owner_candidates": [
+            22
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/file/v1alpha1/regions/{region}/snapshots/{snapshot_id}",
+          "operation_id": "UpdateSnapshot",
           "deprecated": false,
           "owner_candidates": [
             22
@@ -5461,6 +5487,16 @@
           ]
         },
         {
+          "method": "GET",
+          "path": "/lb/v1/zones/{zone}/failover-groups",
+          "operation_id": "ListFailoverGroups",
+          "deprecated": false,
+          "owner_candidates": [
+            35,
+            36
+          ]
+        },
+        {
           "method": "DELETE",
           "path": "/lb/v1/zones/{zone}/frontends/{frontend_id}",
           "operation_id": "DeleteFrontend",
@@ -5662,6 +5698,16 @@
         },
         {
           "method": "POST",
+          "path": "/lb/v1/zones/{zone}/lbs/{lb_id}/attach-ipam-ip",
+          "operation_id": "AttachIpamIP",
+          "deprecated": false,
+          "owner_candidates": [
+            35,
+            36
+          ]
+        },
+        {
+          "method": "POST",
           "path": "/lb/v1/zones/{zone}/lbs/{lb_id}/attach-private-network",
           "operation_id": "AttachPrivateNetwork",
           "deprecated": false,
@@ -5754,6 +5800,16 @@
           "method": "POST",
           "path": "/lb/v1/zones/{zone}/lbs/{lb_id}/migrate",
           "operation_id": "MigrateLb",
+          "deprecated": false,
+          "owner_candidates": [
+            35,
+            36
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/lb/v1/zones/{zone}/lbs/{lb_id}/move-regional-ipam-ip",
+          "operation_id": "MoveRegionalIpamIP",
           "deprecated": false,
           "owner_candidates": [
             35,
@@ -7104,6 +7160,15 @@
           "method": "PATCH",
           "path": "/containers/v1/regions/{region}/namespaces/{namespace_id}",
           "operation_id": "UpdateNamespace",
+          "deprecated": false,
+          "owner_candidates": [
+            44
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/containers/v1/regions/{region}/private-endpoint-ca",
+          "operation_id": "GetPrivateEndpointCertificateAuthority",
           "deprecated": false,
           "owner_candidates": [
             44
@@ -9637,12 +9702,11 @@
       "label": "Consumption Limits",
       "route": "/api/generative-apis-consumption-limits",
       "specFile": "openapi/openapi/scaleway.generative_apis.v1.Api.yml",
-      "visibility": "unlisted",
       "family": "generative_apis",
       "version": "v1",
       "interface": "Api",
-      "disposition": "unresolved",
-      "reason": "Official catalog explicitly marks unlisted; reachability alone does not establish public support",
+      "disposition": "supported",
+      "reason": "Listed in official public API catalog; all documented versions retained",
       "operations": [
         {
           "method": "GET",
@@ -9823,6 +9887,7 @@
           "operation_id": "GetProtocols",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         }
@@ -9848,6 +9913,7 @@
           "operation_id": "ListNatsAccounts",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9857,6 +9923,7 @@
           "operation_id": "CreateNatsAccount",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9866,6 +9933,7 @@
           "operation_id": "DeleteNatsAccount",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9875,6 +9943,7 @@
           "operation_id": "GetNatsAccount",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9884,6 +9953,7 @@
           "operation_id": "UpdateNatsAccount",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9893,6 +9963,7 @@
           "operation_id": "ListNatsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9902,6 +9973,7 @@
           "operation_id": "CreateNatsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9911,6 +9983,7 @@
           "operation_id": "DeleteNatsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -9920,6 +9993,7 @@
           "operation_id": "GetNatsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         }
@@ -10217,6 +10291,7 @@
           "operation_id": "ActivateSqs",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10226,6 +10301,7 @@
           "operation_id": "DeactivateSqs",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10235,6 +10311,7 @@
           "operation_id": "ListSqsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10244,6 +10321,7 @@
           "operation_id": "CreateSqsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10253,6 +10331,7 @@
           "operation_id": "DeleteSqsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10262,6 +10341,7 @@
           "operation_id": "GetSqsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10271,6 +10351,7 @@
           "operation_id": "UpdateSqsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10280,6 +10361,7 @@
           "operation_id": "GetSqsInfo",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         }
@@ -10304,6 +10386,7 @@
           "operation_id": "ActivateSns",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10313,6 +10396,7 @@
           "operation_id": "DeactivateSns",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10322,6 +10406,7 @@
           "operation_id": "ListSnsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10331,6 +10416,7 @@
           "operation_id": "CreateSnsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10340,6 +10426,7 @@
           "operation_id": "DeleteSnsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10349,6 +10436,7 @@
           "operation_id": "GetSnsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10358,6 +10446,7 @@
           "operation_id": "UpdateSnsCredentials",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         },
@@ -10367,12 +10456,146 @@
           "operation_id": "GetSnsInfo",
           "deprecated": false,
           "owner_candidates": [
+            52,
             54
           ]
         }
       ],
       "schema_url": "https://www.scaleway.com/en/developers/api/messaging-and-queuing/sns/v1beta1/schema.yml",
       "schema_title": "Topics and Events API"
+    },
+    {
+      "category": "Data & Analytics",
+      "label": "Data Orchestrator",
+      "route": "/api/data-orchestrator",
+      "specFile": "openapi/openapi/scaleway.data_orchestrator.v1alpha2.Api.yml",
+      "badge": "Beta",
+      "family": "data_orchestrator",
+      "version": "v1alpha2",
+      "interface": "Api",
+      "disposition": "supported",
+      "reason": "Listed in official public API catalog; all documented versions retained",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions",
+          "operation_id": "ListWorkflowDefinitions",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions",
+          "operation_id": "CreateWorkflowDefinition",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}",
+          "operation_id": "DeleteWorkflowDefinition",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}",
+          "operation_id": "GetWorkflowDefinition",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}",
+          "operation_id": "UpdateWorkflowDefinition",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start",
+          "operation_id": "StartWorkflowDefinition",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs",
+          "operation_id": "ListWorkflowRuns",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}",
+          "operation_id": "DeleteWorkflowRun",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}",
+          "operation_id": "GetWorkflowRun",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}/pause",
+          "operation_id": "PauseWorkflowRun",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}/resume",
+          "operation_id": "ResumeWorkflowRun",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}/terminate",
+          "operation_id": "TerminateWorkflowRun",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/data-orchestrator/v1alpha2/regions/{region}/workflow-versions/{workflow_version_id}",
+          "operation_id": "UpdateWorkflowVersion",
+          "deprecated": false,
+          "owner_candidates": [
+            53
+          ]
+        }
+      ],
+      "schema_url": "https://www.scaleway.com/en/developers/api/data-orchestrator/v1alpha2/schema.yml",
+      "schema_title": "Data Orchestrator API"
     },
     {
       "category": "Integration Services",
@@ -11129,6 +11352,15 @@
           "method": "GET",
           "path": "/domain/v2beta1/contacts",
           "operation_id": "ListContacts",
+          "deprecated": false,
+          "owner_candidates": [
+            59
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/domain/v2beta1/contacts",
+          "operation_id": "CreateContact",
           "deprecated": false,
           "owner_candidates": [
             59
@@ -12525,6 +12757,51 @@
         },
         {
           "method": "GET",
+          "path": "/mailbox/v1alpha1/forwardings",
+          "operation_id": "ListForwardings",
+          "deprecated": false,
+          "owner_candidates": [
+            63
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/mailbox/v1alpha1/forwardings",
+          "operation_id": "CreateForwarding",
+          "deprecated": false,
+          "owner_candidates": [
+            63
+          ]
+        },
+        {
+          "method": "DELETE",
+          "path": "/mailbox/v1alpha1/forwardings/{forwarding_id}",
+          "operation_id": "DeleteForwarding",
+          "deprecated": false,
+          "owner_candidates": [
+            63
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/mailbox/v1alpha1/forwardings/{forwarding_id}",
+          "operation_id": "GetForwarding",
+          "deprecated": false,
+          "owner_candidates": [
+            63
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/mailbox/v1alpha1/forwardings/{forwarding_id}",
+          "operation_id": "UpdateForwarding",
+          "deprecated": false,
+          "owner_candidates": [
+            63
+          ]
+        },
+        {
+          "method": "GET",
           "path": "/mailbox/v1alpha1/mailboxes",
           "operation_id": "ListMailboxes",
           "deprecated": false,
@@ -12560,6 +12837,24 @@
           ]
         },
         {
+          "method": "GET",
+          "path": "/mailbox/v1alpha1/mailboxes/{mailbox_id}/forwarding",
+          "operation_id": "GetMailboxForwarding",
+          "deprecated": false,
+          "owner_candidates": [
+            63
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/mailbox/v1alpha1/mailboxes/{mailbox_id}/forwarding",
+          "operation_id": "UpdateMailboxForwarding",
+          "deprecated": false,
+          "owner_candidates": [
+            63
+          ]
+        },
+        {
           "method": "POST",
           "path": "/mailbox/v1alpha1/mailboxes/{mailbox_id}/restore",
           "operation_id": "RestoreMailbox",
@@ -12577,7 +12872,6 @@
       "label": "Audit Trail",
       "route": "/api/audit-trail",
       "specFile": "openapi/openapi/scaleway.audit_trail.v1alpha1.Api.yml",
-      "badge": "Beta",
       "family": "audit_trail",
       "version": "v1alpha1",
       "interface": "Api",
@@ -12660,6 +12954,15 @@
           "method": "DELETE",
           "path": "/audit-trail/v1alpha1/regions/{region}/custom-alert-rules/{custom_alert_rule_id}",
           "operation_id": "DeleteCustomAlertRule",
+          "deprecated": false,
+          "owner_candidates": [
+            67
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/audit-trail/v1alpha1/regions/{region}/custom-alert-rules/{custom_alert_rule_id}",
+          "operation_id": "GetCustomAlertRule",
           "deprecated": false,
           "owner_candidates": [
             67
@@ -12777,6 +13080,24 @@
           "method": "POST",
           "path": "/audit-trail/v1alpha1/regions/{region}/test-custom-alert-rule",
           "operation_id": "TestCustomAlertRule",
+          "deprecated": false,
+          "owner_candidates": [
+            67
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/audit-trail/v1alpha1/regions/{region}/trails/{organization_id}",
+          "operation_id": "GetTrail",
+          "deprecated": false,
+          "owner_candidates": [
+            67
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/audit-trail/v1alpha1/regions/{region}/trails/{organization_id}",
+          "operation_id": "UpdateTrail",
           "deprecated": false,
           "owner_candidates": [
             67
@@ -13771,6 +14092,16 @@
           ]
         },
         {
+          "method": "GET",
+          "path": "/iam/v1alpha1/scim-tokens/{scim_token_id}",
+          "operation_id": "GetScimToken",
+          "deprecated": false,
+          "owner_candidates": [
+            15,
+            16
+          ]
+        },
+        {
           "method": "DELETE",
           "path": "/iam/v1alpha1/scim-tokens/{token_id}",
           "operation_id": "DeleteScimToken",
@@ -14529,6 +14860,16 @@
         },
         {
           "method": "POST",
+          "path": "/key-manager/v1alpha1/regions/{region}/keys/{key_id}/import-parameters",
+          "operation_id": "GenerateKeyMaterialImportParameters",
+          "deprecated": false,
+          "owner_candidates": [
+            68,
+            69
+          ]
+        },
+        {
+          "method": "POST",
           "path": "/key-manager/v1alpha1/regions/{region}/keys/{key_id}/protect",
           "operation_id": "ProtectKey",
           "deprecated": false,
@@ -15099,15 +15440,6 @@
         },
         {
           "method": "POST",
-          "path": "/account/v3/organizations/{organization_id}/send-mfa-enable-reminder-email",
-          "operation_id": "SendMFAEnableReminderEmail",
-          "deprecated": false,
-          "owner_candidates": [
-            14
-          ]
-        },
-        {
-          "method": "POST",
           "path": "/account/v3/organizations/{organization_id}/skip-onboarding-billing-details",
           "operation_id": "SkipOnboardingBillingDetails",
           "deprecated": false,
@@ -15419,15 +15751,6 @@
         },
         {
           "method": "POST",
-          "path": "/account/v3/users/{email}/validate-email",
-          "operation_id": "ValidateEmail",
-          "deprecated": false,
-          "owner_candidates": [
-            14
-          ]
-        },
-        {
-          "method": "POST",
           "path": "/account/v3/validate-account",
           "operation_id": "ValidateAccount",
           "deprecated": false,
@@ -15712,24 +16035,6 @@
         },
         {
           "method": "DELETE",
-          "path": "/annotations/v1/bindings/delete-all-matching-srn",
-          "operation_id": "DeleteAllBindingsMatchingSRN",
-          "deprecated": false,
-          "owner_candidates": [
-            14
-          ]
-        },
-        {
-          "method": "DELETE",
-          "path": "/annotations/v1/bindings/delete-all-matching-value",
-          "operation_id": "DeleteAllBindingsMatchingValue",
-          "deprecated": false,
-          "owner_candidates": [
-            14
-          ]
-        },
-        {
-          "method": "DELETE",
           "path": "/annotations/v1/bindings/{binding_id}",
           "operation_id": "DeleteBinding",
           "deprecated": false,
@@ -15795,15 +16100,6 @@
           "method": "POST",
           "path": "/annotations/v1/values",
           "operation_id": "CreateValue",
-          "deprecated": false,
-          "owner_candidates": [
-            14
-          ]
-        },
-        {
-          "method": "DELETE",
-          "path": "/annotations/v1/values/delete-all-matching-key",
-          "operation_id": "DeleteAllValuesMatchingKey",
           "deprecated": false,
           "owner_candidates": [
             14
@@ -15898,8 +16194,26 @@
         },
         {
           "method": "GET",
+          "path": "/billing/v2beta1/invoices/{invoice_id}/discount-lines",
+          "operation_id": "ListDiscountLines",
+          "deprecated": false,
+          "owner_candidates": [
+            17
+          ]
+        },
+        {
+          "method": "GET",
           "path": "/billing/v2beta1/invoices/{invoice_id}/download",
           "operation_id": "DownloadInvoice",
+          "deprecated": false,
+          "owner_candidates": [
+            17
+          ]
+        },
+        {
+          "method": "GET",
+          "path": "/billing/v2beta1/invoices/{invoice_id}/lines",
+          "operation_id": "ListInvoiceLines",
           "deprecated": false,
           "owner_candidates": [
             17
@@ -16279,11 +16593,35 @@
       ],
       "schema_url": "https://www.scaleway.com/en/developers/api/product-catalog/public-catalog/v2alpha1/schema.yml",
       "schema_title": "Product Catalog API"
+    },
+    {
+      "category": "Other",
+      "label": "Search API",
+      "route": "/api/search",
+      "specFile": "openapi/openapi/scaleway.search.v1alpha1.Api.yml",
+      "family": "search",
+      "version": "v1alpha1",
+      "interface": "Api",
+      "disposition": "supported",
+      "reason": "Listed in official public API catalog; all documented versions retained",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/search/v1alpha1/resources",
+          "operation_id": "SearchResources",
+          "deprecated": false,
+          "owner_candidates": [
+            14
+          ]
+        }
+      ],
+      "schema_url": "https://www.scaleway.com/en/developers/api/search/v1alpha1/schema.yml",
+      "schema_title": "Search API"
     }
   ],
   "sdk_only_candidates": [
     {
-      "family": "autoscaling",
+      "family": "artifactregistry",
       "version": "v1alpha1",
       "disposition": "unresolved",
       "reason": "SDK version absent from documentation catalog; public support needs evidence"
@@ -16295,29 +16633,23 @@
       "reason": "SDK version absent from documentation catalog; public support needs evidence"
     },
     {
-      "family": "documentdb",
-      "version": "v1beta1",
-      "disposition": "unresolved",
-      "reason": "SDK version absent from documentation catalog; public support needs evidence"
-    },
-    {
-      "family": "ipam",
+      "family": "dataviz",
       "version": "v1alpha1",
       "disposition": "unresolved",
       "reason": "SDK version absent from documentation catalog; public support needs evidence"
     },
     {
-      "family": "search",
-      "version": "v1alpha1",
+      "family": "resource",
+      "version": "v1",
       "disposition": "unresolved",
       "reason": "SDK version absent from documentation catalog; public support needs evidence"
     },
     {
-      "family": "vpc_gw",
+      "family": "vps",
       "version": "v1",
       "disposition": "unresolved",
       "reason": "SDK version absent from documentation catalog; public support needs evidence"
     }
   ],
-  "observed_at": "2026-09-26T18:46:29.886517+00:00"
+  "observed_at": "2026-12-28T08:14:44.088010+00:00"
 }

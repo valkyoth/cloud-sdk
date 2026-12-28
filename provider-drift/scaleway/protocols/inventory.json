@@ -2791,8 +2791,8 @@
       "authority": "api.scaleway.ai",
       "schema": {
         "url": "https://www.scaleway.com/en/developers/api/generative-apis/v1/schema.yml",
-        "sha256": "19ddcea3de98788810ffc788ff84b456d11b722635260fdc1036498e6d846fbe",
-        "size_bytes": 85700
+        "sha256": "ce65f1c0c22c1b3080fa57e1f537e3e9ef824c7c4db7b54735ae767cf60c32b4",
+        "size_bytes": 85466
       },
       "operations": [
         {
@@ -2868,5 +2868,5 @@
       ]
     }
   },
-  "observed_at": "2026-12-28T07:59:15+00:00"
+  "observed_at": "2026-12-28T08:17:20.057552+00:00"
 }

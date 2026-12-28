@@ -303,6 +303,12 @@ class SnapshotTests(unittest.TestCase):
         raw = (DIRECTORY / "inventory.json").read_bytes()
         inventory = load_json(raw)
         approved = load_json((DIRECTORY / "followups.json").read_bytes())
+        # The September allowance cannot be inherited by a different snapshot.
+        with self.assertRaises(InventoryError):
+            qualify(inventory, raw, approved)
+        import hashlib
+        approved.update(inventory_sha256=hashlib.sha256(raw).hexdigest(),
+                        candidates=unresolved(inventory))
         qualify(inventory, raw, approved)
         with self.assertRaisesRegex(InventoryError, "release NOT qualified"):
             qualify(inventory, raw, approved, release=True)

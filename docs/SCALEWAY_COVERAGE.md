@@ -1,8 +1,8 @@
 # Scaleway coverage ledger
 
 The [JSON Lines ledger](../provider-drift/scaleway/contracts.jsonl) is the
-source denominator. A source disposition of `supported` means **listed by the
-provider**, not implemented in the SDK. Executable coverage is checked
+source denominator. A source disposition of `supported` means **required by the
+reviewed scope**, not implemented in the SDK. Executable coverage is checked
 separately. Do not infer either from the number of Rust modules or HTTP paths.
 
 ```sh
@@ -29,14 +29,13 @@ shared infrastructure; 24-27 own the operations. AI streaming variants have a
 separate `/sse` suffix and owner 74. Authentication, transport and codec
 checkpoints are prerequisites, not duplicate product owners.
 
-For the initial inventory the public source denominator is 1,417 OpenAPI
-operations, three additional stream variants, 57 S3, 28 SQS/SNS, nine registry
+For the December inventory the public source denominator is 1,460 OpenAPI
+operations plus two experimental customer-tool reads, 18 additional
+Artifact Registry control operations, three stream variants, 57 S3, 28 SQS/SNS, nine registry
 and 84 Cockpit method/path rows. Compatibility methods are subject to the
-[provider restrictions](SCALEWAY_PROTOCOL_INVENTORY.md). Unresolved rows do
-not count as implemented or excluded; the separate release inventory gate
-rejects them. The 20 approved follow-ups include SDK-only candidates that
-lack public operation definitions, so the 88 unlisted operation rows alone
-are not a complete list of open decisions.
+[provider restrictions](SCALEWAY_PROTOCOL_INVENTORY.md). The additional 137
+SDK-only candidates are tracked in the [SDK supplement](SCALEWAY_SDK_SUPPLEMENT.md).
+The 74 unlisted-only operations are explicitly tracked but non-callable.
 
 Only regenerate with `--write` after reviewing both source inventories and
 their diffs. The implementation check requires an exact owner, contract digest

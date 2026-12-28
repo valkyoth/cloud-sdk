@@ -114,7 +114,7 @@ impl ControlPlane {
     }
 }
 
-// Union of public control-plane path parameter enums in v1.9503.0.
+// Union of control-plane path parameter enums and reviewed SDK supplements.
 // These are upper bounds, not evidence that an operation is implemented.
 fn available(
     service: &str,
@@ -155,6 +155,7 @@ fn available(
         )
         | ("data-orchestrator", V1Alpha2)
         | ("datawarehouse", V1Beta1) => Regions(&[FrPar]),
+        ("artifact-registry", V1Alpha1) => Regions(&[ItMil]),
         ("datalab", V1Beta1) => Regions(&[FrPar, ItMil]),
         ("audit-trail", V1Alpha1) | ("mnq", V1Beta1) => Regions(&[FrPar, NlAms]),
         ("rdb" | "webhosting", V1)

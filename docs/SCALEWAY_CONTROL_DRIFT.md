@@ -47,8 +47,11 @@ python3 scripts/scaleway_control_drift.py --compare /tmp/scw-control-candidate
 - Exit 2: evidence, parsing, retrieval, reporting or arguments are incomplete
   or invalid. A partial report is not a successful observation.
 
-The September 2026 lock has 94 sources, 90 schemas and 1,513 operations.
-The exact set of 20 unresolved candidates prevents a clean release.
+The December 2026 lock has 95 sources, 91 schemas and 1,544 operations.
+The [December scope decisions](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision)
+classify the 17 raw discrepancies by exact source digest. JavaScript and
+Python SDK head changes also require review. The previous September waiver
+does not apply. This is not a statement of executable coverage.
 An identical live comparison would still exit 1.
 The offline command does not claim freshness.
 

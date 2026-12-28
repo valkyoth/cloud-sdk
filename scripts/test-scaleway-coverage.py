@@ -96,7 +96,7 @@ class Coverage(unittest.TestCase):
     def test_nats_split(self):
         self.assertEqual(owner({"disposition": "supported", "family": "mnq", "interface": "NatsApi"},
                                {"method": "GET", "operation_id": "ListNatsCredentials",
-                                "owner_candidates": [54]}), 52)
+                                "owner_candidates": [52, 54]}), 52)
 
     def test_execution_is_separate_from_disposition(self):
         key = "test"
@@ -122,7 +122,19 @@ class Coverage(unittest.TestCase):
         entries = verify()
         owners = {r["owner"] for r in entries.values() if r["owner"]}
         self.assertEqual(owners, set(range(14, 75)) - {23})  # 23 is a shared boundary, not a second S3 client.
-        self.assertEqual(sum(r["disposition"] == "unresolved" for r in entries.values()), 88)
+        self.assertEqual(sum(r["disposition"] == "unlisted-only" for r in entries.values()), 74)
+        self.assertFalse(any(r["disposition"] == "unresolved" for r in entries.values()))
+        self.assertEqual(sum(r["id"].startswith("artifactregistry/") for r in entries.values()), 18)
+        for operation, owner in [("ListControlPanels", 61), ("ListRoutesWithNexthop", 30)]:
+            row, = [r for key, r in entries.items() if key.endswith("/" + operation)]
+            self.assertEqual((row["stability"], row["owner"]), ("experimental", owner))
+        self.assertEqual(entries["search/v1alpha1/Api/SearchResources"]["owner"], 14)
+        self.assertEqual(entries["data_orchestrator/v1alpha2/Api/StartWorkflowDefinition"]["owner"], 53)
+        limits = [r for r in entries.values() if r["id"].startswith("generative_apis/v1/Api/")]
+        self.assertEqual(len(limits), 2)
+        for row in limits:
+            self.assertEqual((row["owner"], row["authority"], row["auth"]),
+                             (71, "api.scaleway.com", "X-Auth-Token"))
         self.assertTrue(all(r["fields"] and r["contract_sha256"] for r in entries.values()))
 
 

@@ -1,10 +1,10 @@
 # Scaleway Commit Plan
 
-Status: full public Scaleway API implementation roadmap, refreshed 2026-09-26.
+Status: full public Scaleway API implementation roadmap, refreshed 2026-12-28.
 Implementation is in progress on `scaleway`. Commit 1 was independently
-reviewed through `545cfae3`. Twenty public-support discrepancies have an explicit
-maintainer-approved follow-up allowance dated 2026-09-26, bounded to the current
-inventory. Final independent review and GitHub acceptance are still required.
+reviewed through `545cfae3`. The December scope review supersedes the
+September follow-up allowance. Final independent review and GitHub acceptance
+are still required.
 The tentative release target is `1.2.0`, after the complete train is qualified;
 published package versions have not changed.
 This document supersedes the earlier GA-only 30-checkpoint assessment and the
@@ -35,14 +35,14 @@ Unknown public status blocks scope approval; unavailable credentials limit live
 evidence, not implementation coverage. A genuine reduction of the full target
 requires a maintainer-approved plan change and a narrower published claim.
 
-The maintainer approved investigating the 20 current public-support ambiguities
-later in the train, or earlier when clarification arrives. This changes the
-timing of scope decisions, not the full-coverage target or final release gate.
-The exact candidates and source digest are locked in
-`provider-drift/scaleway/followups.json`. Newly discovered ambiguities are not
-automatically covered. Resolve these decisions by Commit 76, adding checkpoint
-scope where necessary, before final qualification; do not defer required
-implementation to Commit 80.
+On 2026-12-28 the maintainer chose to include documented public APIs and
+customer SDK-backed operations, the latter explicitly experimental. Retain
+the 74 unlisted-only operations in the drift inventory without enabling them.
+Do not infer eligibility for an entire product from one operation. See
+[scope decisions](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision),
+[per-interface research](SCALEWAY_SCOPE_RESEARCH.md) and
+[SDK reconciliation](SCALEWAY_SDK_SUPPLEMENT.md). The September follow-up
+allowance is historical and cannot authorize the new source digest.
 
 The count may grow after inventory review. Add or split checkpoints before
 implementing newly discovered work; never compress unfinished scope into the
@@ -52,7 +52,8 @@ final qualification checkpoint.
 
 Current evidence and blockers: [control plane](SCALEWAY_SOURCE_INVENTORY.md),
 [data planes](SCALEWAY_PROTOCOL_INVENTORY.md) and
-[field coverage](SCALEWAY_COVERAGE.md).
+[field coverage](SCALEWAY_COVERAGE.md). Use the
+[drift gate](SCALEWAY_CONTROL_DRIFT.md) for all three.
 The accepted release baseline is `v1.1.0` at
 `1f9634df50703f19dc43c8213eb0421c97255857`; Commit 1 began from
 `49ee09d7284b187d4b1d4b032de20765a6b3e524`. The intervening commits
@@ -102,6 +103,13 @@ commit before tagging. Retire `scaleway` only after integration is complete.
 
 ## Survey Evidence And Source Discrepancies
 
+The December 28 refresh supersedes the September survey as the build input:
+documentation `v1.9503.0`, 91 schemas, 1,544 operations. Search v1alpha1
+belongs to 14; Data Orchestrator v1alpha2 to 53; consumption limits v1
+to 71, not the bearer-authenticated OpenAI interface. Both wire versions and
+product labels are retained (Data Orchestrator has a beta catalog badge and
+an alpha wire version). The survey below is historical.
+
 The 2026-09-26 review inspected the official API documentation build v1.8872.0,
 downloaded and parsed 90 schema variants across 84 documentation routes, and
 compared the official Go SDK at commit
@@ -138,10 +146,10 @@ do not execute downloaded code or equate a bundled route with a public API.
 Primary sources for discovery and ongoing maintenance:
 
 - [Scaleway API index](https://www.scaleway.com/en/developers/api/)
-- [Official Go SDK at the reviewed revision](https://github.com/scaleway/scaleway-sdk-go/tree/684f67323db64f059ef53f4c53a970c0b1591a1d)
+- [Official Go SDK at the reviewed revision](https://github.com/scaleway/scaleway-sdk-go/tree/38737a87b19ff8b28890d249267979fbbcd2b663)
 - [Account and public project scope](https://www.scaleway.com/en/developers/api/account/project)
 - [Billing](https://www.scaleway.com/en/developers/api/billing) and
-  [pinned v2 SDK](https://github.com/scaleway/scaleway-sdk-go/blob/684f67323db64f059ef53f4c53a970c0b1591a1d/api/billing/v2/billing_sdk.go)
+  [pinned v2 SDK](https://github.com/scaleway/scaleway-sdk-go/blob/38737a87b19ff8b28890d249267979fbbcd2b663/api/billing/v2/billing_sdk.go)
 - [Instance v1](https://www.scaleway.com/en/developers/api/instance/v1)
 - [Public Gateway v2 migration](https://www.scaleway.com/en/docs/public-gateways/reference-content/understanding-v2/)
 - [Elastic Metal private networking](https://www.scaleway.com/en/developers/api/elastic-metal/private-network)
@@ -491,7 +499,8 @@ and retest, then wait for green GitHub CI and CodeQL before continuing.
 Goal: Complete public account and annotation workflows.
 
 Deliverables: Project list/create/get/update/delete and delete-with-resources, public
-contract operations, annotations/SRN associations, pagination and every additional
+contract operations, annotations/SRN associations, organization-scoped Search
+v1alpha1 with typed filters, pagination and every additional
 account row confirmed public by Commit 1.
 
 Verification: Cross-organization/project denial, protected/default projects,
@@ -545,7 +554,8 @@ Goal: Implement every confirmed public commercial interface, regardless of track
 
 Deliverables: Distinct supported Billing versions, consumption/invoices/files, confirmed
 budgets/electronic addresses, FinOps, product catalog, Marketplace/console API when
-public, Partner and public Reseller rows. Exact currency and contractual risk metadata.
+public, Partner and SDK-backed Billing v2 budgets, alerts and electronic
+addresses. Reseller is superseded. Exact currency and contractual risk metadata.
 
 Verification: SDK/docs discrepancy decisions, money sign/nanos, file limits,
 coupon/order side effects, restricted account eligibility, body fidelity and
@@ -728,13 +738,16 @@ settings; unavailable AWS features are not falsely advertised.
 Pentest stop: Run the incremental pentest for the complete Commit 27 range, remediate
 and retest, then wait for green GitHub CI and CodeQL before continuing.
 
-## Commit 28 - Container Registry Control Plane
+## Commit 28 - Container And Artifact Registry Control Planes
 
 Goal: Implement registry administration independently of image transfer.
 
 Deliverables: Namespaces, repositories/images/tags, visibility, quotas,
 garbage-collection or lifecycle actions where public, protected credentials and all
-supported control versions.
+supported control versions. Separately implement the 18 Artifact Registry
+v1alpha1 operations for eligible customers. Preserve experimental status,
+Milan locality and namespace/repository/tag identity; test cross-registry
+confusion and empty artifact deletion selectors.
 
 Verification: Public/private transitions, cross-namespace access, deletion intent,
 registry naming, quotas, pagination and uncertain delivery.
@@ -910,13 +923,14 @@ excluded because its path contains alpha.
 Pentest stop: Run the incremental pentest for the complete Commit 38 range, remediate
 and retest, then wait for green GitHub CI and CodeQL before continuing.
 
-## Commit 39 - Dedibox Reads
+## Commit 39 - Dedibox And VPS Reads
 
 Goal: Implement the public Dedibox service inventory.
 
 Deliverables: Phoenix servers, offers/options, disks/hardware, installation/rescue/RAID
 status, failovers, quotas, services/backups and any separately documented public legacy
-API classified in Commit 1.
+API classified in Commit 1. Include experimental Dedibox RPN, IPv6 and
+invoice reads plus the distinct VPS v1 servers, locations, offers and OS.
 
 Verification: Authority/authentication separation, integer versus UUID identity, bounded
 hardware lists, sensitive rescue output and account binding.
@@ -927,12 +941,13 @@ adjacent consoles do not imply interchangeable APIs.
 Pentest stop: Run the incremental pentest for the complete Commit 39 range, remediate
 and retest, then wait for green GitHub CI and CodeQL before continuing.
 
-## Commit 40 - Dedibox Mutations
+## Commit 40 - Dedibox And VPS Mutations
 
 Goal: Complete dedicated-server order and recovery workflows.
 
 Deliverables: Provisioning, installation/cancellation, RAID, BMC/rescue, boot/lifecycle,
 services/options, failover/MAC/reverse, backups/tags and other assigned public actions.
+Keep experimental RPN, IPv6 and VPS lifecycle requests separately scoped.
 
 Verification: Password erasure, disk destruction, duplicate orders, firewall/network
 widening where applicable, lockout, permit replay and uncertain delivery.
@@ -1142,7 +1157,8 @@ Goal: Implement the public analytics management APIs.
 
 Deliverables: Warehouse and Spark/Data Lab provisioning, catalogs, sessions/jobs and
 storage/network associations where source-defined, protected credentials and bounded
-diagnostics.
+diagnostics. Include Data Orchestrator v1alpha2 workflow definitions, versions
+and runs, with explicit start, pause, resume, termination and deletion intent.
 
 Verification: Job/session identity, external storage secrets, costs, result/log bounds,
 cancellation and destructive changes.
@@ -1316,12 +1332,15 @@ separate application protocols.
 Pentest stop: Run the incremental pentest for the complete Commit 63 range, remediate
 and retest, then wait for green GitHub CI and CodeQL before continuing.
 
-## Commit 64 - Cockpit Control Plane
+## Commit 64 - Cockpit And DataViz Control Planes
 
 Goal: Implement public global and regional observability management.
 
 Deliverables: Data sources, tokens, alerts/contacts, plans, usage, retention, endpoints
 and Grafana-access operations, excluding superseded rows only with source evidence.
+Implement the distinct experimental DataViz v1alpha1 deployments, versions,
+node types, endpoints, users and certificates. Check restricted authority,
+credential erasure and resource association independently.
 
 Verification: Token erasure, cross-region datasource association, contact injection,
 retention/cost changes and credential-bearing URL redaction.

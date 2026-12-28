@@ -12,9 +12,9 @@ def owner(entry: dict, op: dict) -> int | None:
     candidates = op["owner_candidates"]
     # The catalog groups NATS with MNQ. The reviewed implementation split
     # assigns the NATS interface to Kafka/NATS, not the SQS/SNS checkpoint.
-    if family == "mnq" and interface == "NatsApi" and candidates == [54]:
-        return 52
-    if len(candidates) == 1:
+    if family == "mnq":
+        result = 52 if interface == "NatsApi" else 54
+    elif len(candidates) == 1:
         result = candidates[0]
     elif family == "iam":
         identities = ("Group", "Application", "SSHKey", "User")
@@ -31,7 +31,9 @@ def owner(entry: dict, op: dict) -> int | None:
         protected = {"AccessSecretVersion", "AccessSecretVersionByPath", "CreateSecretVersion",
                      "Decrypt", "Encrypt", "GenerateDataKey", "Sign", "UnwrapKey", "Verify", "WrapKey"}
         result = 69 if action in protected else 68
-    elif family == "generative_apis":
+    elif family == "generative_apis" and interface == "Api":
+        result = 71
+    elif family == "generative_apis" and interface == "OpenaiApi":
         result = 73 if "/audio/" in op["path"] or "/batches" in op["path"] else 72
     else:
         raise InventoryError(f"unassigned checkpoint: {family}/{action}")

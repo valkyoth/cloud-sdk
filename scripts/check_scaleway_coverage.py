@@ -17,6 +17,7 @@ from scaleway_inventory import load_json, operations, parse_schema
 from scaleway_ownership import locality, operation_key, owner
 from scaleway_protocol_sources import URLS, VERSIONS
 from scaleway_source_fetch import InventoryError
+from scaleway_scope import reviewed
 
 SUPPLEMENTS = {
     "s3": ("s3", "buckets", "objects", "multipart", "signature", "aws-s3"),
@@ -33,6 +34,7 @@ MODES = ("blocking", "send", "local")
 
 
 def schemas(control: dict):
+    control, supplements = reviewed(control)
     records = {record["url"]: record for record in control["sources"]}
     source = Sources(DIRECTORY)
     for entry in control["entries"]:
@@ -43,6 +45,7 @@ def schemas(control: dict):
         schema = parse_schema(source.get(url, records[url]))
         require(operations(entry, schema) == entry["operations"], "operation manifest out of date")
         yield entry, schema
+    yield from supplements
 
 
 def control_contracts(control: dict):
@@ -53,7 +56,7 @@ def control_contracts(control: dict):
             method, path = op["method"], op["path"]
             graph = operation_graph(schema, path, method)
             source = graph["operation"]
-            ai = entry["family"] == "generative_apis"
+            ai = entry["family"] == "generative_apis" and entry["interface"] == "OpenaiApi"
             host = "api.scaleway.ai" if ai else "api.scaleway.com"
             if entry["disposition"] == "supported":
                 wire = (host, method, path)
@@ -67,6 +70,8 @@ def control_contracts(control: dict):
                             locality=locality(path), deprecated=op["deprecated"],
                             auth="bearer" if ai else "X-Auth-Token",
                             responses=sorted(schema["paths"][path][method.lower()]["responses"]))
+            if entry.get("experimental"):
+                contract["stability"] = "experimental"
             yield contract, graph
             if ai and checkpoint and any(k.endswith("/properties/stream") for k in graph):
                 yield (contract | dict(id=key + "/sse", owner=74),

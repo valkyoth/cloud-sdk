@@ -10,6 +10,7 @@ import subprocess
 import check_scaleway_coverage as coverage
 import scaleway_control_drift as control
 import scaleway_protocol_drift as protocols
+import scaleway_clients as clients
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -30,6 +31,11 @@ def main(argv: list[str] | None = None) -> int:
     status = control.main(["--fetch"] if live else [])
     if live:
         status = max(status, protocols.check())
+        try:
+            status = max(status, clients.live())
+        except (OSError, ValueError, TypeError, KeyError, RecursionError, subprocess.SubprocessError):
+            print("Incomplete Scaleway JavaScript/Python SDK comparison.", file=sys.stderr)
+            status = 2
     if args.release:
         try:
             coverage.verify(complete=True)
