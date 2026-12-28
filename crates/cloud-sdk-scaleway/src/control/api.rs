@@ -7,6 +7,7 @@ use crate::workflow::Risk;
 use cloud_sdk::{Method, ServiceId, operation::OperationId};
 use core::fmt;
 
+pub mod archives;
 mod define;
 mod dispatch;
 mod fields;

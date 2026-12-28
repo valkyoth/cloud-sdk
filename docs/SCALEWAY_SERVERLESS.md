@@ -91,8 +91,8 @@ Verify scale changes against the prior setting if patching only one side.
   object targets on the reviewed regional storage origin are admitted.
   Header metadata is bounded to single content length/type or checksum
   values. Never forward a control token, print a signed URL, or construct
-  a destination from returned data. No archive transfer is part of this
-  control contract. Verify the object, expected size, format, expiry and
+  a destination from returned data. The [archive transfer](SCALEWAY_FUNCTION_ARCHIVES.md)
+  has its own execution approval. Verify the object, expected size, format, expiry and
   integrity out of band before a separately approved deployment.
 - Cron schedules accept five bounded numeric UNIX fields, lists, ranges,
   wildcards and steps. Review recurrence and payload costs. Messaging

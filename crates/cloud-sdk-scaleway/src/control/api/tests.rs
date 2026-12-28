@@ -20,6 +20,7 @@ use core::task::{Context, Poll, Waker};
 mod account;
 mod analytics;
 mod apple;
+mod archives;
 mod audit;
 mod commercial;
 mod compute;

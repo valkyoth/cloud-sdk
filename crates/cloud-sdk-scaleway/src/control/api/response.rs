@@ -11,6 +11,7 @@ use core::marker::PhantomData;
 /// pending task: always inspect the operation's state and per-item outcomes.
 #[must_use]
 pub struct ControlResponse<O: Operation> {
+    pub(super) archive: Option<archives::Binding>,
     data: Option<Value>,
     raw: Option<SecretBoxBytes>,
     metadata: Metadata,
@@ -155,6 +156,7 @@ pub(super) fn decode<O: Operation>(
             None => None,
         };
         Ok(ControlResponse {
+            archive: archives::binding::<O>(subject)?,
             data,
             raw,
             metadata,
