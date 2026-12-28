@@ -9,6 +9,15 @@ use super::{Error, Result};
 pub struct Text(String);
 
 impl Text {
+    /// Copy bounded, unescaped model text into redacted storage. Each
+    /// operation performs additional field-specific checks before encoding.
+    pub fn new(value: &str) -> Result<Self> {
+        if value.len() > 64 * 1024 || value.chars().any(char::is_control) {
+            return Err(Error::Input);
+        }
+        Self::copy(value)
+    }
+
     pub(super) fn copy(value: &str) -> Result<Self> {
         let mut buffer = String::new();
         buffer.try_reserve_exact(value.len())?;

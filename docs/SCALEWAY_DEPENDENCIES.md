@@ -43,10 +43,19 @@ oversized fields, external entities and mismatched tags. See
 
 The isolated `scaleway-patterns` tool compiles reviewed schema patterns for offline generation. `regex-automata` and `regex-syntax` are not dependencies of any published crate. See [the checker admission](dependency-admission-prepared-coverage.md).
 
+The optional `s3` feature reuses the exact workspace `md-5 0.11.0`
+for the S3 `Content-MD5` wire field. This is a protocol checksum only,
+not a security decision. Signed payloads use SHA-256 and SigV4;
+object verification never treats MD5 or an ETag as authoritative.
+[Multi-object deletion](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html)
+is one operation requiring the legacy field. The implementation uses
+`SecretBuffer` for checksum scratch and enables the digest library's
+own state cleanup. No additional package or default dependency is admitted.
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `4d6861357fb279655a254d11e19de70896dcbfa3bfddbdd40bb5c684bd7eb307` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `f7f24aef8c558e9bc81585442f65d0725eb533706f8a7e122d5efa8ebe34a35f` |
 | `Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
 | `Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |
 | `Cargo.lock` | `digest` | `c59c590efc1a9b0cc1ea40018560d1b7c38f94cfe8c41228a217ef47b61117da` | `c3645de93ab69b26f17a634fdf09b6a655aee39379a32eb02728ae902fa8e5ce` |

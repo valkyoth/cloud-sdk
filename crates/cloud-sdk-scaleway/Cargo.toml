@@ -26,13 +26,14 @@ xml = ["dep:xmlparser"]
 aws-query = []
 multipart = []
 sse = []
-s3 = ["sigv4", "xml", "multipart"]
+s3 = ["sigv4", "xml", "multipart", "dep:md-5"]
 blocking-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/blocking-rustls"]
 async-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/async-rustls"]
 
 [dependencies]
 base64-ng = { workspace = true, optional = true }
 hmac = { workspace = true, optional = true, features = ["zeroize"] }
+md-5 = { workspace = true, optional = true, features = ["zeroize"] }
 sha2 = { workspace = true, optional = true, features = ["zeroize"] }
 cloud-sdk.workspace = true
 cloud-sdk-reqwest = { workspace = true, optional = true }

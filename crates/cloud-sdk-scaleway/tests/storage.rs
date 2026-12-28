@@ -28,3 +28,30 @@ fn official_route() -> Result<(), Error> {
     );
     Ok(())
 }
+
+fn bucket(scratch: &mut EndpointStorage) -> Result<Storage<'_>, Error> {
+    Storage::new(
+        ProjectId::new(PROJECT).map_err(|_| Error::Input)?,
+        Region::FrPar,
+        S3Address::VirtualHosted(BucketName::new("example-bucket").map_err(|_| Error::Input)?),
+        scratch,
+    )
+}
+
+#[test]
+fn replace_bucket_tags() -> Result<(), Error> {
+    use cloud_sdk_scaleway::storage::bucket::Tag;
+    let mut scratch = EndpointStorage::new();
+    let client = bucket(&mut scratch)?.with_expected_owner(PROJECT)?;
+    let tags = [Tag::new("department", "R&D")?];
+    let request = client.put_bucket_tagging(&tags)?;
+    assert_eq!(request.action(), Action::PutBucketTagging);
+    assert_eq!(request.header("x-amz-expected-bucket-owner"), Some(PROJECT));
+    assert!(request.header("content-md5").is_some());
+    assert!(
+        core::str::from_utf8(request.body())
+            .map_err(|_| Error::Input)?
+            .contains("R&amp;D")
+    );
+    Ok(())
+}

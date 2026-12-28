@@ -2,6 +2,10 @@
 //! No custom origins, arbitrary requests, implicit account discovery or retries.
 
 mod action;
+pub mod bucket;
+mod build;
+mod digest;
+mod document;
 mod error;
 mod execute;
 mod permit;

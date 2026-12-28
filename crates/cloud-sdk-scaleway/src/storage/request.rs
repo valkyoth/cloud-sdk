@@ -39,7 +39,14 @@ pub(super) struct Rules<'a> {
     pub limit: usize,
 }
 
+#[derive(Clone, Copy)]
+pub(super) enum Check<'a> {
+    None,
+    Buckets(super::bucket::ListBuckets<'a>),
+}
+
 pub(super) struct Data<'a> {
+    pub check: Check<'a>,
     pub client: Storage<'a>,
     pub action: Action,
     pub intent: Intent,

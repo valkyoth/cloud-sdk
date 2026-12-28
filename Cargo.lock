@@ -194,6 +194,7 @@ dependencies = [
  "cloud-sdk-sanitization",
  "cloud-sdk-testkit",
  "hmac",
+ "md-5",
  "serde",
  "serde_json",
  "sha2",

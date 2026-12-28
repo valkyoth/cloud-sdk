@@ -79,6 +79,12 @@ def check(path):
             "non-unique or missing operation ID")
     counts = Counter(row[-1] for row in actual)
     require(counts == {24: 16, 25: 15, 26: 6, 27: 20}, "S3 assignment drift")
+    suites = {24: ["buckets"]}
+    for checkpoint, files in suites.items():
+        tests = "\n".join((STORAGE / "tests" / f"{stem}.rs").read_text() for stem in files)
+        used = set(re.findall(r"Action::(\w+)\b", tests))
+        missing = {identifier for identifier, *_, c in actual if c == checkpoint} - used
+        require(not missing, f"C{checkpoint} missing fixture actions: {sorted(missing)}")
     print("S3: verified 6 pinned sources, 55 standard actions and 2 form/preflight actions")
 
 

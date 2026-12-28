@@ -135,3 +135,37 @@ pub(super) fn classify(code: &str) -> Code {
         _ => Code::Other,
     }
 }
+
+pub(super) fn child<'s, 'i>(node: Node<'s, 'i>, name: &str) -> Result<Node<'s, 'i>> {
+    node.single(name)?.ok_or(Error::Response)
+}
+
+pub(super) fn optional(parent: Node<'_, '_>, name: &str) -> Result<Option<Text>> {
+    parent.single(name)?.map(value).transpose()
+}
+
+pub(super) fn number<T: core::str::FromStr>(node: Node<'_, '_>) -> Result<T> {
+    let v = value(node)?;
+    let v = v.as_str();
+    if !v.bytes().all(|b| b.is_ascii_digit()) {
+        return Err(Error::Response);
+    }
+    v.parse().map_err(|_| Error::Response)
+}
+
+pub(super) fn many<T>(
+    parent: Node<'_, '_>,
+    name: &str,
+    max: usize,
+    mut parse: impl FnMut(Node<'_, '_>) -> Result<T>,
+) -> Result<alloc::vec::Vec<T>> {
+    let count = parent.children().filter(|n| n.name() == name).count();
+    if count > max {
+        return Err(Error::Limit);
+    }
+    let mut items = reserve(count)?;
+    for item in parent.children().filter(|n| n.name() == name) {
+        items.push(parse(item)?);
+    }
+    Ok(items)
+}

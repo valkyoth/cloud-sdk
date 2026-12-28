@@ -54,3 +54,36 @@ to an error's Endpoint. Errors carry classifications, never provider messages.
 Treat transport failure, cancellation, invalid post-dispatch data and embedded
 errors as needing reconciliation before reissuing a mutation. A response
 buffering or decoding failure cannot undo an operation on the server.
+
+## C24: Buckets
+
+Add the existing no-default-features `md-5` dependency with zeroize to the
+feature. Content-MD5 is Base64 of the digest of the final XML bytes, not hex
+or a substitute for SigV4. The C11 codec generates escaped request documents.
+
+- `list_buckets` (`GetService`) takes optional page inputs and returns a
+  typed owner, records and continuation. The SDK caps a page at 1000. Supply
+  a fresh assessment and approval per page, and guard against token cycles.
+  The empty default produces the documented service request.
+- `create_bucket` defaults to a private, empty-body regional request. The
+  location constraint, when selected, comes exclusively from that region.
+  Creation with Object Lock requires `Irreversible`, as does enabling
+  versioning. Suspension uses `Destroy`. Neither suspending nor deleting the
+  bucket removes existing versions. Delete never attempts cleanup.
+- `with_expected_owner` takes an independently established UUID or UUID
+  pair. It compares exact listing/ACL owner IDs and sends the model's
+  expected-owner header on admitted requests. Unsupported owner combinations
+  fail locally. Do not rely solely on a compatibility server enforcing that
+  header. Bind the credential to its actual preferred IAM Project.
+- Head and location requests never infer access on 403 or adopt a returned
+  region. Versioning also accepts the documented legacy namespace, bound to
+  the already selected bucket and region.
+- Tag, CORS and lifecycle writes replace entire configurations. Read current
+  state first; do not assume compare-and-swap. Limits: 50 bucket tags,
+  100 CORS rules (64 KiB), 1000 lifecycle rules, 2 MiB / 24,000 elements
+  per XML document. [Lifecycle reference](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/storage-classes/lifecycle-rules-reference.mdx):
+  prefix/tag/And filters, One Zone then Glacier transitions, dates or days,
+  noncurrent versions and retention counts, marker expiry and abort rules.
+  No mixed date/day ordering, unsupported tiers, MFA Delete, ACL-at-create,
+  AWS directory-bucket placement or object-size filter extensions.
+  IAM, regional availability and actual current class remain server checks.

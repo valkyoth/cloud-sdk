@@ -87,6 +87,7 @@ pub struct Storage<'a> {
     pub(super) project: ProjectId<'a>,
     pub(super) region: Region,
     pub(super) address: S3Address<'a>,
+    pub(super) owner: Option<&'a str>,
 }
 
 impl<'a> Storage<'a> {
@@ -108,6 +109,7 @@ impl<'a> Storage<'a> {
             project,
             region,
             address,
+            owner: None,
         })
     }
 

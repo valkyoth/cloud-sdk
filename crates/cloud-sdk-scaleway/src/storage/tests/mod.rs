@@ -18,6 +18,7 @@ use core::{
 };
 
 mod boundary;
+mod buckets;
 
 const PROJECT: &str = "11111111-1111-4111-8111-111111111111";
 const OTHER: &str = "22222222-2222-4222-8222-222222222222";
@@ -208,4 +209,50 @@ impl AsyncAuthorizedRawHttpExecutor for Mock<'_> {
         self.check(expected, auth, request);
         AsyncRawHttpExecutor::execute(self, request, policy, staging).await
     }
+}
+
+// Re-prepare independently: a previously approved request may not be replayed.
+fn exchange<'a, T: Send + Sync>(
+    prepare: impl Fn() -> Result<Request<'a, T>>,
+    action: Action,
+    intent: Intent,
+    status: u16,
+    headers: &[(&str, &str)],
+    wire: &[u8],
+) -> Result<Reply<T>> {
+    let first = prepare()?;
+    assert_eq!(first.action(), action);
+    let mut body = vec![0; first.response_capacity()];
+    let mut storage = [0; MAX_RESPONSE_HEADER_BYTES];
+    let mock = Mock::new(first.storage(), status, headers, wire);
+    let creds = credentials(first.storage());
+    let mut result = None;
+    for mode in 0..3 {
+        let q = prepare()?;
+        assert_eq!(q.target(), first.target());
+        assert_eq!(q.body(), first.body());
+        let approved = q.approve(action, intent, budget())?;
+        let scratch = Scratch {
+            body: &mut body,
+            headers: &mut storage,
+        };
+        let access = if action == Action::OptionsObject {
+            Access::Anonymous(NOW)
+        } else {
+            Access::Signed(&creds, NOW)
+        };
+        let current = match mode {
+            0 => approved.execute_blocking(&mock, access, scratch),
+            1 => ready(approved.execute_async(&mock, access, scratch)),
+            _ => ready(approved.execute_local_async(&mock, access, scratch)),
+        };
+        assert!(body.iter().chain(storage.iter()).all(|b| *b == 0));
+        if let Some(previous) = &result {
+            let code = |r: &Result<Reply<T>>| r.as_ref().map(|r| r.status.get()).map_err(|e| *e);
+            assert_eq!(code(&current), code(previous));
+        }
+        result = Some(current);
+    }
+    assert_eq!(mock.calls.load(Ordering::SeqCst), 3);
+    result.unwrap_or_else(|| unreachable!())
 }

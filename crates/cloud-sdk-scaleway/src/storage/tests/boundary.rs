@@ -83,6 +83,7 @@ fn request(client: Storage<'_>) -> Request<'_, Text> {
     let action = Action::GetBucketLocation;
     Request {
         data: request::Data {
+            check: request::Check::None,
             client,
             action,
             intent: Intent::Read,
