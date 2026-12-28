@@ -52,6 +52,10 @@ is one operation requiring the legacy field. The implementation uses
 `SecretBuffer` for checksum scratch and enables the digest library's
 own state cleanup. No additional package or default dependency is admitted.
 
+Bucket policy parsing and encoding also use the existing pinned Serde and
+serde_json with allocation and no default features under `s3`. This changes
+neither the resolved package versions nor the default feature graph.
+
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |
 | `Cargo.lock` | `block-buffer` | `503b735e8d86aefecea0b189dfe37abe3fdaaf2ca85a54a7eed70cd4fa1243a6` | `bae5f3b438d1eda29212de07c5f84901d4f2cea98e17bec46897bde10651803d` |

@@ -1,226 +1,283 @@
+use super::complete::Complete;
 use super::*;
 use crate::{
-    signing::{SignedBody, StreamingVariant},
-    storage::{Reply, Scratch, execute::handoff, text::reserve},
+    credentials::{AccessKeyPair, CredentialSnapshot},
+    signing::StreamingVariant,
+    storage::{Reply, Scratch},
+    transfer::{DataError, DataTransfer, TransferAuth, TransferFailure, UploadFailure},
 };
-use cloud_sdk::transport::{
-    AsyncRawUploadExecutor, AsyncStreamSource, AuthorizedUpload, BlockingRawUploadExecutor,
-    BlockingStreamSource, DeliveryPhase, LocalRawUploadExecutor, MAX_REQUEST_HEADERS, StreamRead,
-    StreamReplayability,
+use cloud_sdk::{
+    authentication::{CredentialTimestamp, UnixTime},
+    transport::{
+        AsyncTransferExecutor, BlockingTransferExecutor, DeliveryPhase, LocalTransferExecutor,
+    },
 };
 use cloud_sdk_sanitization::SecretBuffer;
 
-/// Explicit S3 aws-chunked mode. Never chosen as an automatic fallback.
+/// Caller-owned time sources sampled synchronously at dispatch. PermitClock
+/// supplies Unix seconds, while the credential lifetime uses a monotonic
+/// timestamp from the same observation. Neither source may move backwards.
+pub trait StorageClock: cloud_sdk::operation::PermitClock + Sync {
+    /// Current timestamp in the admitted credential's monotonic clock domain.
+    fn credential_time(&self) -> CredentialTimestamp;
+}
+
+/// An independently scoped C7 generation and live caller-owned clocks.
+#[derive(Clone, Copy)]
+pub struct SigningSnapshot<'a> {
+    /// Scoped key pair, never a raw authorization field.
+    pub credentials: &'a CredentialSnapshot<'a, AccessKeyPair>,
+    /// Never capture a stale time at async future construction.
+    pub clock: &'a dyn StorageClock,
+}
+
+/// Explicit signing profile for a positive-length PUT or upload part.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum UploadEncoding {
+    /// Sign a SHA-256 digest and stream the exact unencoded request bytes.
+    Identity,
+    /// Explicit aws-chunked profile, never an automatic retry.
+    Chunked {
+        /// Signed chunks or signed SHA-256 trailer.
+        variant: StreamingVariant,
+        /// Decoded bytes per signed frame, 8192..=16777216.
+        chunk_size: usize,
+    },
+}
+
+/// Finite producer inputs. The payload cannot be replaced after review.
 pub struct UploadStream<'a> {
-    /// Previously scoped credential.
-    pub credentials: &'a SigningCredentials<'a>,
-    /// UTC signature and approval check time.
-    pub now: UnixTime,
-    /// Signed chunks or signed SHA-256 trailer.
-    pub variant: StreamingVariant,
-    /// Decoded bytes per signed frame, 8192..=16777216.
-    pub chunk_size: usize,
-    /// Reusable encoded byte scratch for the raw executor.
+    /// Trusted C7 snapshot and caller clocks.
+    pub access: SigningSnapshot<'a>,
+    /// Explicit transfer profile.
+    pub encoding: UploadEncoding,
+    /// Reusable scratch for encoded bytes; cleared even on cancellation.
     pub scratch: &'a mut [u8],
 }
 
-struct Tracked<'a> {
-    body: SignedBody<'a>,
-    eof: bool,
-    remaining: u64,
-}
-
-impl Tracked<'_> {
-    fn observe(&mut self, step: StreamRead) -> Result<StreamRead> {
-        if self.eof {
-            return Err(Error::Integrity);
+impl UploadEncoding {
+    fn limits(self, length: usize, scratch: usize) -> Result<StreamPolicy> {
+        let decoded = u64::try_from(length).map_err(|_| Error::Limit)?;
+        if decoded == 0 || scratch == 0 || scratch > MAX_STREAM_CHUNK_BYTES {
+            return Err(Error::Limit);
         }
-        match step {
-            StreamRead::End if self.remaining == 0 => self.eof = true,
-            StreamRead::Chunk(n) if n != 0 => {
-                self.remaining = self
-                    .remaining
-                    .checked_sub(u64::try_from(n).map_err(|_| Error::Limit)?)
-                    .ok_or(Error::Integrity)?;
+        let ceiling = match self {
+            Self::Identity => decoded,
+            Self::Chunked { chunk_size, .. } => {
+                if !(8192..=MAX_STREAM_CHUNK_BYTES).contains(&chunk_size) {
+                    return Err(Error::Limit);
+                }
+                // Reserve at most 128 bytes per frame plus terminal and trailers.
+                // C9 computes the exact encoded length. C10 checks and binds it.
+                let frames =
+                    u64::try_from(length.div_ceil(chunk_size)).map_err(|_| Error::Limit)?;
+                decoded
+                    .saturating_add(frames.saturating_mul(128))
+                    .saturating_add(512)
             }
-            _ => return Err(Error::Integrity),
+        };
+        if u64::try_from(scratch)
+            .map_err(|_| Error::Limit)?
+            .saturating_mul(u64::from(MAX_STREAM_CHUNKS))
+            < ceiling
+        {
+            return Err(Error::Limit);
         }
-        Ok(step)
+        let limits = StreamLimits::new(
+            ceiling,
+            scratch,
+            MAX_STREAM_CHUNKS,
+            MAX_STREAM_OBSERVATIONS,
+            8,
+        )
+        .map_err(|_| Error::Limit)?;
+        StreamPolicy::new(
+            StreamKind::FiniteUpload,
+            StreamFraming::Declared(decoded),
+            StreamSinkMode::Direct,
+            limits,
+        )
+        .map_err(|_| Error::Limit)
+    }
+
+    fn auth(self, access: SigningSnapshot<'_>, now: UnixTime) -> TransferAuth<'_> {
+        match self {
+            Self::Identity => TransferAuth::sigv4(access.credentials, now),
+            Self::Chunked {
+                variant,
+                chunk_size,
+            } => TransferAuth::sigv4_stream(access.credentials, now, variant, chunk_size),
+        }
     }
 }
 
-impl BlockingStreamSource for Tracked<'_> {
-    type Error = Error;
-    fn replayability(&self) -> StreamReplayability<'_> {
-        StreamReplayability::NotReplayable
-    }
-    fn read_chunk(&mut self, out: &mut [u8]) -> Result<StreamRead> {
-        let read =
-            BlockingStreamSource::read_chunk(&mut self.body, out).map_err(|_| Error::Integrity)?;
-        self.observe(read)
+fn admission(error: DataError) -> Error {
+    match error {
+        DataError::Endpoint(_) | DataError::Operation => Error::Scope,
+        DataError::Credential(_) | DataError::Signing(_) | DataError::Family => Error::Signing,
+        DataError::Stream => Error::Limit,
+        _ => Error::Input,
     }
 }
 
-impl AsyncStreamSource for Tracked<'_> {
-    type Error = Error;
-    fn replayability(&self) -> StreamReplayability<'_> {
-        StreamReplayability::NotReplayable
+fn classify(failure: UploadFailure<()>) -> Error {
+    if let Some(status) = failure.observed_status()
+        && !status.is_success()
+    {
+        return super::super::xml::failure(status.get(), &[]).unwrap_or(Error::Response);
     }
-    async fn read_chunk(&mut self, out: &mut [u8]) -> Result<StreamRead> {
-        let read = AsyncStreamSource::read_chunk(&mut self.body, out)
-            .await
-            .map_err(|_| Error::Integrity)?;
-        self.observe(read)
+    match failure.into_error() {
+        TransferFailure::Admission(e) => admission(e),
+        TransferFailure::Response(_) => Error::Response,
+        _ => Error::DeliveryUnknown,
     }
 }
 
 macro_rules! upload {
-    ($this:ident,$exec:ident,$spec:ident,$buf:ident,$guard:ident, |$wire:ident,$raw:ident,$upload:ident,$writer:ident| $send:expr) => {{
+    ($this:ident, $exec:ident, $access:ident, $encoding:ident, $buf:ident,
+     $guard:ident, $send:ident $(, $await:ident)?) => {{
         let operation = &$this.0;
         if !matches!(operation.action(), Action::PutObject | Action::UploadPart) {
             return Err(Error::Unsupported);
         }
-        let d = &operation.data;
-        d.client
-            .destination
-            .verify_transport($exec)
-            .map_err(|_| Error::Scope)?;
-        let mut response = $buf;
-        let $writer = response.writer();
-        let mut guard = $guard;
-        if $writer.body_capacity() < operation.response_capacity()
-            || guard.as_slice().is_empty()
-            || guard.as_slice().len() > MAX_STREAM_CHUNK_BYTES
-        {
-            return Err(Error::Limit);
-        }
-        let mut headers = d.entries()?;
-        // C9 computes the exact same digest incrementally in the trailer.
-        // The original request still requires verification of the response echo.
-        if $spec.variant == StreamingVariant::SignedSha256Trailer {
+        let response = $buf?;
+        let mut bytes = $guard;
+        let data = &operation.data;
+        let encoding = $encoding;
+        let access = $access;
+        let limits = encoding.limits(data.payload.len(), bytes.as_slice().len())?;
+        let mut headers = data.entries()?;
+        // Never change a multipart upload's declared checksum profile. The
+        // trailer replaces the header on the wire, not its required echo.
+        if let UploadEncoding::Chunked {
+            variant: StreamingVariant::SignedSha256Trailer, ..
+        } = encoding {
+            if operation.header("x-amz-checksum-sha256").is_none() {
+                return Err(Error::Unsupported);
+            }
             headers.retain(|h| !h.name().eq_ignore_ascii_case("x-amz-checksum-sha256"));
         }
         let errors = xml_media()?;
-        let prepared = d.snapshot(&headers, &errors)?;
-        let $raw = prepared.raw_response_policy();
-        let mut signed = signing::sign_stream(
-            prepared,
-            $spec.credentials,
-            $spec.now,
-            $spec.variant,
-            $spec.chunk_size,
-        )
-        .map_err(|_| Error::Signing)?;
-        let encoded = signed.encoded_len();
-        let (head, body) = signed
-            .open(d.client.endpoint(), $spec.now)
-            .map_err(|_| Error::Signing)?;
-        let mut source = Tracked {
-            body,
-            eof: false,
-            remaining: encoded,
-        };
-        let mut outgoing = reserve(MAX_REQUEST_HEADERS)?;
-        let ($wire, authorization) = handoff(head, &[], Some(encoded), &mut outgoing)?;
-        let mut context = Build::new(192);
-        write!(
-            context,
-            "s3:aws-chunked:sha256:{:?}:{}:{}:{encoded}",
-            $spec.variant,
-            $spec.chunk_size,
-            d.payload.len()
-        )?;
-        let checksum = Checksum::of(d.payload);
-        let plan = d.snapshot_body(&headers, &errors, checksum.bytes())?;
+        let prepared = data.snapshot(&headers, &errors)?;
+        let raw = prepared.raw_response_policy();
+        let bound = data.client.destination.bind(prepared.transport_request().target())
+            .map_err(|_| Error::Scope)?;
+        let mut profile = Build::new(192);
+        write!(profile, "producer:sha256:{encoding:?}:{}", data.payload.len())?;
+        let checksum = Checksum::of(data.payload);
+        let plan = data.snapshot_body(&headers, &errors, checksum.bytes())?;
         let mut digest = [0; 32];
-        let fingerprint = $this.fingerprint(plan, &mut digest, context.0.as_str().as_bytes())?;
-        let clock = PermitTimestamp::from_seconds($spec.now.as_seconds());
-        let mut permit =
-            CostPermit::new(fingerprint.subject(), clock).map_err(|_| Error::Consent)?;
-        let $upload = AuthorizedUpload {
-            expected: d.client.endpoint(),
-            authorization,
-            source: &mut source,
-            policy: policy(encoded, StreamKind::FiniteUpload, guard.as_slice().len())?,
-            scratch: guard.as_mut_slice(),
-        };
+        let binding = $this.context(profile.0.as_str())?;
+        let fingerprint = $this.fingerprint(plan, &mut digest, &binding)?;
+        let mut permit = CostPermit::new(fingerprint.subject(), access.clock.now())
+            .map_err(|_| Error::Consent)?;
+        let clock = access.clock.now();
+        let observed = access.clock.credential_time();
+        let auth = encoding.auth(access, UnixTime::from_seconds(clock.as_seconds()));
+        let call = DataTransfer::new(bound, prepared, limits, auth).map_err(admission)?;
         let attempt = permit.begin(clock).map_err(|_| Error::Consent)?;
-        let result = $send.map_err(|_| Error::DeliveryUnknown).and_then(|()| {
-            if !source.eof || source.remaining != 0 {
-                return Err(Error::DeliveryUnknown);
+        let executor = Complete($exec);
+        let outcome = call.$send(&executor, observed, bytes.as_mut_slice(), response)$(.$await)?;
+        match outcome {
+            Ok(checked) => {
+                let result = operation.finish_checked(raw, checked);
+                if result.is_ok() {
+                    attempt.complete_applied();
+                } else {
+                    attempt.complete(DeliveryPhase::ResponseStarted);
+                }
+                result
             }
-            operation.finish($raw, &response)
-        });
-        if result.is_ok() {
-            attempt.complete_applied();
-        } else {
-            attempt.complete(DeliveryPhase::PossiblySent);
+            Err(failure) => {
+                attempt.complete(failure.phase());
+                Err(classify(failure))
+            }
         }
-        result
     }};
 }
 
 impl<T> Approved<'_, T> {
-    /// One blocking upload. The original slice is not copied into plan scratch.
+    /// Stream one nonempty approved PUT or upload part via the C10 handoff.
+    /// Empty objects use ordinary buffered execution.
     pub fn upload_blocking(
         self,
-        executor: &(impl BlockingRawUploadExecutor + ?Sized),
+        executor: &impl BlockingTransferExecutor,
         spec: UploadStream<'_>,
         scratch: Scratch<'_>,
     ) -> Result<Reply<T>> {
+        let UploadStream {
+            access,
+            encoding,
+            scratch: bytes,
+        } = spec;
         let response = scratch.open(self.0.response_capacity());
-        let guard = SecretBuffer::new(spec.scratch);
+        let guard = SecretBuffer::new(bytes);
         upload!(
             self,
             executor,
-            spec,
+            access,
+            encoding,
             response,
             guard,
-            |wire, raw, upload, writer| executor.upload(wire, raw, upload, writer)
+            upload_body_blocking
         )
     }
 
-    /// One cross-thread upload; cancellation never grants replay authority.
+    /// Send-async C10 producer with credential reservation across I/O.
     pub fn upload_async(
         self,
-        executor: &(impl AsyncRawUploadExecutor + ?Sized),
+        executor: &impl AsyncTransferExecutor,
         spec: UploadStream<'_>,
         scratch: Scratch<'_>,
     ) -> impl core::future::Future<Output = Result<Reply<T>>> + Send
     where
         T: Send + Sync,
     {
+        let UploadStream {
+            access,
+            encoding,
+            scratch: bytes,
+        } = spec;
         let response = scratch.open(self.0.response_capacity());
-        let guard = SecretBuffer::new(spec.scratch);
+        let guard = SecretBuffer::new(bytes);
         async move {
             upload!(
                 self,
                 executor,
-                spec,
+                access,
+                encoding,
                 response,
                 guard,
-                |wire, raw, upload, writer| executor.upload(wire, raw, upload, writer).await
+                upload_body_async,
+                await
             )
         }
     }
 
-    /// Local-async equivalent for single-threaded executors.
+    /// Local C10 producer, including non-Send single-threaded transports.
     pub fn upload_local_async(
         self,
-        executor: &(impl LocalRawUploadExecutor + ?Sized),
+        executor: &impl LocalTransferExecutor,
         spec: UploadStream<'_>,
         scratch: Scratch<'_>,
     ) -> impl core::future::Future<Output = Result<Reply<T>>> {
+        let UploadStream {
+            access,
+            encoding,
+            scratch: bytes,
+        } = spec;
         let response = scratch.open(self.0.response_capacity());
-        let guard = SecretBuffer::new(spec.scratch);
+        let guard = SecretBuffer::new(bytes);
         async move {
             upload!(
                 self,
                 executor,
-                spec,
+                access,
+                encoding,
                 response,
                 guard,
-                |wire, raw, upload, writer| executor.upload_local(wire, raw, upload, writer).await
+                upload_body_local,
+                await
             )
         }
     }

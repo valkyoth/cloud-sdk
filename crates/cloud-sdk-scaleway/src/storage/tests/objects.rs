@@ -463,3 +463,13 @@ fn preflight_and_binary_form() {
         .is_err()
     );
 }
+
+pub(super) fn exercise() {
+    download_version_range_metadata_and_digest();
+    head_and_matching_full_read();
+    put_metadata_and_conditions();
+    copy_source_binding_and_status_200_errors();
+    tags_restore_and_version_delete();
+    partial_batch_deletion();
+    preflight_and_binary_form();
+}

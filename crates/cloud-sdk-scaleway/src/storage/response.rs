@@ -1,8 +1,29 @@
 use super::{Action, Error, Request, Result, Text, text::reserve, xml};
 use alloc::vec::Vec;
-use cloud_sdk::transport::{
-    RawResponsePolicy, ResponseBuffer, ResponseMediaPolicy, StatusCode, TransportResponse,
+use cloud_sdk::{
+    operation::CheckedResponseGuard,
+    transport::{
+        RawResponsePolicy, ResponseBuffer, ResponseContentType, ResponseHeaders,
+        ResponseMediaPolicy, StatusCode,
+    },
 };
+
+// Keep borrowed bytes inside either the raw response buffer or C10's checked
+// response guard. No intermediate copy of user metadata or object bodies.
+pub(super) struct Response<'a> {
+    status: StatusCode,
+    body: &'a [u8],
+    headers: &'a ResponseHeaders<'a>,
+}
+
+impl<'a> Response<'a> {
+    pub fn status(&self) -> StatusCode {
+        self.status
+    }
+    pub fn body(&self) -> &'a [u8] {
+        self.body
+    }
+}
 
 /// Fully validated result. Header names are allowlisted per operation.
 #[derive(Debug)]
@@ -25,12 +46,9 @@ impl<T> Reply<T> {
     }
 }
 
-pub(super) fn header<'a>(
-    response: &TransportResponse<'a, '_>,
-    name: &str,
-) -> Result<Option<&'a str>> {
+pub(super) fn header<'a>(response: &Response<'a>, name: &str) -> Result<Option<&'a str>> {
     response
-        .headers()
+        .headers
         .get(name)
         .map(|entry| core::str::from_utf8(entry.value()).map_err(|_| Error::Response))
         .transpose()
@@ -43,22 +61,44 @@ impl<T> Request<'_, T> {
         buffer: &ResponseBuffer<'_>,
     ) -> Result<Reply<T>> {
         buffer
-            .with_response(|r| self.receive(policy, &r))
+            .with_response(|r| {
+                self.receive(
+                    policy,
+                    &Response {
+                        status: r.status(),
+                        body: r.body(),
+                        headers: r.headers(),
+                    },
+                )
+            })
             .map_err(|_| Error::DeliveryUnknown)?
     }
 
-    fn receive(
+    pub(super) fn finish_checked(
         &self,
         policy: RawResponsePolicy<'_>,
-        r: &TransportResponse<'_, '_>,
+        checked: CheckedResponseGuard<'_>,
     ) -> Result<Reply<T>> {
+        checked.decode_owned(|r| {
+            self.receive(
+                policy,
+                &Response {
+                    status: r.status(),
+                    body: r.body(),
+                    headers: r.headers(),
+                },
+            )
+        })
+    }
+
+    fn receive(&self, policy: RawResponsePolicy<'_>, r: &Response<'_>) -> Result<Reply<T>> {
         let status = r.status();
         let body = r.body();
         if body.len() > policy.body_limit(status) {
             return Err(Error::Limit);
         }
-        let mut headers: Vec<(Text, Text)> = reserve(r.headers().len())?;
-        for entry in r.headers().iter() {
+        let mut headers: Vec<(Text, Text)> = reserve(r.headers.len())?;
+        for entry in r.headers.iter() {
             if !policy.admits_header(entry.name())
                 || headers
                     .iter()
@@ -76,7 +116,10 @@ impl<T> Request<'_, T> {
         {
             return Err(Error::Scope);
         }
-        let content = r.content_type().map_err(|_| Error::Response)?;
+        let content = header(r, "content-type")?
+            .map(ResponseContentType::new)
+            .transpose()
+            .map_err(|_| Error::Response)?;
         match (policy.media_policy(status), content) {
             (
                 ResponseMediaPolicy::Optional(media) | ResponseMediaPolicy::Required(media),

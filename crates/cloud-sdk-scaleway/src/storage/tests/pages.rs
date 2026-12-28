@@ -139,23 +139,32 @@ fn share_restricts_authority_duration_and_method() {
         ))
         .approve(Action::PutObject, Intent::Write, budget()))
     };
-    ok(approve().with_presigned(&creds, NOW, 60, |url, headers| {
-        assert!(url.starts_with("https://fixture-bucket.s3.fr-par.scw.cloud/test%20file?"));
-        assert!(url.contains("X-Amz-Expires=60"));
-        assert!(headers.iter().any(|h| h.name() == "x-amz-checksum-sha256"
-            && h.value() == "ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0="));
-    }));
+    ok(
+        approve().with_presigned(producer::access(&creds), 60, |url, headers| {
+            assert!(url.starts_with("https://fixture-bucket.s3.fr-par.scw.cloud/test%20file?"));
+            assert!(url.contains("X-Amz-Expires=60"));
+            assert!(headers.iter().any(|h| h.name() == "x-amz-checksum-sha256"
+                && h.value() == "ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0="));
+        }),
+    );
     assert_eq!(
-        approve().with_presigned(&creds, NOW, 61, |_, _| ()),
+        approve().with_presigned(producer::access(&creds), 61, |_, _| ()),
         Err(Error::Consent)
     );
-    let delete = ok(ok(c.delete_object(id, Delete::default())).approve(
+    let delete = ok(ok(c.delete_object(id, Delete::default())).approve_observed(
         Action::DeleteObject,
         Intent::Destroy,
         budget(),
+        RemoteState::Satisfied,
     ));
     assert_eq!(
-        delete.with_presigned(&creds, NOW, 60, |_, _| ()),
+        delete.with_presigned(producer::access(&creds), 60, |_, _| ()),
         Err(Error::Unsupported)
     );
+}
+
+pub(super) fn exercise() {
+    v1_listing_and_resume();
+    v2_prefix_cursor_and_count();
+    version_listing_checks_and_delete_markers();
 }

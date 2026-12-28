@@ -1,16 +1,15 @@
 use super::{Action, Error, ObjectKey, Result, Storage, Text, text::reserve};
 use crate::identity::SCALEWAY_PROVIDER_ID;
+use crate::workflow::RemoteState;
 use alloc::vec::Vec;
 use cloud_sdk::{
-    Method,
     operation::{
-        ContentTypePolicy, CostIntent, OperationId, OperationImpact, OperationMetadata,
-        PreparedRequest, ProviderService, RequestBodySensitivity, RequestIdPolicy,
-        RequestSemantics, ResponseBodyPolicy, ResponsePolicy, RetryEligibility,
+        ContentTypePolicy, PreparedRequest, ProviderService, RequestBodySensitivity,
+        ResponseBodyPolicy, ResponsePolicy,
     },
     transport::{
         HeaderName, MediaType, RawResponsePolicy, RequestHeader, RequestHeaders,
-        ResponseMediaPolicy, StatusCode, TransportRequest, TransportResponse,
+        ResponseMediaPolicy, StatusCode, TransportRequest,
     },
 };
 
@@ -119,24 +118,7 @@ impl Data<'_> {
             self.client.destination.service(),
             self.client.destination.policy(),
         );
-        let impact = match self.intent {
-            Intent::Read if self.action.method() != Method::Options => OperationImpact::ReadOnly,
-            Intent::Read | Intent::Write => OperationImpact::Mutation,
-            _ => OperationImpact::Destructive,
-        };
-        let semantics = if impact == OperationImpact::ReadOnly {
-            RequestSemantics::Safe
-        } else {
-            RequestSemantics::NonIdempotent
-        };
-        let metadata = OperationMetadata::new(
-            impact,
-            semantics,
-            RetryEligibility::Never,
-            CostIntent::MayIncurCost,
-            RequestIdPolicy::Discard,
-        )
-        .map_err(|_| Error::Input)?;
+        let policy = self.action.policy(self.intent)?;
         let rules = &self.rules;
         let raw = RawResponsePolicy::new(
             rules.limit,
@@ -157,22 +139,21 @@ impl Data<'_> {
             rules.limit,
         )
         .map_err(|_| Error::Input)?;
-        let operation = OperationId::new(self.action.operation()).map_err(|_| Error::Input)?;
         Ok(PreparedRequest::new(
             request,
             service,
-            metadata,
+            policy.metadata(),
             response,
             self.client.binding.policy(),
             raw,
             RequestBodySensitivity::Sensitive,
         )
         .map_err(|_| Error::Input)?
-        .with_operation_id(operation))
+        .with_operation_id(policy.operation()))
     }
 }
 
-pub(super) type Decoder<T> = fn(&Data<'_>, &TransportResponse<'_, '_>) -> Result<T>;
+pub(super) type Decoder<T> = fn(&Data<'_>, &super::response::Response<'_>) -> Result<T>;
 
 /// Immutable, typed preparation with a closed request constructor and decoder.
 /// Inspect it and authorize the exact action and cost before dispatch.
@@ -217,7 +198,7 @@ impl<'a, T> Request<'a, T> {
             .map(|(_, v)| v.as_str())
     }
 
-    /// Exact pre-signing payload. For a streaming request this is empty.
+    /// Exact pre-signing payload, before any aws-chunked framing.
     #[must_use]
     pub fn body(&self) -> &[u8] {
         self.data.body()
@@ -229,13 +210,25 @@ impl<'a, T> Request<'a, T> {
         self.data.rules.limit.max(super::ERROR_LIMIT)
     }
 
-    /// Authorize one attempt. Compare the action and effect with an independent
-    /// caller decision; consumption prevents using approval for a different request.
+    /// Authorize one attempt without asserting remote state. Effects requiring
+    /// a precondition must instead use [Self::approve_observed].
     pub fn approve(
         self,
         action: Action,
         intent: Intent,
         budget: super::Budget,
+    ) -> Result<Approved<'a, T>> {
+        self.approve_observed(action, intent, budget, RemoteState::Unchecked)
+    }
+
+    /// Authorize a single attempt after reviewing the whole request and
+    /// observing remote state independently of the server's eventual checks.
+    pub fn approve_observed(
+        self,
+        action: Action,
+        intent: Intent,
+        budget: super::Budget,
+        remote: RemoteState,
     ) -> Result<Approved<'a, T>> {
         if action != self.action() || intent != self.data.intent {
             return Err(Error::Consent);
@@ -246,10 +239,15 @@ impl<'a, T> Request<'a, T> {
         {
             return Err(Error::Consent);
         }
-        Ok(Approved(self, budget))
+        self.review(action, intent, budget, remote)?;
+        Ok(Approved(self, budget, remote))
     }
 }
 
 /// Single-use approval, bound to one immutable target, payload and decoder.
 #[must_use]
-pub struct Approved<'a, T>(pub(super) Request<'a, T>, pub(super) super::Budget);
+pub struct Approved<'a, T>(
+    pub(super) Request<'a, T>,
+    pub(super) super::Budget,
+    pub(super) RemoteState,
+);

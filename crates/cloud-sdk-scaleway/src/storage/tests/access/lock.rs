@@ -194,3 +194,9 @@ fn retention_guards_bypass_and_expiry() {
         protected
     );
 }
+
+pub(super) fn exercise() {
+    object_lock_is_irreversible_and_requires_versioning();
+    legal_hold_on_exact_version();
+    retention_guards_bypass_and_expiry();
+}

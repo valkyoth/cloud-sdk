@@ -372,3 +372,10 @@ fn encryption_rule_and_mandatory_kms_confirmation() {
         Some(Error::Integrity)
     );
 }
+
+pub(super) fn exercise() {
+    bucket_and_version_acls();
+    website_is_local_and_never_resolves_redirects();
+    encryption_rule_and_mandatory_kms_confirmation();
+    lock::exercise();
+}

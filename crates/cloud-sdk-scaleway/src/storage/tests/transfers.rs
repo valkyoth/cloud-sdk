@@ -1,150 +1,5 @@
 use super::*;
-use crate::signing::StreamingVariant;
 use object::*;
-
-fn upload_head<S>(
-    mock: &Mock<'_>,
-    request: TransportRequest<'_>,
-    upload: &AuthorizedUpload<'_, S>,
-) {
-    mock.check(upload.expected, upload.authorization, request);
-    assert!(request.body().is_empty());
-    assert!(request.headers().get("content-length").is_none());
-    let enc = request
-        .headers()
-        .get("content-encoding")
-        .unwrap_or_else(|| unreachable!());
-    assert_eq!(enc.value().as_str(), "aws-chunked");
-    assert_eq!(upload.policy.kind(), StreamKind::FiniteUpload);
-}
-
-macro_rules! consume {
-    ($mock:ident,$wire:ident,$raw:ident,$upload:ident,$response:ident,$read:expr) => {{
-        upload_head($mock, $wire, &$upload);
-        if !$mock.pending {
-            let mut n = 0u64;
-            loop {
-                match $read.map_err(|_| ())? {
-                    StreamRead::Chunk(bytes) => {
-                        n = n.saturating_add(u64::try_from(bytes).map_err(|_| ())?)
-                    }
-                    StreamRead::End => break,
-                    StreamRead::Wait => return Err(()),
-                }
-            }
-            assert_eq!(StreamFraming::Declared(n), $upload.policy.framing());
-        }
-        BlockingRawHttpExecutor::execute($mock, $wire, $raw, $response)
-    }};
-}
-
-impl BlockingRawUploadExecutor for Mock<'_> {
-    fn upload<S: BlockingStreamSource>(
-        &self,
-        wire: TransportRequest<'_>,
-        raw: RawResponsePolicy<'_>,
-        upload: AuthorizedUpload<'_, S>,
-        writer: &mut ResponseWriter<'_>,
-    ) -> core::result::Result<(), ()> {
-        consume!(
-            self,
-            wire,
-            raw,
-            upload,
-            writer,
-            upload.source.read_chunk(upload.scratch)
-        )
-    }
-}
-
-impl AsyncRawUploadExecutor for Mock<'_> {
-    async fn upload<'a, 'b: 'a, S: AsyncStreamSource + Send + 'a>(
-        &'a self,
-        wire: TransportRequest<'a>,
-        raw: RawResponsePolicy<'a>,
-        upload: AuthorizedUpload<'a, S>,
-        writer: &'a mut ResponseWriter<'b>,
-    ) -> core::result::Result<(), ()> {
-        consume!(
-            self,
-            wire,
-            raw,
-            upload,
-            writer,
-            upload.source.read_chunk(upload.scratch).await
-        )
-    }
-}
-
-impl LocalRawUploadExecutor for Mock<'_> {
-    async fn upload_local<'a, 'b: 'a, S: LocalAsyncStreamSource + 'a>(
-        &'a self,
-        wire: TransportRequest<'a>,
-        raw: RawResponsePolicy<'a>,
-        upload: AuthorizedUpload<'a, S>,
-        writer: &'a mut ResponseWriter<'b>,
-    ) -> core::result::Result<(), ()> {
-        consume!(
-            self,
-            wire,
-            raw,
-            upload,
-            writer,
-            upload.source.read_chunk_local(upload.scratch).await
-        )
-    }
-}
-
-#[test]
-fn signed_chunked_upload_and_early_reply() {
-    let mut buffer = EndpointStorage::new();
-    let c = storage(&mut buffer);
-    let mut mock = Mock::new(c, 200, &[("etag", "ok")], b"");
-    let creds = credentials(c);
-    let key = ok(ObjectKey::new("upload"));
-    let data = [0xff; 9000];
-    for early in [false, true] {
-        mock.pending = early;
-        for variant in [
-            StreamingVariant::Signed,
-            StreamingVariant::SignedSha256Trailer,
-        ] {
-            for mode in 0..3 {
-                let mut stream = [1; 19];
-                let mut body = [1; ERROR_LIMIT];
-                let mut headers = [1; MAX_RESPONSE_HEADER_BYTES];
-                let args = UploadStream {
-                    credentials: &creds,
-                    now: NOW,
-                    variant,
-                    chunk_size: 8192,
-                    scratch: &mut stream,
-                };
-                let scratch = Scratch {
-                    body: &mut body,
-                    headers: &mut headers,
-                };
-                let op = ok(ok(c.put_object(key, &data, Upload::default())).approve(
-                    Action::PutObject,
-                    Intent::Write,
-                    budget(),
-                ));
-                let r = match mode {
-                    0 => op.upload_blocking(&mock, args, scratch),
-                    1 => ready(op.upload_async(&mock, args, scratch)),
-                    _ => ready(op.upload_local_async(&mock, args, scratch)),
-                };
-                assert_eq!(r.err(), early.then_some(Error::DeliveryUnknown));
-                assert!(
-                    body.iter()
-                        .chain(headers.iter())
-                        .chain(stream.iter())
-                        .all(|b| *b == 0)
-                );
-            }
-        }
-    }
-}
 
 #[derive(Default)]
 struct Sink {
@@ -272,7 +127,7 @@ fn two_ranges_commit_or_rollback() {
                 if failure == 2 && range.first != 0 {
                     return Err(Error::Consent);
                 }
-                Ok((budget(), NOW))
+                Ok(budget())
             };
             let mut bytes = [1; ERROR_LIMIT];
             let mut headers = [1; MAX_RESPONSE_HEADER_BYTES];
@@ -280,11 +135,12 @@ fn two_ranges_commit_or_rollback() {
                 body: &mut bytes,
                 headers: &mut headers,
             };
+            let access = producer::access(&creds);
             let result = match mode {
-                0 => download.download_blocking(&mock, &creds, authorize, &mut sink, scratch),
-                1 => ready(download.download_async(&mock, &creds, authorize, &mut sink, scratch)),
+                0 => download.download_blocking(&mock, access, authorize, &mut sink, scratch),
+                1 => ready(download.download_async(&mock, access, authorize, &mut sink, scratch)),
                 _ => ready(
-                    download.download_local_async(&mock, &creds, authorize, &mut sink, scratch),
+                    download.download_local_async(&mock, access, authorize, &mut sink, scratch),
                 ),
             };
             if failure == 0 {

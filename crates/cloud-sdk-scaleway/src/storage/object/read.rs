@@ -1,6 +1,7 @@
 use super::*;
 use crate::storage::Bytes;
-use cloud_sdk::transport::{MAX_RAW_RESPONSE_BODY_BYTES, MediaType, StatusCode, TransportResponse};
+use crate::storage::response::Response;
+use cloud_sdk::transport::{MAX_RAW_RESPONSE_BODY_BYTES, MediaType, StatusCode};
 
 const PARTIAL: StatusCode = match StatusCode::new(206) {
     Some(v) => v,
@@ -229,12 +230,12 @@ pub(super) fn decimal(v: &str) -> Result<u64> {
     v.parse().map_err(|_| Error::Response)
 }
 
-pub(super) fn etag(r: &TransportResponse<'_, '_>) -> Result<Text> {
+pub(super) fn etag(r: &Response<'_>) -> Result<Text> {
     let value = header(r, "etag")?.ok_or(Error::Response)?;
     Text::copy(ETag::new(value).map_err(|_| Error::Response)?.as_str())
 }
 
-fn metadata(data: &Data<'_>, r: &TransportResponse<'_, '_>) -> Result<Metadata> {
+fn metadata(data: &Data<'_>, r: &Response<'_>) -> Result<Metadata> {
     let Check::Read(spec) = data.check else {
         return Err(Error::Scope);
     };

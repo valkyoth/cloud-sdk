@@ -6,6 +6,7 @@ use cloud_sdk::{
     },
     retry::{DigestAlgorithm, FingerprintHasher},
 };
+use core::fmt::Write;
 use sha2::{Digest, Sha256};
 
 use super::{Approved, Bytes, Error, Result};
@@ -39,11 +40,24 @@ impl FingerprintHasher for PlanSha256 {
 }
 
 impl<T> Approved<'_, T> {
+    pub(super) fn context(&self, profile: &str) -> Result<super::Text> {
+        let mut binding = super::text::Build::new(1024);
+        write!(
+            binding,
+            "s3:{}:{:?}:{:?}:",
+            self.0.action().contract_sha256(),
+            self.0.data.intent,
+            self.2
+        )?;
+        binding.write_str(profile)?;
+        Ok(binding.0)
+    }
+
     pub(super) fn fingerprint<'a, 'out>(
         &'a self,
         prepared: PreparedRequest<'a>,
         digest: &'out mut [u8; 32],
-        context: &'a [u8],
+        context: &'a super::Text,
     ) -> Result<PlanFingerprintDigest<'out, 'a, 'a>> {
         let client = self.0.storage();
         let confirmation = PlanConfirmation::new(
@@ -51,7 +65,7 @@ impl<T> Approved<'_, T> {
             client.endpoint(),
             PlanFingerprintScope::Absent,
             PlanFingerprintScope::Value(client.project().as_str().as_bytes()),
-            PermitContext::new(context).map_err(|_| Error::Consent)?,
+            PermitContext::new(context.as_str().as_bytes()).map_err(|_| Error::Consent)?,
             self.1.validity,
             ReplayPolicy::SingleAttempt,
             AttemptBudget::new(1).map_err(|_| Error::Consent)?,

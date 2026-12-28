@@ -22,7 +22,28 @@ fn routes_and_closed_matrix() {
         "/a%20b/%2B/x%C3%A9/?tagging"
     );
     assert_eq!(Action::ALL.len(), 57);
-    for &a in Action::ALL {
+    for (i, &a) in Action::ALL.iter().enumerate() {
+        let standard = match a {
+            Action::OptionsObject | Action::PostObject => a.name(),
+            _ => a.standard(),
+        };
+        assert_eq!(
+            a.contract_id().strip_prefix("s3/2006-03-01/"),
+            Some(standard)
+        );
+        assert_eq!(a.contract_sha256().len(), 64);
+        assert!(
+            a.contract_sha256()
+                .bytes()
+                .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+        );
+        assert!(
+            !Action::ALL
+                .iter()
+                .take(i)
+                .any(|p| p.contract_id() == a.contract_id()
+                    || p.contract_sha256() == a.contract_sha256())
+        );
         assert_eq!(Action::lookup(a.name()), Ok(a));
         assert_eq!(Action::lookup(a.standard()), Ok(a));
         let target = if a == Action::ListBuckets {
@@ -121,14 +142,14 @@ fn single_handoff_all_modes() {
         b"<LocationConstraint>fr-par</LocationConstraint>",
     );
     let mut body = [1; ERROR_LIMIT];
-    let mut headers = [1; 1024];
+    let mut headers = [1; MAX_RESPONSE_HEADER_BYTES];
     for mode in 0..3 {
         let q = ok(request(client).approve(Action::GetBucketLocation, Intent::Read, budget()));
         let scratch = Scratch {
             body: &mut body,
             headers: &mut headers,
         };
-        let access = Access::Signed(&creds, NOW);
+        let access = Access::Signed(producer::access(&creds));
         let response = match mode {
             0 => q.execute_blocking(&mock, access, scratch),
             1 => {
@@ -141,7 +162,7 @@ fn single_handoff_all_modes() {
         };
         assert_eq!(ok(response).value.as_str(), "fr-par");
         assert_eq!(body, [0; ERROR_LIMIT]);
-        assert_eq!(headers, [0; 1024]);
+        assert_eq!(headers, [0; MAX_RESPONSE_HEADER_BYTES]);
     }
     assert_eq!(mock.calls.load(Ordering::SeqCst), 3);
 }
@@ -176,20 +197,26 @@ fn no_handoff_with_wrong_intent_expiry_origin_project_or_auth() {
             access,
             Scratch {
                 body: &mut [1; ERROR_LIMIT],
-                headers: &mut [1; 128],
+                headers: &mut [1; MAX_RESPONSE_HEADER_BYTES],
             },
         )
         .err()
     };
     assert_eq!(
-        send(&mock, Access::Signed(&wrong, NOW)),
+        send(&mock, Access::Signed(producer::access(&wrong))),
         Some(Error::Signing)
     );
-    assert_eq!(send(&mock, Access::Anonymous(NOW)), Some(Error::Signing));
+    assert_eq!(
+        send(&mock, Access::Anonymous(&producer::CLOCK)),
+        Some(Error::Signing)
+    );
     assert_eq!(
         send(
             &mock,
-            Access::Signed(&creds, UnixTime::from_seconds(1_700_000_060))
+            Access::Signed(SigningSnapshot {
+                clock: &producer::Clock(1_700_000_060),
+                ..producer::access(&creds)
+            })
         ),
         Some(Error::Consent)
     );
@@ -199,7 +226,10 @@ fn no_handoff_with_wrong_intent_expiry_origin_project_or_auth() {
         443,
         "/",
     ));
-    assert_eq!(send(&mock, Access::Signed(&creds, NOW)), Some(Error::Scope));
+    assert_eq!(
+        send(&mock, Access::Signed(producer::access(&creds))),
+        Some(Error::Scope)
+    );
     assert_eq!(mock.calls.load(Ordering::SeqCst), 0);
 }
 
@@ -213,13 +243,14 @@ fn unpolled_and_staged_cancellation_scrub() {
     for poll in [false, true] {
         let q = ok(request(client).approve(Action::GetBucketLocation, Intent::Read, budget()));
         let mut body = [1; ERROR_LIMIT];
-        let mut headers = [1; 1024];
+        let mut headers = [1; MAX_RESPONSE_HEADER_BYTES];
         {
             let scratch = Scratch {
                 body: &mut body,
                 headers: &mut headers,
             };
-            let mut future = pin!(q.execute_async(&mock, Access::Signed(&creds, NOW), scratch));
+            let mut future =
+                pin!(q.execute_async(&mock, Access::Signed(producer::access(&creds)), scratch));
             if poll {
                 assert!(
                     future
@@ -230,7 +261,7 @@ fn unpolled_and_staged_cancellation_scrub() {
             }
         }
         assert_eq!(body, [0; ERROR_LIMIT]);
-        assert_eq!(headers, [0; 1024]);
+        assert_eq!(headers, [0; MAX_RESPONSE_HEADER_BYTES]);
     }
     assert_eq!(mock.calls.load(Ordering::SeqCst), 1);
 }
@@ -239,16 +270,16 @@ fn unpolled_and_staged_cancellation_scrub() {
 fn fail_closed_xml_status_region_and_media() {
     let mut buffer = EndpointStorage::new();
     let client = storage(&mut buffer);
-    let creds = credentials(client);
     let send = |status, headers: &[(&str, &str)], wire: &[u8]| {
+        let creds = credentials(client);
         let q = ok(request(client).approve(Action::GetBucketLocation, Intent::Read, budget()));
         let mock = Mock::new(client, status, headers, wire);
         let result = q.execute_blocking(
             &mock,
-            Access::Signed(&creds, NOW),
+            Access::Signed(producer::access(&creds)),
             Scratch {
                 body: &mut [1; ERROR_LIMIT],
-                headers: &mut [1; 1024],
+                headers: &mut [1; MAX_RESPONSE_HEADER_BYTES],
             },
         );
         assert_eq!(mock.calls.load(Ordering::SeqCst), 1);
@@ -295,4 +326,34 @@ fn fail_closed_xml_status_region_and_media() {
         assert!(send(200, XML, body.as_bytes()).is_some());
     }
     assert_eq!(send(200, XML, &[0; 2049]), Some(Error::Limit));
+}
+
+#[test]
+fn short_response_scratch_is_cleaned_before_handoff() {
+    let mut buffer = EndpointStorage::new();
+    let client = storage(&mut buffer);
+    let mock = Mock::new(client, 200, XML, b"");
+    let creds = credentials(client);
+    for (n, h) in [
+        (ERROR_LIMIT - 1, MAX_RESPONSE_HEADER_BYTES),
+        (ERROR_LIMIT, MAX_RESPONSE_HEADER_BYTES - 1),
+    ] {
+        let q = ok(request(client).approve(Action::GetBucketLocation, Intent::Read, budget()));
+        let mut body = vec![1; n];
+        let mut headers = vec![2; h];
+        assert_eq!(
+            q.execute_blocking(
+                &mock,
+                Access::Signed(producer::access(&creds)),
+                Scratch {
+                    body: &mut body,
+                    headers: &mut headers
+                }
+            )
+            .err(),
+            Some(Error::Limit)
+        );
+        assert!(headers.iter().chain(&body).all(|b| *b == 0));
+    }
+    assert_eq!(mock.calls.load(Ordering::SeqCst), 0);
 }

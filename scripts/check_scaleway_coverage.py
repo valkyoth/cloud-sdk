@@ -186,8 +186,14 @@ def verify(*, write: bool = False, complete: bool = False, show: str | None = No
     # Implementation evidence must come from checked code, never the source ledger itself.
     if not write:
         from generate_scaleway_control import generate
-        from check_scaleway_control_execution import verified
-        evidence = verified(generate(entries))
+        from check_scaleway_control_execution import measure, verified, REPORT, MAXIMUM
+        from check_scaleway_protocol_execution import combined
+        bindings = verified(generate(entries))
+        if complete:
+            from provider_drift_model import read_bounded_bytes
+            require(measure(bindings) == read_bounded_bytes(REPORT, "control fixtures", MAXIMUM),
+                    "control evidence no longer matches replay")
+        evidence = combined(bindings, replay=complete)
         verify_links(entries, evidence, complete=complete)
     return entries
 

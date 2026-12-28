@@ -1,8 +1,8 @@
 use super::{Action, Approved, Checksum, Error, Result, execute::xml_media, text::Build};
-use crate::signing::{self, SigningCredentials, WireHeader};
+use crate::signing::WireHeader;
 use cloud_sdk::{
     authentication::UnixTime,
-    operation::{CostPermit, PermitTimestamp},
+    operation::CostPermit,
     transport::{
         MAX_STREAM_CHUNK_BYTES, MAX_STREAM_CHUNKS, MAX_STREAM_OBSERVATIONS, StreamFraming,
         StreamKind, StreamLimits, StreamPolicy, StreamSinkMode,
@@ -10,12 +10,13 @@ use cloud_sdk::{
 };
 use core::fmt::Write;
 
+mod complete;
 mod download;
 mod ranged;
 mod upload;
 
 pub use ranged::RangedDownload;
-pub use upload::UploadStream;
+pub use upload::{SigningSnapshot, StorageClock, UploadEncoding, UploadStream};
 
 fn policy(length: u64, kind: StreamKind, chunk: usize) -> Result<StreamPolicy> {
     let sink = if kind == StreamKind::FiniteUpload {
@@ -40,8 +41,7 @@ impl<T> Approved<'_, T> {
     /// local authority; the URL itself may be reused until expiry.
     pub fn with_presigned<R>(
         self,
-        credentials: &SigningCredentials<'_>,
-        now: UnixTime,
+        access: SigningSnapshot<'_>,
         seconds: u32,
         share: impl FnOnce(&str, &[WireHeader<'_>]) -> R,
     ) -> Result<R> {
@@ -51,6 +51,8 @@ impl<T> Approved<'_, T> {
         ) {
             return Err(Error::Unsupported);
         }
+        let clock = access.clock.now();
+        let now = UnixTime::from_seconds(clock.as_seconds());
         let deadline = now
             .as_seconds()
             .checked_add(u64::from(seconds))
@@ -68,20 +70,34 @@ impl<T> Approved<'_, T> {
         let mut context = Build::new(100);
         write!(context, "s3:share:sha256:{}:{seconds}", d.body().len())?;
         let mut digest = [0; 32];
-        let fingerprint = self.fingerprint(plan, &mut digest, context.0.as_str().as_bytes())?;
-        let clock = PermitTimestamp::from_seconds(now.as_seconds());
+        let binding = self.context(context.0.as_str())?;
+        let fingerprint = self.fingerprint(plan, &mut digest, &binding)?;
         let mut permit =
             CostPermit::new(fingerprint.subject(), clock).map_err(|_| Error::Consent)?;
-        let signed = signing::presign(d.snapshot(&headers, &errors)?, credentials, now, seconds)
+        let prepared = d.snapshot(&headers, &errors)?;
+        let observed = access.clock.credential_time();
+        let mut lease = access
+            .credentials
+            .reserve_dispatch(d.client.credential_scope()?, observed)
             .map_err(|_| Error::Signing)?;
-        let (head, _) = signed
-            .open(d.client.endpoint(), now)
-            .map_err(|_| Error::Signing)?;
-        let attempt = permit.begin(clock).map_err(|_| Error::Consent)?;
-        let result = signed
-            .with_presigned_url(now, |url| share(url, head.headers()))
-            .map_err(|_| Error::Signing)?;
-        attempt.complete_applied();
-        Ok(result)
+        let result = (|| {
+            let signed = lease
+                .presign(prepared, observed, now, seconds)
+                .map_err(|_| Error::Signing)?;
+            let dispatch = access.clock.now();
+            let now = UnixTime::from_seconds(dispatch.as_seconds());
+            let (head, _) = signed
+                .open(d.client.endpoint(), now)
+                .map_err(|_| Error::Signing)?;
+            let attempt = permit.begin(dispatch).map_err(|_| Error::Consent)?;
+            let result = signed
+                .with_presigned_url(now, |url| share(url, head.headers()))
+                .map_err(|_| Error::Signing)?;
+            attempt.complete_applied();
+            Ok(result)
+        })();
+        // Keep the generation reserved through the local sharing callback.
+        lease.complete();
+        result
     }
 }

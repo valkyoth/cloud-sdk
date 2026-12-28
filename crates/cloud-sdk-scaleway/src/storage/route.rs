@@ -128,6 +128,12 @@ impl<'a> Storage<'a> {
         self.binding.scope()
     }
 
+    /// C7 scope of this independently configured origin, project and audience.
+    /// Use the trusted credential configuration, not an incoming request.
+    pub fn credential_scope(self) -> Result<crate::credentials::CredentialScope<'a>> {
+        self.binding.credential_scope().map_err(|_| Error::Scope)
+    }
+
     /// Exact project selected by the caller.
     #[must_use]
     pub const fn project(self) -> ProjectId<'a> {

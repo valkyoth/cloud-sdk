@@ -14,12 +14,13 @@ pub mod object;
 mod permit;
 mod request;
 mod response;
+mod risk;
 mod route;
 #[cfg(test)]
 mod tests;
 mod text;
 mod transfer;
-pub use transfer::{RangedDownload, UploadStream};
+pub use transfer::{RangedDownload, SigningSnapshot, StorageClock, UploadEncoding, UploadStream};
 mod xml;
 
 pub use action::Action;

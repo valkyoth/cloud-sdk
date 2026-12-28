@@ -1,6 +1,4 @@
-use cloud_sdk::transport::{
-    HeaderName, MAX_REQUEST_TARGET_BYTES, RequestHeader, StatusCode, TransportResponse,
-};
+use cloud_sdk::transport::{HeaderName, MAX_REQUEST_TARGET_BYTES, RequestHeader, StatusCode};
 use core::fmt::Write;
 
 use super::{
@@ -116,6 +114,6 @@ impl<'a> Data<'a> {
     }
 }
 
-fn empty(_: &Data<'_>, response: &TransportResponse<'_, '_>) -> Result<()> {
+fn empty(_: &Data<'_>, response: &super::response::Response<'_>) -> Result<()> {
     crate::wire::empty_response(response.body()).map_err(Into::into)
 }

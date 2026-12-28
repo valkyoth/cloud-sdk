@@ -181,8 +181,7 @@ fn retain_one_version_without_a_bypass() -> Result<(), Error> {
 pub async fn inspect_public_status(
     client: Storage<'_>,
     executor: &(impl cloud_sdk::transport::AsyncAuthorizedRawHttpExecutor + Sync),
-    credentials: &cloud_sdk_scaleway::signing::SigningCredentials<'_>,
-    now: cloud_sdk::authentication::UnixTime,
+    access: cloud_sdk_scaleway::storage::SigningSnapshot<'_>,
     budget: cloud_sdk_scaleway::storage::Budget,
 ) -> Result<bool, Error> {
     use cloud_sdk_scaleway::storage::{Access, Intent, Scratch};
@@ -193,7 +192,7 @@ pub async fn inspect_public_status(
     let reply = approved
         .execute_async(
             executor,
-            Access::Signed(credentials, now),
+            Access::Signed(access),
             Scratch {
                 body: &mut body,
                 headers: &mut headers,
@@ -201,4 +200,104 @@ pub async fn inspect_public_status(
         )
         .await?;
     Ok(reply.value.public)
+}
+
+/// Submit one bounded part or object only after the caller inspected its plan.
+/// A production caller must supply a trusted clock, real cost observation
+/// and a credential snapshot admitted independently of the object key.
+pub fn create_only_upload(
+    client: Storage<'_>,
+    executor: &impl cloud_sdk::transport::BlockingTransferExecutor,
+    access: cloud_sdk_scaleway::storage::SigningSnapshot<'_>,
+    budget: cloud_sdk_scaleway::storage::Budget,
+    bytes: &[u8],
+) -> Result<cloud_sdk_scaleway::storage::object::Written, Error> {
+    use cloud_sdk_scaleway::storage::{
+        Intent, Scratch, UploadEncoding, UploadStream, object::Upload,
+    };
+    let upload = client.put_object(
+        ObjectKey::new("reports/data.bin")?,
+        bytes,
+        Upload {
+            sha256: true,
+            ..Default::default()
+        },
+    )?;
+    let mut body = vec![0; upload.response_capacity()];
+    let mut headers = vec![0; cloud_sdk::transport::MAX_RESPONSE_HEADER_BYTES];
+    let mut chunk = vec![0; 64 * 1024];
+    let approved = upload.approve(Action::PutObject, Intent::Write, budget)?;
+    let spec = UploadStream {
+        access,
+        encoding: UploadEncoding::Identity,
+        scratch: &mut chunk,
+    };
+    let result = approved.upload_blocking(
+        executor,
+        spec,
+        Scratch {
+            body: &mut body,
+            headers: &mut headers,
+        },
+    )?;
+    Ok(result.value)
+}
+
+#[test]
+fn scoped_generation_and_short_bearer_url() -> Result<(), Error> {
+    use cloud_sdk::{
+        authentication::CredentialTimestamp,
+        operation::{CurrencyCode, PermitClock, PermitTimestamp, PermitValidity, PlanCost},
+    };
+    use cloud_sdk_scaleway::{
+        credentials::{AccessKeyPair, Credentials},
+        storage::{
+            Budget, Intent, SigningSnapshot, StorageClock,
+            object::{Object, Read},
+        },
+    };
+    // These fixed values are for this deterministic fixture only. Applications
+    // sample real, non-decreasing clocks on each call.
+    struct ExampleClock;
+    impl PermitClock for ExampleClock {
+        fn now(&self) -> PermitTimestamp {
+            PermitTimestamp::from_seconds(1_700_000_000)
+        }
+    }
+    impl StorageClock for ExampleClock {
+        fn credential_time(&self) -> CredentialTimestamp {
+            CredentialTimestamp::from_seconds(10)
+        }
+    }
+    let clock = ExampleClock;
+    let mut trusted = EndpointStorage::new();
+    let scope = bucket(&mut trusted)?.credential_scope()?;
+    let mut name = *b"FIXTURE-ONLY";
+    let mut secret = [b'x'; 20];
+    let keys = AccessKeyPair::from_mut_bytes(&mut name, &mut secret).map_err(|_| Error::Signing)?;
+    let owner =
+        Credentials::new(scope, keys, None, clock.credential_time()).map_err(|_| Error::Signing)?;
+    let snapshot = owner
+        .snapshot(scope, clock.credential_time())
+        .map_err(|_| Error::Signing)?;
+    let access = SigningSnapshot {
+        credentials: &snapshot,
+        clock: &clock,
+    };
+    let mut origin = EndpointStorage::new();
+    let request =
+        bucket(&mut origin)?.get_object(Object::current("report.bin")?, Read::default(), 1024)?;
+    // Synthetic cost, not a provider quotation.
+    let currency = CurrencyCode::new("EUR").map_err(|_| Error::Input)?;
+    let budget = Budget {
+        cost: PlanCost::new(currency, 6, 1, 2).map_err(|_| Error::Input)?,
+        validity: PermitValidity::new(clock.now(), PermitTimestamp::from_seconds(1_700_000_060))
+            .map_err(|_| Error::Input)?,
+    };
+    request
+        .approve(Action::GetObject, Intent::Read, budget)?
+        .with_presigned(access, 30, |url, _| {
+            assert!(url.contains("X-Amz-Expires=30"));
+        })?;
+    Ok(())
 }

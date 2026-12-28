@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Prove a missing, ignored or duplicate isolated test never counts as coverage."""
+
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import check_scaleway_protocol_execution as check
+from scaleway_s3_inventory import INVENTORY, execution_links
+from scaleway_source_fetch import InventoryError
+
+
+class ProtocolEvidence(unittest.TestCase):
+    def execute(self, output, status=0):
+        with patch.object(check.subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess([], status, stdout=output)
+            check.exercise("s3", "storage::one")
+            args, = run.call_args.args
+            self.assertEqual(args, [
+                "cargo", "test", "--offline", "--locked", "-p", "cloud-sdk-scaleway",
+                "--no-default-features", "--features", "s3", "--lib", "storage::one",
+                "--", "--exact", "--format=pretty", "--color=never", "--test-threads=1",
+            ])
+            self.assertEqual(run.call_args.kwargs["timeout"], 1800)
+
+    def test_require_exact_isolated_test_and_summary(self):
+        ok = b"test storage::one ... ok\n"
+        summary = b"test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out\n"
+        self.execute(ok + summary)
+        for data in [b"", summary, ok, ok + ok + summary, ok + summary + summary,
+                     b"test storage::one ... ignored\n" + summary,
+                     b"test storage::other ... ok\n" + summary,
+                     ok + summary.replace(b"1 passed", b"0 passed"),
+                     ok + summary.replace(b"0 ignored", b"1 ignored"),
+                     b"x" * 65536 + b"\n" + ok + summary]:
+            with self.subTest(length=len(data)), self.assertRaises(InventoryError):
+                self.execute(data)
+        with self.assertRaises(InventoryError):
+            self.execute(ok + summary, 1)
+
+    def test_sources_are_complete_and_disjoint(self):
+        row = {"s3/op": {"owner": 24}}
+        suite = ("s3", "storage::one", 1, lambda: row)
+        with patch.object(check, "SUITES", (suite,)), patch.object(check, "exercise") as run:
+            self.assertEqual(check.combined({}, replay=False), row)
+            run.assert_not_called()
+            self.assertEqual(check.combined({}, replay=True), row)
+            run.assert_called_once_with("s3", "storage::one")
+            with self.assertRaises(InventoryError):
+                check.combined(row, replay=False)
+        for suites in [(suite, suite), (("s3", "storage::one", 2, lambda: row),)]:
+            with patch.object(check, "SUITES", suites), self.assertRaises(InventoryError):
+                check.combined({}, replay=False)
+
+    def test_real_s3_bindings_are_pinned_to_the_reviewed_contract(self):
+        self.assertEqual(len(execution_links()), 57)
+        rows = (INVENTORY.parent.parent / "contracts.jsonl").read_bytes().splitlines()
+        first = next(line for line in rows if b'"id":"s3/' in line and b'"owner":' in line
+                     and b'"owner":null' not in line)
+        with tempfile.TemporaryDirectory() as work:
+            ledger = Path(work) / "contracts.jsonl"
+            for change in (None, first + b"\n" + first, first.replace(
+                    b'"contract_sha256":"', b'"contract_sha256":"0', 1)):
+                modified = [r for r in rows if r != first]
+                if change:
+                    modified.append(change)
+                ledger.write_bytes(b"\n".join(modified) + b"\n")
+                with self.assertRaises(SystemExit):
+                    execution_links(contracts=ledger)
+
+
+if __name__ == "__main__":
+    unittest.main()

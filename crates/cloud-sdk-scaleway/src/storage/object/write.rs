@@ -1,4 +1,5 @@
 use super::*;
+use crate::storage::response::Response;
 use crate::{
     storage::{
         bucket::{Tag, tags},
@@ -6,7 +7,7 @@ use crate::{
     },
     wire::{scalar::Timestamp, xml::Field},
 };
-use cloud_sdk::transport::{ContentType, TransportResponse};
+use cloud_sdk::transport::ContentType;
 
 /// Object Storage classes. Unrecognized classes cannot be selected.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -151,6 +152,13 @@ pub(in crate::storage) fn payload<'a>(
     sha256: bool,
 ) -> Result<()> {
     d.payload = bytes;
+    if !d
+        .headers
+        .iter()
+        .any(|(name, _)| name.as_str() == "content-type")
+    {
+        d.header("content-type", "application/octet-stream")?;
+    }
     d.header("content-md5", content_md5(bytes)?.as_str())?;
     if sha256 {
         d.header(
@@ -167,7 +175,7 @@ pub(in crate::storage) fn payload<'a>(
     Ok(())
 }
 
-pub(in crate::storage) fn written(d: &Data<'_>, r: &TransportResponse<'_, '_>) -> Result<Written> {
+pub(in crate::storage) fn written(d: &Data<'_>, r: &Response<'_>) -> Result<Written> {
     crate::wire::empty_response(r.body())?;
     let checksum = header(r, "x-amz-checksum-sha256")?
         .map(Checksum::from_base64)
@@ -282,7 +290,7 @@ pub struct Copied {
     pub checksum: Option<Checksum>,
 }
 
-pub(in crate::storage) fn copied(d: &Data<'_>, r: &TransportResponse<'_, '_>) -> Result<Copied> {
+pub(in crate::storage) fn copied(d: &Data<'_>, r: &Response<'_>) -> Result<Copied> {
     let Check::Copy(source) = d.check else {
         return Err(Error::Scope);
     };

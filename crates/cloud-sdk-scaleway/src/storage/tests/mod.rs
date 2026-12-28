@@ -1,8 +1,8 @@
 use super::*;
+use crate::workflow::RemoteState;
 use crate::{
     endpoint::S3Address,
     identity::{BucketName, ProjectId, Region},
-    signing::SigningCredentials,
 };
 use alloc::vec;
 use cloud_sdk::{
@@ -18,12 +18,15 @@ use core::{
 };
 
 mod access;
+mod authority;
 mod boundary;
 mod buckets;
+mod coverage;
 mod multipart;
 mod objects;
 mod pages;
 mod policy;
+mod producer;
 mod transfers;
 
 const PROJECT: &str = "11111111-1111-4111-8111-111111111111";
@@ -62,14 +65,7 @@ fn storage(scratch: &mut EndpointStorage) -> Storage<'_> {
     ))
 }
 
-fn credentials(client: Storage<'_>) -> SigningCredentials<'_> {
-    ok(SigningCredentials::new(
-        client.scope(),
-        "TESTACCESS",
-        b"fixture-only",
-        None,
-    ))
-}
+use producer::snapshot as credentials;
 
 struct Mock<'a> {
     endpoint: EndpointIdentity<'a>,
@@ -78,6 +74,7 @@ struct Mock<'a> {
     body: &'a [u8],
     calls: AtomicUsize,
     pending: bool,
+    early: bool,
     ranges: bool,
 }
 
@@ -95,6 +92,7 @@ impl<'a> Mock<'a> {
             body,
             calls: AtomicUsize::new(0),
             pending: false,
+            early: false,
             ranges: false,
         }
     }
@@ -252,21 +250,21 @@ fn exchange<'a, T: Send + Sync>(
     let mut body = vec![0; first.response_capacity()];
     let mut storage = [0; MAX_RESPONSE_HEADER_BYTES];
     let mock = Mock::new(first.storage(), status, headers, wire);
-    let creds = credentials(first.storage());
     let mut result = None;
     for mode in 0..3 {
         let q = prepare()?;
         assert_eq!(q.target(), first.target());
         assert_eq!(q.body(), first.body());
-        let approved = q.approve(action, intent, budget())?;
+        let approved = q.approve_observed(action, intent, budget(), RemoteState::Satisfied)?;
         let scratch = Scratch {
             body: &mut body,
             headers: &mut storage,
         };
+        let creds = credentials(first.storage());
         let access = if action == Action::OptionsObject {
-            Access::Anonymous(NOW)
+            Access::Anonymous(&producer::CLOCK)
         } else {
-            Access::Signed(&creds, NOW)
+            Access::Signed(producer::access(&creds))
         };
         let current = match mode {
             0 => approved.execute_blocking(&mock, access, scratch),
@@ -274,6 +272,9 @@ fn exchange<'a, T: Send + Sync>(
             _ => ready(approved.execute_local_async(&mock, access, scratch)),
         };
         assert!(body.iter().chain(storage.iter()).all(|b| *b == 0));
+        if current.is_ok() {
+            coverage::record(action, mode);
+        }
         if let Some(previous) = &result {
             let code = |r: &Result<Reply<T>>| r.as_ref().map(|r| r.status.get()).map_err(|e| *e);
             assert_eq!(code(&current), code(previous));

@@ -28,14 +28,17 @@ fn run<T: Send + Sync>(
         body: &mut body,
         headers: &mut storage,
     };
-    let auth = Access::Signed(&credentials, NOW);
-    let op = q.approve(action, intent, budget())?;
+    let auth = Access::Signed(producer::access(&credentials));
+    let op = q.approve_observed(action, intent, budget(), RemoteState::Satisfied)?;
     let result = match mode {
         0 => op.execute_blocking(&mock, auth, scratch),
         1 => ready(op.execute_async(&mock, auth, scratch)),
         _ => ready(op.execute_local_async(&mock, auth, scratch)),
     };
     assert_eq!(mock.calls.load(Ordering::SeqCst), 1);
+    if result.is_ok() {
+        coverage::record(action, mode);
+    }
     result.map(|r| r.value)
 }
 
@@ -393,7 +396,7 @@ fn signed_sha256_trailer_and_bad_echo() {
     use crate::signing::StreamingVariant;
     let mut buffer = EndpointStorage::new();
     let c = storage(&mut buffer);
-    let creds = credentials(c);
+    let creds = producer::snapshot(c);
     for good in [true, false] {
         let mut s = create(c, 0, plan(3), ID);
         let headers = [
@@ -405,10 +408,11 @@ fn signed_sha256_trailer_and_bad_echo() {
         let approved = ok(request.approve(Action::UploadPart, Intent::Write, budget()));
         let mut stream = [1; 128];
         let spec = UploadStream {
-            credentials: &creds,
-            now: NOW,
-            variant: StreamingVariant::SignedSha256Trailer,
-            chunk_size: 8192,
+            access: producer::access(&creds),
+            encoding: UploadEncoding::Chunked {
+                variant: StreamingVariant::SignedSha256Trailer,
+                chunk_size: 8192,
+            },
             scratch: &mut stream,
         };
         let scratch = Scratch {
@@ -425,4 +429,9 @@ fn signed_sha256_trailer_and_bad_echo() {
         }
         assert_eq!(stream, [0; 128]);
     }
+}
+
+pub(super) fn exercise() {
+    copy_then_upload_and_complete_in_all_modes();
+    uncertain_completion_and_explicit_abort();
 }

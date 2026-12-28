@@ -5,7 +5,7 @@ the caller supplies the UTC clock, IAM-scoped credentials, origin-bound
 transport, response buffers, approval, and retry/reconciliation decisions.
 [Executable examples](../crates/cloud-sdk-scaleway/tests/storage.rs) run offline.
 
-## C23: Boundary
+## Boundary
 
 - `Storage::new` requires an explicit Project UUID, region and address.
   Use `S3Address::Regional` only for service-root listing. Path style works
@@ -13,7 +13,13 @@ transport, response buffers, approval, and retry/reconciliation decisions.
   Origins are HTTPS on port 443 in fr-par, nl-ams, pl-waw or it-mil. No custom
   authority, naked host string, response URL, redirect or implicit region switch.
 - Admit a credential using the scope of an **independently configured** trusted
-  storage binding. Keep the signer separate from untrusted requests. The check
+  storage binding. Use `Storage::credential_scope` for `Credentials` with
+  an `AccessKeyPair`. Pass a fresh `SigningSnapshot` containing the generation
+  and a live `StorageClock`. Its `PermitClock` returns UTC Unix seconds;
+  `credential_time` returns the corresponding monotonic timestamp.
+  Supply trusted clocks that never move backwards. They are sampled during
+  execution, not when constructing a future. Rotation, rejection and cancellation
+  after handoff can invalidate the generation. The check
   includes provider, service, origin, project and route audience. It cannot
   prove bucket ownership or IAM rights; the service enforces permissions.
 - Supply raw UTF-8 keys (1..1024 bytes). Preserve case, Unicode representation
@@ -28,16 +34,24 @@ transport, response buffers, approval, and retry/reconciliation decisions.
   ListMultipart/ListMultipartUploads, PutObjectCopy/CopyObject, OPTIONS object
   and POST object. No ListParts, replication, notification, deprecated
   lifecycle alias, or public-access-block RPC. Run
-  `python3 scripts/scaleway_s3_inventory.py` against the pinned C2 inventory.
+  `python3 scripts/scaleway_s3_inventory.py` against the pinned inventory.
 
 ### Execution contract
 
 Inspect the typed request, then call `approve` with the independently expected
 action, effect and `Budget` (nonzero caller cost observation, spending ceiling,
-UTC validity). This is approval of possible cost including data transfer;
+UTC validity). Check `Action::requires_observation`. Destructive, access,
+retention, publication and full tag replacement decisions require
+`approve_observed` with an independently established `RemoteState::Satisfied`.
+A stale, no-change or missing required observation fails before signing.
+This is approval of possible cost including data transfer;
 it is not a quote, billing enforcement, or a claim that every request costs
-money. A consuming approval binds immutable bytes. The SDK fingerprints the
-neutral prepared plan using SHA-256, spends one `CostPermit` attempt, and
+money. The workflow's `OperationPolicy` binds the immutable request to the reviewed
+method, service, operation and impact. Its scoped `Confirmation` checks the
+cost, observation and risk. The raw and finite transports do not use the workflow's
+buffered `Attempt::execute_*` interface. At dispatch, the SDK fingerprints
+the final neutral plan with the contract hash, exact effect, observation
+and transfer profile using SHA-256, spends one `CostPermit` attempt, and
 disables automatic retries. Use `execute_blocking`, `execute_async` (Send)
 or `execute_local_async` with an authorized raw executor. Only CORS preflight
 takes anonymous access. Never log the body, target, headers or returned data.
@@ -55,11 +69,11 @@ Treat transport failure, cancellation, invalid post-dispatch data and embedded
 errors as needing reconciliation before reissuing a mutation. A response
 buffering or decoding failure cannot undo an operation on the server.
 
-## C24: Buckets
+## Buckets
 
-Add the existing no-default-features `md-5` dependency with zeroize to the
-feature. Content-MD5 is Base64 of the digest of the final XML bytes, not hex
-or a substitute for SigV4. The C11 codec generates escaped request documents.
+The optional feature reuses the workspace's no-default-features `md-5`
+implementation for S3 compatibility only. Content-MD5 is Base64 of the digest of the final XML bytes, not hex
+or a substitute for SigV4. The codec generates escaped request documents.
 
 - `list_buckets` (`GetService`) takes optional page inputs and returns a
   typed owner, records and continuation. The SDK caps a page at 1000. Supply
@@ -88,9 +102,9 @@ or a substitute for SigV4. The C11 codec generates escaped request documents.
   AWS directory-bucket placement or object-size filter extensions.
   IAM, regional availability and actual current class remain server checks.
 
-## C25: Objects
+## Objects
 
-Include the C11 `multipart` feature. See the [object operations](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/object-operations.mdx)
+The feature includes the multipart codec. See the [object operations](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/object-operations.mdx)
 and [conditional writes](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/objects/conditional-writes.mdx).
 
 - `list_objects` selects V1, V2 or versions through `Page`. Truncated
@@ -136,17 +150,22 @@ non-visible provisional writes and synchronous rollback on abort. No
 assumption that a non-transactional destination can undo output.
 
 The buffered neutral plan cap is 16 MiB including 32 KiB framing allowance.
-Use `Approved::upload_*` for larger PUT or upload-part slices. C9 signs
-borrowed immutable bytes and emits incremental aws-chunked frames. Plan
-scratch binds the decoded SHA-256, frame size, variant and encoded length
-instead of another copy of the object. `AuthorizedUpload` owns the exact
-Content-Length framing; the adapter must not double-frame or buffer it.
-EOF and final response are both required. In signed SHA-256 trailer mode
-the adapter omits the duplicate digest header. This is not a live reader API;
+Use `Approved::upload_*` for nonempty PUT or upload-part slices. This calls
+`DataTransfer::upload_body_*` with a scoped generation and signature.
+Zero-byte PUT uses buffered execution. The default content type for these
+requests is application/octet-stream. Choose `UploadEncoding::Identity` or
+explicit `Chunked` with a signed variant; no other content coding is implied.
+Plan scratch binds the decoded SHA-256, decoded length, frame size and variant
+instead of another copy of the object. The transfer binds the exact signed length in
+`PreparedTransfer`. Do not double-frame, buffer, follow redirects or replay.
+The success response must have an empty body and no Content-Type. Checked
+EOF and a final response are both required. Signed SHA-256 trailer mode
+requires explicit `Upload.sha256` or `Checksums::CompositeSha256`; it omits
+the duplicate request header but requires the checksum echo. This is not a live reader API;
 for bounded source memory, read and retire one multipart part at a time.
 The adapter and deployment must support the requested wire variant.
 
-## C26: Multipart
+## Multipart
 
 The [Scaleway limits](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/objects/multipart-uploads.mdx)
 are not AWS's 10,000 parts. `Plan` accepts 1..1000 contiguous parts, a
@@ -185,9 +204,9 @@ size when interoperating with endpoints enforcing a 5 MiB floor.
    and explicitly calling `reopen_after_quiescence` can work resume.
    Replacement of an uncertain part requires destructive intent. There is
    no implicit abort. Use `abort_multipart_upload` and confirm its receipt
-   for explicit cleanup. ListParts is not in the supported C2 matrix.
+   for explicit cleanup. ListParts is not in the supported matrix.
 
-## C27: Access and protection
+## Access and protection
 
 See [bucket operations](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/bucket-operations.mdx),
 [policy syntax](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/access-control/bucket-policies.mdx),
@@ -236,15 +255,19 @@ and [SSE-KMS](https://www.scaleway.com/en/docs/object-storage/api-cli/enable-sse
   RemoveProtection. These checks do not replace server-side state checks or
   prevent races. No implicit modification on upload or blanket batch bypass.
 
-## Integration
+## Checking coverage
 
-Expose `#[cfg(feature = "s3")] pub mod storage;` alongside the C9 signer,
-C11 wire codecs and endpoint/identity modules. Use empty defaults. Compose
-`s3` from `alloc`, `sigv4`, `xml`, `multipart`, optional workspace `md-5`
-with `zeroize`, and the existing no-default-features `serde` and `serde_json`
-with allocation. XML must admit C11's `xmlparser` for schema-checked ACL
-attributes. The feature adds no HTTP implementation or runtime. The public
-test module includes a generic async executor example. The network-free
-unit fixtures also run blocking and local-async exchanges and use synthetic
-credentials only. Run `cargo test -p cloud-sdk-scaleway --features s3` and
-the two Python gates above; no credential lookup or real bucket is needed.
+The `s3` feature adds no HTTP implementation or runtime. The provider
+integration example and the unit tests use synthetic credentials only.
+Test without network access after fetching the locked dependencies:
+
+```sh
+cargo test --locked --offline -p cloud-sdk-scaleway --features s3
+python3 scripts/scaleway_s3_checksums.py
+python3 scripts/check_scaleway_protocol_execution.py
+```
+
+The isolated gate counts a mode only after a checked reply. Each action
+binds the exact reviewed contract ID and digest, not a row inferred from
+an action name. This verifies 57 supported operations across three modes;
+it does not imply support for all AWS extensions or certify a live account.

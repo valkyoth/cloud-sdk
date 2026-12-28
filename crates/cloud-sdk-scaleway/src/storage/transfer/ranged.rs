@@ -61,6 +61,7 @@ impl RangedDownload<'_> {
             || self.chunk == 0
             || self.chunk > MAX_STREAM_CHUNK_BYTES
             || self.chunk.max(super::super::ERROR_LIMIT) > buffers.0.as_slice().len()
+            || buffers.1.as_slice().len() < cloud_sdk::transport::MAX_RESPONSE_HEADER_BYTES
         {
             return Err(Error::Limit);
         }
@@ -96,10 +97,11 @@ macro_rules! download {
                 total:Some($this.length),media:$this.media,..Read::default()
             };
             let request=$this.client.get_object($this.object,read,$this.chunk)?;
-            let (budget,now)=$approve(range)?;
+            let budget=$approve(range)?;
+            let access=Access::Signed($cred);
             let scratch=Scratch{body:buffers.0.as_mut_slice(),headers:buffers.1.as_mut_slice()};
             let reply=request.approve(Action::GetObject, Intent::Read,budget)?
-                .$execute($exec,Access::Signed($cred,now),scratch)$(.$await)??;
+                .$execute($exec,access,scratch)$(.$await)??;
             let mut chunk=reply.value.bytes();
             progress.begin_chunk(chunk.len()).map_err(|_|Error::Integrity)?;
             hash.update(chunk);
@@ -127,8 +129,8 @@ impl RangedDownload<'_> {
     pub fn download_blocking(
         self,
         executor: &(impl BlockingAuthorizedRawHttpExecutor + ?Sized),
-        credential: &SigningCredentials<'_>,
-        mut authorize: impl FnMut(Range) -> Result<(Budget, UnixTime)>,
+        credential: SigningSnapshot<'_>,
+        mut authorize: impl FnMut(Range) -> Result<Budget>,
         sink: &mut impl BlockingStreamSink,
         scratch: Scratch<'_>,
     ) -> Result<StreamCompletion> {
@@ -151,8 +153,8 @@ impl RangedDownload<'_> {
     pub fn download_async(
         self,
         executor: &(impl AsyncAuthorizedRawHttpExecutor + Sync + ?Sized),
-        credential: &SigningCredentials<'_>,
-        mut authorize: impl FnMut(Range) -> Result<(Budget, UnixTime)> + Send,
+        credential: SigningSnapshot<'_>,
+        mut authorize: impl FnMut(Range) -> Result<Budget> + Send,
         sink: &mut (impl AsyncStreamSink + Send),
         scratch: Scratch<'_>,
     ) -> impl core::future::Future<Output = Result<StreamCompletion>> + Send {
@@ -178,8 +180,8 @@ impl RangedDownload<'_> {
     pub fn download_local_async(
         self,
         executor: &(impl LocalAuthorizedRawHttpExecutor + ?Sized),
-        credential: &SigningCredentials<'_>,
-        mut authorize: impl FnMut(Range) -> Result<(Budget, UnixTime)>,
+        credential: SigningSnapshot<'_>,
+        mut authorize: impl FnMut(Range) -> Result<Budget>,
         sink: &mut impl LocalAsyncStreamSink,
         scratch: Scratch<'_>,
     ) -> impl core::future::Future<Output = Result<StreamCompletion>> {

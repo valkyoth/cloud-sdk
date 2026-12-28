@@ -315,3 +315,8 @@ fn condition_compatibility_and_limits() {
         Some(Error::Limit)
     );
 }
+
+pub(super) fn exercise() {
+    round_trip_policy_escaped_and_singleton_forms();
+    broad_grants_require_publish_and_status_is_explicit();
+}

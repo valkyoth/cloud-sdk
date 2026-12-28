@@ -388,3 +388,12 @@ fn lifecycle_round_trip_and_conflicting_actions() {
             .is_err()
     );
 }
+
+pub(super) fn exercise() {
+    discovery_escaped_page_filters_and_identity();
+    bucket_operations_and_no_recursive_cleanup();
+    versioning_and_bucket_namespaces();
+    tags_digest_escaping_duplicate_and_replacement();
+    cors_round_trip_and_invalid_origins();
+    lifecycle_round_trip_and_conflicting_actions();
+}

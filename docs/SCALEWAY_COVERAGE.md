@@ -63,3 +63,11 @@ alone never counts. After reviewing a change, use `--write` to record passing
 fixtures. Only static test names and schema IDs are emitted; no credentials,
 paths, bodies or provider data are included. These are offline tests, not
 evidence of access to a live customer account.
+
+`python3 scripts/check_scaleway_protocol_execution.py` replays the
+[Object Storage](SCALEWAY_STORAGE.md) exercises in a fresh test process.
+The inventory joins reviewed operation digests from the Rust descriptors
+to the source ledger. Each independent producer must account for its
+entire set. Duplicate contributions, mismatched versions and skipped
+or unrecognized tests are errors. `--require-complete` replays the
+control and data-plane fixtures before testing the full denominator.
