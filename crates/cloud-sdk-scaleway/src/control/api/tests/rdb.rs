@@ -5,9 +5,16 @@ use crate::identity::{Region, ResourceId};
 use crate::wire::scalar::Timestamp;
 use alloc::{format, string::String};
 
+mod access;
+mod delivery;
 mod diagnostics;
 mod invalid;
+mod lifecycle;
+mod network;
+mod readiness;
 mod reads;
+mod recovery;
+mod safeguards;
 
 const BASE: &str = "/rdb/v1/regions/fr-par";
 const DB: &str = "33333333-3333-4333-8333-333333333333";
@@ -35,6 +42,72 @@ fn regional() -> Case<'static> {
 
 fn id(text: &str) -> ResourceId<'_> {
     ok(ResourceId::new(text))
+}
+
+const OTHER: &str = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+const OTHER_ENDPOINT: &str = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+const SAMPLE: &str = "Example.9";
+
+fn time(text: &str) -> Timestamp {
+    ok(Timestamp::parse(text))
+}
+
+fn review<'a, O: Operation>(request: &'a Record<'a, O>, change: RdbChange) -> RdbReview<'a> {
+    RdbReview::new(project(), Region::FrPar, change, request)
+}
+
+fn approved<'a>(evidence: &'a RdbReview<'a>) -> Case<'a> {
+    Case {
+        intent: Intent::default().sensitive().review_rdb(evidence),
+        ..regional()
+    }
+}
+
+fn write<O: Operation>(
+    evidence: &RdbReview<'_>,
+    request: Record<'_, O>,
+    method: Method,
+    path: &str,
+    data: Option<&str>,
+    response: &str,
+) {
+    assert_ne!(O::RISK, Risk::Read);
+    regional().rejects(&request, ContractError::Intent);
+    let response =
+        approved(evidence).exchange(request, method, &format!("{BASE}/{path}"), data, response);
+    assert!(response.page().is_none());
+}
+
+fn alice(admin: bool, other_admin: bool) -> RdbEvidence<'static> {
+    RdbEvidence::User {
+        instance: id(DB),
+        name: "alice",
+        admin,
+        other_admin,
+    }
+}
+
+fn replica_state() -> RdbEvidence<'static> {
+    RdbEvidence::Replica {
+        replica: id(REPLICA),
+        primary: id(DB),
+        public: Some(id(ENDPOINT)),
+        private: None,
+    }
+}
+
+fn origin() -> RdbEvidence<'static> {
+    RdbEvidence::Backup(id(BACKUP), id(DB), "shop")
+}
+
+fn restore() -> RdbEvidence<'static> {
+    RdbEvidence::Restore {
+        backup: id(BACKUP),
+        source: id(DB),
+        database: "shop",
+        destination: id(OTHER),
+        target: "staging",
+    }
 }
 
 fn instance() -> String {

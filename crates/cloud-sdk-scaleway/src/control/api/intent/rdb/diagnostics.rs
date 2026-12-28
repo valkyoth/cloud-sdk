@@ -19,8 +19,7 @@ pub(super) fn url(text: &str) -> Result<()> {
 
 fn download(s: Subject<'_>, v: &Value, expiration: &str) -> Result<()> {
     if let Some(value) = present(v, "download_url")? {
-        // UpdateDatabaseBackup has a non-sensitive ledger entry but the
-        // response model also permits the same optional bearer URL.
+        // Keep this response check independent of the operation's admission.
         if !s.intent.sensitive {
             return Err(ContractError::Intent);
         }

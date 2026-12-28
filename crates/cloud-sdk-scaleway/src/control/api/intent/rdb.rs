@@ -3,10 +3,21 @@ use super::*;
 use crate::identity::{Region, ResourceId, Zone};
 use crate::wire::{json::Kind as Json, scalar::Timestamp};
 
+mod access;
 mod catalog;
+mod changes;
 mod diagnostics;
 mod handoff;
+mod lifecycle;
+mod network;
+mod readiness;
+mod recovery;
 mod resources;
+mod results;
+mod review;
+
+use changes::Fields;
+pub use review::{RdbChange, RdbEvidence, RdbReview};
 
 fn operation(spec: &Spec) -> Result<&str> {
     if spec.service.as_str() != "rdb" || spec.version != ApiVersion::V1 || spec.experimental {
@@ -59,7 +70,7 @@ fn read(spec: &Spec, name: &str) -> Result<Option<&'static str>> {
     Ok(list)
 }
 
-pub(super) fn request(s: Subject<'_>, spec: &Spec, _: Intent<'_>) -> Result<()> {
+pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
     let name = operation(spec)?;
     if s.destination.service() != spec.service
         || !spec.locations.admits(Locality::Regional(region(s)?))
@@ -80,6 +91,9 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _: Intent<'_>) -> Result<()> 
                 uuid(value)?;
             }
         }
+    }
+    if spec.owner == 47 {
+        return changes::request(s, spec, intent, name);
     }
     read(spec, name)?;
     if matches!(
@@ -122,6 +136,9 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _: Intent<'_>) -> Result<()> 
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
     let name = operation(spec)?;
     reject_secrets(data)?;
+    if spec.owner == 47 {
+        return results::check(s, spec, name, data);
+    }
     let Some(list) = read(spec, name)? else {
         return match name {
             "GetInstance" => resources::instance(s, data),
@@ -303,5 +320,38 @@ fn reject_secrets(value: &Value) -> core::result::Result<(), crate::wire::CodecE
             Err(CodecError::InvalidJson)
         }
         _ => Ok(()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::control::rdb::v1::api::{
+        DeleteInstanceACLRules, GetInstance, RestoreDatabaseBackup,
+    };
+    use schema::Source;
+
+    #[test]
+    fn new_namespace_and_operation_or_relaxed_risk_require_a_fresh_review() {
+        let mut read_spec = GetInstance::SPEC;
+        assert_eq!(read(&read_spec, "GetFuture"), Err(ContractError::Route));
+        read_spec.key = "rdb/v1/EncryptionApi/GetEncryptionKey";
+        assert_eq!(operation(&read_spec), Err(ContractError::Route));
+        let mut restore = RestoreDatabaseBackup::SPEC;
+        assert_eq!(
+            changes::route(&restore, "RestoreFuture"),
+            Err(ContractError::Route)
+        );
+        restore.risk = Risk::BillableMutation;
+        assert_eq!(
+            changes::route(&restore, "RestoreDatabaseBackup"),
+            Err(ContractError::Route)
+        );
+        let mut delete = DeleteInstanceACLRules::SPEC;
+        delete.body = schema::Body::None;
+        assert_eq!(
+            changes::route(&delete, "DeleteInstanceACLRules"),
+            Err(ContractError::Route)
+        );
     }
 }

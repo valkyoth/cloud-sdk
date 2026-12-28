@@ -63,7 +63,7 @@ PINS = {
     "interlink-mnq.jsonl": (271,
         "8066053491ea62a840f8b25637aebf3543fc51e113ae6d4a65b2da119dbdcbb2"),
     "mongodb-secret_manager.jsonl": (246,
-        "6e22149d84e6260e4f89fd7603967d572b6c1cf3a57565cdcf0a08dedaf65cd3"),
+        "b680644aa9decefd667578b0ecc60d6917ab13085b5553f20e09d0d84eb2d495"),
     "serverless_jobs-webhosting.jsonl": (200,
         "0541412eedecf703befe013cdff053f2cc9f5a904fa8871e46840ae5f3c55985"),
 }
@@ -123,7 +123,7 @@ def _validate(record: dict) -> None:
         "issue-or-reveal-credentials", "grant-or-enroll", "restricted-validation", "restricted-create",
     } or (risk == "BillableMutation" and reason != "metered-request"):
         require(record["precondition"], f"missing remote precondition: {key}")
-    if reason in {
+    if key == "rdb/v1/Api/UpdateDatabaseBackup" or reason in {
         "consume-expiring-secret", "issue-or-reveal-credentials", "rotate-or-revoke-credentials",
         "rotate-or-disable-version", "protected-processing", "metered-key-operation", "metered-request",
     }:

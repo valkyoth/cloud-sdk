@@ -65,7 +65,7 @@ class Review(unittest.TestCase):
 
     def test_method_and_confirmation_guards(self):
         self.assertEqual(sum(r["method"] == "GET" for r in checked.values()), 659)
-        self.assertEqual(sum(r["sensitive_read"] for r in checked.values()), 871)
+        self.assertEqual(sum(r["sensitive_read"] for r in checked.values()), 872)
         self.assertEqual(sum(r["precondition"] for r in checked.values()), 900)
         for key, record in checked.items():
             self.assertEqual(record["retry"], "Never", key)
@@ -271,6 +271,7 @@ class Manifest(unittest.TestCase):
     def test_unsafe_weakening_cannot_pass_even_after_repin(self):
         for key, change in (
             (SECRET + "AccessSecretVersion", {"sensitive_read": False}),
+            ("rdb/v1/Api/UpdateDatabaseBackup", {"sensitive_read": False}),
             ("iam/v1alpha1/Api/ListUsers", {"sensitive_read": False}),
             (AI + "createChatCompletion", {"sensitive_read": False}),
             ("account/v3/ProjectApi/DeleteProject", {"risk": "Mutation", "reason": "create-or-annotate"}),

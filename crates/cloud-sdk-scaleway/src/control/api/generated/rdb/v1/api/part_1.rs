@@ -218,3 +218,265 @@ sdk::define::operation! { GetSnapshot => super::Snapshot, sdk::schema::Spec {
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: false, experimental: false,
 } }
+
+sdk::define::model! { CreateDatabaseBackup, "Create a database backup (BillableMutation).", &[], &[], false;
+    INSTANCE_ID: sdk::Text = ("instance_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body instance_id (required). UUID of the Database Instance.");
+    DATABASE_NAME: sdk::Text = ("database_name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body database_name (required). Name of the database you want to back up.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name of the backup.");
+    EXPIRES_AT: sdk::Text = ("expires_at", Body, true, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body expires_at (required). Expiration date (must follow the ISO 8601 format). (RFC 3339 format)");
+}
+sdk::define::constructor! { CreateDatabaseBackup, request; instance_id: sdk::Text = INSTANCE_ID, database_name: sdk::Text = DATABASE_NAME, name: sdk::Text = NAME, expires_at: sdk::Text = EXPIRES_AT }
+
+// rdb/v1/Api/CreateDatabaseBackup 8a479ea01ed67908e96dea13006fc654ed735259203f6b10866d5cc2802e9e08
+sdk::define::operation! { CreateDatabaseBackup => super::DatabaseBackup, sdk::schema::Spec {
+    key: "rdb/v1/Api/CreateDatabaseBackup", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_create_database_backup"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/rdb/v1/regions/{region}/backups",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { DeleteDatabaseBackup, "Delete a database backup (Destructive).", &[], &[], false;
+    DATABASE_BACKUP_ID: sdk::Text = ("database_backup_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path database_backup_id (required). UUID of the database backup to delete.");
+}
+sdk::define::constructor! { DeleteDatabaseBackup, request; database_backup_id: sdk::Text = DATABASE_BACKUP_ID }
+
+// rdb/v1/Api/DeleteDatabaseBackup 432ae01d9ab338350169f5bdd11095e9ec80e2dbc8dc254ade39725d346793e1
+sdk::define::operation! { DeleteDatabaseBackup => super::DatabaseBackup, sdk::schema::Spec {
+    key: "rdb/v1/Api/DeleteDatabaseBackup", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_delete_database_backup"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Delete, template: "/rdb/v1/regions/{region}/backups/{database_backup_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { UpdateDatabaseBackup, "Update a database backup (BillableDestructive).", &[], &[], false;
+    DATABASE_BACKUP_ID: sdk::Text = ("database_backup_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path database_backup_id (required). UUID of the database backup to update.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. Name of the Database Backup.");
+    EXPIRES_AT: sdk::Text = ("expires_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body expires_at. Expiration date (must follow the ISO 8601 format). (RFC 3339 format)");
+}
+sdk::define::constructor! { UpdateDatabaseBackup, request; database_backup_id: sdk::Text = DATABASE_BACKUP_ID }
+
+// rdb/v1/Api/UpdateDatabaseBackup f7d157e5076395e7478cde2eaace3f5a8f0ae053fb03699ff78bf18ebe555b1a
+sdk::define::operation! { UpdateDatabaseBackup => super::DatabaseBackup, sdk::schema::Spec {
+    key: "rdb/v1/Api/UpdateDatabaseBackup", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_update_database_backup"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Patch, template: "/rdb/v1/regions/{region}/backups/{database_backup_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { ExportDatabaseBackup, "Export a database backup (BillableMutation).", &[], &[], false;
+    DATABASE_BACKUP_ID: sdk::Text = ("database_backup_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path database_backup_id (required). UUID of the database backup you want to export.");
+}
+sdk::define::constructor! { ExportDatabaseBackup, request; database_backup_id: sdk::Text = DATABASE_BACKUP_ID }
+
+// rdb/v1/Api/ExportDatabaseBackup cbe80d046975545cb1a0b0ffed7b119c4b011912c565cfad7010e160125d5145
+sdk::define::operation! { ExportDatabaseBackup => super::DatabaseBackup, sdk::schema::Spec {
+    key: "rdb/v1/Api/ExportDatabaseBackup", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_export_database_backup"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/rdb/v1/regions/{region}/backups/{database_backup_id}/export",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { RestoreDatabaseBackup, "Restore a database backup (BillableDestructive).", &[], &[], false;
+    DATABASE_BACKUP_ID: sdk::Text = ("database_backup_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path database_backup_id (required). Backup of a logical database.");
+    DATABASE_NAME: sdk::Text = ("database_name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body database_name. Defines the destination database to restore into a specified database (the default destination is set to the origin database of the backup).");
+    INSTANCE_ID: sdk::Text = ("instance_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body instance_id (required). Defines the Database Instance where the backup has to be restored.");
+}
+sdk::define::constructor! { RestoreDatabaseBackup, request; database_backup_id: sdk::Text = DATABASE_BACKUP_ID, instance_id: sdk::Text = INSTANCE_ID }
+
+// rdb/v1/Api/RestoreDatabaseBackup 8fdd7301658f4cbe101968f21e3b41e4457e44777bad0cfa5c47b9a0d0824c3e
+sdk::define::operation! { RestoreDatabaseBackup => super::DatabaseBackup, sdk::schema::Spec {
+    key: "rdb/v1/Api/RestoreDatabaseBackup", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_restore_database_backup"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/rdb/v1/regions/{region}/backups/{database_backup_id}/restore",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { DeleteEndpoint, "Delete a Database Instance endpoint (Destructive).", &[], &[], false;
+    ENDPOINT_ID: sdk::Text = ("endpoint_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path endpoint_id (required). UUID of the endpoint you want to delete.");
+}
+sdk::define::constructor! { DeleteEndpoint, request; endpoint_id: sdk::Text = ENDPOINT_ID }
+
+// rdb/v1/Api/DeleteEndpoint db29d488bf02bb4194aa8ed3f3ad5c31788bb9aa4e7f1a2c3483284e91c968dc
+sdk::define::operation! { DeleteEndpoint => super::Empty, sdk::schema::Spec {
+    key: "rdb/v1/Api/DeleteEndpoint", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_delete_endpoint"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Delete, template: "/rdb/v1/regions/{region}/endpoints/{endpoint_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { MigrateEndpoint, "Migrate an existing instance endpoint to another instance (BillableDestructive).", &[], &[], false;
+    ENDPOINT_ID: sdk::Text = ("endpoint_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path endpoint_id (required). UUID of the endpoint you want to migrate.");
+    INSTANCE_ID: sdk::Text = ("instance_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body instance_id (required). UUID of the instance you want to attach the endpoint to.");
+}
+sdk::define::constructor! { MigrateEndpoint, request; endpoint_id: sdk::Text = ENDPOINT_ID, instance_id: sdk::Text = INSTANCE_ID }
+
+// rdb/v1/Api/MigrateEndpoint 9f5f8db6e792ee3402ef204211b5cb5ecd8335b9e8b431faec9974a818a7c400
+sdk::define::operation! { MigrateEndpoint => super::Endpoint, sdk::schema::Spec {
+    key: "rdb/v1/Api/MigrateEndpoint", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_migrate_endpoint"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/rdb/v1/regions/{region}/endpoints/{endpoint_id}/migrate",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { InstanceSettingInput, "scaleway.rdb.v1.InstanceSetting", &[], &[], false;
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body name.");
+    VALUE: sdk::Text = ("value", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body value.");
+}
+sdk::define::constructor! { InstanceSettingInput, object;  }
+
+sdk::define::model! { EndpointSpec, "scaleway.rdb.v1.EndpointSpec", &[], &[&["load_balancer","private_network"]], false;
+    LOAD_BALANCER: sdk::Object<super::EndpointSpecLoadBalancer> = ("load_balancer", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::EndpointSpecLoadBalancer as sdk::schema::Sealed>::definition)) }, "Body load_balancer. Load balancer endpoint specifications. Public endpoint for Database Instance which is systematically present. One per RDB instance.");
+    PRIVATE_NETWORK: sdk::Object<super::EndpointSpecPrivateNetwork> = ("private_network", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::EndpointSpecPrivateNetwork as sdk::schema::Sealed>::definition)) }, "Body private_network.");
+}
+sdk::define::constructor! { EndpointSpec, object;  }
+
+sdk::define::model! { EndpointSpecLoadBalancer, "scaleway.rdb.v1.EndpointSpec.LoadBalancer", &[], &[], false;
+}
+sdk::define::constructor! { EndpointSpecLoadBalancer, object;  }
+
+sdk::define::model! { EndpointSpecPrivateNetwork, "scaleway.rdb.v1.EndpointSpec.PrivateNetwork", &[], &[&["service_ip","ipam_config"]], false;
+    PRIVATE_NETWORK_ID: sdk::Text = ("private_network_id", Body, false, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body private_network_id. UUID of the Private Network to be connected to the Database Instance. (UUID format)");
+    SERVICE_IP: sdk::Text = ("service_ip", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body service_ip. Endpoint IPv4 address with a CIDR notation. Refer to the official Scaleway documentation to learn more about IP and subnet limitations. (IP network)");
+    IPAM_CONFIG: sdk::Object<super::EndpointSpecPrivateNetworkIpamConfig> = ("ipam_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::EndpointSpecPrivateNetworkIpamConfig as sdk::schema::Sealed>::definition)) }, "Body ipam_config.");
+}
+sdk::define::constructor! { EndpointSpecPrivateNetwork, object;  }
+
+sdk::define::model! { EndpointSpecPrivateNetworkIpamConfig, "scaleway.rdb.v1.EndpointSpec.PrivateNetwork.IpamConfig", &[], &[], false;
+}
+sdk::define::constructor! { EndpointSpecPrivateNetworkIpamConfig, object;  }
+
+sdk::define::model! { EncryptionAtRestInput, "scaleway.rdb.v1.EncryptionAtRest", &[], &[], false;
+    ENABLED: bool = ("enabled", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body enabled.");
+    KMS_KEY_ID: sdk::Text = ("kms_key_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Uuid) }, "Body kms_key_id. (UUID format)");
+}
+sdk::define::constructor! { EncryptionAtRestInput, object;  }
+
+sdk::define::model! { CreateInstance, "Create a Database Instance (BillableMutation).", &[], &[&["organization_id","project_id"]], false;
+    ORGANIZATION_ID: sdk::Text = ("organization_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Uuid) }, "Body organization_id. Please use project_id instead.");
+    PROJECT_ID: sdk::Text = ("project_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Uuid) }, "Body project_id. The Project ID on which the Database Instance will be created.");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name of the Database Instance.");
+    ENGINE: sdk::Text = ("engine", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body engine (required). Database engine of the Database Instance (PostgreSQL, MySQL, ...).");
+    USER_NAME: sdk::Text = ("user_name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body user_name (required). Username created when the Database Instance is created.");
+    PASSWORD: sdk::Text = ("password", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body password (required). Password of the user. Password must be between 8 and 128 characters, contain at least one digit, one uppercase, one lowercase and one special character.");
+    NODE_TYPE: sdk::Text = ("node_type", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body node_type (required). Type of node to use for the Database Instance.");
+    IS_HA_CLUSTER: bool = ("is_ha_cluster", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body is_ha_cluster. Defines whether or not High-Availability is enabled.");
+    HIGH_AVAILABILITY_MODE: sdk::Text = ("high_availability_mode", Body, false, sdk::Rule { choices: &["unknown_high_availability_mode","disabled","single_zone","multiple_zone"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body high_availability_mode. Defines the High-Availability mode of the instance.");
+    DISABLE_BACKUP: bool = ("disable_backup", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body disable_backup. Defines whether or not backups are disabled.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags to apply to the Database Instance.");
+    INIT_SETTINGS: sdk::Array<sdk::Object<super::InstanceSettingInput>> = ("init_settings", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::InstanceSettingInput as sdk::schema::Sealed>::definition)))), "Body init_settings. List of engine settings to be set upon Database Instance initialization.");
+    VOLUME_TYPE: sdk::Text = ("volume_type", Body, false, sdk::Rule { choices: &["lssd","bssd","sbs_5k","sbs_15k"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body volume_type. Type of volume where data is stored (lssd, bssd, ...).");
+    VOLUME_SIZE: u64 = ("volume_size", Body, false, sdk::Rule::new(sdk::schema::Kind::U64), "Body volume_size. Volume size when volume_type is not lssd. (in bytes)");
+    INIT_ENDPOINTS: sdk::Array<sdk::Object<super::EndpointSpec>> = ("init_endpoints", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::EndpointSpec as sdk::schema::Sealed>::definition)))), "Body init_endpoints. One or multiple EndpointSpec used to expose your Database Instance. A load_balancer public endpoint is systematically created.");
+    BACKUP_SAME_REGION: bool = ("backup_same_region", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body backup_same_region. Defines whether to or not to store logical backups in the same region as the Database Instance.");
+    ENCRYPTION: sdk::Object<super::EncryptionAtRestInput> = ("encryption", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::EncryptionAtRestInput as sdk::schema::Sealed>::definition)), "Body encryption. Encryption at rest settings for your Database Instance.");
+}
+sdk::define::constructor! { CreateInstance, request; name: sdk::Text = NAME, engine: sdk::Text = ENGINE, user_name: sdk::Text = USER_NAME, password: sdk::Text = PASSWORD, node_type: sdk::Text = NODE_TYPE }
+
+// rdb/v1/Api/CreateInstance 29b960b1589061fbb3ba7673cf6a8891e02ccddf521d880e0f9f4d84cbdb8eb9
+sdk::define::operation! { CreateInstance => super::Instance, sdk::schema::Spec {
+    key: "rdb/v1/Api/CreateInstance", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_create_instance"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/rdb/v1/regions/{region}/instances",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { DeleteInstance, "Delete a Database Instance (Destructive).", &[], &[], false;
+    INSTANCE_ID: sdk::Text = ("instance_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path instance_id (required). UUID of the Database Instance to delete.");
+}
+sdk::define::constructor! { DeleteInstance, request; instance_id: sdk::Text = INSTANCE_ID }
+
+// rdb/v1/Api/DeleteInstance bb54a39a996fe979874cc64cb2176f75559bdd6e164186bc36709d89c59cb8d9
+sdk::define::operation! { DeleteInstance => super::Instance, sdk::schema::Spec {
+    key: "rdb/v1/Api/DeleteInstance", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_delete_instance"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Delete, template: "/rdb/v1/regions/{region}/instances/{instance_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { LogsPolicyInput, "scaleway.rdb.v1.LogsPolicy", &[], &[], false;
+    MAX_AGE_RETENTION: u32 = ("max_age_retention", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body max_age_retention. Max age (in days) of remote logs to keep on the Database Instance.");
+    TOTAL_DISK_RETENTION: u64 = ("total_disk_retention", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body total_disk_retention. Max disk size of remote logs to keep on the Database Instance. (in bytes)");
+}
+sdk::define::constructor! { LogsPolicyInput, object;  }
+
+sdk::define::model! { UpdateInstance, "Update a Database Instance (BillableDestructive).", &[], &[], false;
+    INSTANCE_ID: sdk::Text = ("instance_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path instance_id (required). UUID of the Database Instance to update.");
+    BACKUP_SCHEDULE_FREQUENCY: u32 = ("backup_schedule_frequency", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body backup_schedule_frequency. In hours.");
+    BACKUP_SCHEDULE_RETENTION: u32 = ("backup_schedule_retention", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body backup_schedule_retention. In days.");
+    IS_BACKUP_SCHEDULE_DISABLED: bool = ("is_backup_schedule_disabled", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body is_backup_schedule_disabled. Defines whether or not the backup schedule is disabled.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. Name of the Database Instance.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. Tags of a Database Instance.");
+    LOGS_POLICY: sdk::Object<super::LogsPolicyInput> = ("logs_policy", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::LogsPolicyInput as sdk::schema::Sealed>::definition)), "Body logs_policy. Logs policy of the Database Instance.");
+    BACKUP_SAME_REGION: bool = ("backup_same_region", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body backup_same_region. Store logical backups in the same region as the Database Instance.");
+    BACKUP_SCHEDULE_START_HOUR: u32 = ("backup_schedule_start_hour", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body backup_schedule_start_hour. Defines the start time of the autobackup.");
+}
+sdk::define::constructor! { UpdateInstance, request; instance_id: sdk::Text = INSTANCE_ID }
+
+// rdb/v1/Api/UpdateInstance 7d515bfa3251f90576f81cbfab8398a011999ad390e2822e62619d8113f5feb5
+sdk::define::operation! { UpdateInstance => super::Instance, sdk::schema::Spec {
+    key: "rdb/v1/Api/UpdateInstance", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_update_instance"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Patch, template: "/rdb/v1/regions/{region}/instances/{instance_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DeleteInstanceACLRules, "Delete ACL rules of a Database Instance (Destructive).", &[], &[], false;
+    INSTANCE_ID: sdk::Text = ("instance_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path instance_id (required). UUID of the Database Instance you want to delete an ACL rule from.");
+    ACL_RULE_IPS: sdk::Array<sdk::Text> = ("acl_rule_ips", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body acl_rule_ips (required). IP addresses defined in the ACL rules of the Database Instance.");
+}
+sdk::define::constructor! { DeleteInstanceACLRules, request; instance_id: sdk::Text = INSTANCE_ID, acl_rule_ips: sdk::Array<sdk::Text> = ACL_RULE_IPS }
+
+// rdb/v1/Api/DeleteInstanceACLRules e44824696251c354709fe1f20d6d2df7ff578958e21a4f1efb4ded95a518c4d7
+sdk::define::operation! { DeleteInstanceACLRules => super::DeleteInstanceACLRulesResponse, sdk::schema::Spec {
+    key: "rdb/v1/Api/DeleteInstanceACLRules", owner: 47, operation: cloud_sdk::operation_id!("rdb_v1_api_delete_instance_acl_rules"),
+    service: cloud_sdk::service_id!("rdb"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Delete, template: "/rdb/v1/regions/{region}/instances/{instance_id}/acls",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }

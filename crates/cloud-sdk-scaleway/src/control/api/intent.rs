@@ -5,6 +5,7 @@ use crate::identity::{AccountScope, ProjectId};
 mod account;
 mod kube;
 mod rdb;
+pub use rdb::{RdbChange, RdbEvidence, RdbReview};
 pub mod serverless;
 pub use kube::{KubeAcl, KubePool, KubeReview, KubeState};
 mod apple;
@@ -73,7 +74,7 @@ contracts! {
     41 => apple,
     42 => kube,
     43..=45 => serverless,
-    46 => rdb,
+    46..=47 => rdb,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -112,6 +113,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Rdb(&'a RdbReview<'a>),
     Serverless(serverless::ServerlessReview<'a>),
     Kube(&'a KubeReview<'a>),
     Apple(&'a AppleReview<'a>),

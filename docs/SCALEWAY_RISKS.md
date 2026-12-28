@@ -58,11 +58,13 @@ IDs. The return value is a fresh dictionary with exactly five fields:
 - `risk` selects the exact [C13 workflow](SCALEWAY_WORKFLOWS.md) impact
   and possible-cost class. No string matching on operation names or HTTP
   method determines the decision. There is no default for unknown inputs.
-- `sensitive_read` is independent of impact. For 871 rows require a separate
+- `sensitive_read` is independent of impact. For 872 rows require a separate
   deliberate opt-in **before** dispatch, including on writes with sensitive
   inputs or outputs. Examples include one-use values, grants, JWT metadata,
   credentials, signed URLs, environments, personal and billing records,
-  workload payloads and logs. All SDK `x-sensitive` markers are covered.
+  workload payloads and logs. Even `UpdateDatabaseBackup` can return a
+  bearer download URL in the backup representation. All SDK `x-sensitive`
+  markers are covered.
   A negative flag does not make arbitrary names, tags, payloads, errors or
   headers safe to log. Apply the normal redaction and erasure policy always.
 - `precondition` requires a fresh, resource-specific remote observation
