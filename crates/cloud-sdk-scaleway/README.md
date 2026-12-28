@@ -27,6 +27,10 @@ does not acquire a stable API guarantee by shipping in a stable crate. Select
 a documented version explicitly. Control, S3, SQS, SNS, registry distribution,
 Cockpit and Generative APIs have separate service identities.
 
+Use the [endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_ENDPOINTS.md)
+to bind a location, resource and project to a destination. A URL returned
+by an API is metadata, not permission to send a credential there.
+
 ## Features
 
 The default build uses `no_std` and has no allocator, runtime or network
