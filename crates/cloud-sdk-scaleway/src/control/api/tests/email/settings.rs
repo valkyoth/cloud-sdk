@@ -71,6 +71,47 @@ fn public_catalog_but_separately_approved_billable_change() -> Result<()> {
 }
 
 #[test]
+fn offer_sentinels_are_typed_and_never_accepted_as_subscription_limits() -> Result<()> {
+    let public = Case {
+        account: AccountScope::Unscoped,
+        intent: Intent::default(),
+        ..cx()
+    };
+    let path = format!("{BASE}/offers");
+    let listing = r#"{"offers":[{"name":"scale","max_domains":-1,"max_webhooks_per_domain":-1,"max_custom_blocklists_per_domain":-1,"commitment_period":"0s"}],"total_count":1}"#;
+    let reply = public.exchange(ListOffers::request()?, Method::Get, &path, None, listing);
+    let offers = reply.data()?.get(ListOffersResponse::OFFERS)?.required()?;
+    let offer = offers.iter().next().ok_or(ContractError::Missing)??;
+    for field in [
+        Offer::MAX_DOMAINS,
+        Offer::MAX_WEBHOOKS_PER_DOMAIN,
+        Offer::MAX_CUSTOM_BLOCKLISTS_PER_DOMAIN,
+    ] {
+        let name = field.name();
+        assert_eq!(offer.get(field)?.required()?, -1);
+        let bad = listing.replace(&format!(r#""{name}":-1"#), &format!(r#""{name}":-2"#));
+        public.rejects_body(&ListOffers::request()?, &path, &bad);
+        let subscription = subscribe().replace(r#""sla""#, &format!(r#""{name}":-1,"sla""#));
+        let subscriptions =
+            format!(r#"{{"offer_subscriptions":[{subscription}],"total_count":1}}"#);
+        cx().rejects_body(
+            &ListOfferSubscriptions::request()?
+                .with(ListOfferSubscriptions::PROJECT_ID, PROJECT)?,
+            &format!("{BASE}/offer-subscriptions?project_id={PROJECT}"),
+            &subscriptions,
+        );
+    }
+    for field in ["included_monthly_emails", "max_dedicated_ips"] {
+        public.rejects_body(
+            &ListOffers::request()?,
+            &path,
+            &listing.replace("max_domains", field),
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn subscriptions_have_exactly_one_explicit_scope() -> Result<()> {
     let list = ListOfferSubscriptions::request;
     cx().rejects(&list()?, ContractError::Combination);

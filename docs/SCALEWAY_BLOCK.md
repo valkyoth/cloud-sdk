@@ -33,6 +33,9 @@ Authorize only after checking the actual cost, locality, KMS access and
 availability of the performance class. Inspect the complete prepared
 request, including fields outside the typed storage review.
 
+- `ListVolumeTypes` is public product metadata. The v1alpha1 row does
+  not declare a zone, so an absent echo relies on the requested route.
+  Any supplied zone must match exactly. The v1 catalog requires the echo.
 - List operations on volumes and snapshots require an explicit project:
   these objects do not echo an organization. Match returned project, zone,
   resource ID, optional SRN and applicable parent or reference IDs.

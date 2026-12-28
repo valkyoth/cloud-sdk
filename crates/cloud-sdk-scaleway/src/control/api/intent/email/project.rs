@@ -47,7 +47,7 @@ fn subscribe(s: Subject<'_>) -> Result<()> {
     Err(ContractError::Intent)
 }
 
-fn quotas(item: &Value) -> Result<()> {
+fn quotas(item: &Value, public_offer: bool) -> Result<()> {
     for name in [
         "max_domains",
         "max_dedicated_ips",
@@ -55,8 +55,16 @@ fn quotas(item: &Value) -> Result<()> {
         "max_webhooks_per_domain",
         "max_custom_blocklists_per_domain",
     ] {
+        // The public catalog uses -1 on these maxima only. Preserve the
+        // sentinel as signed metadata, never a count or a grant of usage.
+        let sentinel = public_offer
+            && matches!(
+                name,
+                "max_domains" | "max_webhooks_per_domain" | "max_custom_blocklists_per_domain"
+            );
+        let minimum = if sentinel { -1 } else { 0 };
         if let Some(value) = item.get(name)?
-            && value.signed()? < 0
+            && value.signed()? < minimum
         {
             return Err(ContractError::Value);
         }
@@ -79,7 +87,7 @@ fn offers(data: &Value) -> Result<()> {
         return Err(ContractError::Combination);
     }
     for item in entries {
-        quotas(item)?;
+        quotas(item, true)?;
         if let Some(t) = optional(item, "commitment_period")? {
             t.with_text(duration)??;
         }
@@ -136,7 +144,7 @@ fn subscriptions(s: Subject<'_>, op: &str, data: &Value) -> Result<()> {
         if op == UpdateOfferSubscription::ID {
             commitment_bound(s, item)?;
         }
-        quotas(item)?;
+        quotas(item, false)?;
     }
     Ok(())
 }

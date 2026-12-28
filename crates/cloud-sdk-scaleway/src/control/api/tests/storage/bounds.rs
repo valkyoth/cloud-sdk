@@ -102,6 +102,29 @@ fn exact_object_names_and_size_limits() -> Result<()> {
 }
 
 #[test]
+fn alpha_type_metadata_may_omit_but_never_contradict_its_zone() -> Result<()> {
+    use block::v1alpha1::api::ListVolumeTypes as Alpha;
+    let cx = Case {
+        locality: HERE,
+        account: AccountScope::Unscoped,
+        ..Case::default()
+    };
+    let alpha = "/block/v1alpha1/zones/fr-par-1/volume-types";
+    let stable = "/block/v1/zones/fr-par-1/volume-types";
+    let page = r#"{"volume_types":[{"type":"sbs_5k","specs":{"perf_iops":5000,"class":"sbs"}}],"total_count":1}"#;
+    let result = cx.exchange(Alpha::request()?, Method::Get, alpha, None, page);
+    assert_eq!(result.page().and_then(Page::total), Some(1));
+    cx.rejects_body(&ListVolumeTypes::request()?, stable, page);
+    for zone in [r#""nl-ams-1""#, r#""""#, "null", "false"] {
+        let body = page.replace(r#""specs""#, &format!(r#""zone":{zone},"specs""#));
+        cx.rejects_body(&Alpha::request()?, alpha, &body);
+        cx.rejects_body(&ListVolumeTypes::request()?, stable, &body);
+    }
+    cx.rejects_body(&Alpha::request()?, alpha, &page.replace("sbs_5k", ""));
+    Ok(())
+}
+
+#[test]
 fn filters_locality_and_transitions_are_checked() -> Result<()> {
     let path = format!("/block/v1/zones/fr-par-1/volumes/{V}");
     let request = GetVolume::request(V)?;

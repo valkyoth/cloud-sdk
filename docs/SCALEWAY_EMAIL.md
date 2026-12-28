@@ -224,6 +224,12 @@ made inside `inspect` remain the caller's responsibility.
 
 ## Settings and offers
 
+The public `ListOffers` catalog can report a signed `-1` sentinel for
+`max_domains`, `max_webhooks_per_domain` or `max_custom_blocklists_per_domain`.
+It is **not** a count, permission or a price guarantee. Do not cast it
+to an unsigned allowance. Other negative values, negative dedicated-IP
+or included-email counts and negative subscription quotas are rejected.
+
 `GetProjectSettings` returns no project ID. Supply the verified project
 and its current settings with `Reports` when using `UpdateProjectSettings`.
 Confirm effective report delivery explicitly. The checked schedule uses

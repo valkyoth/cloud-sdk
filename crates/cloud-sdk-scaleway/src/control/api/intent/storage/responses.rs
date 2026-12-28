@@ -7,7 +7,13 @@ pub(in super::super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> R
     let kind = match action(spec)? {
         "ListVolumeTypes" => {
             for row in data.required("volume_types")?.array()? {
-                local(s, row)?;
+                // Alpha catalog rows do not declare a zone. Still reject a
+                // conflicting echo, including on an otherwise valid page.
+                if spec.key != block::v1alpha1::api::ListVolumeTypes::ID
+                    || row.get("zone")?.is_some()
+                {
+                    local(s, row)?;
+                }
                 nonempty(row.required("type")?)?;
             }
             return Ok(());
