@@ -24,3 +24,70 @@ sdk::define::model! { ListTagsResponse, "ListTagsResponse", &[], &[], false;
     TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags: list of tags.");
     TOTAL_COUNT: u64 = ("total_count", Body, false, sdk::Rule { lower: Some(0), upper: Some(18446744073709551615), ..sdk::Rule::new(sdk::schema::Kind::U64) }, "Body total_count. TotalCount: count of all tags matching the requested criteria.");
 }
+
+sdk::define::model! { AccessSecretVersionByPath, "Access a secret s version using the secret s name and path (BillableDestructive).", &[], &[], false;
+    REVISION: sdk::Text = ("revision", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path revision (required). Version number.");
+    SECRET_PATH: sdk::Text = ("secret_path", Query, true, sdk::Rule::new(sdk::schema::Kind::String), "Query secret_path (required). Secret s path.");
+    SECRET_NAME: sdk::Text = ("secret_name", Query, true, sdk::Rule::new(sdk::schema::Kind::String), "Query secret_name (required). Secret s name.");
+    PROJECT_ID: sdk::Text = ("project_id", Query, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Query project_id (required). ID of the Project to target. (UUID format)");
+}
+sdk::define::constructor! { AccessSecretVersionByPath, request; revision: sdk::Text = REVISION, secret_path: sdk::Text = SECRET_PATH, secret_name: sdk::Text = SECRET_NAME, project_id: sdk::Text = PROJECT_ID }
+
+// secret_manager/v1beta1/Api/AccessSecretVersionByPath e28d8b45a1553e47655e00e47828ec712af9bac9155899da6676243aacd13efa
+sdk::define::operation! { AccessSecretVersionByPath => super::AccessSecretVersionResponse, sdk::schema::Spec {
+    key: "secret_manager/v1beta1/Api/AccessSecretVersionByPath", owner: 69, operation: cloud_sdk::operation_id!("secret_manager_v1beta1_api_access_secret_version_by_path"),
+    service: cloud_sdk::service_id!("secret-manager"), version: sdk::ApiVersion::V1Beta1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Get, template: "/secret-manager/v1beta1/regions/{region}/secrets-by-path/versions/{revision}/access",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { AccessSecretVersionResponse, "scaleway.secret_manager.v1beta1.AccessSecretVersionResponse", &[], &[], false;
+    SECRET_ID: sdk::Text = ("secret_id", Body, false, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body secret_id. ID of the secret. (UUID format)");
+    REVISION: u32 = ("revision", Body, false, sdk::Rule::new(sdk::schema::Kind::U32), "Body revision. Version number.");
+    DATA: sdk::Bytes = ("data", Body, false, sdk::Rule::new(sdk::schema::Kind::Base64), "Body data. The base64-encoded secret payload of the version.");
+    DATA_CRC32: u32 = ("data_crc32", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body data_crc32. The CRC32 checksum of the data as a base-10 integer.");
+    TYPE_: sdk::Text = ("type", Body, false, sdk::Rule { choices: &["unknown_type","opaque","certificate","key_value","basic_credentials","database_credentials","ssh_key"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type. Type of the secret.");
+}
+
+sdk::define::model! { CreateSecretVersion, "Create a version (BillableDestructive).", &[], &[], false;
+    SECRET_ID: sdk::Text = ("secret_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path secret_id (required). ID of the secret. (UUID format)");
+    DATA: sdk::Bytes = ("data", Body, true, sdk::Rule::new(sdk::schema::Kind::Base64), "Body data (required). The base64-encoded secret payload of the version.");
+    DESCRIPTION: sdk::Text = ("description", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body description. Description of the version.");
+    DISABLE_PREVIOUS: bool = ("disable_previous", Body, true, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body disable_previous (required). Disable the previous secret version.");
+    DATA_CRC32: u32 = ("data_crc32", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::U32) }, "Body data_crc32. (Optional.) The CRC32 checksum of the data as a base-10 integer.");
+}
+sdk::define::constructor! { CreateSecretVersion, request; secret_id: sdk::Text = SECRET_ID, data: sdk::Bytes = DATA, disable_previous: bool = DISABLE_PREVIOUS }
+
+// secret_manager/v1beta1/Api/CreateSecretVersion d099262732348a19b66b2c7035b1f5dcd19ad044ff08aeafd9f8b6dc07318461
+sdk::define::operation! { CreateSecretVersion => super::SecretVersion, sdk::schema::Spec {
+    key: "secret_manager/v1beta1/Api/CreateSecretVersion", owner: 69, operation: cloud_sdk::operation_id!("secret_manager_v1beta1_api_create_secret_version"),
+    service: cloud_sdk::service_id!("secret-manager"), version: sdk::ApiVersion::V1Beta1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/secret-manager/v1beta1/regions/{region}/secrets/{secret_id}/versions",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { AccessSecretVersion, "Access a secret s version using the secret s ID (BillableDestructive).", &[], &[], false;
+    SECRET_ID: sdk::Text = ("secret_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path secret_id (required). ID of the secret. (UUID format)");
+    REVISION: sdk::Text = ("revision", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path revision (required). Version number.");
+}
+sdk::define::constructor! { AccessSecretVersion, request; secret_id: sdk::Text = SECRET_ID, revision: sdk::Text = REVISION }
+
+// secret_manager/v1beta1/Api/AccessSecretVersion d4e6cf8cb6bf3ee32c2c80f44c7338446848ba91220f1fde55ca2f5836843b62
+sdk::define::operation! { AccessSecretVersion => super::AccessSecretVersionResponse, sdk::schema::Spec {
+    key: "secret_manager/v1beta1/Api/AccessSecretVersion", owner: 69, operation: cloud_sdk::operation_id!("secret_manager_v1beta1_api_access_secret_version"),
+    service: cloud_sdk::service_id!("secret-manager"), version: sdk::ApiVersion::V1Beta1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Get, template: "/secret-manager/v1beta1/regions/{region}/secrets/{secret_id}/versions/{revision}/access",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }

@@ -9,7 +9,9 @@ use alloc::{format, string::String};
 use cloud_sdk_sanitization::SecretBuffer;
 
 mod keys;
+mod remote;
 mod secrets;
+mod values;
 mod versions;
 
 const KEY: &str = "33333333-3333-4333-8333-333333333333";
@@ -76,8 +78,8 @@ fn invalid<O: Operation>(
             let mut storage = PlanStorage::new();
             let mut plan = ok(prepared.review(decision(O::RISK), &mut storage));
             let mut run = ok(plan.authorize(CLOCK()));
-            let mut bytes = alloc::vec![0; 131_072];
-            let mut headers = [0; 1024];
+            let mut bytes = alloc::vec![0xa5; 131_072];
+            let mut headers = [0xa5; 1024];
             let result = match mode {
                 0 => run.execute_blocking(&client, &CLOCK, WALL, &mut bytes, &mut headers),
                 1 => send(run.execute_async(&client, &CLOCK, WALL, &mut bytes, &mut headers)),
@@ -90,6 +92,7 @@ fn invalid<O: Operation>(
             };
             assert_eq!(actual, reason, "{} mode {mode}", O::ID);
             assert_eq!(run.delivery(), Delivery::Checked);
+            assert!(bytes.iter().chain(&headers).all(|b| *b == 0));
             assert!(
                 run.execute_blocking(&client, &CLOCK, WALL, &mut bytes, &mut headers)
                     .is_err()

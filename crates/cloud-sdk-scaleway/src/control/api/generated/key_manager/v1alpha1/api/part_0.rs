@@ -417,3 +417,52 @@ sdk::define::operation! { UnprotectKey => super::Key, sdk::schema::Spec {
     risk: sdk::Risk::Destructive, precondition: true,
     sensitive_read: true, experimental: false,
 } }
+
+sdk::define::model! { Decrypt, "Decrypt an encrypted payload (BillableMutation).", &[], &[], false;
+    KEY_ID: sdk::Text = ("key_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path key_id (required). ID of the key to decrypt with.");
+    CIPHERTEXT: sdk::Bytes = ("ciphertext", Body, true, sdk::Rule::new(sdk::schema::Kind::Base64), "Body ciphertext (required). Ciphertext data to decrypt.");
+    ASSOCIATED_DATA: sdk::Bytes = ("associated_data", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Base64) }, "Body associated_data. (Optional) Additional authenticated data.");
+}
+sdk::define::constructor! { Decrypt, request; key_id: sdk::Text = KEY_ID, ciphertext: sdk::Bytes = CIPHERTEXT }
+
+// key_manager/v1alpha1/Api/Decrypt f5f84aa7136870c05b643b486a6f0799b46a3aedd05e4dc0ef3d4590a7d110c4
+sdk::define::operation! { Decrypt => super::DecryptResponse, sdk::schema::Spec {
+    key: "key_manager/v1alpha1/Api/Decrypt", owner: 69, operation: cloud_sdk::operation_id!("key_manager_v1alpha1_api_decrypt"),
+    service: cloud_sdk::service_id!("key-manager"), version: sdk::ApiVersion::V1Alpha1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/key-manager/v1alpha1/regions/{region}/keys/{key_id}/decrypt",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { DecryptResponse, "scaleway.key_manager.v1alpha1.DecryptResponse", &[], &[], false;
+    KEY_ID: sdk::Text = ("key_id", Body, false, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body key_id. ID of the key used for decryption. (UUID format)");
+    PLAINTEXT: sdk::Bytes = ("plaintext", Body, false, sdk::Rule::new(sdk::schema::Kind::Base64), "Body plaintext. Key s decrypted data.");
+    CIPHERTEXT: sdk::Bytes = ("ciphertext", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Base64) }, "Body ciphertext. (Optional) Data encrypted with the latest key rotation.");
+}
+
+sdk::define::model! { Encrypt, "Encrypt a payload (BillableMutation).", &[], &[], false;
+    KEY_ID: sdk::Text = ("key_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path key_id (required). ID of the key to use for encryption.");
+    PLAINTEXT: sdk::Bytes = ("plaintext", Body, true, sdk::Rule::new(sdk::schema::Kind::Base64), "Body plaintext (required). Plaintext data to encrypt.");
+    ASSOCIATED_DATA: sdk::Bytes = ("associated_data", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Base64) }, "Body associated_data. (Optional) Additional authenticated data.");
+}
+sdk::define::constructor! { Encrypt, request; key_id: sdk::Text = KEY_ID, plaintext: sdk::Bytes = PLAINTEXT }
+
+// key_manager/v1alpha1/Api/Encrypt d8277499dba67dec34f99403eee4bd3a4753b2359274d6d584c7b472e314b35e
+sdk::define::operation! { Encrypt => super::EncryptResponse, sdk::schema::Spec {
+    key: "key_manager/v1alpha1/Api/Encrypt", owner: 69, operation: cloud_sdk::operation_id!("key_manager_v1alpha1_api_encrypt"),
+    service: cloud_sdk::service_id!("key-manager"), version: sdk::ApiVersion::V1Alpha1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/key-manager/v1alpha1/regions/{region}/keys/{key_id}/encrypt",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { EncryptResponse, "scaleway.key_manager.v1alpha1.EncryptResponse", &[], &[], false;
+    KEY_ID: sdk::Text = ("key_id", Body, false, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body key_id. ID of the key used for encryption. (UUID format)");
+    CIPHERTEXT: sdk::Bytes = ("ciphertext", Body, false, sdk::Rule::new(sdk::schema::Kind::Base64), "Body ciphertext. Key s encrypted data.");
+}

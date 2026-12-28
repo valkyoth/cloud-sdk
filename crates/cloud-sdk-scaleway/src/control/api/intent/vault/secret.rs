@@ -3,8 +3,10 @@ use super::*;
 
 mod expiry;
 mod observe;
+pub(super) mod value;
 mod version;
 pub use expiry::{Expiration, Expiry, Policy, Properties};
+pub use value::{Access, Address, OnAccess, Publish};
 pub use version::{Selector, Status, Version, VersionChange};
 
 /// Provider type, not a local payload interpreter.

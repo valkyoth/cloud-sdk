@@ -16,6 +16,7 @@ use cloud_sdk_sanitization::SecretBuffer;
 mod check;
 pub mod key;
 mod protected;
+pub mod remote;
 pub mod secret;
 use check::*;
 
@@ -35,6 +36,12 @@ pub enum Action<'a> {
     InspectVersion(ResourceId<'a>, secret::Selector),
     /// Change an exact revision, never an alias.
     Version(secret::Snapshot<'a>, secret::Version, secret::VersionChange),
+    /// One metered remote operation, bound to the exact guarded operands.
+    Remote(key::Snapshot<'a>, remote::Call<'a>),
+    /// Publish one immutable value and explicitly decide the fate of the prior version.
+    Publish(secret::Snapshot<'a>, secret::Publish<'a>),
+    /// Read one exact revision. Even a GET may disable or delete the version.
+    Access(secret::Snapshot<'a>, secret::Access),
 }
 
 /// A project- and region-specific observation. Supplying this evidence does
@@ -90,6 +97,8 @@ impl Recovery {
 enum Product {
     Key,
     Secret,
+    Remote,
+    Value,
 }
 
 fn route(spec: &Spec) -> Result<(Product, &'static str)> {
@@ -97,6 +106,18 @@ fn route(spec: &Spec) -> Result<(Product, &'static str)> {
         (68, "key-manager", ApiVersion::V1Alpha1) => (Product::Key, "key_manager/v1alpha1/Api/"),
         (68, "secret-manager", ApiVersion::V1Beta1) => {
             (Product::Secret, "secret_manager/v1beta1/Api/")
+        }
+        (69, "key-manager", ApiVersion::V1Alpha1)
+            if spec.risk == Risk::BillableMutation && spec.sensitive_read && spec.precondition =>
+        {
+            (Product::Remote, "key_manager/v1alpha1/Api/")
+        }
+        (69, "secret-manager", ApiVersion::V1Beta1)
+            if spec.risk == Risk::BillableDestructive
+                && spec.sensitive_read
+                && spec.precondition =>
+        {
+            (Product::Value, "secret_manager/v1beta1/Api/")
         }
         _ => return Err(ContractError::Route),
     };
@@ -129,6 +150,8 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _: Intent<'_>) -> Result<()> 
     match product {
         Product::Key => key::request(s, op),
         Product::Secret => secret::request(s, op),
+        Product::Remote => remote::request(s, op),
+        Product::Value => secret::value::request(s, op),
     }
 }
 
@@ -137,5 +160,7 @@ pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> 
     match product {
         Product::Key => key::response(s, op, data),
         Product::Secret => secret::response(s, op, data),
+        Product::Remote => remote::response(s, op, data),
+        Product::Value => secret::value::response(s, op, data),
     }
 }

@@ -114,7 +114,7 @@ contracts! {
     63 => mailbox,
     64 => monitoring,
     67 => audit,
-    68 => vault,
+    68..=69 => vault,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
