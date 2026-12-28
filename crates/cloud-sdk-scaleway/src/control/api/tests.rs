@@ -23,6 +23,7 @@ mod compute;
 mod iam;
 mod iam_security;
 mod instance_raw;
+mod storage;
 mod validation;
 
 // Only report the static contract ID and test name after a checked decode and

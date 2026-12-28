@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod storage;
+pub use storage::{StorageChange, StorageReview, StorageState};
 mod commercial;
 mod compute;
 pub use compute::{ComputeEffect, ComputeIntent, ServerPower};
@@ -39,6 +41,7 @@ contracts! {
     16 => iam_security,
     17 => commercial,
     18..=20 => compute,
+    21 => storage,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -77,6 +80,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Storage(&'a StorageReview<'a>),
     Removal(ProjectRemoval<'a>),
     Iam(crate::identity::OrganizationId<'a>, IamChange<'a>),
     IamSecurity(crate::identity::OrganizationId<'a>, IamSecurity<'a>, bool),

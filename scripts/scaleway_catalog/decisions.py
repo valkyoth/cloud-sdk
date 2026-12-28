@@ -8,9 +8,12 @@ from .commercial import REQUIRED as COMMERCIAL
 
 from .compute import REQUIRED as COMPUTE
 
+from .storage import REQUIRED as STORAGE
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **STORAGE,
     **COMPUTE,
     **COMMERCIAL,
     **IAM_SECURITY,

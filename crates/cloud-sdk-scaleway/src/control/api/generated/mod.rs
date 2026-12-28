@@ -7,6 +7,8 @@ pub mod annotations;
 pub mod autoscaling;
 /// billing contracts.
 pub mod billing;
+/// block contracts.
+pub mod block;
 /// iam contracts.
 pub mod iam;
 /// instance contracts.
