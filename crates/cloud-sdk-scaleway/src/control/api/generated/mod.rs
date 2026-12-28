@@ -17,6 +17,8 @@ pub mod file;
 pub mod iam;
 /// instance contracts.
 pub mod instance;
+/// interlink contracts.
+pub mod interlink;
 /// ipam contracts.
 pub mod ipam;
 /// marketplace contracts.
@@ -27,6 +29,8 @@ pub mod partner;
 pub mod product_catalog;
 /// registry contracts.
 pub mod registry;
+/// s2s vpn contracts.
+pub mod s2s_vpn;
 /// search contracts.
 pub mod search;
 /// vpc contracts.

@@ -16,9 +16,12 @@ from .vpc import REQUIRED as VPC
 
 from .gateways import REQUIRED as GATEWAYS
 
+from .interlink import REQUIRED as INTERLINK
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **INTERLINK,
     **GATEWAYS,
     **VPC,
     **IMAGES,
