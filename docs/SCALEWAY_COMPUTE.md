@@ -94,3 +94,96 @@ fn inspect(reply: &ControlResponse<GetServerUserData>) -> Result<bool, ContractE
 }
 ```
 None of this is live-service verification.
+
+## C19: Instance v1 changes
+
+`ComputeIntent::for_operation` identifies **one** independently reviewed
+operation, account, zone and ordered path arguments (excluding the zone).
+A collection takes `&[]`. Use the same trusted account as the control client.
+Obtain evidence from a fresh observation, not by accepting request values as
+approval. `Intent::compute` borrows the review during preparation. The v1 raw
+`SetServerUserData` request additionally requires `sensitive()` and
+`ComputeEffect::Replace`, including an explicit empty replacement. Bind the
+server and key in that order. The PATCH body is the original `text/plain`
+bytes, not a JSON File or a Base64 string. Clear your own buffer after use.
+
+```rust
+use cloud_sdk_scaleway::control::{ComputeIntent, Intent, instance::v1::api::{
+    CreateServer, VolumeServerTemplate,
+}};
+use cloud_sdk_scaleway::identity::{AccountScope, ProjectId, Zone};
+
+let project = ProjectId::new("11111111-1111-4111-8111-111111111111")?;
+let account = AccountScope::Project(project);
+let review = ComputeIntent::for_operation::<CreateServer>(account, Zone::FrPar1, &[]);
+let _intent = Intent::default().sensitive().compute(&review);
+let root = VolumeServerTemplate::object()?
+    .with(VolumeServerTemplate::VOLUME_TYPE, "l_ssd")?
+    .with(VolumeServerTemplate::SIZE, 300_000_000_000)?;
+let volumes = [("0", &root)];
+let _create = CreateServer::request("my-new-instance", "GP1-S")?
+    .with(CreateServer::PROJECT, project.as_str())?
+    .with(CreateServer::IMAGE, "ubuntu_noble")?
+    .with(CreateServer::VOLUMES, &volumes)?;
+# Ok::<(), Box<dyn core::error::Error>>(())
+```
+
+```rust
+use cloud_sdk_scaleway::control::{ComputeIntent, Intent, ServerPower, instance::v1::api::ServerAction};
+use cloud_sdk_scaleway::identity::{AccountScope, ProjectId, Zone};
+
+let account = AccountScope::Project(ProjectId::new("11111111-1111-4111-8111-111111111111")?);
+let server = "33333333-3333-4333-8333-333333333333";
+let target = [server];
+let review = ComputeIntent::for_operation::<ServerAction>(account, Zone::FrPar1, &target)
+    .server(ServerPower::Stopped, false, false)
+    .action("poweron");
+let _intent = Intent::default().compute(&review);
+let _start = ServerAction::request(server, "poweron")?;
+# Ok::<(), Box<dyn core::error::Error>>(())
+```
+
+- Call `prepare`, inspect the exact wire privately, then `review` with the
+  specific C13 risk, current observed preconditions and bounded cost approval
+  where applicable. These are separate from product decisions. Include a
+  review identifier for your evidence in `PermitContext`. Authorize once.
+  No automatic image selection by this SDK, price lookup, cleanup or retry.
+  Labels can select the marketplace's latest image. Check OS, SSH key,
+  disk and address defaults, local storage constraints and quotas yourself.
+- Explicit names replace SDK-generated random names. Specify the project
+  for project-scoped creates; organization-only creates can select that
+  organization's default project. Project ownership is never inferred from
+  a nested reference. Treat actions on related resources as separate IAM checks.
+- PATCH omission preserves a field. Nullable clears require `Replace`;
+  a full PUT also requires `Replace`. Read existing fields before replacing
+  them. Empty arrays differ from omission. Update an administrator key with
+  the documented empty string only after `RemoveProtection`. Resizing requires
+  `Resize`, a stopped server outside placement or the observed disk size.
+  Volume sizes must be positive multiples of 512 bytes and cannot shrink.
+  Existing disk IDs cannot be mixed with creation parameters; check boot
+  choices and use contiguous numeric slots starting at zero.
+- Confirm the current attachment with `attachment`: `None` is affirmative
+  evidence of detachment. Releasing an IP to IPAM does not release the IPAM
+  reservation. IP movement needs `Move`. Deleting a stopped unprotected
+  server differs from `terminate`, which requires `Cascade` and can destroy
+  local SSD and scratch volumes. Backups exclude scratch storage; only
+  `backup` can select a backup name or per-volume options. `RoutedIp` admits
+  the one-way migration, not reversal. v1 may omit pending or failed NICs.
+- Security changes need `NetworkPolicy`, even deletion of a deny rule.
+  Preserve the SMTP setting via `default_security` on PUT. A rule PATCH
+  uses port zero for clearing. Use uppercase protocols here, distinct
+  positions for multiple replacements and no ports on ICMP/ANY. Omitted
+  rules are deleted on replacement. Exact replies do not eliminate races.
+- Use `Publish` for public images. For snapshot import and export use
+  `object` to confirm the same-region bucket and exact key independently.
+  No returned URI is fetched. Legacy block plan/apply additionally require
+  `experimental`, `sensitive` and `LegacyMigration`. Plan one source, review
+  every affected disk, and pass the checked result through `migration`.
+  Use protected inspection for the validation key; do not log or persist it.
+  These SDK-only compatibility operations are not general Block Storage APIs.
+- A checked task, or a successful HTTP status, need not mean completion.
+  Inspect status and item results. A malformed response can follow a real
+  mutation. Keep the dispatch handle through cancellation. Reconcile against
+  fresh, scoped resource reads and [delivery policy](SCALEWAY_CONTROL_EXECUTION.md).
+  Never replay an entire uncertain or partially applied replacement. Do not
+  poll task links, silently select another version or retry on transport loss.

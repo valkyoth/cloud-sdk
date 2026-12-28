@@ -5,6 +5,7 @@ use crate::identity::{AccountScope, ProjectId};
 mod account;
 mod commercial;
 mod compute;
+pub use compute::{ComputeEffect, ComputeIntent, ServerPower};
 mod iam;
 mod iam_security;
 pub use iam::{IamChange, IamPrincipal, SshAlgorithm, SshPublicKey};
@@ -37,7 +38,7 @@ contracts! {
     15 => iam,
     16 => iam_security,
     17 => commercial,
-    18 => compute,
+    18..=19 => compute,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -80,6 +81,7 @@ enum Approval<'a> {
     Iam(crate::identity::OrganizationId<'a>, IamChange<'a>),
     IamSecurity(crate::identity::OrganizationId<'a>, IamSecurity<'a>, bool),
     Commercial(commercial::Commercial<'a>),
+    Compute(&'a ComputeIntent<'a>),
 }
 
 impl<'a> Intent<'a> {

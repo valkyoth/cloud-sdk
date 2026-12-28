@@ -201,7 +201,7 @@ fn accepted_is_incomplete_in_every_mode_even_for_wildcard_successes() {
 fn absent_empty_json_and_empty_binary_have_distinct_wire_headers() {
     let binary = [
         RequestHeader::accept(MediaType::JSON),
-        RequestHeader::content_type(ok(ContentType::new("application/octet-stream"))),
+        RequestHeader::content_type(ok(ContentType::new("text/plain"))),
     ];
     for mode in 0..3 {
         for (payload, octets, expected) in [

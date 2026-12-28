@@ -5,19 +5,30 @@ use crate::identity::{ResourceId, Srn};
 use crate::wire::json::Kind as Json;
 
 mod alpha;
+mod approval;
+mod body;
 mod filters;
+mod legacy;
 mod network;
 mod resources;
 mod v1;
 
-pub(super) fn request(s: Subject<'_>, spec: &Spec, _intent: Intent<'_>) -> Result<()> {
+pub use approval::{ComputeEffect, ComputeIntent, ServerPower};
+use body::BodyFields;
+
+pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
     if spec.service.as_str() != "instance" {
-        return Ok(());
+        return Err(ContractError::Route);
     }
     let action = action(spec)?;
     filters::validate(s, spec, action)?;
     match (spec.version, spec.method) {
         (ApiVersion::V1, Method::Get) => v1::scope(s, action),
+        (ApiVersion::V1, Method::Patch) if action == "SetServerUserData" => {
+            project(s)?;
+            approval::review(s, spec, intent)?.require(ComputeEffect::Replace)
+        }
+        (ApiVersion::V1, _) => legacy::request(s, action, approval::review(s, spec, intent)?),
         (ApiVersion::V2Alpha1, Method::Get) => alpha::scope(s, action),
         _ => Err(ContractError::Route),
     }
@@ -25,11 +36,12 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _intent: Intent<'_>) -> Resul
 
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
     if spec.service.as_str() != "instance" {
-        return Ok(());
+        return Err(ContractError::Route);
     }
     let action = action(spec)?;
     match (spec.version, spec.method) {
         (ApiVersion::V1, Method::Get) => v1::read(s, action, data),
+        (ApiVersion::V1, _) => legacy::response(s, action, data),
         (ApiVersion::V2Alpha1, Method::Get) => alpha::read(s, action, data),
         _ => Err(ContractError::Route),
     }

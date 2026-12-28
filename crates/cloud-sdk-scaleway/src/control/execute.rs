@@ -47,13 +47,6 @@ pub(super) struct Call<'a> {
 /// Source-selected success contract. A schema-family wildcard is deliberately
 /// narrowed, not permission to accept every status in 200..=299.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-#[cfg_attr(
-    not(test),
-    expect(
-        dead_code,
-        reason = "Wildcard success codes are staged for the SDK compatibility bindings"
-    )
-)]
 pub(super) enum Success {
     Json200,
     Json201,

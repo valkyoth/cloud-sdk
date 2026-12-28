@@ -110,7 +110,7 @@ The policy uses the [workflow](SCALEWAY_WORKFLOWS.md) with one attempt and
 encoding and SHA-256 via `sha2`. No digest bytes are exposed. A present body,
 including an empty body, is sensitive and has a content-type header. An absent
 body has no such header. Only the source binding for `SetServerUserData` sets
-`binary: true` (a PATCH with an octet-stream body); other present bodies use
+`binary: true` (the raw v1 user-data PATCH with `text/plain`); other present bodies use
 JSON. The credential belongs to the authenticated transport, never the plan.
 
 Canonical scratch is fallibly allocated for the body, target and bounded

@@ -160,7 +160,7 @@ impl<'a> Call<'a> {
             }
             // Presence, not length, owns the media header and fingerprint.
             let content = RequestHeader::content_type(if self.binary {
-                ContentType::new(MediaType::OCTET_STREAM.as_str()).map_err(|_| PlanError::Policy)?
+                ContentType::new(MediaType::TEXT_PLAIN.as_str()).map_err(|_| PlanError::Policy)?
             } else {
                 ContentType::JSON
             });

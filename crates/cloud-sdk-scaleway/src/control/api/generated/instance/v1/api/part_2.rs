@@ -52,3 +52,413 @@ sdk::define::operation! { GetVolume => super::GetVolumeResponse, sdk::schema::Sp
 sdk::define::model! { GetVolumeResponse, "scaleway.instance.v1.GetVolumeResponse", &[], &[], false;
     VOLUME: sdk::Object<super::Volume> = ("volume", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::Volume as sdk::schema::Sealed>::definition)), "Body volume.");
 }
+
+sdk::define::model! { CheckBlockMigrationOrganizationQuotas, "instance/v1/Api/CheckBlockMigrationOrganizationQuotas (Mutation).", &[], &[], false;
+    ORGANIZATION: sdk::Text = ("organization", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body organization (required).");
+}
+sdk::define::constructor! { CheckBlockMigrationOrganizationQuotas, request; organization: sdk::Text = ORGANIZATION }
+
+// instance/v1/Api/CheckBlockMigrationOrganizationQuotas b7ac5eff4dd06523b275dbd835eeb28b4039501a373244b99c47560f24ce409e
+sdk::define::operation! { CheckBlockMigrationOrganizationQuotas => super::Empty, sdk::schema::Spec {
+    key: "instance/v1/Api/CheckBlockMigrationOrganizationQuotas", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_check_block_migration_organization_quotas"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Post, template: "/instance/v1/zones/{zone}/block-migration/check-organization-quotas",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { VolumeTemplate, "scaleway.instance.v1.VolumeTemplate", &[], &[&["organization","project"]], false;
+    ID: sdk::Text = ("id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body id. UUID of the volume.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body name. Name of the volume.");
+    SIZE: u64 = ("size", Body, false, sdk::Rule::new(sdk::schema::Kind::U64), "Body size. Disk size of the volume, must be a multiple of 512. (in bytes)");
+    VOLUME_TYPE: sdk::Text = ("volume_type", Body, false, sdk::Rule { choices: &["l_ssd","b_ssd","unified","scratch","sbs_volume","sbs_snapshot"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body volume_type. Type of the volume.");
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body organization. Organization ID of the volume.");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body project. Project ID of the volume.");
+}
+sdk::define::constructor! { VolumeTemplate, object;  }
+
+sdk::define::model! { CreateImage, "Create an Instance image (BillableMutation).", &[], &[&["organization","project"]], false;
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name of the image.");
+    ROOT_VOLUME: sdk::Text = ("root_volume", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body root_volume (required). UUID of the snapshot.");
+    ARCH: sdk::Text = ("arch", Body, true, sdk::Rule { choices: &["unknown_arch","x86_64","arm","arm64"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body arch (required). Architecture of the image.");
+    EXTRA_VOLUMES: sdk::Dictionary<sdk::Object<super::VolumeTemplate>> = ("extra_volumes", Body, false, sdk::Rule::new(sdk::schema::Kind::Map(&sdk::Rule::new(sdk::schema::Kind::Object(<super::VolumeTemplate as sdk::schema::Sealed>::definition)))), "Body extra_volumes. Additional volumes of the image.");
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body organization. Organization ID of the image.");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body project. Project ID of the image.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags of the image.");
+    PUBLIC: bool = ("public", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body public. True to create a public image.");
+}
+sdk::define::constructor! { CreateImage, request; name: sdk::Text = NAME, root_volume: sdk::Text = ROOT_VOLUME, arch: sdk::Text = ARCH }
+
+// instance/v1/Api/CreateImage 493977fca53b60fab1496e924c74e6e45ea19948be67a131799caf2d49b2a7b3
+sdk::define::operation! { CreateImage => super::CreateImageResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/CreateImage", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_create_image"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Post, template: "/instance/v1/zones/{zone}/images",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { CreateImageResponse, "scaleway.instance.v1.CreateImageResponse", &[], &[], false;
+    IMAGE: sdk::Object<super::Image> = ("image", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::Image as sdk::schema::Sealed>::definition)), "Body image.");
+}
+
+sdk::define::model! { BootscriptInput, "scaleway.instance.v1.Bootscript", &[], &[], false;
+    ARCHITECTURE: sdk::Text = ("architecture", Body, false, sdk::Rule { choices: &["unknown_arch","x86_64","arm","arm64"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body architecture.");
+    BOOTCMDARGS: sdk::Text = ("bootcmdargs", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body bootcmdargs.");
+    DEFAULT_: bool = ("default", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body default.");
+    DTB: sdk::Text = ("dtb", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body dtb.");
+    ID: sdk::Text = ("id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body id.");
+    INITRD: sdk::Text = ("initrd", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body initrd.");
+    KERNEL: sdk::Text = ("kernel", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body kernel.");
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body organization.");
+    PUBLIC: bool = ("public", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body public.");
+    TITLE: sdk::Text = ("title", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body title.");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body project.");
+    ZONE: sdk::Text = ("zone", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body zone. The zone you want to target");
+}
+sdk::define::constructor! { BootscriptInput, object;  }
+
+sdk::define::model! { VolumeInput, "scaleway.instance.v1.Volume", &[], &[], false;
+    ID: sdk::Text = ("id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body id. Volume unique ID.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body name. Volume name.");
+    EXPORT_URI: sdk::Text = ("export_uri", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body export_uri. Show the volume NBD export URI (deprecated, will always be empty).");
+    SIZE: u64 = ("size", Body, false, sdk::Rule::new(sdk::schema::Kind::U64), "Body size. Volume disk size. (in bytes)");
+    VOLUME_TYPE: sdk::Text = ("volume_type", Body, false, sdk::Rule { choices: &["l_ssd","b_ssd","unified","scratch","sbs_volume","sbs_snapshot"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body volume_type. Volume type.");
+    CREATION_DATE: sdk::Text = ("creation_date", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body creation_date. Volume creation date. (RFC 3339 format)");
+    MODIFICATION_DATE: sdk::Text = ("modification_date", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body modification_date. Volume modification date. (RFC 3339 format)");
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body organization. Volume Organization ID.");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body project. Volume Project ID.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Volume tags.");
+    SERVER: sdk::Object<super::ServerSummaryInput> = ("server", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::ServerSummaryInput as sdk::schema::Sealed>::definition)), "Body server. Instance attached to the volume.");
+    STATE: sdk::Text = ("state", Body, false, sdk::Rule { choices: &["available","snapshotting","fetching","saving","attaching","resizing","hotsyncing","error"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body state. Volume state.");
+    ZONE: sdk::Text = ("zone", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body zone. Zone in which the volume is located.");
+}
+sdk::define::constructor! { VolumeInput, object;  }
+
+sdk::define::model! { ServerSummaryInput, "scaleway.instance.v1.ServerSummary", &[], &[], false;
+    ID: sdk::Text = ("id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body id.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body name.");
+}
+sdk::define::constructor! { ServerSummaryInput, object;  }
+
+sdk::define::model! { VolumeSummaryInput, "scaleway.instance.v1.VolumeSummary", &[], &[], false;
+    ID: sdk::Text = ("id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body id.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body name.");
+    SIZE: u64 = ("size", Body, false, sdk::Rule::new(sdk::schema::Kind::U64), "Body size. (in bytes)");
+    VOLUME_TYPE: sdk::Text = ("volume_type", Body, false, sdk::Rule { choices: &["l_ssd","b_ssd","unified","scratch","sbs_volume","sbs_snapshot"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body volume_type.");
+}
+sdk::define::constructor! { VolumeSummaryInput, object;  }
+
+sdk::define::model! { SetImage, "Update image (Destructive).", &[], &[], false;
+    ID: sdk::Text = ("id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path id (required).");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required).");
+    ARCH: sdk::Text = ("arch", Body, true, sdk::Rule { choices: &["unknown_arch","x86_64","arm","arm64"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body arch (required).");
+    CREATION_DATE: sdk::Text = ("creation_date", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body creation_date. (RFC 3339 format)");
+    MODIFICATION_DATE: sdk::Text = ("modification_date", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body modification_date. (RFC 3339 format)");
+    DEFAULT_BOOTSCRIPT: sdk::Object<super::BootscriptInput> = ("default_bootscript", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::BootscriptInput as sdk::schema::Sealed>::definition)), "Body default_bootscript.");
+    EXTRA_VOLUMES: sdk::Dictionary<sdk::Object<super::VolumeInput>> = ("extra_volumes", Body, false, sdk::Rule::new(sdk::schema::Kind::Map(&sdk::Rule::new(sdk::schema::Kind::Object(<super::VolumeInput as sdk::schema::Sealed>::definition)))), "Body extra_volumes.");
+    FROM_SERVER: sdk::Text = ("from_server", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body from_server (required).");
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body organization.");
+    PUBLIC: bool = ("public", Body, true, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body public (required).");
+    ROOT_VOLUME: sdk::Object<super::VolumeSummaryInput> = ("root_volume", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::VolumeSummaryInput as sdk::schema::Sealed>::definition)), "Body root_volume (required).");
+    STATE: sdk::Text = ("state", Body, false, sdk::Rule { choices: &["available","creating","error"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body state.");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body project.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags.");
+}
+sdk::define::constructor! { SetImage, request; id: sdk::Text = ID, name: sdk::Text = NAME, arch: sdk::Text = ARCH, from_server: sdk::Text = FROM_SERVER, public: bool = PUBLIC, root_volume: sdk::Object<super::VolumeSummaryInput> = ROOT_VOLUME }
+
+// instance/v1/Api/SetImage 3bbc7edf416a5af3738715f08d7fd84ef64e702336496a57f25d779d5b598c55
+sdk::define::operation! { SetImage => super::SetImageResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/SetImage", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_set_image"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Put, template: "/instance/v1/zones/{zone}/images/{id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { SetImageResponse, "scaleway.instance.v1.SetImageResponse", &[], &[], false;
+    IMAGE: sdk::Object<super::Image> = ("image", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::Image as sdk::schema::Sealed>::definition)), "Body image.");
+}
+
+sdk::define::model! { DeleteImage, "Delete an Instance image (Destructive).", &[], &[], false;
+    IMAGE_ID: sdk::Text = ("image_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path image_id (required). UUID of the image you want to delete.");
+}
+sdk::define::constructor! { DeleteImage, request; image_id: sdk::Text = IMAGE_ID }
+
+// instance/v1/Api/DeleteImage 293e95204b0b751999de21e1795e86ab9e655709d371bc840597f40712148d1d
+sdk::define::operation! { DeleteImage => super::Empty, sdk::schema::Spec {
+    key: "instance/v1/Api/DeleteImage", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_delete_image"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Delete, template: "/instance/v1/zones/{zone}/images/{image_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { VolumeImageUpdateTemplate, "scaleway.instance.v1.VolumeImageUpdateTemplate", &[], &[], false;
+    ID: sdk::Text = ("id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body id (required). UUID of the snapshot. (UUID format)");
+}
+sdk::define::constructor! { VolumeImageUpdateTemplate, object; id: sdk::Text = ID }
+
+sdk::define::model! { UpdateImage, "Update image (Destructive).", &[], &[], false;
+    IMAGE_ID: sdk::Text = ("image_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path image_id (required). UUID of the image. (UUID format)");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. Name of the image.");
+    ARCH: sdk::Text = ("arch", Body, false, sdk::Rule { choices: &["unknown_arch","x86_64","arm","arm64"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body arch. Architecture of the image.");
+    EXTRA_VOLUMES: sdk::Dictionary<sdk::Object<super::VolumeImageUpdateTemplate>> = ("extra_volumes", Body, false, sdk::Rule::new(sdk::schema::Kind::Map(&sdk::Rule::new(sdk::schema::Kind::Object(<super::VolumeImageUpdateTemplate as sdk::schema::Sealed>::definition)))), "Body extra_volumes. Additional snapshots of the image, with extra_volumeKey being the position of the snapshot in the image.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. Tags of the image.");
+    PUBLIC: bool = ("public", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body public. True to set the image as public.");
+}
+sdk::define::constructor! { UpdateImage, request; image_id: sdk::Text = IMAGE_ID }
+
+// instance/v1/Api/UpdateImage 62c5e8902496be194bd0fe171f67d57f12394ad79e2c69c4520d4a437ceca345
+sdk::define::operation! { UpdateImage => super::UpdateImageResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/UpdateImage", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_update_image"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Patch, template: "/instance/v1/zones/{zone}/images/{image_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdateImageResponse, "scaleway.instance.v1.UpdateImageResponse", &[], &[], false;
+    IMAGE: sdk::Object<super::Image> = ("image", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::Image as sdk::schema::Sealed>::definition)), "Body image.");
+}
+
+sdk::define::model! { CreateIp, "Reserve a flexible IP (BillableMutation).", &[], &[&["organization","project"]], false;
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body organization. Organization ID in which the IP is reserved.");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body project. Project ID in which the IP is reserved.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags of the IP.");
+    SERVER: sdk::Text = ("server", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body server. UUID of the Instance you want to attach the IP to.");
+    TYPE_: sdk::Text = ("type", Body, true, sdk::Rule { choices: &["unknown_iptype","routed_ipv4","routed_ipv6"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type (required). IP type to reserve (either routed_ipv4 or routed_ipv6 ).");
+}
+sdk::define::constructor! { CreateIp, request; type_: sdk::Text = TYPE_ }
+
+// instance/v1/Api/CreateIp 97089c4fea56f9bd0b92030872e78137c7ef3fd9dab03b37dfd270d95c6a4cde
+sdk::define::operation! { CreateIp => super::CreateIpResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/CreateIp", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_create_ip"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Post, template: "/instance/v1/zones/{zone}/ips",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
+    pages: None,
+    risk: sdk::Risk::BillableMutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { CreateIpResponse, "scaleway.instance.v1.CreateIpResponse", &[], &[], false;
+    IP: sdk::Object<super::Ip> = ("ip", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::Ip as sdk::schema::Sealed>::definition)), "Body ip.");
+}
+
+sdk::define::model! { ReleaseIpToIpam, "Releases the reserved IP without deleting the reservation. (Destructive).", &[], &[], false;
+    IP_ID: sdk::Text = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path ip_id (required). ID of the IP you want to release from the Instance but retain in IPAM.");
+}
+sdk::define::constructor! { ReleaseIpToIpam, request; ip_id: sdk::Text = IP_ID }
+
+// instance/v1/Api/ReleaseIpToIpam e1150a1a027fd42e25ac190050faf2d430c8292449a5c1fc45229f7fb36e330f
+sdk::define::operation! { ReleaseIpToIpam => super::Empty, sdk::schema::Spec {
+    key: "instance/v1/Api/ReleaseIpToIpam", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_release_ip_to_ipam"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Post, template: "/instance/v1/zones/{zone}/ips/{ip_id}/release-to-ipam",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DeleteIp, "Delete a flexible IP (Destructive).", &[], &[], false;
+    IP: sdk::Text = ("ip", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path ip (required). ID or address of the IP to delete.");
+}
+sdk::define::constructor! { DeleteIp, request; ip: sdk::Text = IP }
+
+// instance/v1/Api/DeleteIp 97628eb303fcc4c00bc4ae3bbd79590100ae5ceaa5b9eb3579de3e1981aaeb72
+sdk::define::operation! { DeleteIp => super::Empty, sdk::schema::Spec {
+    key: "instance/v1/Api/DeleteIp", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_delete_ip"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Delete, template: "/instance/v1/zones/{zone}/ips/{ip}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdateIp, "Update a flexible IP (BillableDestructive).", &[], &[], false;
+    IP: sdk::Text = ("ip", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path ip (required). IP ID or IP address.");
+    REVERSE: sdk::Text = ("reverse", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body reverse. Reverse domain name.");
+    TYPE_: sdk::Text = ("type", Body, false, sdk::Rule { choices: &["unknown_iptype","routed_ipv4","routed_ipv6"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body type. Should have no effect.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. An array of keywords you want to tag this IP with.");
+    SERVER: sdk::Text = ("server", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body server.");
+}
+sdk::define::constructor! { UpdateIp, request; ip: sdk::Text = IP }
+
+// instance/v1/Api/UpdateIp 218acb2150ca2bb7643ddb221bfd85af2410412c84e1806ee994aee7064f23a1
+sdk::define::operation! { UpdateIp => super::UpdateIpResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/UpdateIp", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_update_ip"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Patch, template: "/instance/v1/zones/{zone}/ips/{ip}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::BillableDestructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdateIpResponse, "scaleway.instance.v1.UpdateIpResponse", &[], &[], false;
+    IP: sdk::Object<super::Ip> = ("ip", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::Ip as sdk::schema::Sealed>::definition)), "Body ip.");
+}
+
+sdk::define::model! { CreatePlacementGroup, "Create a placement group (Mutation).", &[], &[&["organization","project"]], false;
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required). Name of the placement group.");
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body organization. Organization ID of the placement group.");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body project. Project ID of the placement group.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags of the placement group.");
+    POLICY_MODE: sdk::Text = ("policy_mode", Body, false, sdk::Rule { choices: &["optional","enforced"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_mode. Operating mode of the placement group.");
+    POLICY_TYPE: sdk::Text = ("policy_type", Body, false, sdk::Rule { choices: &["max_availability","low_latency"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_type. Policy type of the placement group.");
+}
+sdk::define::constructor! { CreatePlacementGroup, request; name: sdk::Text = NAME }
+
+// instance/v1/Api/CreatePlacementGroup 6b5456b72bcbacd696dd3f49ddfb3af3e288f2cc8b472fa96c877fa4518deee1
+sdk::define::operation! { CreatePlacementGroup => super::CreatePlacementGroupResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/CreatePlacementGroup", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_create_placement_group"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Post, template: "/instance/v1/zones/{zone}/placement_groups",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json201,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: false,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { CreatePlacementGroupResponse, "scaleway.instance.v1.CreatePlacementGroupResponse", &[], &[], false;
+    PLACEMENT_GROUP: sdk::Object<super::PlacementGroup> = ("placement_group", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::PlacementGroup as sdk::schema::Sealed>::definition)), "Body placement_group.");
+}
+
+sdk::define::model! { DeletePlacementGroup, "Delete the specified placement group (Destructive).", &[], &[], false;
+    PLACEMENT_GROUP_ID: sdk::Text = ("placement_group_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path placement_group_id (required). UUID of the placement group you want to delete.");
+}
+sdk::define::constructor! { DeletePlacementGroup, request; placement_group_id: sdk::Text = PLACEMENT_GROUP_ID }
+
+// instance/v1/Api/DeletePlacementGroup 72b061f018de0f7172cd8be2d972f86965d042952e7641f27948fd6ccb6d6bcc
+sdk::define::operation! { DeletePlacementGroup => super::Empty, sdk::schema::Spec {
+    key: "instance/v1/Api/DeletePlacementGroup", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_delete_placement_group"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Delete, template: "/instance/v1/zones/{zone}/placement_groups/{placement_group_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdatePlacementGroup, "Update a placement group (Mutation).", &[], &[], false;
+    PLACEMENT_GROUP_ID: sdk::Text = ("placement_group_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path placement_group_id (required). UUID of the placement group.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. Name of the placement group.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. Tags of the placement group.");
+    POLICY_MODE: sdk::Text = ("policy_mode", Body, false, sdk::Rule { choices: &["optional","enforced"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_mode. Operating mode of the placement group.");
+    POLICY_TYPE: sdk::Text = ("policy_type", Body, false, sdk::Rule { choices: &["max_availability","low_latency"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_type. Policy type of the placement group.");
+}
+sdk::define::constructor! { UpdatePlacementGroup, request; placement_group_id: sdk::Text = PLACEMENT_GROUP_ID }
+
+// instance/v1/Api/UpdatePlacementGroup 0f25d831865bb5de222e9390a75b7694eff019ab1778a1022c4f3fe7b40fc18f
+sdk::define::operation! { UpdatePlacementGroup => super::UpdatePlacementGroupResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/UpdatePlacementGroup", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_update_placement_group"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Patch, template: "/instance/v1/zones/{zone}/placement_groups/{placement_group_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdatePlacementGroupResponse, "scaleway.instance.v1.UpdatePlacementGroupResponse", &[], &[], false;
+    PLACEMENT_GROUP: sdk::Object<super::PlacementGroup> = ("placement_group", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::PlacementGroup as sdk::schema::Sealed>::definition)), "Body placement_group.");
+}
+
+sdk::define::model! { SetPlacementGroup, "Set placement group (Destructive).", &[], &[], false;
+    PLACEMENT_GROUP_ID: sdk::Text = ("placement_group_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path placement_group_id (required).");
+    NAME: sdk::Text = ("name", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body name (required).");
+    ORGANIZATION: sdk::Text = ("organization", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body organization.");
+    POLICY_MODE: sdk::Text = ("policy_mode", Body, true, sdk::Rule { choices: &["optional","enforced"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_mode (required).");
+    POLICY_TYPE: sdk::Text = ("policy_type", Body, true, sdk::Rule { choices: &["max_availability","low_latency"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body policy_type (required).");
+    PROJECT: sdk::Text = ("project", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body project.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags.");
+}
+sdk::define::constructor! { SetPlacementGroup, request; placement_group_id: sdk::Text = PLACEMENT_GROUP_ID, name: sdk::Text = NAME, policy_mode: sdk::Text = POLICY_MODE, policy_type: sdk::Text = POLICY_TYPE }
+
+// instance/v1/Api/SetPlacementGroup 99d43ab3b6f93af0364aa5fe5fdfc91e366300819b959b3a4b2a148be65344d2
+sdk::define::operation! { SetPlacementGroup => super::SetPlacementGroupResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/SetPlacementGroup", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_set_placement_group"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Put, template: "/instance/v1/zones/{zone}/placement_groups/{placement_group_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { SetPlacementGroupResponse, "scaleway.instance.v1.SetPlacementGroupResponse", &[], &[], false;
+    PLACEMENT_GROUP: sdk::Object<super::PlacementGroup> = ("placement_group", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::PlacementGroup as sdk::schema::Sealed>::definition)), "Body placement_group.");
+}
+
+sdk::define::model! { UpdatePlacementGroupServers, "Update placement group servers (Destructive).", &[], &[], false;
+    PLACEMENT_GROUP_ID: sdk::Text = ("placement_group_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path placement_group_id (required). UUID of the placement group you want to update.");
+    SERVERS: sdk::Array<sdk::Text> = ("servers", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body servers (required). An array of the Instances UUIDs you want to configure.");
+}
+sdk::define::constructor! { UpdatePlacementGroupServers, request; placement_group_id: sdk::Text = PLACEMENT_GROUP_ID, servers: sdk::Array<sdk::Text> = SERVERS }
+
+// instance/v1/Api/UpdatePlacementGroupServers ac04d354330ecd482f6d3f9033395706fd9ebdb4fd8b23ee9aa2a0a3c6ea9587
+sdk::define::operation! { UpdatePlacementGroupServers => super::UpdatePlacementGroupServersResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/UpdatePlacementGroupServers", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_update_placement_group_servers"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Patch, template: "/instance/v1/zones/{zone}/placement_groups/{placement_group_id}/servers",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { UpdatePlacementGroupServersResponse, "scaleway.instance.v1.UpdatePlacementGroupServersResponse", &[], &[], false;
+    SERVERS: sdk::Array<sdk::Object<super::PlacementGroupServer>> = ("servers", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::PlacementGroupServer as sdk::schema::Sealed>::definition)))), "Body servers. Instances attached to the placement group.");
+}
+
+sdk::define::model! { SetPlacementGroupServers, "Set placement group servers (Destructive).", &[], &[], false;
+    PLACEMENT_GROUP_ID: sdk::Text = ("placement_group_id", Path, true, sdk::Rule::new(sdk::schema::Kind::String), "Path placement_group_id (required). UUID of the placement group you want to set.");
+    SERVERS: sdk::Array<sdk::Text> = ("servers", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body servers (required). An array of the Instances UUIDs you want to configure.");
+}
+sdk::define::constructor! { SetPlacementGroupServers, request; placement_group_id: sdk::Text = PLACEMENT_GROUP_ID, servers: sdk::Array<sdk::Text> = SERVERS }
+
+// instance/v1/Api/SetPlacementGroupServers b6dcd2849b5480b6ac98e510638b421bdc31b367f9822b60daeb8686438921a5
+sdk::define::operation! { SetPlacementGroupServers => super::SetPlacementGroupServersResponse, sdk::schema::Spec {
+    key: "instance/v1/Api/SetPlacementGroupServers", owner: 19, operation: cloud_sdk::operation_id!("instance_v1_api_set_placement_group_servers"),
+    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1]),
+    method: sdk::Method::Put, template: "/instance/v1/zones/{zone}/placement_groups/{placement_group_id}/servers",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { SetPlacementGroupServersResponse, "scaleway.instance.v1.SetPlacementGroupServersResponse", &[], &[], false;
+    SERVERS: sdk::Array<sdk::Object<super::PlacementGroupServer>> = ("servers", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::PlacementGroupServer as sdk::schema::Sealed>::definition)))), "Body servers. Instances attached to the placement group.");
+}

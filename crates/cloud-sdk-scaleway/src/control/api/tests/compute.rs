@@ -8,8 +8,13 @@ use alloc::{format, string::String};
 use cloud_sdk::transport::{DeliveryClassified, DeliveryPhase, HeaderSensitivity, ResponseHeaders};
 
 mod alpha_reads;
+mod invalid_mutations;
 mod invalid_reads;
+mod v1_disks;
+mod v1_network;
 mod v1_reads;
+mod v1_rules;
+mod v1_servers;
 
 const INSTANCE: &str = "/instance/v1/zones/fr-par-1";
 const ALPHA: &str = "/instance/v2alpha1/zones/fr-par-1";
@@ -21,6 +26,17 @@ fn case() -> Case<'static> {
         account: project(),
         locality: Locality::Zonal(Zone::FrPar1),
         intent: Intent::default().sensitive(),
+    }
+}
+
+fn review<O: Operation>(path: &'static [&'static str]) -> ComputeIntent<'static> {
+    ComputeIntent::for_operation::<O>(project(), Zone::FrPar1, path)
+}
+
+fn write<'a>(evidence: &'a ComputeIntent<'a>) -> Case<'a> {
+    Case {
+        intent: Intent::default().sensitive().compute(evidence),
+        ..case()
     }
 }
 
@@ -42,6 +58,53 @@ struct Reply<'a> {
 }
 
 impl Case<'_> {
+    fn created<O: Operation>(
+        self,
+        request: Record<'_, O>,
+        path: &str,
+        data: &str,
+        body: &str,
+    ) -> Result<()> {
+        let _ = self
+            .compute_exchange(
+                request,
+                Method::Post,
+                path,
+                Some(data),
+                Reply {
+                    status: StatusCode::CREATED,
+                    body,
+                    total: None,
+                    reject: false,
+                },
+            )?
+            .ok_or(ContractError::Missing)?;
+        Ok(())
+    }
+
+    fn malformed<O: Operation>(
+        self,
+        request: Record<'_, O>,
+        method: Method,
+        path: &str,
+        data: &str,
+        body: &str,
+    ) -> Result<()> {
+        let _ = self.compute_exchange(
+            request,
+            method,
+            path,
+            Some(data),
+            Reply {
+                status: StatusCode::OK,
+                body,
+                total: None,
+                reject: true,
+            },
+        )?;
+        Ok(())
+    }
+
     fn compute_exchange<O: Operation>(
         self,
         request: Record<'_, O>,
