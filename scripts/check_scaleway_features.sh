@@ -19,4 +19,5 @@ done
 python3 scripts/test-scaleway-protocol-execution.py
 python3 scripts/scaleway_s3_checksums.py
 python3 scripts/check_scaleway_examples.py
+python3 scripts/check_scaleway_consumer.py --self-test
 cargo clippy --locked -p cloud-sdk-scaleway --all-targets --all-features -- -D warnings

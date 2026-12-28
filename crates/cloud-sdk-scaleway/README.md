@@ -5,11 +5,20 @@ This crate is not yet published. See the [service index](https://github.com/valk
 for the supported versions, protocol features and limits. Execution counts
 refer to offline fixtures, not live access to every service.
 
-From a checkout of the `scaleway` branch, replace the path with the
-absolute location of the provider in that checkout:
+From a checkout of the `scaleway` branch, replace `/path/to/cloud-sdk`
+with its absolute path. The identity example imports the core traits
+directly, so it needs both dependencies:
 
 ```sh
 cargo add cloud-sdk-scaleway --path /path/to/cloud-sdk/crates/cloud-sdk-scaleway --features control,blocking-rustls
+cargo add cloud-sdk --path /path/to/cloud-sdk/crates/cloud-sdk --no-default-features
+```
+
+After publication, install the same features from crates.io instead:
+
+```sh
+cargo add cloud-sdk-scaleway --features control,blocking-rustls
+cargo add cloud-sdk --no-default-features
 ```
 
 > **Costs:** A Scaleway request can create charges, change access or delete

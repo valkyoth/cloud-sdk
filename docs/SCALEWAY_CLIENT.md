@@ -1,13 +1,42 @@
 # Using the Scaleway client
 
-Use the single `cloud-sdk-scaleway` provider. Enable `control` and one of
-`blocking-rustls` or `async-rustls` to run the examples. The typed control
-plane also works with `alloc` and a trusted application transport; see
-[control operations](SCALEWAY_CONTROL.md). Never let a tenant, response
-field, redirect or stored URL select the destination for credentials.
+## Install
+
+After publication, choose one setup in your application's Cargo project.
+For a local checkout, use the paths in the [provider README](../crates/cloud-sdk-scaleway/README.md)
+with the same feature selection. The examples import
+`cloud_sdk` directly for pagination, polling and transport types, so add
+`cloud-sdk` alongside `cloud-sdk-scaleway`. A transitive dependency alone
+does not make it available to your code.
+
+**Blocking** (including the project traversal below):
+
+```sh
+cargo add cloud-sdk-scaleway --features control,blocking-rustls
+cargo add cloud-sdk --no-default-features
+```
+
+**Async** (including the job observer below):
+
+```sh
+cargo add cloud-sdk-scaleway --features control,async-rustls
+cargo add cloud-sdk --no-default-features
+```
+
+Enable both transport features to compile both native examples in one
+application. Run native async calls inside a Tokio runtime supplied by the
+application. The bundled transports support Linux, macOS, Windows and
+FreeBSD. Keep blocking calls off the async runtime.
+
+With a trusted application transport, keep `control` and omit both native
+features. `control` includes `alloc`; `alloc` alone does not provide typed
+operations. See [control operations](SCALEWAY_CONTROL.md). Never let a
+tenant, response field, redirect or stored URL select the destination
+for credentials.
 
 ## Choose a service and version
 
+For this example, only the provider's `control` feature is needed.
 Use exact operation types. Catalogue lookup does not prepare a request
 or authorize access. It includes customer SDK operations requiring
 `Intent::experimental()`; this opt-in is separate from beta/alpha status.
@@ -40,9 +69,13 @@ Keep provider-issued object, registry and data-source credentials separate.
 
 ## Traverse projects
 
-Use `pages` for uncharged, countable control-plane GETs. It consumes an
-immutable selection **without** page, size or token fields. Set filters and
-sort order once. Each step sends at most one checked request, never prefetches,
+This example uses `control,blocking-rustls`. Use `pages` for uncharged,
+countable control-plane GETs. It consumes an immutable selection
+**without** page, size or token fields. The one exception is
+[`ListInboundTransfers`](SCALEWAY_DNS.md): pass the required `page = 1`
+to its constructor; the pager controls all subsequent pages.
+Set filters and sort order once.
+Each step sends at most one checked request, never prefetches,
 and returns `None` only on normal completion. Apply caller rate admission and a
 deadline **before every step**. Example functions below are compiled offline;
 the examples do not read credentials or call the provider in documentation tests.
@@ -60,10 +93,10 @@ use core::time::Duration;
 
 type Error = Box<dyn core::error::Error>;
 
-fn count(organization: &str, secret: &mut [u8],
-         mut admit: impl FnMut() -> Result<WallClockTimestamp, Error>)
-    -> Result<u64, Error>
-{
+pub fn count(
+    organization: &str, secret: &mut [u8],
+    mut admit: impl FnMut() -> Result<WallClockTimestamp, Error>,
+) -> Result<u64, Error> {
     let key = XAuthToken::from_mut_bytes(secret)?;
     let scope = AccountScope::Organization(OrganizationId::new(organization)?);
     let timeouts = RequestTimeouts::new(Duration::from_secs(10), Duration::from_secs(3))?;
@@ -103,10 +136,10 @@ separate traversals as though they belonged to one snapshot.
 
 ## Observe a job
 
-A job run is separate from its definition. Use the same version as the
-original run. Verify its actual run ID, parent definition and creation
-timestamp before starting the waiter. The following observes an existing
-resource. It cannot start a job.
+This example uses `control,async-rustls`. A job run is separate from its
+definition. Use the same version as the original run. Verify its actual
+run ID, parent definition and creation timestamp before starting the
+waiter. The following observes an existing resource. It cannot start a job.
 
 ```rust
 use cloud_sdk::{
@@ -123,23 +156,30 @@ use cloud_sdk_scaleway::{
 
 type Error = Box<dyn core::error::Error>;
 
-async fn observe(project: ProjectId<'_>, run: ResourceId<'_>, definition: ResourceId<'_>,
-    created: Timestamp, key: XAuthToken, timeouts: RequestTimeouts,
+pub struct RunIdentity<'a> {
+    pub project: ProjectId<'a>,
+    pub run: ResourceId<'a>,
+    pub definition: ResourceId<'a>,
+    pub created: Timestamp,
+}
+
+pub async fn observe(
+    target: RunIdentity<'_>, key: XAuthToken, timeouts: RequestTimeouts,
     monotonic_ms: impl Fn() -> At + Sync,
     mut admit: impl FnMut() -> Result<WallClockTimestamp, Error>,
     mut pause: impl AsyncFnMut(Ticks) -> Result<(), Error>,
 ) -> Result<JobObservation, Error> {
     let client = ControlClient::asynchronous(
         GetJobRun::route(Locality::Regional(Region::FrPar))?,
-        AccountScope::Project(project), key, timeouts,
+        AccountScope::Project(target.project), key, timeouts,
     )?;
     let polling = JobPolling {
         started: monotonic_ms(),
         limits: ActionPollLimits::new(20, Ticks::new(5000), Ticks::new(60_000), Ticks::new(90_000))?,
         backoff: ExponentialBackoff::new(Ticks::new(500), Ticks::new(5000), 2)?,
     };
-    let mut watch = GetJobRun::request(run.as_str())?.watch(
-        &client, Intent::default().sensitive(), definition, created, polling,
+    let mut watch = GetJobRun::request(target.run.as_str())?.watch(
+        &client, Intent::default().sensitive(), target.definition, target.created, polling,
     )?;
     let mut body = vec![0; 524_288];
     let mut headers = [0; 8_192];
@@ -162,7 +202,8 @@ with other status models see [task and batch workflows](SCALEWAY_WORKFLOWS.md).
 
 ## Review a paid change
 
-This example requires a trusted approval callback. It must compare the exact
+This example uses `control` and a caller-supplied blocking transport.
+It requires a trusted approval callback. It must compare the exact
 bytes to the authorized plan, check project, zone, price and desired state,
 and return a fresh `Decision::Confirm` with `Approval::BillableMutation` and
 a time-limited review context. Return an error to decline. The client must
@@ -182,7 +223,7 @@ use cloud_sdk_scaleway::{
 
 type Error = Box<dyn core::error::Error>;
 
-fn create<'a, T>(
+pub fn create<'a, T>(
     client: &ControlClient<'_, T>, project: ProjectId<'_>, zone: Zone,
     decide: impl FnOnce(Method, &str, Option<&[u8]>) -> Result<Decision<'a>, Error>,
     clock: &impl PermitClock, wall: WallClockTimestamp,
@@ -235,3 +276,12 @@ and effect reviews for every subsequent change.
   [Registry](SCALEWAY_REGISTRY.md) and [Object Storage](SCALEWAY_STORAGE.md)
   have different wire profiles and permission scopes. An observed name or
   URL does not grant another protocol access.
+
+## Verify the examples
+
+From a checkout with the dependencies cached, run
+`python3 scripts/check_scaleway_consumer.py --self-test`. It builds the
+README and guide examples as separate blocking and async consumers using
+local paths and locked, offline Cargo builds. It never runs those binaries.
+The negative checks also verify that stale installation instructions and
+an omitted direct `cloud-sdk` dependency fail.
