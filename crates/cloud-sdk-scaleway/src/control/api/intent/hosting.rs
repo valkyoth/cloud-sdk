@@ -29,10 +29,12 @@ mod panel;
 mod plans;
 mod response;
 mod review;
+mod services;
 mod validation_rules;
 
 pub use backup::HostingProgress;
 pub use review::*;
+pub use services::*;
 use validation_rules::*;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -42,15 +44,20 @@ enum Scope {
     Project,
     Lookup,
     Existing,
+    Domain,
 }
 
 fn scope(s: Subject<'_>, spec: &Spec) -> Result<Scope> {
     if spec.service.as_str() != "webhosting"
         || spec.version != ApiVersion::V1
         || s.destination.service() != spec.service
-        || spec.owner != 60
     {
         return Err(ContractError::Route);
+    }
+    match spec.owner {
+        60 => {}
+        61 => return services::scope(spec.key),
+        _ => return Err(ContractError::Route),
     }
     Ok(match spec.key {
         offers::ListOffers::ID if s.query("hosting_id").is_none() => Scope::Catalog,
@@ -100,18 +107,21 @@ fn binding<'a>(s: Subject<'_>, spec: &Spec, intent: Intent<'a>) -> Result<&'a Ho
     } else if target != Scope::Catalog && s.account().project().is_none() {
         return Err(ContractError::Scope);
     }
-    if matches!(target, Scope::Lookup | Scope::Existing) {
+    if matches!(target, Scope::Lookup | Scope::Existing | Scope::Domain) {
         let id = v.id.ok_or(ContractError::Scope)?;
         uuid(id)?;
-        if required(s, "hosting_id")? != id {
+        if target != Scope::Domain && required(s, "hosting_id")? != id {
             return Err(ContractError::Scope);
         }
     } else if v.id.is_some() {
         return Err(ContractError::Scope);
     }
-    if target == Scope::Existing {
+    if matches!(target, Scope::Existing | Scope::Domain) {
         let plan = v.plan()?;
-        expect(plan.get(api::Hosting::ID)?, required(s, "hosting_id")?)?;
+        expect(
+            plan.get(api::Hosting::ID)?,
+            v.id.ok_or(ContractError::Scope)?,
+        )?;
         expect(plan.get(api::Hosting::REGION)?, region(s)?.as_str())?;
         expect(
             plan.get(api::Hosting::PROJECT_ID)?,
@@ -149,6 +159,9 @@ impl<'a> HostingReview<'a> {
 
 pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
     let v = binding(s, spec, intent)?;
+    if spec.owner == 61 {
+        return services::request(s, spec.key, v);
+    }
     if spec.key.starts_with("webhosting/v1/BackupApi/") {
         return backup::request(s, spec.key, v);
     }
@@ -158,6 +171,9 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
     let v = binding(s, spec, s.intent)?;
     context(s, data)?;
+    if spec.owner == 61 {
+        return services::response(s, spec.key, v, data);
+    }
     if spec.key.starts_with("webhosting/v1/BackupApi/") {
         return backup::response(s, spec.key, data);
     }

@@ -91,7 +91,7 @@ fn primary(plan: &View<'_, H>, target: &str) -> Result<()> {
     confirm(is_main(plan, target)?)
 }
 
-fn is_main(plan: &View<'_, H>, target: &str) -> Result<bool> {
+pub(super) fn is_main(plan: &View<'_, H>, target: &str) -> Result<bool> {
     if let Presence::Value(info) = plan.get(H::DOMAIN_INFO)? {
         if let Presence::Value(custom) = info.get(Domain::CUSTOM_DOMAIN)?
             && custom

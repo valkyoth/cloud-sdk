@@ -14,7 +14,10 @@ pub(super) fn context(s: Subject<'_>, item: &Value) -> Result<()> {
         equal(value, region(s)?.as_str())?;
     }
     if let Some(value) = item.get("hosting_id")? {
-        equal(value, required(s, "hosting_id")?)?;
+        let Approval::Hosting(review) = s.intent.approval else {
+            return Err(ContractError::Intent);
+        };
+        equal(value, review.id.ok_or(ContractError::Scope)?)?;
     }
     Ok(())
 }

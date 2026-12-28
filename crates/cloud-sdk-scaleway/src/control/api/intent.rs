@@ -102,7 +102,7 @@ contracts! {
     57 => rabbitmq,
     58 => iot,
     59 => dns,
-    60 => hosting,
+    60..=61 => hosting,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.

@@ -5,7 +5,8 @@ C59 covers 24 `Api` and 31 `RegistrarApi` global public beta operations, all
 at `api.scaleway.com/domain/v2beta1`. No SDK-only or other version fallback.
 For domain suggestions use `SearchAvailableDomains`. The separate
 [SuggestionApi](SCALEWAY_SCOPE_RESEARCH.md#4-domains-v2beta1-suggestions)
-is explicitly unlisted and unresolved. There is no `ListSuggestions` route.
+is unlisted and [tracked only for drift](SCALEWAY_SOURCE_INVENTORY.md).
+There is no callable `ListSuggestions` route.
 
 ## Evidence
 

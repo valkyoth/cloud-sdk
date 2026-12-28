@@ -150,6 +150,8 @@ pub enum HostingChange<'a> {
     Progress(&'a str),
     /// Overwrite data after independent backup and storage checks.
     Restore(&'a HostingRestore<'a>),
+    /// A hosting sub-API decision, separate from plan lifecycle approval.
+    Service(HostingService<'a>),
 }
 
 /// Caller evidence for a single operation. Default denies every request.
@@ -192,6 +194,11 @@ impl<'a> HostingReview<'a> {
     pub const fn change(mut self, change: HostingChange<'a>) -> Self {
         self.change = change;
         self
+    }
+
+    /// Replace the previous plan or sub-API decision.
+    pub const fn service(self, selection: HostingService<'a>) -> Self {
+        self.change(HostingChange::Service(selection))
     }
 }
 

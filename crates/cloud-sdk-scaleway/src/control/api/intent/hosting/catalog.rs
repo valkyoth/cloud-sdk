@@ -23,7 +23,7 @@ fn price(money: &View<'_, Money>, currency: &str) -> Result<u128> {
     )
 }
 
-fn check_price(data: &Value) -> Result<()> {
+pub(super) fn check_price(data: &Value) -> Result<()> {
     if let Some(price) = data.get("price")? {
         amount(
             validation::signed(price.required("units")?)?,

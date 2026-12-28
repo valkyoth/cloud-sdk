@@ -10,10 +10,21 @@ use HostingChange as Change;
 use alloc::{format, string::String};
 use cloud_sdk::async_resource::AsyncResourceStatus as State;
 
+use crate::control::webhosting::v1::{
+    database as db, dns, free_domain as free, ftp_account as ftp, mail_account as mail,
+    website as site,
+};
+use HostingService as Service;
+
+mod accounts;
 mod credentials;
+mod database;
+mod domains;
 mod lifecycle;
 mod ordering;
+mod records;
 mod restore;
+mod websites;
 
 const BASE: &str = "/webhosting/v1/regions/fr-par";
 const HOST: &str = "33333333-3333-4333-8333-333333333333";
@@ -36,6 +47,13 @@ fn selected<'a, O: Operation>(
     review::<O>(Some(HOST))
         .current(current, USER)
         .change(change)
+}
+
+fn manage<'a, O: Operation>(
+    current: &'a View<'a, api::Hosting>,
+    choice: Service<'a>,
+) -> HostingReview<'a> {
+    selected::<O>(current, Change::Service(choice))
 }
 
 fn cx<'a>(choice: &'a HostingReview<'a>) -> Case<'a> {
