@@ -92,6 +92,8 @@ fn request(client: Storage<'_>) -> Request<'_, Text> {
             headers: vec![],
             payload: b"",
             document: None,
+            binary: None,
+            version: None,
             rules: request::Rules {
                 statuses: &[StatusCode::OK],
                 media: ok(execute::xml_media()).to_vec(),

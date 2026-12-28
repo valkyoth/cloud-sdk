@@ -87,3 +87,61 @@ or a substitute for SigV4. The C11 codec generates escaped request documents.
   No mixed date/day ordering, unsupported tiers, MFA Delete, ACL-at-create,
   AWS directory-bucket placement or object-size filter extensions.
   IAM, regional availability and actual current class remain server checks.
+
+## C25: Objects
+
+Include the C11 `multipart` feature. See the [object operations](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/object-operations.mdx)
+and [conditional writes](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/objects/conditional-writes.mdx).
+
+- `list_objects` selects V1, V2 or versions through `Page`. Truncated
+  pages must advance. Treat keys as data and validate them with `ObjectKey`
+  before dispatch. Unsupported URL-encoding dialects and unknown fields
+  fail closed. No auto-pagination or key re-interpretation.
+- GET and HEAD take an `Object` and `Read`. Select explicit media types
+  (default application/octet-stream), permitted metadata names, strong ETag
+  or IMF-fixdate condition and optional exact inclusive range. Check
+  Content-Length, range, total, version, ETag, checksum and 200 vs 206.
+  An unsatisfied condition is never treated as fresh data. No decompression.
+- PUT and copy default to `CreateOnly`. `Match` requires one strong ETag;
+  `Overwrite` requires `Destroy`. Copy requires a version or matching source
+  ETag on a same-region, same-project client. A 200 Error is a failure.
+  No fallback on a policy's 403 or 501. No inference that an ETag is MD5.
+- Versioned tagging is separate from bucket tagging (10-tag limit).
+  Restore returns an acknowledgement, not completion. Delete never silently
+  bypasses retention. Multi-delete requires 1..1000 distinct key/version
+  pairs, exact outcomes and no quiet mode. A successful `BatchResult` can
+  still contain failures: check `all_deleted()` and each `Outcome`.
+- CORS OPTIONS uses anonymous transport only. POST is a header-authenticated
+  bounded multipart form (8 MiB encoded) with one exact key, checksum and
+  binary file, not browser POST-policy issuance. It requires destructive
+  approval and never follows a redirect. Compatibility of the documented
+  header authorization with a specific deployment is not live-tested.
+- `with_presigned` supports GET, HEAD, PUT and upload part. Share all required
+  headers as well as the URL, never log it. The URL outlives the one local
+  issuance attempt and can be replayed remotely until expiry. The SDK
+  cannot enforce local response checks on the recipient.
+
+### Transfer contract
+
+Use `Checksum::of` or `Checksum::from_base64` for full SHA-256. A composite
+checksum is not a full-object digest. PUT can require SHA-256 echo; SigV4
+always binds buffered data. CRC and SHA-1 are not silently substituted for
+the selected algorithm. [Scaleway checksum matrix](https://www.scaleway.com/en/docs/object-storage/reference-content/supported-checksums/).
+
+`Downloaded::commit_*` consumes a verified bounded payload and an independent
+expected digest. `RangedDownload` uses exact ETag-pinned GETs (up to 16 MiB
+per response), fresh approval/time per range, and one transactional sink
+commit after final length and SHA-256 verification. Use only a sink with
+non-visible provisional writes and synchronous rollback on abort. No
+assumption that a non-transactional destination can undo output.
+
+The buffered neutral plan cap is 16 MiB including 32 KiB framing allowance.
+Use `Approved::upload_*` for larger PUT or upload-part slices. C9 signs
+borrowed immutable bytes and emits incremental aws-chunked frames. Plan
+scratch binds the decoded SHA-256, frame size, variant and encoded length
+instead of another copy of the object. `AuthorizedUpload` owns the exact
+Content-Length framing; the adapter must not double-frame or buffer it.
+EOF and final response are both required. Choose either a checksum header
+or a signed SHA-256 trailer, never both. This is not a live reader API;
+for bounded source memory, read and retire one multipart part at a time.
+The adapter and deployment must support the requested wire variant.

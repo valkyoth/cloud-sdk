@@ -19,6 +19,9 @@ use core::{
 
 mod boundary;
 mod buckets;
+mod objects;
+mod pages;
+mod transfers;
 
 const PROJECT: &str = "11111111-1111-4111-8111-111111111111";
 const OTHER: &str = "22222222-2222-4222-8222-222222222222";
@@ -72,6 +75,7 @@ struct Mock<'a> {
     body: &'a [u8],
     calls: AtomicUsize,
     pending: bool,
+    ranges: bool,
 }
 
 impl<'a> Mock<'a> {
@@ -88,6 +92,7 @@ impl<'a> Mock<'a> {
             body,
             calls: AtomicUsize::new(0),
             pending: false,
+            ranges: false,
         }
     }
 
@@ -98,6 +103,17 @@ impl<'a> Mock<'a> {
         request: TransportRequest<'_>,
     ) {
         assert_eq!(expected, self.endpoint);
+        if self.ranges {
+            let range = if self.calls.load(Ordering::SeqCst) == 0 {
+                "bytes=0-2"
+            } else {
+                "bytes=3-5"
+            };
+            assert_eq!(
+                request.headers().get("range").map(|h| h.value().as_str()),
+                Some(range)
+            );
+        }
         assert!(
             auth.as_str()
                 .starts_with("AWS4-HMAC-SHA256 Credential=TESTACCESS/")
@@ -112,7 +128,15 @@ impl<'a> Mock<'a> {
     }
 
     fn fill(&self, headers: &mut ResponseHeaders<'_>) {
-        self.calls.fetch_add(1, Ordering::SeqCst);
+        let index = self.calls.fetch_add(1, Ordering::SeqCst);
+        if self.ranges {
+            let range = if index == 0 {
+                b"bytes 0-2/6"
+            } else {
+                b"bytes 3-5/6"
+            };
+            ok(headers.try_push("content-range", range, HeaderSensitivity::Sensitive));
+        }
         for (name, value) in self.headers {
             ok(headers.try_push(name, value.as_bytes(), HeaderSensitivity::Sensitive));
         }

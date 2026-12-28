@@ -95,6 +95,21 @@ impl<T> Request<'_, T> {
         if !self.data.rules.statuses.contains(&status) {
             return Err(Error::Response);
         }
+        let version = header(r, "x-amz-version-id")?;
+        let legacy = header(r, "versionid")?;
+        if legacy.is_some() && version.is_some() {
+            return Err(Error::Response);
+        }
+        if let Some(value) = version.or(legacy) {
+            super::object::Version::new(value).map_err(|_| Error::Response)?;
+            if self.data.version.is_some_and(|v| v.as_str() != value) {
+                return Err(Error::Scope);
+            }
+        } else if self.data.version.is_some()
+            && matches!(self.action(), Action::GetObject | Action::HeadObject)
+        {
+            return Err(Error::Scope);
+        }
         if matches!(
             self.action(),
             Action::CopyObject | Action::UploadPartCopy | Action::CompleteMultipartUpload

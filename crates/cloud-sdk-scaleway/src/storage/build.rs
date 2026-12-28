@@ -35,6 +35,8 @@ impl<'a> Storage<'a> {
             headers: reserve(4)?,
             payload: &[],
             document: None,
+            binary: None,
+            version: None,
             rules: Rules {
                 statuses,
                 media,

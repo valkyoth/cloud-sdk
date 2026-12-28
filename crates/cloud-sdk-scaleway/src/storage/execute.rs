@@ -37,7 +37,7 @@ pub struct Scratch<'a> {
 }
 
 impl<'a> Scratch<'a> {
-    fn open(self, limit: usize) -> ResponseBuffer<'a> {
+    pub(super) fn open(self, limit: usize) -> ResponseBuffer<'a> {
         ResponseBuffer::new(self.body, limit, self.headers)
     }
 }
@@ -89,24 +89,39 @@ impl<'a> Dispatch<'a> {
         let (head, body) = signed
             .open(data.client.endpoint(), *time)
             .map_err(|_| Error::Signing)?;
-        let mut authorization = None;
-        for header in head.headers() {
-            match header.name() {
-                "host" if header.value() == data.client.endpoint().host() => {}
-                "authorization" => {
-                    authorization =
-                        Some(HeaderValue::new(header.value()).map_err(|_| Error::Signing)?);
-                }
-                name => entries.push(
-                    RequestHeader::sensitive(name, header.value()).map_err(|_| Error::Signing)?,
-                ),
-            }
-        }
-        let request = TransportRequest::new(head.method(), head.target())
-            .with_body(body)
-            .with_headers(RequestHeaders::new(entries).map_err(|_| Error::Signing)?);
-        Ok((request, Some(authorization.ok_or(Error::Signing)?)))
+        let (request, auth) = handoff(head, body, None, entries)?;
+        Ok((request, Some(auth)))
     }
+}
+
+pub(super) fn handoff<'a>(
+    head: crate::signing::WireHead<'a>,
+    body: &'a [u8],
+    encoded: Option<u64>,
+    entries: &'a mut alloc::vec::Vec<RequestHeader<'a>>,
+) -> Result<(TransportRequest<'a>, HeaderValue<'a>)> {
+    let mut authorization = None;
+    let mut length = None;
+    for header in head.headers() {
+        match header.name() {
+            "host" if header.value() == head.endpoint().host() => {}
+            "content-length" => {
+                length = Some(header.value().parse::<u64>().map_err(|_| Error::Signing)?)
+            }
+            "authorization" => {
+                authorization = Some(HeaderValue::new(header.value()).map_err(|_| Error::Signing)?);
+            }
+            name => entries
+                .push(RequestHeader::sensitive(name, header.value()).map_err(|_| Error::Signing)?),
+        }
+    }
+    let request = TransportRequest::new(head.method(), head.target())
+        .with_body(body)
+        .with_headers(RequestHeaders::new(entries).map_err(|_| Error::Signing)?);
+    if length != encoded {
+        return Err(Error::Signing);
+    }
+    Ok((request, authorization.ok_or(Error::Signing)?))
 }
 
 // Keep the signed storage alive across the transport await. Every mode

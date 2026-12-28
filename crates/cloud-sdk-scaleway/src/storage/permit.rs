@@ -60,13 +60,16 @@ impl<T> Approved<'_, T> {
             None,
         );
         // Bounded framing, target, request headers and metadata, plus the
-        // exact buffered body. Streaming requests bind a digest in context.
-        let len = self
-            .0
+        // exact buffered body, or its domain-separated stream digest.
+        let len = prepared
+            .transport_request()
             .body()
             .len()
             .checked_add(32 * 1024)
             .ok_or(Error::Limit)?;
+        if len > 16 * 1024 * 1024 {
+            return Err(Error::Limit);
+        }
         let mut scratch = Bytes::zeroed(len)?;
         build_plan_digest(confirmation, &mut scratch.0, digest, &PlanSha256)
             .map_err(|_| Error::Consent)

@@ -55,3 +55,38 @@ fn replace_bucket_tags() -> Result<(), Error> {
     );
     Ok(())
 }
+
+#[test]
+fn guarded_upload_and_range() -> Result<(), Error> {
+    use cloud_sdk_scaleway::storage::{
+        Checksum,
+        object::{Condition, ETag, Object, Range, Read, Upload},
+    };
+    let mut scratch = EndpointStorage::new();
+    let client = bucket(&mut scratch)?;
+    let object = Object::current("reports/data.bin")?;
+    let put = client.put_object(
+        object.key,
+        b"abc",
+        Upload {
+            sha256: true,
+            ..Default::default()
+        },
+    )?;
+    assert_eq!(put.header("if-none-match"), Some("*"));
+    assert_eq!(
+        put.header("x-amz-checksum-sha256"),
+        Some(Checksum::of(b"abc").base64()?.as_str())
+    );
+    let hash = Checksum::of(b"bc");
+    let range = Read {
+        condition: Some(Condition::Match(ETag::new("revision-1")?)),
+        range: Some(Range { first: 1, last: 2 }),
+        total: Some(3),
+        expected: Some(&hash),
+        ..Default::default()
+    };
+    let get = client.get_object(object, range, 2)?;
+    assert_eq!(get.header("range"), Some("bytes=1-2"));
+    Ok(())
+}

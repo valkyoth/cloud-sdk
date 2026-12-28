@@ -43,6 +43,11 @@ pub(super) struct Rules<'a> {
 pub(super) enum Check<'a> {
     None,
     Buckets(super::bucket::ListBuckets<'a>),
+    Read(super::object::Read<'a>),
+    Batch(&'a [super::object::Object<'a>]),
+    Preflight(super::object::Preflight<'a>),
+    Copy(Option<super::object::Version<'a>>),
+    Page(super::object::Listing<'a>, super::object::Page<'a>),
 }
 
 pub(super) struct Data<'a> {
@@ -55,11 +60,16 @@ pub(super) struct Data<'a> {
     pub headers: Vec<(Text, Text)>,
     pub payload: &'a [u8],
     pub document: Option<Text>,
+    pub binary: Option<super::Bytes>,
+    pub version: Option<super::object::Version<'a>>,
     pub rules: Rules<'a>,
 }
 
 impl Data<'_> {
     pub fn body(&self) -> &[u8] {
+        if let Some(binary) = &self.binary {
+            return binary.as_bytes();
+        }
         self.document
             .as_ref()
             .map_or(self.payload, |t| t.as_str().as_bytes())
@@ -81,11 +91,20 @@ impl Data<'_> {
         headers: &'r [RequestHeader<'r>],
         errors: &'r [MediaType<'r>],
     ) -> Result<PreparedRequest<'r>> {
+        self.snapshot_body(headers, errors, self.body())
+    }
+
+    pub fn snapshot_body<'r>(
+        &'r self,
+        headers: &'r [RequestHeader<'r>],
+        errors: &'r [MediaType<'r>],
+        body: &'r [u8],
+    ) -> Result<PreparedRequest<'r>> {
         let request = TransportRequest::new(
             self.action.method(),
             self.client.checked_target(&self.target)?,
         )
-        .with_body(self.body())
+        .with_body(body)
         .with_headers(RequestHeaders::new(headers).map_err(|_| Error::Input)?);
         let service = ProviderService::new(
             SCALEWAY_PROVIDER_ID,
