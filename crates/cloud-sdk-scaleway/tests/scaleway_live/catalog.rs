@@ -20,6 +20,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const PINS: &str = include_str!("catalog/cases.tsv");
 const CAP: usize = 31;
+const PRIMARY: usize = 15;
 const FAILED: &str = "catalog check failed; no retry";
 
 struct Read {
@@ -207,11 +208,21 @@ fn preflight(read: &Read, target: &str) -> Check {
 #[test]
 #[ignore = "operator only: separate approval for the exact public catalog table"]
 fn read_public_catalogs() -> Check {
+    live(gate::Profile::Catalogs)
+}
+
+#[test]
+#[ignore = "operator only: disjoint second table, with separate approval"]
+fn read_extended_catalogs() -> Check {
+    live(gate::Profile::ExtendedCatalogs)
+}
+
+fn live(profile: gate::Profile) -> Check {
     let terminal = std::io::stdin().is_terminal()
         && std::io::stdout().is_terminal()
         && std::io::stderr().is_terminal();
     gate::admit(
-        gate::Profile::Catalogs,
+        profile,
         terminal,
         std::env::args_os().skip(1),
         std::env::vars_os(),
@@ -224,6 +235,7 @@ fn read_public_catalogs() -> Check {
                     phase(READS, PINS, preflight)?;
                     let key = source::load(home)?;
                     walk(
+                        profile,
                         |read, target| (read.run)(target, Some(&key)),
                         || std::thread::sleep(Duration::from_secs(1)),
                         |id, label| {
@@ -237,13 +249,25 @@ fn read_public_catalogs() -> Check {
 }
 
 fn walk(
+    profile: gate::Profile,
     mut send: impl FnMut(&Read, &str) -> Check<Observation>,
     mut delay: impl FnMut(),
     mut report: impl FnMut(&'static str, &'static str) -> Check,
 ) -> Check {
     let mut first = true;
+    let mut index = 0usize;
+    let group = match profile {
+        gate::Profile::Catalogs => 0..PRIMARY,
+        gate::Profile::ExtendedCatalogs => PRIMARY..CAP,
+        gate::Profile::EdgeNodes => return Err(POLICY),
+    };
     let mut rejected = false;
     phase(READS, PINS, |read, target| {
+        let included = group.contains(&index);
+        index = index.checked_add(1).ok_or(POLICY)?;
+        if !included {
+            return Ok(());
+        }
         if !first {
             delay();
         }
@@ -260,14 +284,49 @@ fn walk(
         report(read.id, label)?;
         result
     })?;
-    if rejected { Err(FAILED) } else { Ok(()) }
+    if rejected || first {
+        Err(FAILED)
+    } else {
+        Ok(())
+    }
+}
+
+#[test]
+fn primary_and_extended_are_disjoint_and_complete() -> Check {
+    let mut seen = std::collections::BTreeSet::new();
+    for (profile, size) in [
+        (gate::Profile::Catalogs, 15),
+        (gate::Profile::ExtendedCatalogs, 16),
+    ] {
+        let mut ids = Vec::new();
+        walk(
+            profile,
+            |read, _| {
+                assert!(seen.insert(read.id));
+                ids.push(read.id);
+                Ok(Observation::Matched)
+            },
+            || {},
+            |_, _| Ok(()),
+        )?;
+        assert_eq!(ids.len(), size);
+        if size == 16 {
+            assert_eq!(ids.first(), Some(&"apple_silicon/v1alpha1/Api/ListOS"));
+            assert_eq!(
+                ids.last(),
+                Some(&"instance/v2alpha1/VolumeApi/ListVolumeTypes")
+            );
+        }
+    }
+    assert_eq!(seen.len(), CAP);
+    Ok(())
 }
 
 #[test]
 fn finite_walk_stops_without_retrying_or_following_pages() {
     for (outcome, success, attempts) in [
-        (Ok(Observation::Matched), true, CAP),
-        (Ok(Observation::Rejected("missing")), false, CAP),
+        (Ok(Observation::Matched), true, PRIMARY),
+        (Ok(Observation::Rejected("missing")), false, PRIMARY),
         (Ok(Observation::Stop("throttled")), false, 2),
         (Ok(Observation::Stop("access-denied")), false, 2),
         (Err(FAILED), false, 2),
@@ -277,6 +336,7 @@ fn finite_walk_stops_without_retrying_or_following_pages() {
         let mut reports = Vec::new();
         let mut delays = Vec::new();
         let result = walk(
+            gate::Profile::Catalogs,
             |read, _| {
                 assert!(seen.insert(read.id));
                 if seen.len() == 2 {

@@ -13,6 +13,8 @@ pub(super) enum Profile {
     EdgeNodes,
     #[cfg(unix)]
     Catalogs,
+    #[cfg(unix)]
+    ExtendedCatalogs,
 }
 
 pub(super) fn admit(
@@ -26,6 +28,8 @@ pub(super) fn admit(
         Profile::EdgeNodes => ("read_only_edge_nodes", "edge-nodes-once"),
         #[cfg(unix)]
         Profile::Catalogs => ("catalog::read_public_catalogs", "public-catalogs-once"),
+        #[cfg(unix)]
+        Profile::ExtendedCatalogs => ("catalog::read_extended_catalogs", "extended-catalogs-once"),
     };
     if !terminal || !args.eq(["--ignored", "--exact", name, "--test-threads=1"]) {
         return Err(DENIED);

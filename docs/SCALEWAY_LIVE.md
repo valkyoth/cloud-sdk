@@ -1,7 +1,7 @@
 # Scaleway C77: optional catalog reads
 
-**Status: one blocking catalog read matched the fixture.** No other service,
-entitlement, account state or price was checked. This is a local, ignored
+**Status: partial live coverage, with discrepancies recorded below.**
+No entitlement, account state or price was checked. This is a local, ignored
 integration test, not a library feature or permission to run it. CI must
 never be given a key. If any prerequisite below is uncertain, skip the
 read and record **not run**.
@@ -22,8 +22,26 @@ The source and contract pins below were checked before the request.
 | Resource cleanup | Not applicable; no resources were provisioned or changed. |
 | Operator cleanup | Staged executable removed. Key revocation and local removal pending operator confirmation. |
 
-This evidence is for that revision only. Async paths, other products and
-later changes use offline fixtures. Approval details stay outside Git.
+### Public catalog pass
+
+The maintainer separately approved zero-spend product metadata reads with
+the isolated application. At `3f8f0e11288b16e409c4288fa69b41a7e03c5897`
+(executable SHA-256 `90d87dfe2798ed5be1cde5e88de29e842dc3f17ef55ec2ed76770c42b73dbb8d`)
+the first 15 entries were attempted once each. The process correctly failed:
+
+- Eight matched: Edge Services plans, public product catalog, Block v1
+  volume types, RDB engines, Functions runtimes, gateway types and both
+  Redis catalogs.
+- Six HTTP successes were rejected during typed decoding: both Instance
+  v1 catalogs, Kubernetes versions and cluster types, Load Balancer types
+  and RDB node types. These did **not** qualify.
+- File Storage returned a server error. The run stopped without a retry.
+  The remaining 16 entries were not attempted by this binary. The staged
+  executable was removed. No remote resource cleanup was needed.
+
+Evidence applies only to the listed revisions and operations. Async paths,
+other products and later changes use offline fixtures. Approval details
+stay outside Git.
 
 ## Single-read eligibility
 
@@ -73,8 +91,8 @@ substitutes. Do not try a second endpoint or downgrade after an auth error.
 
 ## Separately approved public catalogs
 
-The optional second profile must have its **own** operator approval. Neither
-invocation can start the other. The checked-in [31 cases](../crates/cloud-sdk-scaleway/tests/scaleway_live/catalog/cases.tsv)
+The optional catalog profiles must have their **own** operator approval.
+One invocation cannot start another. The checked-in [31 cases](../crates/cloud-sdk-scaleway/tests/scaleway_live/catalog/cases.tsv)
 pin each operation, contract digest and complete request target. This table
 is compiled into the test. It is not a list of URLs to pass to an HTTP tool.
 CI separately checks the table hash, ledger identities, official origin,
@@ -92,8 +110,9 @@ are checked against each target using a mock before the credential file opens.
   search terms, dynamic targets, additional projects, pagination beyond
   the initial page, or product activation. A request using `page_size` or
   `per_page` asks for three entries. Never follow returned references.
-- At most 31 serial HTTPS GETs, at least one second between requests,
-  180 seconds overall. The same per-request timeouts and byte caps apply.
+- Two disjoint groups: primary (rows 1-15) and extended (rows 16-31).
+  At least one second between serial HTTPS GETs, 180 seconds per group.
+  The same per-request timeouts and byte caps apply.
   There is no fallback to another route version. A transport or HTTP
   failure, retry advice, approval failure or output failure stops the walk.
   A rejected typed success is reported as a fixed category, not an accepted
@@ -176,7 +195,9 @@ IAM, provider behavior, or anonymous access.
    order, and exactly those three environment names with the fixed opt-ins.
    Only with separate approval for every pinned catalog entry, replace
    `edge-nodes-once` with `public-catalogs-once` and `read_only_edge_nodes`
-   with `catalog::read_public_catalogs`. Do not execute both profiles together.
+   with `catalog::read_public_catalogs` for the first group. For the second,
+   use `extended-catalogs-once` and `catalog::read_extended_catalogs` instead.
+   Do not execute profiles together.
    No test filter expansion, ambient API configuration, token variable,
    proxy, logging flag, arbitrary credential filename or CI marker is accepted.
    These checks prevent accidents; a hostile same-user process can fake
@@ -242,7 +263,7 @@ contract digest, date, static outcome and cleanup status here. Record
 `timeout` or `fixture shape matched`. The last claim requires exit zero,
 the approved test name and exactly one passed test, none ignored
 or failed. The catalog pass additionally requires a `matched` line per
-pinned entry. A list, filter matching zero tests or skipped test is not
+pinned entry in the approved group. A list, filter matching zero tests or skipped test is not
 evidence. Only the exact blocking reads qualify. Keep no raw traffic.
 Failure or interruption can mean delivery is unknown; stop and escalate
 contract or access drift for offline review. Do not retry or broaden access.

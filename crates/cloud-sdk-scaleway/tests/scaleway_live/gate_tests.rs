@@ -112,6 +112,31 @@ fn live_profiles_require_distinct_approval() {
     assert!(!check_profile(Profile::Catalogs, true, &args, &ENV));
     assert!(!check(true, &ARGS, &vars));
     assert!(!check(true, &args, &ENV));
+    let other = [
+        "--ignored",
+        "--exact",
+        "catalog::read_extended_catalogs",
+        "--test-threads=1",
+    ];
+    let alt = vars.map(|(key, value)| {
+        (
+            key,
+            if key == "CLOUD_SDK_SCALEWAY_LIVE" {
+                "extended-catalogs-once"
+            } else {
+                value
+            },
+        )
+    });
+    assert!(check_profile(Profile::ExtendedCatalogs, true, &other, &alt));
+    assert!(!check_profile(Profile::ExtendedCatalogs, true, &args, &alt));
+    assert!(!check_profile(
+        Profile::ExtendedCatalogs,
+        true,
+        &other,
+        &vars
+    ));
+    assert!(!check_profile(Profile::Catalogs, true, &args, &alt));
     let mut extra = vars.to_vec();
     extra.push(("CI", "true"));
     assert!(!check_profile(Profile::Catalogs, true, &args, &extra));
