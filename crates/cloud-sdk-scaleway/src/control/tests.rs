@@ -1,4 +1,6 @@
 use super::*;
+#[cfg(any(feature = "blocking-rustls", feature = "async-rustls"))]
+use crate::std as test_std;
 use alloc::format;
 use cloud_sdk::{
     Method,
@@ -170,7 +172,6 @@ fn different_services_do_not_share_dispatch_on_the_same_host() {
 #[test]
 fn official_clients_install_one_named_credential_with_shared_rotation() {
     use crate::credentials::XAuthToken;
-    use crate::std as test_std;
     use core::time::Duration;
     let timeouts = ok(RequestTimeouts::new(
         Duration::from_secs(3),

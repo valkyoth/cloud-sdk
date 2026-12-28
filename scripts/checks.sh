@@ -156,6 +156,7 @@ python3 scripts/test-fuzz-inventory.py
 scripts/check_fuzz_harness.sh --metadata
 scripts/validate-file-lengths.sh
 scripts/validate-modularity-policy.sh check
+python3 scripts/test-scaleway-modularity.py
 scripts/validate-security-policy.sh
 scripts/check_serde_boundary.sh
 scripts/check_sanitization_boundary.sh

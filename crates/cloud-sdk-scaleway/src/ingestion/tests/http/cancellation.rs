@@ -1,5 +1,6 @@
 use super::*;
-use crate::{credentials::CredentialError, std as test_std};
+use crate::credentials::CredentialError;
+use crate::std as test_std;
 use cloud_sdk::authentication::{
     CredentialAttemptError::{DispatchBusy, GenerationRejected, StaleGeneration},
     CredentialAttemptStatus::{Open, Rejected},
