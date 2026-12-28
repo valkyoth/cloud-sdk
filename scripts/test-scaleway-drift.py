@@ -90,6 +90,8 @@ class ProtocolDrift(unittest.TestCase):
 
 class Combined(unittest.TestCase):
     def setUp(self):
+        self.pins = self.enterContext(patch.object(command.codec_pins, "verify"))
+        self.codec_live = self.enterContext(patch.object(command.codec_pins, "live", return_value=0))
         self.coverage = self.enterContext(patch.object(command.coverage, "verify", return_value={"example": {}}))
         self.control = self.enterContext(patch.object(command.control, "main", return_value=0))
         self.protocols = self.enterContext(patch.object(command.protocols, "check", return_value=0))
@@ -103,8 +105,27 @@ class Combined(unittest.TestCase):
 
     def test_offline_by_default(self):
         self.assertEqual(command.main([]), 0)
+        self.pins.assert_called_once_with()
+        self.codec_live.assert_not_called()
         self.control.assert_called_once_with([])
         self.protocols.assert_not_called()
+
+    def test_bad_codec_baseline_prevents_live_observation(self):
+        self.pins.side_effect = InventoryError("bad codec pin")
+        self.assertEqual(command.main(["--fetch"]), 2)
+        self.control.assert_not_called()
+        self.protocols.assert_not_called()
+        self.codec_live.assert_not_called()
+        self.clients.assert_not_called()
+
+    def test_codec_review_or_incomplete_preserves_strongest_failure(self):
+        self.codec_live.return_value = 1
+        self.assertEqual(command.main(["--fetch"]), 1)
+        self.control.return_value = 2
+        self.assertEqual(command.main(["--fetch"]), 2)
+        self.control.return_value = 1
+        self.codec_live.side_effect = InventoryError("incomplete")
+        self.assertEqual(command.main(["--fetch"]), 2)
 
     def test_failed_first_plane_cannot_be_hidden(self):
         self.control.return_value = 2
@@ -123,6 +144,7 @@ class Combined(unittest.TestCase):
         self.coverage.assert_called_with(complete=True)
         self.control.assert_called_once_with(["--fetch"])
         self.protocols.assert_called_once_with()
+        self.codec_live.assert_called_once_with()
 
     def test_invalid_baseline_stops_first(self):
         self.coverage.side_effect = InventoryError("incomplete ledger")

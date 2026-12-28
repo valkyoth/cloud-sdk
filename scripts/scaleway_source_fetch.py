@@ -14,6 +14,7 @@ import time
 import urllib.request
 from urllib.parse import urlsplit
 
+from scaleway_codec_sources import admitted as codec_source
 from scaleway_protocol_sources import DOC_REV, PROVIDER, URLS
 
 MAX_SOURCE = 10 * 1024 * 1024
@@ -42,7 +43,7 @@ def approved_url(url: str) -> None:
     if (parts.scheme != "https" or parts.username is not None or parts.password is not None
             or parts.port is not None or parts.fragment):
         raise InventoryError("source authority is not approved")
-    if url in PUBLIC_REFS or url in URLS.values():
+    if url in PUBLIC_REFS or url in URLS.values() or codec_source(url):
         return
     if re.fullmatch(r"https://api\.github\.com/repos/scaleway/(?:scaleway-sdk-go|docs-content)"
                     r"/git/trees/[0-9a-f]{40}\?recursive=1", url):
@@ -117,6 +118,7 @@ def fetch(url: str, limit: int = MAX_SOURCE, *, timeout: float = 60) -> bytes:
         result = subprocess.run(
             [sys.executable, "-E", "-s", str(Path(__file__).resolve()), "--worker"],
             input=json.dumps([url, limit]).encode("ascii"), stdout=subprocess.PIPE,
+            env={"PATH": os.defpath, "LC_ALL": "C"} if codec_source(url) else None,
             stderr=subprocess.DEVNULL, check=True, timeout=timeout,
         )
     except subprocess.TimeoutExpired:

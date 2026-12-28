@@ -16,18 +16,18 @@ It does not add a C65 `Action` or permit GET, generic POST, remote write,
 query strings, streaming or arbitrary headers. The
 [Scaleway endpoint table](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/cockpit/reference-content/cockpit-supported-endpoints.mdx)
 identifies the path; the
-[Mimir HTTP API](https://grafana.com/docs/mimir/latest/references/http-api/#remote-read)
+[Mimir HTTP API](https://github.com/grafana/mimir/blob/mimir-2.16.0/docs/sources/mimir/references/http-api/index.md#remote-read)
 specifies POST for Remote Read. This is a conservative compatibility
-profile of the [unstable Prometheus API](https://prometheus.io/docs/prometheus/latest/querying/remote_read_api/),
+profile of the [unstable Prometheus API](#evidence-pins),
 not a claim that every deployed backend supports every upstream option.
 
 ## Wire contract
 
-The field numbers and response negotiation come from
-[remote.proto](https://github.com/prometheus/prometheus/blob/v3.5.0/prompb/remote.proto)
-and [types.proto](https://github.com/prometheus/prometheus/blob/v3.5.0/prompb/types.proto).
+The field numbers and response negotiation come from the
+[pinned Prometheus protobuf files](SCALEWAY_INGESTION.md#evidence-pins)
+`remote.proto` and `types.proto`.
 The fixed headers follow the
-[Prometheus client](https://github.com/prometheus/prometheus/blob/v3.5.0/storage/remote/client.go)
+[Prometheus client](#evidence-pins)
 with an additional explicit protobuf Accept header:
 
 ```http
@@ -94,7 +94,7 @@ or from a response. Selectors do not establish authorization.
    rejected. Sample times must strictly increase within the selected
    inclusive range. Label names must be strictly increasing and include
    the metric. Check every returned series against all its query matchers.
-   [Empty and absent labels are equivalent](https://prometheus.io/docs/concepts/data_model/):
+   [Empty and absent labels are equivalent](#evidence-pins):
    `equal("job", "")` selects absence, `not_equal("job", "")` requires
    presence. Only the absent representation is admitted in responses.
 
@@ -121,7 +121,7 @@ hint is injected; provision query cost and backend limits separately.
 | Matchers and labels | - | 64 matchers per query, 64 labels per series, 16,384 labels in the response |
 | Text | - | 128 bytes per label name, 1,024 bytes per value |
 
-[Raw Snappy](https://github.com/google/snappy/blob/main/format_description.txt)
+[Raw Snappy](SCALEWAY_INGESTION.md#evidence-pins)
 has **no checksum**. `pacn::snappy::compress_block` uses a 4,096-entry
 u32 match table (16 KiB plus call frames on the stack); budget embedded
 stacks accordingly. Incompressible data can grow. For a protobuf of `n`
@@ -221,6 +221,24 @@ one scalar sample and all three executor modes. No credentials or live I/O
 are needed:
 
 ```sh
+python3 scripts/check_scaleway_codec_pins.py
 cargo test --locked --offline -p cloud-sdk-scaleway --features remote-read \
   --test remote_read remote_read_exact_post_and_decode_all_three_modes -- --exact
 ```
+
+## Evidence pins
+
+The [ingestion evidence](SCALEWAY_INGESTION.md#evidence-pins) also covers
+Prometheus v3.5.0 `prompb/remote.proto`, `prompb/types.proto` and Snappy
+1.2.2 `format_description.txt`. Those files are verified once, not repeated
+here. The following three supplemental files cover the client's Remote Read
+header choices, API stability and empty-label semantics. All hashes were
+checked against raw upstream bytes on 2026-12-28. Use
+`python3 scripts/check_scaleway_codec_pins.py --fetch` for a fresh public
+comparison. This is separate from making any Cockpit request.
+
+| Reference | SHA-256 |
+| --- | --- |
+| [Prometheus Remote Read client](https://raw.githubusercontent.com/prometheus/prometheus/v3.5.0/storage/remote/client.go) | `ecc0500c7bc3480895264a86ca9c8b0728978da1aaaf4018874af9d2128d8990` |
+| [Prometheus Remote Read API](https://raw.githubusercontent.com/prometheus/prometheus/v3.5.0/docs/querying/remote_read_api.md) | `ca42719612cf07dd6e247f83daad53c0be76d1f82d3ba8fe2ce30a1494a48380` |
+| [Prometheus data model](https://raw.githubusercontent.com/prometheus/docs/2397028e2a89442aa38efd02d61b3c7cdff32b96/docs/concepts/data_model.md) | `03d8b2c8441c12daadad073fbc5ed527d3e36030d39fa62dfa17368ff701d6d2` |

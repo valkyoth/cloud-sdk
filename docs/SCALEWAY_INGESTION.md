@@ -234,6 +234,8 @@ again in a new batch.
 ## Offline verification
 
 ```sh
+python3 scripts/check_scaleway_codec_pins.py
+python3 scripts/test-scaleway-codec-pins.py
 python3 scripts/check_scaleway_protocols.py
 python3 scripts/check_scaleway_protocol_execution.py
 cargo test --locked --offline -p cloud-sdk-scaleway --features ingestion
@@ -248,6 +250,16 @@ match the seven HTTP contracts in the ledger. All examples and fixtures
 run without credentials or network access. Native adapter tests construct
 clients but never contact the service.
 
+The `ingestion` feature pins [prost 0.14.6](https://docs.rs/prost/0.14.6/prost/)
+without std or derive for borrowed wire framing and numeric encoding. The
+existing bytes package, exposed through prost, supplies checked big-endian
+reads for the Jaeger IDL validator. [pacn 0.1.0](https://docs.rs/pacn/0.1.0/pacn/)
+supplies allocation-free Snappy block and gzip encoders over caller-bounded
+storage. In this feature, only fixtures decompress input. The separate
+[Remote Read](SCALEWAY_REMOTE_READ.md) decoder uses bounded Snappy
+decompression for responses. Cargo.lock pins archive
+checksums. Neither dependency is part of the default feature graph.
+
 ## Evidence pins
 
 The [protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md) owns the archived
@@ -255,9 +267,26 @@ Scaleway endpoints (lines 46-47, 98-99 and 134-137), limitations, Mimir
 2.16.0, Loki 3.5.0, Tempo 2.8.0 and OTLP 1.7.0 contracts. These define the
 provider/upstream intersection. The following supplemental sources were
 reviewed on 2026-12-28. Links include the exact revision or release tag.
-Hashes cover raw file bytes. These supplemental documents are not downloaded
-by the SDK or by the offline inventory test. Changes require human review;
-upstream changes alone do not authorize a new target or format.
+Hashes cover raw file bytes. The SDK never downloads these sources. The
+30 rows include Snappy's raw block format, also used by Remote Read.
+The [Remote Read supplement](SCALEWAY_REMOTE_READ.md#evidence-pins)
+covers three additional Prometheus files without duplicating shared pins.
+
+The [offline checker](../scripts/check_scaleway_codec_pins.py) compares both
+tables, including their order, with the [independent source list](../scripts/scaleway_codec_sources.py).
+It checks the local evidence, not the current contents of an upstream file.
+To compare public bytes explicitly, run
+`python3 scripts/check_scaleway_codec_pins.py --fetch`. Only fixed HTTPS
+targets are requested. The checker rejects redirects and compressed bodies.
+Limits are 64 KiB and 15 seconds per file, 1 MiB and 120 seconds overall.
+It prints lengths and hashes on drift, never installs changes or archives
+third-party content. Exit 0 means agreement, 1 means complete observation
+with changed bytes, and 2 means invalid evidence or incomplete observation.
+
+The combined `check_scaleway_drift.py` runs the same local gate and adds
+public comparison under `--fetch` and `--release`. Review a new revision
+and its exact bytes before updating both the source list and the affected
+table. Upstream changes alone do not authorize a new target or format.
 
 | Reference | SHA-256 |
 | --- | --- |
@@ -290,13 +319,4 @@ upstream changes alone do not authorize a new target or format.
 | [Zipkin v2 REST API](https://raw.githubusercontent.com/openzipkin/zipkin-api/069ec8d1c7b58578d338b39f60abb211b7212618/zipkin2-api.yaml) | `82071a1a291828fae6e58f693915ad3be6248485b9368056439dcc0165c30b91` |
 | [Zipkin ListOfSpans schema](https://raw.githubusercontent.com/openzipkin/zipkin-api/069ec8d1c7b58578d338b39f60abb211b7212618/zipkin.proto) | `8b73a4c3b2080e7faee84876f056d3307c68f40ec07567d6c24ce1530613c188` |
 | [Collector Zipkin HTTP](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/v0.124.1/receiver/zipkinreceiver/trace_receiver.go) | `9865218d7d005affa6156989525366286b0e3f3065cd5bf3bfa24c82f2cea4b1` |
-
-The `ingestion` feature pins [prost 0.14.6](https://docs.rs/prost/0.14.6/prost/)
-without std or derive for borrowed wire framing and numeric encoding. The
-existing bytes package, exposed through prost, supplies checked big-endian
-reads for the Jaeger IDL validator. [pacn 0.1.0](https://docs.rs/pacn/0.1.0/pacn/)
-supplies allocation-free Snappy block and gzip encoders over caller-bounded
-storage. In this feature, only fixtures decompress input. The separate
-[Remote Read](SCALEWAY_REMOTE_READ.md) decoder uses bounded Snappy
-decompression for responses. Cargo.lock pins archive
-checksums. Neither dependency is part of the default feature graph.
+| [Snappy raw block format](https://raw.githubusercontent.com/google/snappy/1.2.2/format_description.txt) | `66e33c4190e7be39477864d58ad7b581ca0e65e9aca4e97e91db45256ee9a203` |

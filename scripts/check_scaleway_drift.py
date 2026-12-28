@@ -7,6 +7,7 @@ import argparse
 import sys
 import subprocess
 
+import check_scaleway_codec_pins as codec_pins
 import check_scaleway_coverage as coverage
 import scaleway_control_drift as control
 import scaleway_protocol_drift as protocols
@@ -22,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     live = args.fetch or args.release
     try:
         # Validate accepted evidence before comparing any new document to it.
+        codec_pins.verify()
         entries = coverage.verify()
     except (OSError, ValueError, TypeError, KeyError, RecursionError, IndexError, subprocess.SubprocessError) as error:
         print(f"Scaleway ledger: incomplete verification: {ascii(str(error))[:300]}", file=sys.stderr)
@@ -31,6 +33,11 @@ def main(argv: list[str] | None = None) -> int:
     status = control.main(["--fetch"] if live else [])
     if live:
         status = max(status, protocols.check())
+        try:
+            status = max(status, codec_pins.live())
+        except (OSError, ValueError, TypeError) as error:
+            print(f"Scaleway codec evidence incomplete: {ascii(str(error))[:300]}", file=sys.stderr)
+            status = 2
         try:
             status = max(status, clients.live())
         except (OSError, ValueError, TypeError, KeyError, RecursionError, subprocess.SubprocessError):
