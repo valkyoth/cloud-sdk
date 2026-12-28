@@ -1,10 +1,10 @@
 # Scaleway Commit Plan
 
 Status: full public Scaleway API implementation roadmap, refreshed 2026-09-26.
-Commit 1 implementation stop reached on `scaleway`; inventory capture and offline
-validation are implemented and the full repository gate passed. Twenty public-support discrepancies have an explicit
+Implementation is in progress on `scaleway`. Commit 1 was independently
+reviewed through `545cfae3`. Twenty public-support discrepancies have an explicit
 maintainer-approved follow-up allowance dated 2026-09-26, bounded to the current
-inventory. Pentest and GitHub acceptance are still required.
+inventory. Final independent review and GitHub acceptance are still required.
 The tentative release target is `1.2.0`, after the complete train is qualified;
 published package versions have not changed.
 This document supersedes the earlier GA-only 30-checkpoint assessment and the
@@ -50,18 +50,22 @@ final qualification checkpoint.
 
 ## Commit Checkpoint Workflow
 
-Current evidence and blockers: [Scaleway source inventory](SCALEWAY_SOURCE_INVENTORY.md).
+Current evidence and blockers: [control plane](SCALEWAY_SOURCE_INVENTORY.md)
+and [data planes](SCALEWAY_PROTOCOL_INVENTORY.md).
 The accepted release baseline is `v1.1.0` at
 `1f9634df50703f19dc43c8213eb0421c97255857`; Commit 1 began from
 `49ee09d7284b187d4b1d4b032de20765a6b3e524`. The intervening commits
 contain planning/documentation and branch CI setup and remain part of the first
-review range. Commit 2 is not authorized until Commit 1's stop is accepted.
+review range. On 2026-12-28 the maintainer authorized the remaining
+implementation sequence with a single end-of-branch independent review.
+This supersedes every incremental "Pentest stop" below for checkpoints 2-79;
+it does not waive implementation, local verification, or final release criteria.
 
 Implementation takes place on the temporary `scaleway` branch. Keep `main`
 available for Hetzner, crates.io, and shared maintenance fixes and qualified
 patch releases such as `1.1.1`. Do not merge incomplete Scaleway work into a
-maintenance release. No implementation checkpoint has started merely because
-the branch exists. Commit 1 now awaits pentest and GitHub acceptance as recorded above.
+maintenance release. Merge `7f95c470` includes `main` through `f2947425`
+(v1.1.4 plus publisher maintenance). Its complete repository gate passed.
 
 The initial accepted release baseline is `v1.1.0`; record its full commit hash
 and the branch starting hash when starting Commit 1. Include intervening changes
@@ -80,22 +84,12 @@ GitHub CodeQL Default Setup coverage for this branch or its pull request before
 accepting the first checkpoint; a green Rust CI run alone is insufficient.
 Retain Default Setup rather than introducing an advanced CodeQL workflow.
 
-Two accepted checkpoints per day is a pacing goal, not a deadline or permission
-to skip gates. Eighty checkpoints imply about 40 working days at that pace;
-remediation, service access, drift, and additional scope may extend the schedule.
-
-1. Implement only the numbered scope and commit normally.
-2. Run the checkpoint gate and pentest the entire range from the preceding
-   accepted baseline to HEAD.
-3. Fix findings with regression tests, commit, and retest the same complete
-   range until accepted. Never silently advance the pentest baseline.
-4. Record the accepted review range, result, implementation/remediation hashes,
-   evidence, and residual boundaries. Wait for green GitHub CI and CodeQL on
-   the final checkpoint commit. CI fixes are tested, documented, and retested
-   when they change reviewed security behavior.
-5. Record that final accepted hash as the next checkpoint baseline.
-   No intermediate tags or crates.io publication.
-6. Start the next numbered checkpoint only after the preceding stop is accepted.
+1. Implement each numbered scope in order and run its local gate and regressions.
+2. Record limitations and commit tested changes on `scaleway`. Use Git history
+   for implementation hashes; implementation does not advance the independent
+   review baseline. Do not tag or publish intermediate checkpoints.
+3. Keep the final review inclusive of all provider work and merge resolutions.
+   Record the exact reviewed hash only after maintainer confirmation.
 
 The final checkpoint additionally receives a full-provider and affected-neutral
 code review, remediation retest, complete release gate, and green GitHub CI and

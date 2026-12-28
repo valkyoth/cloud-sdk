@@ -12,6 +12,8 @@ import sys
 import urllib.request
 from urllib.parse import urlsplit
 
+from scaleway_protocol_sources import URLS
+
 MAX_SOURCE = 10 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 SDK_REVISION = "684f67323db64f059ef53f4c53a970c0b1591a1d"
@@ -29,7 +31,7 @@ def approved_url(url: str) -> None:
     if (parts.scheme != "https" or parts.username is not None or parts.password is not None
             or parts.port is not None or parts.fragment):
         raise InventoryError("source authority is not approved")
-    if url == SDK_TREE:
+    if url == SDK_TREE or url in URLS.values():
         return
     if parts.query:
         raise InventoryError("source query is not approved")
@@ -61,6 +63,8 @@ def read_bounded(response: object, limit: int) -> bytes:
     while True:
         chunk = response.read(min(65536, limit + 1 - len(data)))
         if not chunk:
+            if announced is not None and len(data) != int(announced):
+                raise InventoryError("incomplete source response")
             return bytes(data)
         data.extend(chunk)
         if len(data) > limit:

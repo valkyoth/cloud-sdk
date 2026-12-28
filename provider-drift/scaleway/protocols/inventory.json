@@ -1,0 +1,2872 @@
+{
+  "format": 1,
+  "docs_revision": "df311cdabe774a10d7d621c132aaf8df4dee892c",
+  "aws_revision": "90ffd2092716bd2792a7eceb0dedfb59af833496",
+  "standard_keys": [
+    "aws-s3",
+    "aws-sqs",
+    "aws-sns",
+    "oci",
+    "otlp",
+    "prometheus",
+    "alertmanager",
+    "loki",
+    "tempo",
+    "mimir"
+  ],
+  "aws_versions": {
+    "s3": "2006-03-01",
+    "sqs": "2012-11-05",
+    "sns": "2010-03-31"
+  },
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/s3-api-support.mdx",
+      "sha256": "8b226675dabe8e3610478c8395a8e3bf94bdba6126076086ef0efb296624cea3",
+      "size_bytes": 11073
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/bucket-operations.mdx",
+      "sha256": "01af2826283f5681fea15f81acfa14319621f49ea877152f317232001c5f6885",
+      "size_bytes": 21938
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/object-operations.mdx",
+      "sha256": "463eff9fd6f4547719877eae05dc52c5730bd3daa3f6f88af2620c67b67fb922",
+      "size_bytes": 15232
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/objects/multipart-uploads.mdx",
+      "sha256": "b4a31f09f213725627d9cc718bd9be7dbf3fb629f8afb70e29bc9ea38413085a",
+      "size_bytes": 12351
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/access-control/aws4-signature.mdx",
+      "sha256": "85e80e01e68116cda0f5437ef3ed9b9191ec0742e8330f9bd38353b7d790b114",
+      "size_bytes": 3671
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/queues/reference-content/queues-support.mdx",
+      "sha256": "cd176978e2730fb4401abcee3606dc27c0f93d21f97b5bd6df9aac126f21f80a",
+      "size_bytes": 14943
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/queues/api-cli/connect-aws-cli.mdx",
+      "sha256": "0ae9f858ba288e08179ac53fab380e0180d89d7eeaa5d74eaf9c401edd76a348",
+      "size_bytes": 4887
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/topics-and-events/reference-content/topics-and-events-support.mdx",
+      "sha256": "4dac6389edbe18a98236082469decdc809821b56702c3c54f4a6376512aaff87",
+      "size_bytes": 12523
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/topics-and-events/api-cli/connect-aws-cli.mdx",
+      "sha256": "89788e5c74d2d8f7ee7dfe08ebda724e66050a61685c9d8594e3e6884d9684ca",
+      "size_bytes": 4917
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/container-registry/how-to/connect-docker-cli.mdx",
+      "sha256": "62efafcfb9ececa20a7242ab17e5c135dc13d49662703a694848d42eb9265e11",
+      "size_bytes": 1899
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/container-registry/how-to/push-images.mdx",
+      "sha256": "8cf177105d25d9cb9dbbc639c246dc79dd3c961d8e262998a322d8746b29220a",
+      "size_bytes": 1925
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/container-registry/how-to/pull-images.mdx",
+      "sha256": "262ba51da125f6f4fcd1dac6c3334b7f60bea15dfd837f8da4bb43fbc71cc200",
+      "size_bytes": 1531
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/cockpit/reference-content/cockpit-supported-endpoints.mdx",
+      "sha256": "2af84fe4005943ef7e7a1e5548a428c8e46a2c33fec3010e5d4879537e8e00b7",
+      "size_bytes": 7245
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/cockpit/reference-content/cockpit-limitations.mdx",
+      "sha256": "1f019504a9479c3cdfc8c4182d34bb9e3aee556c2549a5c33bef2e7b2fde78c2",
+      "size_bytes": 5869
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/generative-apis/api-cli/openai-compatibility.mdx",
+      "sha256": "e1ac4f1cb31a7035d87bcb654da44730210bcf788738f77e0516de3822939331",
+      "size_bytes": 6858
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/generative-apis/api-cli/using-models-api.mdx",
+      "sha256": "b110140c3497e33e66f7067c79851d032d69ebe78d83cea8ff934facd63b1d00",
+      "size_bytes": 599
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/generative-apis/model-capabilities/use-batch-processing.mdx",
+      "sha256": "3a03482f4bb187fe118542f7bfcfe40dacc66f1b8cd78d355736653dbae153e2",
+      "size_bytes": 10587
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/generative-apis/model-capabilities/query-audio-models.mdx",
+      "sha256": "221bb814d4fc316934c26bd789bea69359d20e92a82cf0ca2cd71906e9d8c029",
+      "size_bytes": 9549
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/generative-apis/costs-and-limits/rate-limits.mdx",
+      "sha256": "fc64c7d016bd3a5315677dac05dbd0b152d14b1258e0a503fae36758b3bce7c8",
+      "size_bytes": 6636
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/generative-apis/deployments/configure-autoscaling.mdx",
+      "sha256": "326fd66e0df8f9a0adaf1e2fd7ecd42a216952019f3fdf97fe8d6c0ca8ef744b",
+      "size_bytes": 1801
+    },
+    {
+      "url": "https://raw.githubusercontent.com/scaleway/docs-content/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/audit-trail/reference-content/adt-supported-endpoints.mdx",
+      "sha256": "f3c35bef4ce2dc53045724a49c923734a18107b14869158bb9e9da9d15f71d13",
+      "size_bytes": 39681
+    },
+    {
+      "url": "https://raw.githubusercontent.com/boto/botocore/90ffd2092716bd2792a7eceb0dedfb59af833496/botocore/data/s3/2006-03-01/service-2.json",
+      "sha256": "958daa02a59b136585ca9f94def779891067ccfc966e2af4e75de1d44059c8f6",
+      "size_bytes": 1424414
+    },
+    {
+      "url": "https://raw.githubusercontent.com/boto/botocore/90ffd2092716bd2792a7eceb0dedfb59af833496/botocore/data/sqs/2012-11-05/service-2.json",
+      "sha256": "282d08c85a2003ab91ed400a81339fe81952e446ae40a599877705903e870c0f",
+      "size_bytes": 157139
+    },
+    {
+      "url": "https://raw.githubusercontent.com/boto/botocore/90ffd2092716bd2792a7eceb0dedfb59af833496/botocore/data/sns/2010-03-31/service-2.json",
+      "sha256": "ffae4c31269cebee8af4027927b31f9fbc9df574fb971ad3764cd71199f93988",
+      "size_bytes": 172724
+    },
+    {
+      "url": "https://raw.githubusercontent.com/opencontainers/distribution-spec/v1.1.1/spec.md",
+      "sha256": "360b29820869bfaac5f73ebfa30669c9172c069ef619f8c6689acc3bcef6f719",
+      "size_bytes": 47162
+    },
+    {
+      "url": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-proto/v1.7.0/docs/specification.md",
+      "sha256": "b84792aeaf60d841de35718be0415c8e5b640f7b09f2470eabcc9b8097904751",
+      "size_bytes": 33285
+    },
+    {
+      "url": "https://raw.githubusercontent.com/prometheus/prometheus/v3.5.0/docs/querying/api.md",
+      "sha256": "0e0776057df4a994e956dc2d6969e526244e0cc9a34839d305ef6ee5bf9df676",
+      "size_bytes": 45341
+    },
+    {
+      "url": "https://raw.githubusercontent.com/prometheus/alertmanager/v0.28.1/api/v2/openapi.yaml",
+      "sha256": "ff0e9cccc316e0c6d37cf27f46f9be1f74b3afc804cdca357eb09676a9ad0511",
+      "size_bytes": 12536
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/loki/v3.5.0/docs/sources/reference/loki-http-api.md",
+      "sha256": "98d6a2315f6f05f5cf274dd263293aa8074d6b89bb8c52244970c4b11038a6d9",
+      "size_bytes": 53759
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/tempo/v2.8.0/docs/sources/tempo/api_docs/_index.md",
+      "sha256": "7c6e02f2f08322c619ed8fc0b3a67825e9ce2ce90e8d0f457b185781cdc3386b",
+      "size_bytes": 35891
+    },
+    {
+      "url": "https://raw.githubusercontent.com/grafana/mimir/mimir-2.16.0/docs/sources/mimir/references/http-api/index.md",
+      "sha256": "2dc22bcfc8ee777b314534263ed3b92cb7a3f23308308d445241d6368b449499",
+      "size_bytes": 55579
+    }
+  ],
+  "products": {
+    "s3": {
+      "auth": "s3-sigv4",
+      "authority": "s3.{region}.scw.cloud",
+      "actions": [
+        {
+          "name": "GetService",
+          "standard": "ListBuckets",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/",
+          "owner": 24,
+          "line": 25,
+          "restriction_sha256": "deb4ece9080681e9890e85ace251098dcb45a2cb2b9b937364c9cdce689be49c"
+        },
+        {
+          "name": "CreateBucket",
+          "standard": "CreateBucket",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}",
+          "owner": 24,
+          "line": 26,
+          "restriction_sha256": "31be00e7649afa5032d453a47915304c6dd1fcd3dd3d9ddccf9dfcae6a280087"
+        },
+        {
+          "name": "DeleteBucket",
+          "standard": "DeleteBucket",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}",
+          "owner": 24,
+          "line": 27,
+          "restriction_sha256": "d08603750756b1331bd4a52577d7e9a1527e19b9109aec9fd4768905a0fa5ad4"
+        },
+        {
+          "name": "DeleteBucketCors",
+          "standard": "DeleteBucketCors",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}?cors",
+          "owner": 24,
+          "line": 28,
+          "restriction_sha256": "81e90627f86ff974d678b0a30385de6b82323d33ba38274ad27d949427346d92"
+        },
+        {
+          "name": "DeleteBucketEncryption",
+          "standard": "DeleteBucketEncryption",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}?encryption",
+          "owner": 27,
+          "line": 29,
+          "restriction_sha256": "5aa0c3edb113496fda6014cf4d36f93f30de5cdbbb598e22dcc879c94941b963"
+        },
+        {
+          "name": "DeleteBucketLifecycle",
+          "standard": "DeleteBucketLifecycle",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}?lifecycle",
+          "owner": 24,
+          "line": 30,
+          "restriction_sha256": "82bfc5b34e6030a20ab6b56794168fc48fa53753cff66a0e25aea48fc690c295"
+        },
+        {
+          "name": "DeleteBucketPolicy",
+          "standard": "DeleteBucketPolicy",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}?policy",
+          "owner": 27,
+          "line": 31,
+          "restriction_sha256": "6f558a9a7a3954d2fdb43162bcd898b05a2c673aad2203f783977983dc106d33"
+        },
+        {
+          "name": "DeleteBucketTagging",
+          "standard": "DeleteBucketTagging",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}?tagging",
+          "owner": 24,
+          "line": 32,
+          "restriction_sha256": "85c977172e1c4cd6e248b3dcf0229418fb2482574e7985b1450553e9c25788ba"
+        },
+        {
+          "name": "DeleteBucketWebsite",
+          "standard": "DeleteBucketWebsite",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}?website",
+          "owner": 27,
+          "line": 33,
+          "restriction_sha256": "73d3a6aac5bf8023e4a14912059a20161eb461108fe1099889895cbbaf335f7b"
+        },
+        {
+          "name": "GetBucketAcl",
+          "standard": "GetBucketAcl",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?acl",
+          "owner": 27,
+          "line": 34,
+          "restriction_sha256": "e0e404620a3b358c248e90f7b0833c4f8eed988927c33c2e2cf02594c1e3ab45"
+        },
+        {
+          "name": "GetBucketCors",
+          "standard": "GetBucketCors",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?cors",
+          "owner": 24,
+          "line": 35,
+          "restriction_sha256": "66ee95c086fbb41c4eee6d9eef0aa3c3febb32f003915fd999e067a5acee221d"
+        },
+        {
+          "name": "GetBucketEncryption",
+          "standard": "GetBucketEncryption",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?encryption",
+          "owner": 27,
+          "line": 36,
+          "restriction_sha256": "7c33a35386030bc001dde70cf6b57f4f30c7eb765b31ffd445df8a5a04d7cb1e"
+        },
+        {
+          "name": "GetBucketLifecycle",
+          "standard": "GetBucketLifecycle",
+          "status": "deprecated",
+          "method": "GET",
+          "uri": "/{Bucket}?lifecycle",
+          "owner": null,
+          "line": 37,
+          "restriction_sha256": "f5d338f76dd667701619746b00aa030298913432bfe57c140b0e3916760e9c4a"
+        },
+        {
+          "name": "GetBucketLifecycleConfiguration",
+          "standard": "GetBucketLifecycleConfiguration",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?lifecycle",
+          "owner": 24,
+          "line": 38,
+          "restriction_sha256": "af459041aa24a897329b1f124e2f16680321b1773c7dab6259b5c4941f9c1afb"
+        },
+        {
+          "name": "GetBucketLocation",
+          "standard": "GetBucketLocation",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?location",
+          "owner": 24,
+          "line": 39,
+          "restriction_sha256": "733c3b768cac35933ebebaed14a2e72dc3a4150fd9a23f9da3dc1d8ffff0fae8"
+        },
+        {
+          "name": "GetBucketNotification",
+          "standard": "GetBucketNotification",
+          "status": "in development",
+          "method": "GET",
+          "uri": "/{Bucket}?notification",
+          "owner": null,
+          "line": 40,
+          "restriction_sha256": "8972ac02da7eb8d20a6fc5b96d431c6da80dc3df6cad5632970f35635bac0469"
+        },
+        {
+          "name": "GetBucketPolicy",
+          "standard": "GetBucketPolicy",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?policy",
+          "owner": 27,
+          "line": 41,
+          "restriction_sha256": "3b5a34cced536f20e3060bfe426d42979a26e02700bc5174b23acd44745a2579"
+        },
+        {
+          "name": "GetBucketPolicyStatus",
+          "standard": "GetBucketPolicyStatus",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?policyStatus",
+          "owner": 27,
+          "line": 42,
+          "restriction_sha256": "2470b8a3d8d411e20d96468def46eabd843f8070a05d6e1e9d22b83dc552b781"
+        },
+        {
+          "name": "GetBucketTagging",
+          "standard": "GetBucketTagging",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?tagging",
+          "owner": 24,
+          "line": 43,
+          "restriction_sha256": "45682dce6c5179495f38527828dbd487aedb48170ecf47fe3ec6a5ab9509d398"
+        },
+        {
+          "name": "GetBucketVersioning",
+          "standard": "GetBucketVersioning",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?versioning",
+          "owner": 24,
+          "line": 44,
+          "restriction_sha256": "97d7077b24d198df1ff5b46060cedef261a6953125098e8b0eb7ebcda7f056de"
+        },
+        {
+          "name": "GetBucketWebsite",
+          "standard": "GetBucketWebsite",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?website",
+          "owner": 27,
+          "line": 45,
+          "restriction_sha256": "d45f2ec8e640f7836b8069973bd9b61e66e26a0ade23ea6c475451ef5c746e8d"
+        },
+        {
+          "name": "HeadBucket",
+          "standard": "HeadBucket",
+          "status": "supported",
+          "method": "HEAD",
+          "uri": "/{Bucket}",
+          "owner": 24,
+          "line": 46,
+          "restriction_sha256": "3b606b4cea450e072d3d9b06c63e06879283cab221bd1bac9916d01dcab996e3"
+        },
+        {
+          "name": "ListObjects",
+          "standard": "ListObjects",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}",
+          "owner": 25,
+          "line": 47,
+          "restriction_sha256": "a2fd93f430de391df4bd1e82d59c234b2dd4a123465490b56e2d341344a71a3a"
+        },
+        {
+          "name": "ListObjectsV2",
+          "standard": "ListObjectsV2",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?list-type=2",
+          "owner": 25,
+          "line": 48,
+          "restriction_sha256": "8ef6eadbbe41fc5ffcc28ce3b8ccb976aebcd17efe8cb7e7e18147d7e91e62b4"
+        },
+        {
+          "name": "ListObjectVersions",
+          "standard": "ListObjectVersions",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?versions",
+          "owner": 25,
+          "line": 49,
+          "restriction_sha256": "0ab62acf1a7f57c3f6a4d68f12e9b916b99001fb6b57a62a70b261925ac0ca51"
+        },
+        {
+          "name": "PutBucketAcl",
+          "standard": "PutBucketAcl",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?acl",
+          "owner": 27,
+          "line": 50,
+          "restriction_sha256": "243aac54895fcdd360b5e2a19fc91ad06304ed3c731c196905a9961a55d1da69"
+        },
+        {
+          "name": "PutBucketCors",
+          "standard": "PutBucketCors",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?cors",
+          "owner": 24,
+          "line": 51,
+          "restriction_sha256": "efa1e6630311892c0fb9edc9bfe2770c70314f6b17027a204b691f372e21e027"
+        },
+        {
+          "name": "PutBucketEncryption",
+          "standard": "PutBucketEncryption",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?encryption",
+          "owner": 27,
+          "line": 52,
+          "restriction_sha256": "3b8baeb5a8ba2a69c7ef51b9d79b01ed3fa387122adc17b9bb1ff17be75be873"
+        },
+        {
+          "name": "PutBucketLifecycle",
+          "standard": "PutBucketLifecycle",
+          "status": "deprecated",
+          "method": "PUT",
+          "uri": "/{Bucket}?lifecycle",
+          "owner": null,
+          "line": 53,
+          "restriction_sha256": "9c1da4aea1ed65a0d0495a86d3e95100d4430e4af0c5e24e28a3a9328a5b9f70"
+        },
+        {
+          "name": "PutBucketLifecycleConfiguration",
+          "standard": "PutBucketLifecycleConfiguration",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?lifecycle",
+          "owner": 24,
+          "line": 54,
+          "restriction_sha256": "9c1da4aea1ed65a0d0495a86d3e95100d4430e4af0c5e24e28a3a9328a5b9f70"
+        },
+        {
+          "name": "PutBucketNotification",
+          "standard": "PutBucketNotification",
+          "status": "in development",
+          "method": "PUT",
+          "uri": "/{Bucket}?notification",
+          "owner": null,
+          "line": 55,
+          "restriction_sha256": "4c6a4c3235646931a51f581d590a55a5052e4055649460ede2654c687b573536"
+        },
+        {
+          "name": "PutBucketPolicy",
+          "standard": "PutBucketPolicy",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?policy",
+          "owner": 27,
+          "line": 56,
+          "restriction_sha256": "99c29112520272c95482ae7d6473c865bc5bc79a80d201e8123c75b14f87f23d"
+        },
+        {
+          "name": "PutBucketTagging",
+          "standard": "PutBucketTagging",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?tagging",
+          "owner": 24,
+          "line": 57,
+          "restriction_sha256": "09b32cca7c243af45cbab1438404cde0c06a203ce611a29d99a327e0bdb48f61"
+        },
+        {
+          "name": "PutBucketVersioning",
+          "standard": "PutBucketVersioning",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?versioning",
+          "owner": 24,
+          "line": 58,
+          "restriction_sha256": "dad814f56e53a0dfd1030b90e771ddd924b6e56ec8557ea51b4196d96427fd9b"
+        },
+        {
+          "name": "PutBucketWebsite",
+          "standard": "PutBucketWebsite",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?website",
+          "owner": 27,
+          "line": 59,
+          "restriction_sha256": "e2bc8a3483ee0370001f0328b4b7a88b103124ca07b9706a0717dac06251f23b"
+        },
+        {
+          "name": "AbortMultipartUpload",
+          "standard": "AbortMultipartUpload",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 26,
+          "line": 67,
+          "restriction_sha256": "a4cf8ce8b39d06ad40d12f57c55c24255ac11f7eb06f3252e6b5b3e0ee7c32bd"
+        },
+        {
+          "name": "CompleteMultipartUpload",
+          "standard": "CompleteMultipartUpload",
+          "status": "supported",
+          "method": "POST",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 26,
+          "line": 68,
+          "restriction_sha256": "ee3e55c59f414b05e007a04496da0ed8fd40bea9bf73ee560b36d19ff4a396d7"
+        },
+        {
+          "name": "CopyObject",
+          "standard": "CopyObject",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 25,
+          "line": 69,
+          "restriction_sha256": "a9b5e0f7665316db673476f4abd392a7985fb8e7288b32fcc85acb9bb6e3c57f"
+        },
+        {
+          "name": "CreateMultipart",
+          "standard": "CreateMultipartUpload",
+          "status": "supported",
+          "method": "POST",
+          "uri": "/{Bucket}/{Key+}?uploads",
+          "owner": 26,
+          "line": 70,
+          "restriction_sha256": "aaf3996f511a62c6fe3fcc85db58876e3bbbb6fe19b69b1fa7bfe0953c2f5809"
+        },
+        {
+          "name": "DeleteObjects",
+          "standard": "DeleteObjects",
+          "status": "supported",
+          "method": "POST",
+          "uri": "/{Bucket}?delete",
+          "owner": 25,
+          "line": 71,
+          "restriction_sha256": "8a51033e5c9178f47900fcfe45fd9818fdfad0eab1400ac35da0137cc65f703e"
+        },
+        {
+          "name": "DeleteObject",
+          "standard": "DeleteObject",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 25,
+          "line": 72,
+          "restriction_sha256": "bbe0013f7712f54df3aaf2a947d426aaa02774218f928fed2b2e7b731e1869e4"
+        },
+        {
+          "name": "DeleteObjectTagging",
+          "standard": "DeleteObjectTagging",
+          "status": "supported",
+          "method": "DELETE",
+          "uri": "/{Bucket}/{Key+}?tagging",
+          "owner": 25,
+          "line": 73,
+          "restriction_sha256": "26e4f12c253ed3a1d46f6244afaacbede5326741742a92c4dae0b9f5f2812988"
+        },
+        {
+          "name": "GetObject",
+          "standard": "GetObject",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 25,
+          "line": 74,
+          "restriction_sha256": "c0cccfbdab9d4f68196006697ecea9e912e19b660cad6c86370a1fc28b017e6f"
+        },
+        {
+          "name": "GetObjectAcl",
+          "standard": "GetObjectAcl",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}/{Key+}?acl",
+          "owner": 27,
+          "line": 75,
+          "restriction_sha256": "a3959a6ccf8aff6fbccd2527ea88e0fddf79bdcf3ca6fba5465508d06ab7d2c1"
+        },
+        {
+          "name": "GetObjectLegalHold",
+          "standard": "GetObjectLegalHold",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}/{Key+}?legal-hold",
+          "owner": 27,
+          "line": 76,
+          "restriction_sha256": "1052662166d91c4ead6dc88eabd12a5baf282920aa5345abdd5f85539144f84d"
+        },
+        {
+          "name": "GetObjectLockConfiguration",
+          "standard": "GetObjectLockConfiguration",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?object-lock",
+          "owner": 27,
+          "line": 77,
+          "restriction_sha256": "885582405e4c6177229095c2d3d8ca96dc7e4718ad482f1636a3ba25a5aaf3db"
+        },
+        {
+          "name": "GetObjectRetention",
+          "standard": "GetObjectRetention",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}/{Key+}?retention",
+          "owner": 27,
+          "line": 78,
+          "restriction_sha256": "5ab0ed3f4f663acac41f7d70257c2bf265f6786334fd670a4e8ac4b983d9b5fd"
+        },
+        {
+          "name": "GetObjectTagging",
+          "standard": "GetObjectTagging",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}/{Key+}?tagging",
+          "owner": 25,
+          "line": 79,
+          "restriction_sha256": "9c86fa73f5662a63197fa4426f1b527bd3e7588b9a5abff6cdf7d149720ce076"
+        },
+        {
+          "name": "HeadObject",
+          "standard": "HeadObject",
+          "status": "supported",
+          "method": "HEAD",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 25,
+          "line": 80,
+          "restriction_sha256": "291c863ee5bad3c251231980c7615f2519489107726ee54b5fcb39e7b6c5d4f8"
+        },
+        {
+          "name": "ListMultipart",
+          "standard": "ListMultipartUploads",
+          "status": "supported",
+          "method": "GET",
+          "uri": "/{Bucket}?uploads",
+          "owner": 26,
+          "line": 81,
+          "restriction_sha256": "b399b0fd3dbd6f6187f329848064dda13985f88ab32d3a20da87e505e1a43054"
+        },
+        {
+          "name": "OPTIONS object",
+          "standard": "OPTIONS object",
+          "status": "supported",
+          "method": "OPTIONS",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 25,
+          "line": 82,
+          "restriction_sha256": "a86b92e3e7431aae2b3a0ca080e0290969329831376bf85cef0152660902b829"
+        },
+        {
+          "name": "POST object",
+          "standard": "POST object",
+          "status": "supported",
+          "method": "POST",
+          "uri": "/{Bucket}",
+          "owner": 25,
+          "line": 83,
+          "restriction_sha256": "2b9d14b83108c27045fb2ed3ac642ba79bc28129fce280a855f5c2e633255ade"
+        },
+        {
+          "name": "PutObject",
+          "standard": "PutObject",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 25,
+          "line": 84,
+          "restriction_sha256": "40101899fc79b7a7dc3c6cee5624a9006cd88ef22e7b8f7f7fb366b2a61ec88b"
+        },
+        {
+          "name": "PutObjectAcl",
+          "standard": "PutObjectAcl",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}?acl",
+          "owner": 27,
+          "line": 85,
+          "restriction_sha256": "a4ec4358ca940086dc4c4bdf262b04840e89d23e8f96df14fb90aad3ec9ba11f"
+        },
+        {
+          "name": "PutObjectTagging",
+          "standard": "PutObjectTagging",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}?tagging",
+          "owner": 25,
+          "line": 86,
+          "restriction_sha256": "ce3b329fda4390678bc294b039b60ad91d71c9efd7090ac339966cef87014aac"
+        },
+        {
+          "name": "PutObjectLegalHold",
+          "standard": "PutObjectLegalHold",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}?legal-hold",
+          "owner": 27,
+          "line": 87,
+          "restriction_sha256": "14e2ef0fc8e3178b9ccd8623bbdcba0e169b19ffa156fd989203a00eab0da98e"
+        },
+        {
+          "name": "PutObjectLockConfiguration",
+          "standard": "PutObjectLockConfiguration",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}?object-lock",
+          "owner": 27,
+          "line": 88,
+          "restriction_sha256": "86391fd9c5a6a8742029c5d5df5fc061b83e0bc5613c8cb69419a50e014bec24"
+        },
+        {
+          "name": "PutObjectRetention",
+          "standard": "PutObjectRetention",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}?retention",
+          "owner": 27,
+          "line": 89,
+          "restriction_sha256": "3ab66bd6232fdb3609f172439a06c66c96a06214efed5e1e27738e6d91b47e4d"
+        },
+        {
+          "name": "RestoreObject",
+          "standard": "RestoreObject",
+          "status": "supported",
+          "method": "POST",
+          "uri": "/{Bucket}/{Key+}?restore",
+          "owner": 25,
+          "line": 90,
+          "restriction_sha256": "d789bec7dcf75664418fa697db9d7b3eb8fc14e79a87f1b58115f827da442b8d"
+        },
+        {
+          "name": "UploadPart",
+          "standard": "UploadPart",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 26,
+          "line": 91,
+          "restriction_sha256": "3612f7afc62d452b6d1df24e966f6e0c3fa1d108cd6bf5d2d2ea9b25637f0dca"
+        },
+        {
+          "name": "UploadPartCopy",
+          "standard": "UploadPartCopy",
+          "status": "supported",
+          "method": "PUT",
+          "uri": "/{Bucket}/{Key+}",
+          "owner": 26,
+          "line": 92,
+          "restriction_sha256": "7acecdee546b40c9e9d5f936a5384832c2612d3e5732f9f2a7676378618a3605"
+        }
+      ]
+    },
+    "sqs": {
+      "auth": "sqs-sigv4",
+      "authority": "sqs.mnq.{region}.scaleway.com",
+      "actions": [
+        {
+          "name": "CreateQueue",
+          "owner": 55,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "Attribute (map)": {
+              "support": "P",
+              "line": 24,
+              "restriction_sha256": "626e2512302f494aac8e027e648930ca29df4717ab2453798e9771cc9aebe916"
+            },
+            "QueueName": {
+              "support": "Y",
+              "line": 25,
+              "restriction_sha256": "987644b3ab2a65870c446798860746ca5a742e492321a0ff5b8d4c05b7304f5e"
+            },
+            "Tag": {
+              "support": "N",
+              "line": 26,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 32,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 16
+        },
+        {
+          "name": "ReceiveMessage",
+          "owner": 55,
+          "permissions": [
+            "CanReceive"
+          ],
+          "request": {
+            "AttributeName.N (array)": {
+              "support": "P",
+              "line": 42,
+              "restriction_sha256": "dedf3132560899c8d126e0f9c44675406ed8e8cf8e5f1d1a65ae76921e30d40e"
+            },
+            "MaxNumberOfMessages": {
+              "support": "Y",
+              "line": 43,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageAttributeName.N": {
+              "support": "Y",
+              "line": 44,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "QueueUrl": {
+              "support": "Y",
+              "line": 45,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ReceiveRequestAttemptId": {
+              "support": "N",
+              "line": 46,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "VisibilityTimeout": {
+              "support": "N",
+              "line": 47,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "WaitTimeSeconds": {
+              "support": "Y",
+              "line": 48,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "Message.N.Attribute": {
+              "support": "P",
+              "line": 54,
+              "restriction_sha256": "dedf3132560899c8d126e0f9c44675406ed8e8cf8e5f1d1a65ae76921e30d40e"
+            },
+            "Message.N.Body": {
+              "support": "Y",
+              "line": 55,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Message.N.MD5OfBody": {
+              "support": "Y",
+              "line": 56,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Message.N.MD5OfMessageAttributes": {
+              "support": "Y",
+              "line": 57,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Message.N.MessageAttribute": {
+              "support": "Y",
+              "line": 58,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Message.N.MessageId": {
+              "support": "Y",
+              "line": 59,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Message.N.ReceiptHandle": {
+              "support": "Y",
+              "line": 60,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 34
+        },
+        {
+          "name": "SendMessage",
+          "owner": 55,
+          "permissions": [
+            "CanPublish"
+          ],
+          "request": {
+            "DelaySeconds": {
+              "support": "N",
+              "line": 70,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageAttribute (map)": {
+              "support": "Y",
+              "line": 71,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageBody": {
+              "support": "Y",
+              "line": 72,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageDeduplicationId": {
+              "support": "Y",
+              "line": 73,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageGroupId": {
+              "support": "N",
+              "line": 74,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageSystemAttribute": {
+              "support": "N",
+              "line": 75,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "QueueUrl": {
+              "support": "Y",
+              "line": 76,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "MD5OfMessageAttributes": {
+              "support": "Y",
+              "line": 82,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MD5OfMessageBody": {
+              "support": "Y",
+              "line": 83,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MD5OfMessageSystemAttributes": {
+              "support": "N",
+              "line": 84,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageId": {
+              "support": "Y",
+              "line": 85,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "SequenceNumber": {
+              "support": "Y",
+              "line": 86,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 62
+        },
+        {
+          "name": "SendMessageBatch",
+          "owner": 55,
+          "permissions": [
+            "CanPublish"
+          ],
+          "request": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 96,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "SendMessageBatchRequestEntry.N (array)": {
+              "support": "P",
+              "line": 97,
+              "restriction_sha256": "d92454a0624d5c6cf76db793a232da51cd33acaba08ad073ed7506b5ccd8cd65"
+            }
+          },
+          "response": {
+            "BatchResultErrorEntry.N (array)": {
+              "support": "Y",
+              "line": 103,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "SendMessageBatchResultEntry.N (array)": {
+              "support": "P",
+              "line": 104,
+              "restriction_sha256": "76ac579c85a9f6e0536f85733de67f138ff1ee0f2322d455fef30c9c018efc1b"
+            }
+          },
+          "line": 88
+        },
+        {
+          "name": "ListQueues",
+          "owner": 55,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "MaxResults": {
+              "support": "N",
+              "line": 114,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "NextToken": {
+              "support": "N",
+              "line": 115,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "QueueNamePrefix": {
+              "support": "Y",
+              "line": 116,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "NextToken": {
+              "support": "N",
+              "line": 122,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "QueueUrl.N (array)": {
+              "support": "Y",
+              "line": 123,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 106
+        },
+        {
+          "name": "DeleteMessage",
+          "owner": 55,
+          "permissions": [
+            "CanReceive"
+          ],
+          "request": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 133,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ReceiptHandle": {
+              "support": "Y",
+              "line": 134,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 125
+        },
+        {
+          "name": "DeleteMessageBatch",
+          "owner": 55,
+          "permissions": [
+            "CanReceive"
+          ],
+          "request": {
+            "DeleteMessageBatchRequestEntry.N (array)": {
+              "support": "Y",
+              "line": 144,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "QueueUrl": {
+              "support": "Y",
+              "line": 145,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "BatchResultErrorEntry.N (array)": {
+              "support": "Y",
+              "line": 151,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "DeleteMessageBatchResultEntry.N (array)": {
+              "support": "Y",
+              "line": 152,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 136
+        },
+        {
+          "name": "DeleteQueue",
+          "owner": 55,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 162,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 154
+        },
+        {
+          "name": "GetQueueUrl",
+          "owner": 55,
+          "permissions": [
+            "CanPublish",
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "QueueName": {
+              "support": "Y",
+              "line": 172,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "QueueOwnerAWSAccountId": {
+              "support": "Y",
+              "line": 173,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 179,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 164
+        },
+        {
+          "name": "GetQueueAttributes",
+          "owner": 55,
+          "permissions": [
+            "CanPublish",
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "AttributeName.N (array)": {
+              "support": "P",
+              "line": 189,
+              "restriction_sha256": "626e2512302f494aac8e027e648930ca29df4717ab2453798e9771cc9aebe916"
+            },
+            "QueueUrl": {
+              "support": "Y",
+              "line": 190,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "Attribute (map)": {
+              "support": "P",
+              "line": 196,
+              "restriction_sha256": "626e2512302f494aac8e027e648930ca29df4717ab2453798e9771cc9aebe916"
+            }
+          },
+          "line": 181
+        },
+        {
+          "name": "SetQueueAttributes",
+          "owner": 55,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "Attribute (map)": {
+              "support": "P",
+              "line": 206,
+              "restriction_sha256": "626e2512302f494aac8e027e648930ca29df4717ab2453798e9771cc9aebe916"
+            },
+            "QueueUrl": {
+              "support": "Y",
+              "line": 207,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 198
+        },
+        {
+          "name": "ChangeMessageVisibility",
+          "owner": 55,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 217,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ReceiptHandle": {
+              "support": "Y",
+              "line": 218,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "VisibilityTimeout": {
+              "support": "P",
+              "line": 219,
+              "restriction_sha256": "d92f3b8ea148d6b09af4f48a235e28ecfda855fcb45a1716c418357aa9918a39"
+            }
+          },
+          "response": {},
+          "line": 209
+        },
+        {
+          "name": "ChangeMessageVisibilityBatch",
+          "owner": 55,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 229,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ChangeMessageVisibilityBatchResultEntry.N (array)": {
+              "support": "P",
+              "line": 230,
+              "restriction_sha256": "8894ebaafefc2a3b1b8126ea07381c8b804af51e771275d66e5d1b7e8476945d"
+            }
+          },
+          "response": {},
+          "line": 221
+        },
+        {
+          "name": "PurgeQueue",
+          "owner": 55,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "QueueUrl": {
+              "support": "Y",
+              "line": 240,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 232
+        }
+      ],
+      "attributes": {
+        "Queue attributes": {
+          "All": {
+            "support": "Y",
+            "line": 248,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ApproximateNumberOfMessages": {
+            "support": "Y",
+            "line": 249,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ApproximateNumberOfMessagesDelayed": {
+            "support": "N",
+            "line": 250,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ApproximateNumberOfMessagesNotVisible": {
+            "support": "Y",
+            "line": 251,
+            "restriction_sha256": "5846bd8cca071351767df12ad4b1b5c5fc12f46eeeaff1ab31f5f057615fa6d9"
+          },
+          "ContentBasedDeduplication": {
+            "support": "Y",
+            "line": 252,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "CreatedTimestamp": {
+            "support": "Y",
+            "line": 253,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "DeduplicationScope": {
+            "support": "N",
+            "line": 254,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "DelaySeconds": {
+            "support": "N",
+            "line": 255,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "FifoQueue": {
+            "support": "Y",
+            "line": 256,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "FifoThroughputLimit": {
+            "support": "N",
+            "line": 257,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "KmsDataKeyReusePeriodSeconds": {
+            "support": "N",
+            "line": 258,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "KmsMasterKeyId": {
+            "support": "N",
+            "line": 259,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "LastModifiedTimestamp": {
+            "support": "N",
+            "line": 260,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "MaximumMessageSize": {
+            "support": "Y",
+            "line": 261,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "MessageRetentionPeriod": {
+            "support": "Y",
+            "line": 262,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "Policy": {
+            "support": "N",
+            "line": 263,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "QueueArn": {
+            "support": "Y",
+            "line": 264,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ReceiveMessageWaitTimeSeconds": {
+            "support": "Y",
+            "line": 265,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "RedriveAllowPolicy": {
+            "support": "N",
+            "line": 266,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "RedrivePolicy": {
+            "support": "Y",
+            "line": 267,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SqsManagedSseEnabled": {
+            "support": "N",
+            "line": 268,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "VisibilityTimeout": {
+            "support": "Y",
+            "line": 269,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "Message attributes": {
+          "All": {
+            "support": "Y",
+            "line": 277,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ApproximateFirstReceiveTimestamp": {
+            "support": "N",
+            "line": 278,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ApproximateReceiveCount": {
+            "support": "Y",
+            "line": 279,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "AWSTraceHeader": {
+            "support": "N",
+            "line": 280,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "MessageDeduplicationId": {
+            "support": "Y",
+            "line": 281,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "MessageGroupId": {
+            "support": "N",
+            "line": 282,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SequenceNumber": {
+            "support": "Y",
+            "line": 283,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SenderId": {
+            "support": "Y",
+            "line": 284,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SentTimestamp": {
+            "support": "Y",
+            "line": 285,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    "sns": {
+      "auth": "sns-sigv4",
+      "authority": "sns.mnq.{region}.scaleway.com",
+      "actions": [
+        {
+          "name": "CreateTopic",
+          "owner": 56,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "Attributes (map)": {
+              "support": "P",
+              "line": 24,
+              "restriction_sha256": "1d2b1e5bf8c7c08f6ecab52c1f1d2e068efe16f98317b0d123602661ff10077c"
+            },
+            "Name": {
+              "support": "Y",
+              "line": 25,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Tags.member.N (array)": {
+              "support": "N",
+              "line": 26,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "TopicArn": {
+              "support": "Y",
+              "line": 32,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 16
+        },
+        {
+          "name": "DeleteTopic",
+          "owner": 56,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "TopicArn": {
+              "support": "Y",
+              "line": 42,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 34
+        },
+        {
+          "name": "ListTopics",
+          "owner": 56,
+          "permissions": [
+            "CanPublish",
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "NextToken": {
+              "support": "N",
+              "line": 52,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "NextToken": {
+              "support": "N",
+              "line": 58,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Topics.member.N (array)": {
+              "support": "Y",
+              "line": 59,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 44
+        },
+        {
+          "name": "ListSubscriptions",
+          "owner": 56,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "NextToken": {
+              "support": "N",
+              "line": 69,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "NextToken": {
+              "support": "N",
+              "line": 75,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Subscriptions.member.N (array)": {
+              "support": "Y",
+              "line": 76,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 61
+        },
+        {
+          "name": "ListSubscriptionsByTopic",
+          "owner": 56,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "NextToken": {
+              "support": "N",
+              "line": 86,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "TopicArn": {
+              "support": "Y",
+              "line": 87,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "NextToken": {
+              "support": "N",
+              "line": 93,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Subscriptions.member.N (array)": {
+              "support": "Y",
+              "line": 94,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 78
+        },
+        {
+          "name": "Publish",
+          "owner": 56,
+          "permissions": [
+            "CanPublish"
+          ],
+          "request": {
+            "Message": {
+              "support": "Y",
+              "line": 104,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageAttributes": {
+              "support": "Y",
+              "line": 105,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageDeduplicationId": {
+              "support": "Y",
+              "line": 106,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageGroupId": {
+              "support": "N",
+              "line": 107,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "MessageStructure": {
+              "support": "N",
+              "line": 108,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "PhoneNumber": {
+              "support": "N",
+              "line": 109,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Subject": {
+              "support": "Y",
+              "line": 110,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "TargetArn": {
+              "support": "N",
+              "line": 111,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "TopicArn": {
+              "support": "Y",
+              "line": 112,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "MessageId": {
+              "support": "Y",
+              "line": 118,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "SequenceNumber": {
+              "support": "N",
+              "line": 119,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 96
+        },
+        {
+          "name": "PublishBatch",
+          "owner": 56,
+          "permissions": [
+            "CanPublish"
+          ],
+          "request": {
+            "PublishBatchRequestEntries.member.N (array)": {
+              "support": "P",
+              "line": 129,
+              "restriction_sha256": "05489bda4ddfd01b1c87cf66a994a2ff4878a6b3ff340f96bae2648349ba6ff1"
+            },
+            "TopicArn": {
+              "support": "Y",
+              "line": 130,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "Failed.member.N (array)": {
+              "support": "Y",
+              "line": 136,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Successful.member.N (array)": {
+              "support": "Y",
+              "line": 137,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 121
+        },
+        {
+          "name": "Subscribe",
+          "owner": 56,
+          "permissions": [
+            "CanReceive"
+          ],
+          "request": {
+            "Attributes (map)": {
+              "support": "P",
+              "line": 147,
+              "restriction_sha256": "34550d2d24171b57816952d0d770198d3d8024f62e07f683d6c249a62d3582ed"
+            },
+            "Endpoint": {
+              "support": "Y",
+              "line": 148,
+              "restriction_sha256": "33c9e442434db8b2332b14489d444ec6f4b3f90d2b826a8cca2a72980f4df2bd"
+            },
+            "Protocol": {
+              "support": "P",
+              "line": 149,
+              "restriction_sha256": "a26336352006db953bd53bef19ba19612527bc8840ffc0ecb1576d5222a6c96c"
+            },
+            "ReturnSubscriptionArn": {
+              "support": "Y",
+              "line": 150,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "TopicArn": {
+              "support": "Y",
+              "line": 151,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "SubscriptionArn": {
+              "support": "Y",
+              "line": 157,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 139
+        },
+        {
+          "name": "Unsubscribe",
+          "owner": 56,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "SubscriptionArn": {
+              "support": "Y",
+              "line": 167,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 159
+        },
+        {
+          "name": "GetTopicAttributes",
+          "owner": 56,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "TopicArn": {
+              "support": "Y",
+              "line": 177,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "Attributes (map)": {
+              "support": "P",
+              "line": 183,
+              "restriction_sha256": "1d2b1e5bf8c7c08f6ecab52c1f1d2e068efe16f98317b0d123602661ff10077c"
+            }
+          },
+          "line": 169
+        },
+        {
+          "name": "SetTopicAttributes",
+          "owner": 56,
+          "permissions": [
+            "CanManage"
+          ],
+          "request": {
+            "AttributeName": {
+              "support": "P",
+              "line": 193,
+              "restriction_sha256": "1d2b1e5bf8c7c08f6ecab52c1f1d2e068efe16f98317b0d123602661ff10077c"
+            },
+            "AttributeValue": {
+              "support": "Y",
+              "line": 194,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "TopicArn": {
+              "support": "Y",
+              "line": 195,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 185
+        },
+        {
+          "name": "ConfirmSubscription",
+          "owner": 56,
+          "permissions": [
+            "None"
+          ],
+          "request": {
+            "AuthenticateOnUnsubscribe": {
+              "support": "N",
+              "line": 205,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "Token": {
+              "support": "Y",
+              "line": 206,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "TopicArn": {
+              "support": "Y",
+              "line": 207,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "SubscriptionArn": {
+              "support": "Y",
+              "line": 213,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "line": 197
+        },
+        {
+          "name": "GetSubscriptionAttributes",
+          "owner": 56,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "SubscriptionArn": {
+              "support": "Y",
+              "line": 223,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {
+            "Attributes (map)": {
+              "support": "P",
+              "line": 229,
+              "restriction_sha256": "34550d2d24171b57816952d0d770198d3d8024f62e07f683d6c249a62d3582ed"
+            }
+          },
+          "line": 215
+        },
+        {
+          "name": "SetSubscriptionAttributes",
+          "owner": 56,
+          "permissions": [
+            "CanReceive",
+            "CanManage"
+          ],
+          "request": {
+            "AttributeName": {
+              "support": "P",
+              "line": 239,
+              "restriction_sha256": "34550d2d24171b57816952d0d770198d3d8024f62e07f683d6c249a62d3582ed"
+            },
+            "AttributeValue": {
+              "support": "Y",
+              "line": 240,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "SubscriptionArn": {
+              "support": "Y",
+              "line": 241,
+              "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "response": {},
+          "line": 231
+        }
+      ],
+      "attributes": {
+        "Topic attributes": {
+          "ContentBasedDeduplication": {
+            "support": "Y",
+            "line": 249,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "DeliveryPolicy": {
+            "support": "N",
+            "line": 250,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "DisplayName": {
+            "support": "N",
+            "line": 251,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "EffectiveDeliveryPolicy": {
+            "support": "N",
+            "line": 252,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "FifoTopic": {
+            "support": "Y",
+            "line": 253,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "KmsMasterKeyId": {
+            "support": "N",
+            "line": 254,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "Owner": {
+            "support": "Y",
+            "line": 255,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "Policy": {
+            "support": "N",
+            "line": 256,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SignatureVersion": {
+            "support": "N",
+            "line": 257,
+            "restriction_sha256": "e966d5105457b11ec38dd51eaaa77e6cd7212681fb49607c42f4f1ec2c39cd2a"
+          },
+          "SubscriptionsConfirmed": {
+            "support": "Y",
+            "line": 258,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SubscriptionsDeleted": {
+            "support": "Y",
+            "line": 259,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SubscriptionsPending": {
+            "support": "Y",
+            "line": 260,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "TopicArn": {
+            "support": "Y",
+            "line": 261,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "Subscription attributes": {
+          "DeliveryPolicy": {
+            "support": "N",
+            "line": 269,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "FilterPolicy": {
+            "support": "N",
+            "line": 270,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "RawMessageDelivery": {
+            "support": "N",
+            "line": 271,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "RedrivePolicy": {
+            "support": "N",
+            "line": 272,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "SubscriptionRoleArn": {
+            "support": "N",
+            "line": 273,
+            "restriction_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      }
+    },
+    "cockpit": {
+      "auth": "cockpit-token",
+      "endpoints": [
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/api/v1/push",
+          "line": 46,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/otlp/v1/metrics",
+          "line": 47,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/query",
+          "line": 52,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/query",
+          "line": 52,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/query_range",
+          "line": 53,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/query_range",
+          "line": 53,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/query_exemplars",
+          "line": 54,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/query_exemplars",
+          "line": 54,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/series",
+          "line": 55,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/series",
+          "line": 55,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/labels",
+          "line": 56,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/labels",
+          "line": 56,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/label/*",
+          "line": 57,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/label/*",
+          "line": 57,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/metadata",
+          "line": 58,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/metadata",
+          "line": 58,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/read",
+          "line": 59,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/read",
+          "line": 59,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/status/buildinfo",
+          "line": 60,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/status/buildinfo",
+          "line": 60,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/federate",
+          "line": 65,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/rules",
+          "line": 77,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/rules",
+          "line": 77,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "DELETE",
+          "path": "/prometheus/api/v1/rules",
+          "line": 77,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/api/v1/alerts",
+          "line": 78,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/api/v1/alerts",
+          "line": 78,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "DELETE",
+          "path": "/prometheus/api/v1/alerts",
+          "line": 78,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/config/v1/rules",
+          "line": 79,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/config/v1/rules",
+          "line": 79,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "DELETE",
+          "path": "/prometheus/config/v1/rules",
+          "line": 79,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "GET",
+          "path": "/prometheus/config/v1/rules/*",
+          "line": 80,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "POST",
+          "path": "/prometheus/config/v1/rules/*",
+          "line": 80,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "metrics",
+          "method": "DELETE",
+          "path": "/prometheus/config/v1/rules/*",
+          "line": 80,
+          "authority": "https://<data-source-id>.metrics.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/push",
+          "line": 98,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/otlp/v1/logs",
+          "line": 99,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/query",
+          "line": 104,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/query",
+          "line": 104,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/query_range",
+          "line": 105,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/query_range",
+          "line": 105,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/labels",
+          "line": 106,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/labels",
+          "line": 106,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/label",
+          "line": 107,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/label",
+          "line": 107,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/label/*",
+          "line": 108,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/label/*",
+          "line": 108,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/tail",
+          "line": 109,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/tail",
+          "line": 109,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/series",
+          "line": 110,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/series",
+          "line": 110,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/rules",
+          "line": 115,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/rules",
+          "line": 115,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "DELETE",
+          "path": "/loki/api/v1/rules",
+          "line": 115,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/loki/api/v1/rules/*",
+          "line": 116,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/loki/api/v1/rules/*",
+          "line": 116,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "DELETE",
+          "path": "/loki/api/v1/rules/*",
+          "line": 116,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/api/prom/rules",
+          "line": 117,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/api/prom/rules",
+          "line": 117,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "DELETE",
+          "path": "/api/prom/rules",
+          "line": 117,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/api/prom/rules/*",
+          "line": 118,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/api/prom/rules/*",
+          "line": 118,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "DELETE",
+          "path": "/api/prom/rules/*",
+          "line": 118,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/prometheus/api/v1/rules",
+          "line": 119,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/prometheus/api/v1/rules",
+          "line": 119,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "DELETE",
+          "path": "/prometheus/api/v1/rules",
+          "line": 119,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "GET",
+          "path": "/prometheus/api/v1/alerts",
+          "line": 120,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "POST",
+          "path": "/prometheus/api/v1/alerts",
+          "line": 120,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "logs",
+          "method": "DELETE",
+          "path": "/prometheus/api/v1/alerts",
+          "line": 120,
+          "authority": "https://<data-source-id>.logs.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "traces",
+          "method": "POST",
+          "path": "/otlp/v1/traces",
+          "line": 134,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "traces",
+          "method": "POST",
+          "path": "/opentelemetry.proto.collector.trace.v1.TraceService/Export",
+          "line": 135,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "traces",
+          "method": "POST",
+          "path": "/jaeger",
+          "line": 136,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "traces",
+          "method": "POST",
+          "path": "/zipkin",
+          "line": 137,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 66
+        },
+        {
+          "kind": "traces",
+          "method": "GET",
+          "path": "/api/echo",
+          "line": 142,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "traces",
+          "method": "GET",
+          "path": "/api/traces/*",
+          "line": 143,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "traces",
+          "method": "GET",
+          "path": "/api/search",
+          "line": 144,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "traces",
+          "method": "GET",
+          "path": "/api/search/tags",
+          "line": 145,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "traces",
+          "method": "GET",
+          "path": "/api/v2/search/tags",
+          "line": 146,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "traces",
+          "method": "GET",
+          "path": "/api/search/tag/*/values",
+          "line": 147,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "traces",
+          "method": "GET",
+          "path": "/api/v2/search/tag/*/values",
+          "line": 148,
+          "authority": "https://<data-source-id>.traces.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "alertmanager",
+          "method": "GET",
+          "path": "/alertmanager/*",
+          "line": 166,
+          "authority": "https://<alert-manager-id>.alertmanager.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "alertmanager",
+          "method": "POST",
+          "path": "/alertmanager/*",
+          "line": 166,
+          "authority": "https://<alert-manager-id>.alertmanager.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "alertmanager",
+          "method": "DELETE",
+          "path": "/alertmanager/*",
+          "line": 166,
+          "authority": "https://<alert-manager-id>.alertmanager.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "alertmanager",
+          "method": "GET",
+          "path": "/api/v1/alerts",
+          "line": 167,
+          "authority": "https://<alert-manager-id>.alertmanager.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "alertmanager",
+          "method": "POST",
+          "path": "/api/v1/alerts",
+          "line": 167,
+          "authority": "https://<alert-manager-id>.alertmanager.cockpit.<region>.scw.cloud",
+          "owner": 65
+        },
+        {
+          "kind": "alertmanager",
+          "method": "DELETE",
+          "path": "/api/v1/alerts",
+          "line": 167,
+          "authority": "https://<alert-manager-id>.alertmanager.cockpit.<region>.scw.cloud",
+          "owner": 65
+        }
+      ]
+    },
+    "registry": {
+      "auth": "registry-login",
+      "authority": "rg.{region}.scw.cloud",
+      "endpoints": [
+        {
+          "standard": "1",
+          "methods": [
+            "GET"
+          ],
+          "uri": "/v2/",
+          "owner": 29,
+          "status": "push-pull"
+        },
+        {
+          "standard": "2",
+          "methods": [
+            "GET",
+            "HEAD"
+          ],
+          "uri": "/v2/<name>/blobs/<digest>",
+          "owner": 29,
+          "status": "push-pull"
+        },
+        {
+          "standard": "3",
+          "methods": [
+            "GET",
+            "HEAD"
+          ],
+          "uri": "/v2/<name>/manifests/<reference>",
+          "owner": 29,
+          "status": "push-pull"
+        },
+        {
+          "standard": "4a",
+          "methods": [
+            "POST"
+          ],
+          "uri": "/v2/<name>/blobs/uploads/",
+          "owner": 29,
+          "status": "push-pull"
+        },
+        {
+          "standard": "4b",
+          "methods": [
+            "POST"
+          ],
+          "uri": "/v2/<name>/blobs/uploads/?digest=<digest>",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "5",
+          "methods": [
+            "PATCH"
+          ],
+          "uri": "/v2/<name>/blobs/uploads/<reference>",
+          "owner": 29,
+          "status": "push-pull"
+        },
+        {
+          "standard": "6",
+          "methods": [
+            "PUT"
+          ],
+          "uri": "/v2/<name>/blobs/uploads/<reference>?digest=<digest>",
+          "owner": 29,
+          "status": "push-pull"
+        },
+        {
+          "standard": "7",
+          "methods": [
+            "PUT"
+          ],
+          "uri": "/v2/<name>/manifests/<reference>",
+          "owner": 29,
+          "status": "push-pull"
+        },
+        {
+          "standard": "8a",
+          "methods": [
+            "GET"
+          ],
+          "uri": "/v2/<name>/tags/list",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "8b",
+          "methods": [
+            "GET"
+          ],
+          "uri": "/v2/<name>/tags/list?n=<integer>&last=<tagname>",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "9",
+          "methods": [
+            "DELETE"
+          ],
+          "uri": "/v2/<name>/manifests/<reference>",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "10",
+          "methods": [
+            "DELETE"
+          ],
+          "uri": "/v2/<name>/blobs/<digest>",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "11",
+          "methods": [
+            "POST"
+          ],
+          "uri": "/v2/<name>/blobs/uploads/?mount=<digest>&from=<other_name>",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "12a",
+          "methods": [
+            "GET"
+          ],
+          "uri": "/v2/<name>/referrers/<digest>",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "12b",
+          "methods": [
+            "GET"
+          ],
+          "uri": "/v2/<name>/referrers/<digest>?artifactType=<artifactType>",
+          "owner": null,
+          "status": "upstream-only"
+        },
+        {
+          "standard": "13",
+          "methods": [
+            "GET"
+          ],
+          "uri": "/v2/<name>/blobs/uploads/<reference>",
+          "owner": null,
+          "status": "upstream-only"
+        }
+      ]
+    },
+    "generative": {
+      "auth": "bearer",
+      "authority": "api.scaleway.ai",
+      "schema": {
+        "url": "https://www.scaleway.com/en/developers/api/generative-apis/v1/schema.yml",
+        "sha256": "19ddcea3de98788810ffc788ff84b456d11b722635260fdc1036498e6d846fbe",
+        "size_bytes": 85700
+      },
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/v1/models",
+          "operation_id": "listModels",
+          "owner": 72
+        },
+        {
+          "method": "POST",
+          "path": "/{project_id}/v1/audio/transcriptions",
+          "operation_id": "createAudioTranscription",
+          "owner": 73
+        },
+        {
+          "method": "GET",
+          "path": "/{project_id}/v1/batches",
+          "operation_id": "listBatch",
+          "owner": 73
+        },
+        {
+          "method": "POST",
+          "path": "/{project_id}/v1/batches",
+          "operation_id": "createBatch",
+          "owner": 73
+        },
+        {
+          "method": "DELETE",
+          "path": "/{project_id}/v1/batches/{batch_id}",
+          "operation_id": "deleteBatch",
+          "owner": 73
+        },
+        {
+          "method": "GET",
+          "path": "/{project_id}/v1/batches/{batch_id}",
+          "operation_id": "getBatch",
+          "owner": 73
+        },
+        {
+          "method": "POST",
+          "path": "/{project_id}/v1/batches/{batch_id}/cancel",
+          "operation_id": "cancelBatch",
+          "owner": 73
+        },
+        {
+          "method": "POST",
+          "path": "/{project_id}/v1/chat/completions",
+          "operation_id": "createChatCompletion",
+          "owner": 72
+        },
+        {
+          "method": "POST",
+          "path": "/{project_id}/v1/embeddings",
+          "operation_id": "createEmbedding",
+          "owner": 72
+        },
+        {
+          "method": "POST",
+          "path": "/{project_id}/v1/rerank",
+          "operation_id": "createRerank",
+          "owner": 72
+        },
+        {
+          "method": "POST",
+          "path": "/{project_id}/v1/responses",
+          "operation_id": "createResponse",
+          "owner": 72
+        }
+      ],
+      "stream_owner": 74,
+      "unsupported": [
+        "/v1/completions"
+      ]
+    }
+  },
+  "observed_at": "2026-12-28T07:59:15+00:00"
+}
