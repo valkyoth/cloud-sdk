@@ -1,14 +1,13 @@
 //! Collect successful protocol handoffs on the thread driving the offline fixtures.
 
-extern crate std;
-
+use crate::std as test_std;
 use alloc::collections::BTreeSet;
 use cloud_sdk::{Method, operation::OperationId};
 use core::cell::RefCell;
 
 type Hit = (&'static str, &'static str, &'static str);
 
-std::thread_local! {
+test_std::thread_local! {
     static HITS: RefCell<BTreeSet<Hit>> = const { RefCell::new(BTreeSet::new()) };
 }
 

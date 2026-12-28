@@ -25,6 +25,7 @@ for root in crates/*/src/lib.rs; do
     fi
     if ! awk '
         /^#\[cfg\(feature = "std"\)\]$/ { guarded = 1; next }
+        /^#\[cfg\(any\(test, feature = "std"\)\)\]$/ { guarded = 1; next }
         /extern crate std;/ {
             if (!guarded) {
                 print FILENAME ":" FNR ": unguarded extern crate std" > "/dev/stderr"
