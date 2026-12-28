@@ -13,11 +13,13 @@ mod environment;
 mod functions;
 mod hooks;
 mod image;
+mod jobs;
 mod observe;
 mod result;
 mod review;
 mod validate;
 pub use containers::{ContainerChange, ContainerPolicy, Target, TriggerSource};
+pub use jobs::{JobChange, JobPolicy, JobSecret, Mount, RunOutcome, RunState, Schedule};
 pub use observe::Deployment;
 pub use review::{
     Change, Environment, Events, Policy, Recipient, Redeploy, SecretEdit, ServerlessReview, Track,
@@ -31,6 +33,12 @@ fn action(spec: &Spec) -> Result<(Track, &'static str)> {
         (44, "containers", ApiVersion::V1) => (Track::ContainersV1, "containers/v1/Api/"),
         (44, "containers", ApiVersion::V1Beta1) => {
             (Track::ContainersBeta1, "containers/v1beta1/Api/")
+        }
+        (45, "serverless-jobs", ApiVersion::V1Alpha1) => {
+            (Track::JobsAlpha1, "serverless_jobs/v1alpha1/Api/")
+        }
+        (45, "serverless-jobs", ApiVersion::V1Alpha2) => {
+            (Track::JobsAlpha2, "serverless_jobs/v1alpha2/Api/")
         }
         _ => return Err(ContractError::Route),
     };
@@ -65,6 +73,7 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _intent: Intent<'_>) -> Resul
     match track {
         Track::FunctionsBeta1 => functions::request(s, track, op),
         Track::ContainersV1 | Track::ContainersBeta1 => containers::request(s, track, op),
+        Track::JobsAlpha1 | Track::JobsAlpha2 => jobs::request(s, track, op),
     }
 }
 
@@ -73,5 +82,6 @@ pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> 
     match track {
         Track::FunctionsBeta1 => functions::response(s, track, op, data),
         Track::ContainersV1 | Track::ContainersBeta1 => containers::response(s, track, op, data),
+        Track::JobsAlpha1 | Track::JobsAlpha2 => jobs::response(s, track, op, data),
     }
 }

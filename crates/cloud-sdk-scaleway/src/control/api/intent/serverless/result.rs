@@ -37,7 +37,17 @@ pub(super) fn parent(s: Subject<'_>, data: &Value, field: &str) -> Result<()> {
 }
 
 pub(super) fn entity(s: Subject<'_>, data: &Value, path: &str, kind: &str) -> Result<()> {
-    let key = data.required("id")?;
+    entity_key(s, data, path, kind, "id")
+}
+
+pub(super) fn entity_key(
+    s: Subject<'_>,
+    data: &Value,
+    path: &str,
+    kind: &str,
+    key: &str,
+) -> Result<()> {
+    let key = data.required(key)?;
     key.with_text(id)??;
     if let Some(expected) = s.path(path) {
         echo(key, expected)?;

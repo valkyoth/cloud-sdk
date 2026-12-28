@@ -51,6 +51,8 @@ pub mod registry;
 pub mod s2s_vpn;
 /// search contracts.
 pub mod search;
+/// serverless jobs contracts.
+pub mod serverless_jobs;
 /// vpc contracts.
 pub mod vpc;
 /// vpc gw contracts.

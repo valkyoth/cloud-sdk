@@ -13,4 +13,11 @@ REQUIRED = {
     "containers/v1beta1/Api/CreateToken": "expires_at",
     "containers/v1/Api/CreateContainer": "privacy",
     "containers/v1/Api/CreateTrigger": "destination_config",
+    # C45. Bound duration and repetitions explicitly. Alpha2 has a
+    # separate recurring trigger resource in addition to definition cron.
+    "serverless_jobs/v1alpha1/Api/CreateJobDefinition": "job_timeout",
+    "serverless_jobs/v1alpha2/Api/CreateJobDefinition": "job_timeout",
+    "serverless_jobs/v1alpha1/Api/StartJobDefinition": "replicas",
+    "serverless_jobs/v1alpha2/Api/StartJobDefinition": "replicas",
+    "serverless_jobs/v1alpha2/Api/CreateTrigger": "cron_config",
 }

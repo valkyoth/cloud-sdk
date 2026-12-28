@@ -11,6 +11,10 @@ pub enum Track {
     ContainersBeta1,
     /// Containers v1.
     ContainersV1,
+    /// Jobs v1alpha1 with nested secret routes.
+    JobsAlpha1,
+    /// Jobs v1alpha2 with independent secret and trigger routes.
+    JobsAlpha2,
 }
 
 /// Borrowed evidence; the default permits no changes.
@@ -121,6 +125,8 @@ pub enum Events<'a> {
 #[derive(Clone, Copy)]
 #[non_exhaustive]
 pub enum Change<'a> {
+    /// Serverless Jobs change, including recurring and repeated execution.
+    Job(JobChange<'a>),
     /// Container deployment or GA routing policy.
     Container(ContainerChange<'a>),
     /// Create a namespace with these shared environment keys.

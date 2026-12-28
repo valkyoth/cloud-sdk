@@ -71,7 +71,7 @@ contracts! {
     39..=40 => dedicated,
     41 => apple,
     42 => kube,
-    43..=44 => serverless,
+    43..=45 => serverless,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.

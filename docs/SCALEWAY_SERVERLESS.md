@@ -178,3 +178,77 @@ Use `deployment()` on the returned resource and reconcile asynchronously.
   base64 PEM content. It is not a raw download. Only framing is checked;
   authenticate the certificate independently before trusting it. No trust
   store changes, URL following or file writes occur.
+
+## Jobs
+
+The `control::serverless_jobs` module has [14 v1alpha1 operations](https://www.scaleway.com/en/developers/api/serverless-jobs/v1alpha1/schema.yml)
+and [19 v1alpha2 operations](https://www.scaleway.com/en/developers/api/serverless-jobs/v1alpha2/schema.yml).
+The URL service is `serverless-jobs`. Both tracks use regional control
+authentication only. There is no invocation endpoint, image pull, Secret
+Manager value retrieval, log fetch or storage transfer. Writes use JSON
+(including `{}` for stop); deletes require an empty 204. A deletion
+acknowledgment is not a representation or proof that dependent work stopped.
+
+```rust
+# use cloud_sdk::transport::BoundTransport;
+# use cloud_sdk_scaleway::control::{ContractError, ControlClient};
+# use cloud_sdk_scaleway::identity::{ProjectId, Region, ResourceId};
+# fn stage_job<T: BoundTransport>(
+#     client: &ControlClient<'_, T>, project: ProjectId<'_>, region: Region,
+#     definition: &str, observed_definition: ResourceId<'_>, checked_retries: u32,
+# ) -> Result<(), ContractError> {
+use cloud_sdk_scaleway::control::{Intent, serverless_jobs::v1alpha2::api::StartJobDefinition};
+use cloud_sdk_scaleway::control::serverless::{Change, JobChange, Track};
+
+let request = StartJobDefinition::request(definition, 2)?
+    .with(StartJobDefinition::ARGS, &["reports"])?;
+let review = Change::Job(JobChange::Start {
+    definition: observed_definition, replicas: 2, retries: checked_retries,
+    variables: None,
+});
+let intent = Intent::default().sensitive()
+    .serverless(project, region, Track::JobsAlpha2, &review);
+let prepared = client.prepare(&request, intent)?;
+# let _ = prepared;
+# Ok(())
+# }
+```
+
+1. Refresh the definition and check project, image, secret references,
+   network, command, existing schedules and retry settings independently.
+   Bind `JobChange::Create` or `Update` to an exact `JobPolicy`. Creation
+   takes an explicit `job_timeout` (positive through 86,400 seconds).
+   Local bounds are 1 to 16,000 CPU units, 128 to 32,768 MiB memory and
+   1 to 1,048,576 MiB storage when set. Alpha2 requires storage and uses
+   mvCPU. Check actual provider offerings separately. Both tracks accept
+   definition cron; specify both expression and timezone. Alpha2 also has
+   separate recurring triggers: inventory both to avoid duplicate charges.
+   Review the full cadence, timezone transitions and concurrency. The SDK
+   checks syntax, not timezone existence or the next execution time.
+2. Review every argument and environment value in private. Alpha1 uses
+   `command`. Alpha2 can use `startup_command` and `args`; never mix the
+   startup array with the deprecated command. The service can expand
+   environment and secret data in arguments. Do not log them. Plain
+   environment overrides are bound by key and checked against the response.
+3. Use `JobChange::Attach` with ordered `JobSecret` references. Pin a
+   positive numeric manager version and either a file path inside the job
+   or a variable name. Batches allow 1 through 64 distinct destinations.
+   Match returned references by mount, independently of order. Lists of
+   secrets must be complete, not paginated. Alpha1 nests references under
+   the definition; alpha2 uses standalone reference IDs, including for
+   unlinking. Check the owning definition immediately before an ID-only
+   operation. `Detach` does not delete the Secret Manager object.
+4. Review the exact replica count and provider retry allowance. Alpha1
+   uses zero retries. Alpha2 permits at most 10 per replica, with a local
+   ceiling of 100 total attempts per start. This is a local review limit,
+   not a remote quota or a limit on future cron firings. No SDK retry
+   occurs. Validate all returned run IDs. A partial batch or decode error
+   can follow an actual launch. Reconcile with `ListJobRuns` filtered by
+   project or definition and check each run independently.
+5. For cancellation, bind `JobChange::Stop` to a freshly observed active
+   `run_state()`, definition and run ID. Keep the delivery record. After
+   dispatch, recheck `GetJobRun`. `run_outcome()` stays `Unconfirmed` until
+   sufficient terminal evidence exists. Alpha1 `canceled` or alpha2
+   `interrupted` needs a termination timestamp; `interrupting` is pending.
+   Success needs termination and exit code zero. Normal completion or
+   failure may race a stop. Never replay a stop based solely on a timeout.
