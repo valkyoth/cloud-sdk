@@ -61,6 +61,41 @@ impl Cidr {
     pub fn overlaps(self, other: Self) -> bool {
         self.contains(other) || other.contains(self)
     }
+
+    pub fn default_route(self) -> bool {
+        self.host
+            == if self.ip.is_ipv4() {
+                u128::from(u32::MAX)
+            } else {
+                u128::MAX
+            }
+    }
+
+    pub fn usable(self, addr: IpAddr) -> bool {
+        let host = bits(addr) & self.host;
+        self.matches(addr) && host != 0 && (addr.is_ipv6() || host != self.host)
+    }
+
+    // Conservative custom prefixes: no public, loopback, link-local,
+    // multicast or provider-reserved address space. The console's size
+    // selector is not evidence of an additional API length constraint.
+    pub fn private(self) -> Result<()> {
+        let valid = match self.ip {
+            IpAddr::V4(v) => {
+                v.is_private()
+                    && self.host >= 3
+                    && core::net::Ipv4Addr::from_bits(
+                        v.to_bits() | u32::try_from(self.host).map_err(|_| ContractError::Value)?,
+                    )
+                    .is_private()
+            }
+            IpAddr::V6(v) => v.is_unique_local() && self.host == u128::from(u64::MAX),
+        };
+        if !valid {
+            return Err(ContractError::Value);
+        }
+        Ok(())
+    }
 }
 
 pub(super) fn mac(text: &str) -> Result<[u8; 6]> {

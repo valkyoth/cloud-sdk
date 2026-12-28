@@ -4,7 +4,58 @@ use super::*;
 use crate::identity::Region;
 use alloc::{format, string::String};
 
+mod faults;
 mod rejected;
+mod reservations;
+mod traffic;
+mod updates;
+
+fn approve(change: VpcChange<'_>) -> Case<'_> {
+    Case {
+        intent: cx().intent.vpc_change(project(), Region::FrPar, change),
+        ..cx()
+    }
+}
+
+fn observed_vpc(data: &str) -> Result<ControlResponse<GetVPC>> {
+    Ok(cx().exchange(
+        GetVPC::request(VPC_ID)?,
+        Method::Get,
+        &format!("{V}/vpcs/{VPC_ID}"),
+        None,
+        data,
+    ))
+}
+
+fn observed_network(data: &str) -> Result<ControlResponse<GetPrivateNetwork>> {
+    Ok(cx().exchange(
+        GetPrivateNetwork::request(PN)?,
+        Method::Get,
+        &format!("{V}/private-networks/{PN}"),
+        None,
+        data,
+    ))
+}
+
+fn observed_route(data: &str) -> Result<ControlResponse<GetRoute>> {
+    Ok(cx().exchange(
+        GetRoute::request(ROUTE)?,
+        Method::Get,
+        &format!("{V}/routes/{ROUTE}"),
+        None,
+        data,
+    ))
+}
+
+fn observed_ip(data: &str) -> Result<ControlResponse<GetIP>> {
+    Ok(cx().exchange(
+        GetIP::request(IP_ID)?,
+        Method::Get,
+        &format!("{I}/{IP_ID}"),
+        None,
+        data,
+    ))
+}
 
 const VPC_ID: &str = "33333333-3333-4333-8333-333333333333";
 const PN: &str = "44444444-4444-4444-8444-444444444444";

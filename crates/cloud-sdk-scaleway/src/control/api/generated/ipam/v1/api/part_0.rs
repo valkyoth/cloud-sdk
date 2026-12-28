@@ -95,3 +95,157 @@ sdk::define::operation! { GetIP => super::IP, sdk::schema::Spec {
     risk: sdk::Risk::Read, precondition: false,
     sensitive_read: true, experimental: false,
 } }
+
+sdk::define::model! { ReleaseIPSet, "ipam/v1/Api/ReleaseIPSet (Destructive).", &[], &[], false;
+    IP_IDS: sdk::Array<sdk::Text> = ("ip_ids", Body, true, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body ip_ids (required). (UUID format)");
+}
+sdk::define::constructor! { ReleaseIPSet, request; ip_ids: sdk::Array<sdk::Text> = IP_IDS }
+
+// ipam/v1/Api/ReleaseIPSet 31daf966f7e5986736331d80afae508ff29742b1b90e1d8ce4011133d4d6a520
+sdk::define::operation! { ReleaseIPSet => super::Empty, sdk::schema::Spec {
+    key: "ipam/v1/Api/ReleaseIPSet", owner: 31, operation: cloud_sdk::operation_id!("ipam_v1_api_release_ip_set"),
+    service: cloud_sdk::service_id!("ipam"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/ipam/v1/regions/{region}/ip-sets/release",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { SourceInput, "scaleway.ipam.v1.Source", &[], &[&["zonal","private_network_id","subnet_id","vpc_id","regional"]], false;
+    ZONAL: sdk::Text = ("zonal", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body zonal. Zone the IP lives in if the IP is a public zoned IP.");
+    PRIVATE_NETWORK_ID: sdk::Text = ("private_network_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body private_network_id. Private Network the IP lives in if the IP is a private IP.");
+    SUBNET_ID: sdk::Text = ("subnet_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body subnet_id. Private Network subnet the IP lives in if the IP is a private IP in a Private Network.");
+    VPC_ID: sdk::Text = ("vpc_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body vpc_id. Precisely one of zonal, private_network_id, subnet_id, vpc_id, regional can be set.");
+    REGIONAL: bool = ("regional", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Boolean) }, "Body regional. Defines whether the IP is a public regional IP.");
+}
+sdk::define::constructor! { SourceInput, object;  }
+
+sdk::define::model! { CustomResource, "scaleway.ipam.v1.CustomResource", &[], &[], false;
+    MAC_ADDRESS: sdk::Text = ("mac_address", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body mac_address. MAC address of the custom resource.");
+    NAME: sdk::Text = ("name", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body name. Name of the custom resource.");
+}
+sdk::define::constructor! { CustomResource, object;  }
+
+sdk::define::model! { BookIP, "Reserve a new IP (Mutation).", &[], &[], false;
+    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Scaleway Project in which to create the IP.");
+    SOURCE: sdk::Object<super::SourceInput> = ("source", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::SourceInput as sdk::schema::Sealed>::definition)), "Body source (required). Source in which to reserve the IP. Not all sources are available for reservation.");
+    IS_IPV6: bool = ("is_ipv6", Body, false, sdk::Rule::new(sdk::schema::Kind::Boolean), "Body is_ipv6. Request an IPv6 instead of an IPv4.");
+    ADDRESS: sdk::Text = ("address", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body address. Request this specific IP address in the specified source pool.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags for the IP.");
+    RESOURCE: sdk::Object<super::CustomResource> = ("resource", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::CustomResource as sdk::schema::Sealed>::definition)), "Body resource.");
+}
+sdk::define::constructor! { BookIP, request; project_id: sdk::Text = PROJECT_ID, source: sdk::Object<super::SourceInput> = SOURCE }
+
+// ipam/v1/Api/BookIP 7bb8fb46fbf7584ac0b2c92c4a75b61d5213a468f3d55870daeb16ac59c277de
+sdk::define::operation! { BookIP => super::IP, sdk::schema::Spec {
+    key: "ipam/v1/Api/BookIP", owner: 31, operation: cloud_sdk::operation_id!("ipam_v1_api_book_ip"),
+    service: cloud_sdk::service_id!("ipam"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/ipam/v1/regions/{region}/ips",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: false,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { ReleaseIP, "Release an IP (Destructive).", &[], &[], false;
+    IP_ID: sdk::Text = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path ip_id (required). IP ID. (UUID format)");
+}
+sdk::define::constructor! { ReleaseIP, request; ip_id: sdk::Text = IP_ID }
+
+// ipam/v1/Api/ReleaseIP f8d784c1bff9a54ee8e772c1d81cc281b082d2b7b06ba376f31c6f5138ab05c9
+sdk::define::operation! { ReleaseIP => super::Empty, sdk::schema::Spec {
+    key: "ipam/v1/Api/ReleaseIP", owner: 31, operation: cloud_sdk::operation_id!("ipam_v1_api_release_ip"),
+    service: cloud_sdk::service_id!("ipam"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Delete, template: "/ipam/v1/regions/{region}/ips/{ip_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { ReverseInput, "scaleway.ipam.v1.Reverse", &[], &[], false;
+    HOSTNAME: sdk::Text = ("hostname", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body hostname. Reverse domain name.");
+    ADDRESS: sdk::Text = ("address", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body address. IP corresponding to the hostname. (IP address)");
+}
+sdk::define::constructor! { ReverseInput, object;  }
+
+sdk::define::model! { UpdateIP, "Update an IP (Destructive).", &[], &[], false;
+    IP_ID: sdk::Text = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path ip_id (required). IP ID. (UUID format)");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. Tags for the IP.");
+    REVERSES: sdk::Array<sdk::Object<super::ReverseInput>> = ("reverses", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::Object(<super::ReverseInput as sdk::schema::Sealed>::definition)))), "Body reverses. Array of reverse domain names associated with an IP in the subnet of the current IP.");
+}
+sdk::define::constructor! { UpdateIP, request; ip_id: sdk::Text = IP_ID }
+
+// ipam/v1/Api/UpdateIP 01df6b9dc08dc0a86b96b12e397200182b436ac1788253e4dbcdeb08ceb2afce
+sdk::define::operation! { UpdateIP => super::IP, sdk::schema::Spec {
+    key: "ipam/v1/Api/UpdateIP", owner: 31, operation: cloud_sdk::operation_id!("ipam_v1_api_update_ip"),
+    service: cloud_sdk::service_id!("ipam"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Patch, template: "/ipam/v1/regions/{region}/ips/{ip_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { AttachIP, "Attach private IP to custom resource (Mutation).", &[], &[], false;
+    IP_ID: sdk::Text = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path ip_id (required). IP ID. (UUID format)");
+    RESOURCE: sdk::Object<super::CustomResource> = ("resource", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::CustomResource as sdk::schema::Sealed>::definition)), "Body resource (required). Custom resource to be attached to the IP.");
+}
+sdk::define::constructor! { AttachIP, request; ip_id: sdk::Text = IP_ID, resource: sdk::Object<super::CustomResource> = RESOURCE }
+
+// ipam/v1/Api/AttachIP 070660d19b658433a992a9dcc92d74825f6e208f27ddac63c225efd55702b426
+sdk::define::operation! { AttachIP => super::IP, sdk::schema::Spec {
+    key: "ipam/v1/Api/AttachIP", owner: 31, operation: cloud_sdk::operation_id!("ipam_v1_api_attach_ip"),
+    service: cloud_sdk::service_id!("ipam"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/ipam/v1/regions/{region}/ips/{ip_id}/attach",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { DetachIP, "Detach private IP from a custom resource (Destructive).", &[], &[], false;
+    IP_ID: sdk::Text = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path ip_id (required). IP ID. (UUID format)");
+    RESOURCE: sdk::Object<super::CustomResource> = ("resource", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::CustomResource as sdk::schema::Sealed>::definition)), "Body resource (required). Custom resource currently attached to the IP.");
+}
+sdk::define::constructor! { DetachIP, request; ip_id: sdk::Text = IP_ID, resource: sdk::Object<super::CustomResource> = RESOURCE }
+
+// ipam/v1/Api/DetachIP 6417f61df49ddc842d33dd25ed2e7aa064901e45952a6ccb58bcbbdaf3079487
+sdk::define::operation! { DetachIP => super::IP, sdk::schema::Spec {
+    key: "ipam/v1/Api/DetachIP", owner: 31, operation: cloud_sdk::operation_id!("ipam_v1_api_detach_ip"),
+    service: cloud_sdk::service_id!("ipam"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/ipam/v1/regions/{region}/ips/{ip_id}/detach",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { MoveIP, "Move private IP to a custom resource (Destructive).", &[], &[], false;
+    IP_ID: sdk::Text = ("ip_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path ip_id (required). IP ID. (UUID format)");
+    FROM_RESOURCE: sdk::Object<super::CustomResource> = ("from_resource", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::CustomResource as sdk::schema::Sealed>::definition)), "Body from_resource (required). Custom resource currently attached to the IP.");
+    TO_RESOURCE: sdk::Object<super::CustomResource> = ("to_resource", Body, true, sdk::Rule::new(sdk::schema::Kind::Object(<super::CustomResource as sdk::schema::Sealed>::definition)), "Body to_resource (required). Custom resource to be attached to the IP.");
+}
+sdk::define::constructor! { MoveIP, request; ip_id: sdk::Text = IP_ID, from_resource: sdk::Object<super::CustomResource> = FROM_RESOURCE, to_resource: sdk::Object<super::CustomResource> = TO_RESOURCE }
+
+// ipam/v1/Api/MoveIP c77d1a8743be302970cd56acadee54f4c78c7a55c96255043df438e9a95c1bc7
+sdk::define::operation! { MoveIP => super::IP, sdk::schema::Spec {
+    key: "ipam/v1/Api/MoveIP", owner: 31, operation: cloud_sdk::operation_id!("ipam_v1_api_move_ip"),
+    service: cloud_sdk::service_id!("ipam"), version: sdk::ApiVersion::V1,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/ipam/v1/regions/{region}/ips/{ip_id}/move",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }

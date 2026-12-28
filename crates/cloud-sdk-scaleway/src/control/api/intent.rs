@@ -7,6 +7,7 @@ pub mod images;
 mod storage;
 mod vpc;
 pub use storage::{StorageChange, StorageReview, StorageState};
+pub use vpc::VpcChange;
 mod commercial;
 mod compute;
 pub use compute::{ComputeEffect, ComputeIntent, ServerPower};
@@ -45,7 +46,7 @@ contracts! {
     18..=20 => compute,
     21..=22 => storage,
     28 => images,
-    30 => vpc,
+    30..=31 => vpc,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -84,6 +85,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Vpc(vpc::Review<'a>),
     Images(images::RegistryReview<'a>),
     Storage(&'a StorageReview<'a>),
     Removal(ProjectRemoval<'a>),

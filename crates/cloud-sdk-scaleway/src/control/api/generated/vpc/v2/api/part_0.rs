@@ -408,3 +408,67 @@ sdk::define::model! { AclRule, "scaleway.vpc.v2.AclRule", &[], &[], false;
     ACTION: sdk::Text = ("action", Body, true, sdk::Rule { choices: &["unknown_action","accept","drop"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body action (required). Policy to apply to the packet.");
     DESCRIPTION: sdk::Text = ("description", Body, true, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body description (required). Rule description.");
 }
+
+sdk::define::model! { CreateIngressRule, "Create an ingress rule (Mutation).", &[], &[], false;
+    VPC_ID: sdk::Text = ("vpc_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body vpc_id (required). ID of the VPC this rule will belong to. (UUID format)");
+    SOURCE: sdk::Text = ("source", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body source (required). Source network to match ingress traffic on. Can be IPv6 or IPv4. (IP network)");
+    NEXTHOP_RESOURCE_IP: sdk::Text = ("nexthop_resource_ip", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body nexthop_resource_ip (required). IP of the local resource to redirect ingress traffic to. IP version must be consistent with the source network. (IP address)");
+    NEXTHOP_PRIVATE_NETWORK_ID: sdk::Text = ("nexthop_private_network_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body nexthop_private_network_id (required). ID of the Private Network the destination resource is in. (UUID format)");
+    DESCRIPTION: sdk::Text = ("description", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body description. Description for this ingress rule.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags for this ingress rule.");
+}
+sdk::define::constructor! { CreateIngressRule, request; vpc_id: sdk::Text = VPC_ID, source: sdk::Text = SOURCE, nexthop_resource_ip: sdk::Text = NEXTHOP_RESOURCE_IP, nexthop_private_network_id: sdk::Text = NEXTHOP_PRIVATE_NETWORK_ID }
+
+// vpc/v2/Api/CreateIngressRule 7c9b6467e0b6b7fd409c577eeb21eb80a07243b44cd96ae613cdf5ce4775f844
+sdk::define::operation! { CreateIngressRule => super::IngressRule, sdk::schema::Spec {
+    key: "vpc/v2/Api/CreateIngressRule", owner: 31, operation: cloud_sdk::operation_id!("vpc_v2_api_create_ingress_rule"),
+    service: cloud_sdk::service_id!("vpc"), version: sdk::ApiVersion::V2,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Post, template: "/vpc/v2/regions/{region}/ingress-rules",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Mutation, precondition: true,
+    sensitive_read: true, experimental: false,
+} }
+
+sdk::define::model! { DeleteIngressRule, "Delete an ingress rule (Destructive).", &[], &[], false;
+    RULE_ID: sdk::Text = ("rule_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path rule_id (required). ID of the ingress rule to delete. (UUID format)");
+}
+sdk::define::constructor! { DeleteIngressRule, request; rule_id: sdk::Text = RULE_ID }
+
+// vpc/v2/Api/DeleteIngressRule 0ad13fd4798439b0515e9a6af860dd8448283a086d932a698c67e9aaebce7b3b
+sdk::define::operation! { DeleteIngressRule => super::Empty, sdk::schema::Spec {
+    key: "vpc/v2/Api/DeleteIngressRule", owner: 31, operation: cloud_sdk::operation_id!("vpc_v2_api_delete_ingress_rule"),
+    service: cloud_sdk::service_id!("vpc"), version: sdk::ApiVersion::V2,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Delete, template: "/vpc/v2/regions/{region}/ingress-rules/{rule_id}",
+    body: sdk::schema::Body::None, reply: sdk::schema::Reply::Empty204,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: false, experimental: false,
+} }
+
+sdk::define::model! { Empty, "Empty", &[], &[], false;
+}
+
+sdk::define::model! { UpdateIngressRule, "Update an ingress rule (Destructive).", &[], &[], false;
+    RULE_ID: sdk::Text = ("rule_id", Path, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Path rule_id (required). ID of the ingress rule to update. (UUID format)");
+    SOURCE: sdk::Text = ("source", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body source. Source network to match ingress traffic on. Can be IPv4 or IPv6. (IP network)");
+    NEXTHOP_RESOURCE_IP: sdk::Text = ("nexthop_resource_ip", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body nexthop_resource_ip. IP of the local resource to redirect ingress traffic to. IP version must be consistent with the source network. (IP address)");
+    NEXTHOP_PRIVATE_NETWORK_ID: sdk::Text = ("nexthop_private_network_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Uuid) }, "Body nexthop_private_network_id. ID of the Private Network the destination resource is in. (UUID format)");
+    DESCRIPTION: sdk::Text = ("description", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body description. Description to set for this ingress rule.");
+    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))) }, "Body tags. Tags to set for this ingress rule.");
+}
+sdk::define::constructor! { UpdateIngressRule, request; rule_id: sdk::Text = RULE_ID }
+
+// vpc/v2/Api/UpdateIngressRule dafddf49c49170471a39861023de8047d6c0e3cfcee0d4d920eccd6a4f83b056
+sdk::define::operation! { UpdateIngressRule => super::IngressRule, sdk::schema::Spec {
+    key: "vpc/v2/Api/UpdateIngressRule", owner: 31, operation: cloud_sdk::operation_id!("vpc_v2_api_update_ingress_rule"),
+    service: cloud_sdk::service_id!("vpc"), version: sdk::ApiVersion::V2,
+    locations: crate::identity::LocalityPolicy::Regions(&[crate::identity::Region::FrPar, crate::identity::Region::ItMil, crate::identity::Region::NlAms, crate::identity::Region::PlWaw]),
+    method: sdk::Method::Patch, template: "/vpc/v2/regions/{region}/ingress-rules/{rule_id}",
+    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
+    pages: None,
+    risk: sdk::Risk::Destructive, precondition: true,
+    sensitive_read: true, experimental: false,
+} }

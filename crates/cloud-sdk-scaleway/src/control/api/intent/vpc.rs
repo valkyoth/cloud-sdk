@@ -1,13 +1,23 @@
 //! Regional VPC v2 and IPAM v1 contracts, after generated field validation.
 use super::*;
+use crate::control::{ipam::v1::api as ipam, vpc::v2::api as v2};
 use crate::identity::{Region, ResourceId, Srn, Zone};
 use crate::wire::json::Kind as Json;
 use net::{Cidr, ip};
 
 mod allocation;
+mod approval;
+mod changes;
 mod inventory;
 mod net;
+mod observation;
+mod reservation;
 mod routing;
+mod traffic;
+mod written;
+
+pub(super) use approval::Review;
+pub use approval::VpcChange;
 
 const HOPS: [&str; 3] = [
     "nexthop_resource_id",
@@ -120,7 +130,7 @@ fn substring(s: Subject<'_>, key: &str, item: &Value) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn request(s: Subject<'_>, spec: &Spec, _intent: Intent<'_>) -> Result<()> {
+pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result<()> {
     let op = action(spec).ok_or(ContractError::Route)?;
     region(s)?;
     for pair in s.fields {
@@ -134,7 +144,11 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _intent: Intent<'_>) -> Resul
         }
     }
     if spec.method != Method::Get {
-        return Err(ContractError::Intent);
+        let Approval::Vpc(review) = intent.approval else {
+            return Err(ContractError::Intent);
+        };
+        review.check(s, spec)?;
+        return changes::check(s, spec, op, review.change);
     }
     // Never broaden a project-bound list to all visible projects. The route
     // and overlap APIs have only a VPC or connector selector, not project_id.
@@ -177,7 +191,18 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, _intent: Intent<'_>) -> Resul
                 family(s, ip(hop.text()?)?.is_ipv6())?;
             }
         }
-        _ => {}
+        "ListVPCs"
+        | "ListPrivateNetworks"
+        | "ListSubnets"
+        | "ListSubnetOverlaps"
+        | "GetVPC"
+        | "GetPrivateNetwork"
+        | "GetRoute"
+        | "GetAcl"
+        | "GetVPCConnector"
+        | "GetIngressRule"
+        | "GetIP" => {}
+        _ => return Err(ContractError::Route),
     }
     Ok(())
 }
@@ -214,8 +239,16 @@ fn echoes(s: Subject<'_>, item: &Value) -> Result<()> {
 pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> {
     let op = action(spec).ok_or(ContractError::Route)?;
     echoes(s, data)?;
-    if op == "GetAcl" {
-        return routing::acl(s, data);
+    if matches!(op, "GetAcl" | "SetAcl") {
+        routing::acl(s, data)?;
+        return written::acl(s, data);
+    }
+    if matches!(
+        op,
+        "AddPrivateNetworkObjectStoragePrivateAccess"
+            | "SetPrivateNetworksObjectStoragePrivateAccess"
+    ) {
+        return written::access(s, data);
     }
     let items = if let Some(pages) = spec.pages {
         let items = data.required(pages.name)?.array()?;
@@ -228,17 +261,36 @@ pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> 
         return inventory::overlaps(s, items);
     }
     let (kind, path, filter) = match op {
-        "ListIPs" | "GetIP" => ("ips", "ip_id", "ip_ids"),
-        "ListVPCs" | "GetVPC" => ("vpcs", "vpc_id", ""),
-        "ListVPCConnectors" | "GetVPCConnector" => ("vpc-connectors", "vpc_connector_id", ""),
-        "ListPrivateNetworks" | "GetPrivateNetwork" => (
+        "ListIPs" | "GetIP" | "BookIP" | "UpdateIP" | "AttachIP" | "DetachIP" | "MoveIP" => {
+            ("ips", "ip_id", "ip_ids")
+        }
+        "ListVPCs"
+        | "GetVPC"
+        | "CreateVPC"
+        | "UpdateVPC"
+        | "EnableRouting"
+        | "EnableCustomRoutesPropagation"
+        | "EnableObjectStoragePrivateAccess"
+        | "DisableObjectStoragePrivateAccess" => ("vpcs", "vpc_id", ""),
+        "ListVPCConnectors" | "GetVPCConnector" | "CreateVPCConnector" | "UpdateVPCConnector" => {
+            ("vpc-connectors", "vpc_connector_id", "")
+        }
+        "ListPrivateNetworks"
+        | "GetPrivateNetwork"
+        | "CreatePrivateNetwork"
+        | "UpdatePrivateNetwork"
+        | "EnableDHCP" => (
             "private-networks",
             "private_network_id",
             "private_network_ids",
         ),
         "ListSubnets" => ("subnets", "", "subnet_ids"),
-        "GetRoute" | "ListRoutesWithNexthop" => ("routes", "route_id", ""),
-        "ListIngressRules" | "GetIngressRule" => ("ingress-rules", "rule_id", ""),
+        "GetRoute" | "ListRoutesWithNexthop" | "CreateRoute" | "UpdateRoute" => {
+            ("routes", "route_id", "")
+        }
+        "ListIngressRules" | "GetIngressRule" | "CreateIngressRule" | "UpdateIngressRule" => {
+            ("ingress-rules", "rule_id", "")
+        }
         _ => return Err(ContractError::Route),
     };
     for (index, row) in items.iter().enumerate() {
@@ -261,6 +313,9 @@ pub(super) fn response(s: Subject<'_>, spec: &Spec, data: &Value) -> Result<()> 
             "vpcs" => inventory::vpc(s, item)?,
             "subnets" => inventory::subnet(s, item, None)?,
             _ => return Err(ContractError::Route),
+        }
+        if spec.method != Method::Get {
+            written::check(s, op, item)?;
         }
     }
     Ok(())

@@ -71,7 +71,13 @@ pub(super) fn route(s: Subject<'_>, item: &Value, row: &Value, enriched: bool) -
     }
     let mut hop = None;
     for name in HOPS {
-        field(s, item, name)?;
+        if matches!(s.get(name), Some(Part::Null)) {
+            if present(item, name)?.is_some() {
+                return Err(ContractError::Scope);
+            }
+        } else {
+            field(s, item, name)?;
+        }
         if present(item, name)?.is_some() && hop.replace(name).is_some() {
             return Err(ContractError::Combination);
         }

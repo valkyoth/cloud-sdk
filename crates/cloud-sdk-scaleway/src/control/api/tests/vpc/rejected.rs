@@ -350,3 +350,29 @@ fn regional_and_zonal_are_distinct_selections() -> Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn no_cross_organization_inventory_and_no_unbounded_pages() -> Result<()> {
+    let case = Case {
+        account: org(),
+        ..cx()
+    };
+    case.rejects(&ListVPCs::request()?, ContractError::Scope);
+    let request = || ListVPCs::request()?.with(ListVPCs::ORGANIZATION_ID, ORG);
+    let path = format!("{V}/vpcs?organization_id={ORG}");
+    let _ = list(case, request()?, &path, "vpcs", &vpc());
+    case.rejects_body(
+        &request()?,
+        &path,
+        &format!(
+            r#"{{"vpcs":[{}],"total_count":1}}"#,
+            vpc().replace(ORG, PEER)
+        ),
+    );
+    let too_many = format!(
+        r#"{{"vpcs":[{}{{}}],"total_count":101}}"#,
+        "{},".repeat(100)
+    );
+    case.rejects_body(&request()?, &path, &too_many);
+    Ok(())
+}
