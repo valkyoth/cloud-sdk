@@ -3,6 +3,8 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod apple;
+pub use apple::{AppleCommitment, AppleEffect, AppleLease, ApplePrice, AppleReview};
 mod dedicated;
 pub use dedicated::{DedicatedAccess, DedicatedChange, DedicatedDisk, DedicatedReview};
 mod edge;
@@ -64,6 +66,7 @@ contracts! {
     35..=36 => lb,
     37..=38 => metal,
     39..=40 => dedicated,
+    41 => apple,
 }
 
 /// Independent deletion evidence, not inferred from the operation being authorized.
@@ -102,6 +105,7 @@ enum Approval<'a> {
     #[default]
     None,
     Contract,
+    Apple(&'a AppleReview<'a>),
     Dedicated(&'a DedicatedReview<'a>),
     Metal(&'a metal::MetalReview<'a>),
     Lb(lb::LbReview<'a>),

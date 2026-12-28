@@ -26,9 +26,12 @@ from .metal import REQUIRED as METAL
 
 from .dedicated import REQUIRED as DEDICATED
 
+from .apple import REQUIRED as APPLE
+
 # Required payload fields for typed constructors. OpenAPI "required" and
 # required method/path/query parameters remain additive and never relaxed.
 REQUIRED = {
+    **APPLE,
     **DEDICATED,
     **METAL,
     **LB,

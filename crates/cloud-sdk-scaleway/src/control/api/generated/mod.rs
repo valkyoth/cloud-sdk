@@ -3,6 +3,8 @@
 pub mod account;
 /// annotations contracts.
 pub mod annotations;
+/// apple silicon contracts.
+pub mod apple_silicon;
 /// artifactregistry contracts.
 pub mod artifactregistry;
 /// autoscaling contracts.
