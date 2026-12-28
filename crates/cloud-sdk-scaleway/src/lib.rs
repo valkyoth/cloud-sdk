@@ -14,6 +14,8 @@ pub mod control;
 pub mod credentials;
 pub mod endpoint;
 pub mod identity;
+#[cfg(feature = "ingestion")]
+pub mod ingestion;
 #[cfg(any(feature = "queues", feature = "topics"))]
 pub mod messaging;
 pub mod progress;

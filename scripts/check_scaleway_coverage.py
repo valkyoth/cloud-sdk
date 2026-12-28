@@ -122,6 +122,9 @@ UNMATCHED = frozenset({
 })
 
 
+GRPC_EXPORT = "cockpit/traces/POST/opentelemetry.proto.collector.trace.v1.TraceService/Export"
+
+
 def cockpit_contracts(product: dict):
     seen = set()
     for row in product["endpoints"]:
@@ -132,10 +135,13 @@ def cockpit_contracts(product: dict):
         if key in UNMATCHED:
             require(checkpoint == 65, "incorrect owner for unsupported Cockpit route")
             checkpoint, status = None, "no-upstream-route"
+        if key == GRPC_EXPORT:
+            require(checkpoint == 66, "incorrect owner for Cockpit gRPC export")
+            checkpoint, status = None, "native-grpc"
         yield dict(id=key, source=URLS["cockpit"], authority=row["authority"],
                    auth=product["auth"], owner=checkpoint, path=row["path"],
                    method=row["method"], disposition=status), {"provider": row}
-    require(UNMATCHED.issubset(seen), "Cockpit method exclusions changed")
+    require(UNMATCHED.issubset(seen) and GRPC_EXPORT in seen, "Cockpit method exclusions changed")
 
 
 def protocol_contracts(lock: dict):

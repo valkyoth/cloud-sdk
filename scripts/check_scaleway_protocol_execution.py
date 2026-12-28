@@ -71,6 +71,8 @@ def fixture_links(name: str, owner: int, tables: Path = TABLES, ledger: Path = L
 
 # Accepted evidence cannot rely on another test populating the same counters.
 SUITES = (
+    ("ingestion", "ingestion::tests::http::every_http_representation_on_all_three_drivers",
+     7, partial(fixture_links, "ingestion", 66)),
     ("cockpit", "cockpit::tail::tests::log_tail_exact_wss_three_modes", 1,
      partial(dedicated, LOG_TAIL, "2ea471a2c45daddefd9f51864d2aa4628f3f04fad0a1c9b85c098d98a17c24aa")),
     ("remote-read", ("remote_read", "remote_read_exact_post_and_decode_all_three_modes"), 1,

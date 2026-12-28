@@ -186,6 +186,20 @@ class Coverage(unittest.TestCase):
         self.assertIsNone(reviewed["cockpit/logs/POST/loki/api/v1/tail"])
         self.assertIsNone(reviewed["cockpit/metrics/GET/prometheus/api/v1/read"])
 
+    def test_native_telemetry_is_not_a_second_http_export(self):
+        from check_scaleway_coverage import GRPC_EXPORT, cockpit_contracts
+        product = protocols.verify()["products"]["cockpit"]
+        records = {row["id"]: row for row, _ in cockpit_contracts(product)}
+        self.assertEqual(records[GRPC_EXPORT]["disposition"], "native-grpc")
+        self.assertIsNone(records[GRPC_EXPORT]["owner"])
+        self.assertEqual(sum(r["owner"] == 66 for r in records.values()), 7)
+        for field, value in [("owner", 65), ("path", "/elsewhere"), ("method", "GET")]:
+            drift = deepcopy(product)
+            row, = [r for r in drift["endpoints"] if r["path"].endswith("TraceService/Export")]
+            row[field] = value
+            with self.assertRaises(InventoryError):
+                list(cockpit_contracts(drift))
+
     def test_real_owners_and_denominator(self):
         entries = verify()
         excluded = [r for r in entries.values() if r["disposition"] == "no-supported-input"]

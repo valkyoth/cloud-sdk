@@ -44,6 +44,10 @@ they are not aliases for actions on other resources. A new handler or
 changed provider table needs a fresh review. Of the 57 query/admin rows
 with matching contracts, 55 expand to 68 buffered actions. [Remote Read](SCALEWAY_REMOTE_READ.md)
 and [log tail](SCALEWAY_LOG_TAIL.md) have separate wire profiles.
+The [ingestion profile](SCALEWAY_INGESTION.md) covers seven HTTP rows
+with 21 tested representations. The native `TraceService/Export` route
+is gRPC, not another HTTP method: it remains `native-grpc`. With these
+21 explicit exclusions the executable denominator is **1,762**.
 The 74 unlisted-only operations are explicitly tracked but non-callable.
 The experimental review also identifies 15 non-customer or excluded SDK
 operations beyond the 53 superseded regional load-balancer methods.

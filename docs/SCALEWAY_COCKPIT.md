@@ -10,7 +10,8 @@ look up URLs, ingest telemetry, speak gRPC, or follow returned links.
 
 The [C2 inventory](SCALEWAY_PROTOCOL_INVENTORY.md) groups HTTP methods more
 broadly than the actual upstream routes. Of 84 Cockpit method/path rows,
-8 are C66 writes. Of the 76 C65 rows, 55 map to 68 concrete buffered
+8 are write entries (seven [HTTP ingestion](SCALEWAY_INGESTION.md)
+routes and one native gRPC exclusion). Of the 76 C65 rows, 55 map to 68 concrete buffered
 operations after wildcard expansion. Two more have dedicated implementations;
 19 are not executable methods on the upstream resource:
 
