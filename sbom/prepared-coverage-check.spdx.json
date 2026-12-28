@@ -1,14 +1,14 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-28T09:16:09Z",
+    "created": "2026-12-28T14:02:55Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-e2d69f70-cf31-4d62-aace-4f858afd55a7",
+  "documentNamespace": "https://spdx.org/spdxdocs/prepared-coverage-check-a962eb16-3568-424f-be56-ed68db263077",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud-sdk-prepared-coverage-check",
@@ -40,6 +40,20 @@
     },
     {
       "SPDXID": "SPDXRef-File-scaleway-patterns",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "db6d127613ff885bebc599d8fb92b8bb11257d2c"
+        }
+      ],
+      "fileName": "./Cargo.lock",
+      "fileTypes": [
+        "SOURCE",
+        "TEXT"
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-File-scaleway-projections",
       "checksums": [
         {
           "algorithm": "SHA1",
@@ -387,6 +401,11 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-File-scaleway-projections"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
       "relatedSpdxElement": "SPDXRef-File-source-yaml-json"
     },
     {
@@ -406,6 +425,11 @@
     },
     {
       "spdxElementId": "SPDXRef-File-scaleway-patterns",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0"
+    },
+    {
+      "spdxElementId": "SPDXRef-File-scaleway-projections",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-Package-cloud-sdk-prepared-coverage-check-0.0.0"
     },

@@ -46,10 +46,12 @@ python3 scripts/test-scaleway-control-drift.py
 python3 scripts/test-scaleway-control.py
 python3 scripts/test-scaleway-supplement-types.py
 python3 scripts/test-scaleway-required.py
+python3 scripts/test-scaleway-projections.py
 python3 scripts/scaleway_required_audit.py
 python3 scripts/test-scaleway-drift.py
 scripts/check_scaleway_features.sh
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin source-yaml-json
+cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin scaleway-projections
 scripts/test-provider-identities.py
 scripts/check_provider_identities.sh
 scripts/check_cratesio_crate_boundary.py

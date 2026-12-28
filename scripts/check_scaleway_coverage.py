@@ -270,6 +270,9 @@ def main() -> int:
         if not args.show:
             counts = Counter(row["disposition"] for row in entries.values())
             print(f"Scaleway contracts (source scope, not implementation): {dict(counts)}")
+            if args.require_complete:
+                supported = sum(1 for row in entries.values() if row["owner"])
+                print(f"Scaleway: {supported} executable contracts replayed in all three modes.")
             print("Ledger SHA-256:", hashlib.sha256(encode(entries)).hexdigest())
     except (OSError, ValueError, TypeError, KeyError, IndexError, RecursionError, subprocess.SubprocessError) as error:
         print(f"Scaleway contracts: {error}", file=sys.stderr)
