@@ -126,6 +126,10 @@ support without selecting a network client.
 for prepared S3, SQS and SNS requests without an implicit clock or credential
 lookup. Presigned URLs grant access and must be kept out of logs.
 
+`s3` enables the [Object Storage API](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_STORAGE.md)
+with explicit regional addressing, signed operation checks and no implicit
+transport or automatic retry.
+
 `alloc` also enables bounded response inspection in `wire::json`. Use
 `with_text` or `with_number` to inspect protected values in a callback.
 `xml`, `aws-query`, `multipart` and `sse` are independent, allocation-free

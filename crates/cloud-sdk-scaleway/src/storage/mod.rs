@@ -1,0 +1,26 @@
+//! Closed, project-bound Object Storage operations. See docs/SCALEWAY_STORAGE.md.
+//! No custom origins, arbitrary requests, implicit account discovery or retries.
+
+mod action;
+mod error;
+mod execute;
+mod permit;
+mod request;
+mod response;
+mod route;
+#[cfg(test)]
+mod tests;
+mod text;
+mod xml;
+
+pub use action::Action;
+pub use error::{Code, Error, Result};
+pub use execute::{Access, Scratch};
+pub use permit::Budget;
+pub use request::{Approved, Intent, Request};
+pub use response::Reply;
+pub use route::{EndpointStorage, ObjectKey, Storage};
+pub use text::{Bytes, Text};
+
+/// Maximum XML error document accepted, even when success has no body.
+pub const ERROR_LIMIT: usize = 16 * 1024;

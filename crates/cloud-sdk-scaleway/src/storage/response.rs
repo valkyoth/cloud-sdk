@@ -1,0 +1,113 @@
+use super::{Action, Error, Request, Result, Text, text::reserve, xml};
+use alloc::vec::Vec;
+use cloud_sdk::transport::{
+    RawResponsePolicy, ResponseBuffer, ResponseMediaPolicy, StatusCode, TransportResponse,
+};
+
+/// Fully validated result. Header names are allowlisted per operation.
+#[derive(Debug)]
+pub struct Reply<T> {
+    /// Final status, never informational, redirected or inferred.
+    pub status: StatusCode,
+    /// Operation-specific result.
+    pub value: T,
+    headers: Vec<(Text, Text)>,
+}
+
+impl<T> Reply<T> {
+    /// Read a retained header. Treat values as sensitive.
+    #[must_use]
+    pub fn header(&self, name: &str) -> Option<&str> {
+        self.headers
+            .iter()
+            .find(|(k, _)| k.as_str().eq_ignore_ascii_case(name))
+            .map(|(_, v)| v.as_str())
+    }
+}
+
+pub(super) fn header<'a>(
+    response: &TransportResponse<'a, '_>,
+    name: &str,
+) -> Result<Option<&'a str>> {
+    response
+        .headers()
+        .get(name)
+        .map(|entry| core::str::from_utf8(entry.value()).map_err(|_| Error::Response))
+        .transpose()
+}
+
+impl<T> Request<'_, T> {
+    pub(super) fn finish(
+        &self,
+        policy: RawResponsePolicy<'_>,
+        buffer: &ResponseBuffer<'_>,
+    ) -> Result<Reply<T>> {
+        buffer
+            .with_response(|r| self.receive(policy, &r))
+            .map_err(|_| Error::DeliveryUnknown)?
+    }
+
+    fn receive(
+        &self,
+        policy: RawResponsePolicy<'_>,
+        r: &TransportResponse<'_, '_>,
+    ) -> Result<Reply<T>> {
+        let status = r.status();
+        let body = r.body();
+        if body.len() > policy.body_limit(status) {
+            return Err(Error::Limit);
+        }
+        let mut headers: Vec<(Text, Text)> = reserve(r.headers().len())?;
+        for entry in r.headers().iter() {
+            if !policy.admits_header(entry.name())
+                || headers
+                    .iter()
+                    .any(|(k, _)| k.as_str().eq_ignore_ascii_case(entry.name()))
+            {
+                return Err(Error::Response);
+            }
+            headers.push((
+                Text::copy(entry.name())?,
+                Text::copy(core::str::from_utf8(entry.value()).map_err(|_| Error::Response)?)?,
+            ));
+        }
+        if let Some(region) = header(r, "x-amz-bucket-region")?
+            && region != self.data.client.region.as_str()
+        {
+            return Err(Error::Scope);
+        }
+        let content = r.content_type().map_err(|_| Error::Response)?;
+        match (policy.media_policy(status), content) {
+            (
+                ResponseMediaPolicy::Optional(media) | ResponseMediaPolicy::Required(media),
+                Some(kind),
+            ) if media.iter().any(|m| kind.matches(*m)) => {}
+            (ResponseMediaPolicy::Optional(_) | ResponseMediaPolicy::Forbidden, None)
+                if body.is_empty() => {}
+            _ => return Err(Error::Response),
+        }
+        if self.action().method() == cloud_sdk::Method::Head && !body.is_empty() {
+            return Err(Error::Response);
+        }
+        if !status.is_success() {
+            return Err(xml::failure(status.get(), body)?);
+        }
+        if !self.data.rules.statuses.contains(&status) {
+            return Err(Error::Response);
+        }
+        if matches!(
+            self.action(),
+            Action::CopyObject | Action::UploadPartCopy | Action::CompleteMultipartUpload
+        ) && !body.is_empty()
+            && let Ok(failure) = xml::failure(status.get(), body)
+        {
+            return Err(failure);
+        }
+        let value = (self.decode)(&self.data, r)?;
+        Ok(Reply {
+            status,
+            value,
+            headers,
+        })
+    }
+}

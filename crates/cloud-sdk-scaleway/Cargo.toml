@@ -26,6 +26,7 @@ xml = ["dep:xmlparser"]
 aws-query = []
 multipart = []
 sse = []
+s3 = ["sigv4", "xml", "multipart"]
 blocking-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/blocking-rustls"]
 async-rustls = ["std", "dep:cloud-sdk-reqwest", "cloud-sdk-reqwest/async-rustls"]
 

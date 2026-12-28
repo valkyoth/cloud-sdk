@@ -1,0 +1,211 @@
+use super::*;
+use crate::{
+    endpoint::S3Address,
+    identity::{BucketName, ProjectId, Region},
+    signing::SigningCredentials,
+};
+use alloc::vec;
+use cloud_sdk::{
+    authentication::UnixTime,
+    operation::{CurrencyCode, PermitTimestamp, PermitValidity, PlanCost},
+    transport::*,
+};
+use core::{
+    future::Future,
+    pin::pin,
+    sync::atomic::{AtomicUsize, Ordering},
+    task::{Context, Poll, Waker},
+};
+
+mod boundary;
+
+const PROJECT: &str = "11111111-1111-4111-8111-111111111111";
+const OTHER: &str = "22222222-2222-4222-8222-222222222222";
+const BUCKET: &str = "fixture-bucket";
+const NOW: UnixTime = UnixTime::from_seconds(1_700_000_000);
+const XML: &[(&str, &str)] = &[("content-type", "application/xml; charset=UTF-8")];
+
+fn ok<T, E: core::fmt::Debug>(r: core::result::Result<T, E>) -> T {
+    r.unwrap_or_else(|e| unreachable!("unexpected fixture result: {e:?}"))
+}
+
+fn ready<F: Future>(f: F) -> F::Output {
+    match pin!(f).poll(&mut Context::from_waker(Waker::noop())) {
+        Poll::Ready(value) => value,
+        Poll::Pending => unreachable!(),
+    }
+}
+
+fn budget() -> Budget {
+    Budget {
+        cost: ok(PlanCost::new(ok(CurrencyCode::new("EUR")), 6, 1, 2)),
+        validity: ok(PermitValidity::new(
+            PermitTimestamp::from_seconds(NOW.as_seconds()),
+            PermitTimestamp::from_seconds(NOW.as_seconds().saturating_add(60)),
+        )),
+    }
+}
+
+fn storage(scratch: &mut EndpointStorage) -> Storage<'_> {
+    ok(Storage::new(
+        ok(ProjectId::new(PROJECT)),
+        Region::FrPar,
+        S3Address::VirtualHosted(ok(BucketName::new(BUCKET))),
+        scratch,
+    ))
+}
+
+fn credentials(client: Storage<'_>) -> SigningCredentials<'_> {
+    ok(SigningCredentials::new(
+        client.scope(),
+        "TESTACCESS",
+        b"fixture-only",
+        None,
+    ))
+}
+
+struct Mock<'a> {
+    endpoint: EndpointIdentity<'a>,
+    status: StatusCode,
+    headers: &'a [(&'a str, &'a str)],
+    body: &'a [u8],
+    calls: AtomicUsize,
+    pending: bool,
+}
+
+impl<'a> Mock<'a> {
+    fn new(
+        client: Storage<'a>,
+        status: u16,
+        headers: &'a [(&'a str, &'a str)],
+        body: &'a [u8],
+    ) -> Self {
+        Self {
+            endpoint: client.endpoint(),
+            status: StatusCode::new(status).unwrap_or_else(|| unreachable!()),
+            headers,
+            body,
+            calls: AtomicUsize::new(0),
+            pending: false,
+        }
+    }
+
+    fn check(
+        &self,
+        expected: EndpointIdentity<'_>,
+        auth: HeaderValue<'_>,
+        request: TransportRequest<'_>,
+    ) {
+        assert_eq!(expected, self.endpoint);
+        assert!(
+            auth.as_str()
+                .starts_with("AWS4-HMAC-SHA256 Credential=TESTACCESS/")
+        );
+        assert!(auth.as_str().contains("/s3/aws4_request"));
+        for name in ["authorization", "host"] {
+            assert!(request.headers().get(name).is_none());
+        }
+        for name in ["x-amz-date", "x-amz-content-sha256"] {
+            assert!(request.headers().get(name).is_some());
+        }
+    }
+
+    fn fill(&self, headers: &mut ResponseHeaders<'_>) {
+        self.calls.fetch_add(1, Ordering::SeqCst);
+        for (name, value) in self.headers {
+            ok(headers.try_push(name, value.as_bytes(), HeaderSensitivity::Sensitive));
+        }
+    }
+}
+
+impl BoundTransport for Mock<'_> {
+    fn endpoint_identity(
+        &self,
+    ) -> core::result::Result<EndpointIdentity<'_>, EndpointIdentityError> {
+        Ok(self.endpoint)
+    }
+}
+
+impl BlockingRawHttpExecutor for Mock<'_> {
+    type Error = ();
+
+    fn execute(
+        &self,
+        _: TransportRequest<'_>,
+        _: RawResponsePolicy<'_>,
+        writer: &mut ResponseWriter<'_>,
+    ) -> core::result::Result<(), ()> {
+        let mut a = ok(writer.begin_attempt());
+        self.fill(ok(a.headers_mut()));
+        ok(a.body_mut())
+            .get_mut(..self.body.len())
+            .ok_or(())?
+            .copy_from_slice(self.body);
+        a.commit(self.status, self.body.len(), ResponseMetadata::EMPTY)
+            .map_err(|_| ())
+    }
+}
+
+impl BlockingAuthorizedRawHttpExecutor for Mock<'_> {
+    fn execute_authorized(
+        &self,
+        expected: EndpointIdentity<'_>,
+        auth: HeaderValue<'_>,
+        request: TransportRequest<'_>,
+        policy: RawResponsePolicy<'_>,
+        writer: &mut ResponseWriter<'_>,
+    ) -> core::result::Result<(), ()> {
+        self.check(expected, auth, request);
+        BlockingRawHttpExecutor::execute(self, request, policy, writer)
+    }
+}
+
+impl AsyncRawHttpExecutor for Mock<'_> {
+    type Error = ();
+    async fn execute<'e, 'r, 'p, 'w, 'b>(
+        &'e self,
+        _: TransportRequest<'r>,
+        _: RawResponsePolicy<'p>,
+        mut staging: AsyncResponseStaging<'w, 'b>,
+    ) -> core::result::Result<ResponseCompletion, ()>
+    where
+        'e: 'w,
+        'r: 'w,
+        'p: 'w,
+        'b: 'w,
+    {
+        self.fill(ok(staging.headers_mut()));
+        ok(staging.body_mut())
+            .get_mut(..self.body.len())
+            .ok_or(())?
+            .copy_from_slice(self.body);
+        if self.pending {
+            core::future::pending::<()>().await;
+        }
+        Ok(ResponseCompletion::new(
+            self.status,
+            self.body.len(),
+            ResponseMetadata::EMPTY,
+        ))
+    }
+}
+
+impl AsyncAuthorizedRawHttpExecutor for Mock<'_> {
+    async fn execute_authorized<'e, 'r, 'p, 'w, 'b>(
+        &'e self,
+        expected: EndpointIdentity<'r>,
+        auth: HeaderValue<'r>,
+        request: TransportRequest<'r>,
+        policy: RawResponsePolicy<'p>,
+        staging: AsyncResponseStaging<'w, 'b>,
+    ) -> core::result::Result<ResponseCompletion, ()>
+    where
+        'e: 'w,
+        'r: 'w,
+        'p: 'w,
+        'b: 'w,
+    {
+        self.check(expected, auth, request);
+        AsyncRawHttpExecutor::execute(self, request, policy, staging).await
+    }
+}
