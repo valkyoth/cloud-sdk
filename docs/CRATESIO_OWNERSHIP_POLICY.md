@@ -1,6 +1,6 @@
 # crates.io Ownership Mutations
 
-Commit 16 implements `add_owners` (PUT) and `remove_owners` (DELETE) at
+The SDK implements `add_owners` (PUT) and `remove_owners` (DELETE) at
 `/api/v1/crates/{name}/owners`. Both send JSON, require an API-token permit and
 accept only exact 200 with `ok: true` and a bounded string `msg`. HTTP 200 with
 a Cargo error envelope fails, as do false, missing or malformed success fields.
@@ -16,11 +16,12 @@ alias, never both fields. `scripts/check_cratesio_ownership.py` checks both
 locked sources and a supplemental
 [controller pin](https://github.com/rust-lang/crates.io/blob/8ee3e10d68792af6a8caf362f1ab19cd1a5e7f26/src/controllers/krate/owners.rs).
 
-The OpenAPI already documents `crates.io:user` and `github:user`; the older
-`9ae7f769` controller source does not. The supplemental `8ee3e10d` pin is checked
+At Commit 16, OpenAPI documented `crates.io:user` and `github:user` while the
+`9ae7f769` controller source did not. The supplemental `8ee3e10d` pin is checked
 by exact SHA-256 and size in CI/release checks and supplies current namespace
-and ambiguity semantics. It does not silently rewrite unrelated baseline pins.
-The new checker rejects changed request, response, status or authentication
+and ambiguity semantics. It is separate from the
+[current request-policy pin](CRATESIO_REQUEST_POLICY.md#source-contract).
+The checker rejects changed request, response, status or authentication
 contracts. Offline regressions verify it and its required gate integration.
 
 ## Identity And Bounds
@@ -83,13 +84,12 @@ before issuing fresh consent after an ambiguous result.
 
 The blocking callback remains an explicitly trusted credential adapter: enforce
 the supplied policy, send once to the bound executor, add Authorization exactly
-once as sensitive, and disable redirects/cookies/retries. Commit 20 adds unified
-blocking/local/Send execution with the same consumed intent and acknowledgements.
-Complete bundled qualification remains in the
-[implementation ledger](CRATESIO_UNIFIED_CLIENT.md). No live owner mutation is
-performed by the test suite.
+once as sensitive, and disable redirects/cookies/retries. The
+[unified client](CRATESIO_UNIFIED_CLIENT.md) consumes an `OwnerChangePermit`
+in blocking, local async or Send async mode with the same acknowledgements.
+The test suite performs no live owner mutations.
 
-## Verification And Stop
+## Verification
 
 Regressions cover exact Cargo wire bodies, both methods, namespace grammar,
 empty/duplicate/oversized batches, permission-kind confusion, self/last-owner
@@ -98,8 +98,9 @@ preflight, wrong-crate binding, pending-invite prose, malformed acknowledgements
 rejection and scratch cleanup. Compile-fail tests prohibit permit cloning,
 replay and unconfirmed execution.
 
-Incremental pentest baseline: `42e534bd`. Stop before Commit 17; no tag or
-publication is authorized. Known Hetzner drift remains final-1.1.0 work.
+The Commit 16 review used baseline `42e534bd` and did not authorize tagging
+or publication. [Commit 22](SPEC_LOCK.md#reviewed-live-drift-2026-09-26)
+later resolved the known Hetzner drift.
 
 ## Local Checkpoint Evidence
 
@@ -121,10 +122,10 @@ acceptance or release authorization.
 
 The independent review of `42e534bd..ec6009b3` reported one Low build-hardening
 finding: alloc-only warning-denied Clippy rejected the permit's credential field,
-which is consumed only by blocking execution. The failure was reproduced before
-the fix. A conditional, reasoned `expect(dead_code)` now retains the credential
-borrow for alloc-only preparation without suppressing diagnostics when blocking
-execution is enabled. No public API or runtime behavior changed.
+which at that checkpoint was consumed only by blocking execution. The failure
+was reproduced before the fix. A conditional, reasoned `expect(dead_code)`
+retained the credential borrow for alloc-only preparation without suppressing
+diagnostics in blocking builds. No public API or runtime behavior changed.
 
 The repository gate now runs warning-denied library Clippy separately for default,
 alloc, serde, std, blocking and async configurations. All six passed, along with

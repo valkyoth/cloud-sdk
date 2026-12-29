@@ -1,9 +1,11 @@
 # crates.io Public Accounts And Owners
 
-Status: unreleased `1.1.0`, logical Commit 12 pentest and GitHub passed.
-Baseline: `5c925018` (accepted Commit 11 evidence).
-The separate Cargo owner-list addition belongs to Commit 20, still in progress
-and not yet accepted by pentest; the historical qualification below is Commit 12.
+Use `AccountRequest::owners` for anonymous website records. For the
+authenticated [Cargo owner-list profile](#cargo-owner-list-profile-commit-20),
+use `accounts::cargo::CargoOwnersRequest::new(name, token)` with `RegistryClient`.
+The qualification below covers `1.1.0` Commit 12 (baseline `5c925018`,
+accepted Commit 11 evidence); [Commit 20](../security/pentest/cratesio-commit-20.md)
+added the separate Cargo profile.
 
 ## Executable Scope
 
@@ -111,12 +113,13 @@ The Cargo source lock remains separate from generated website schema fixtures.
 
 ### Website Sources
 
-Sources: [OpenAPI](https://crates.io/api/openapi.json) and the pinned
+Commit 12 sources: [OpenAPI](https://crates.io/api/openapi.json) and the pinned
 [user controller](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/user/other.rs),
 [team controller](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/team.rs),
 [owner controller](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/krate/owners.rs)
-and database username canonicalization tests. Their exact hashes are checked
-by `scripts/check_cratesio_request_policy.py --fetch`.
+and database username canonicalization tests. The
+[request-policy checker](CRATESIO_REQUEST_POLICY.md#source-contract) verifies
+these files at the current source revision with `--fetch`.
 
 `scripts/generate_cratesio_accounts.py` verifies six source-derived schema
 projections and fixtures. The statistics minimum is admitted only when it is
@@ -125,11 +128,11 @@ integer node already enforces that lower bound. Unknown constraints fail
 generation. Owner fixture kinds come from the source's enum discriminants.
 
 Live crates.io drift was clean during implementation. The previously reported
-Hetzner network-members endpoint still changes the active operation count from
-208 to 209. That unrelated coverage gap remains fail-closed and is not accepted
-by a baseline refresh in this checkpoint.
+Hetzner network-members endpoint changed the active operation count from
+208 to 209. The drift gate failed closed at this checkpoint;
+[Commit 22](SPEC_LOCK.md#reviewed-live-drift-2026-09-26) later added coverage.
 
-## Verification And Stop
+## Verification
 
 Regression tests cover every route and execution mode, atomic short buffers,
 wrong namespaces and response identities, case/separator equivalence, filtered
@@ -153,7 +156,7 @@ determinism and allocation/client feature guards.
 - Six account schema projections and fixtures, 19 pinned controller/source
   hashes, README regressions, documentation links, file limits and plan checks:
   passed. Live crates.io and Robot checks were clean. Hetzner Cloud/changelog
-  drift remains the explicit outstanding item above, not a passing live check.
+  drift was the explicit outstanding item above, not a passing live check.
 
 These are local implementation checks, not an independent pentest. No
 credentialed probe, live mutation, tag or publication ran.
@@ -163,6 +166,6 @@ The [incremental pentest](../security/pentest/cratesio-commit-12.md) passed for
 After that review, the full repository, compiler/platform matrices, alloc-only
 tests, SBOM, audit, deny, source and documentation checks were repeated.
 All passed except the explicitly outstanding Hetzner Cloud/changelog drift.
-Release validation confirms candidate status and all six publication flags false.
-Stop before Commit 13 until the user confirms GitHub is green.
-No tag or publication is authorized; the full `1.1.0` train remains pending.
+Release validation confirmed candidate status and all six publication flags false.
+The user confirmed GitHub green at `7d4c147b` before Commit 13. This checkpoint
+did not authorize tagging or publication.

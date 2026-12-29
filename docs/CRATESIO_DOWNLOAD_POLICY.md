@@ -1,6 +1,6 @@
 # crates.io Downloads And Statistics
 
-Status: unreleased `1.1.0`, logical Commit 11 accepted after pentest and GitHub.
+Release history: `1.1.0` Commit 11 was accepted after pentest and GitHub checks.
 Baseline: `51a7d946` (accepted Commit 10 evidence).
 
 ## Operations
@@ -62,12 +62,12 @@ and an empty GET body prevent API token/cookie forwarding. There is no custom
 URL argument, URL follow, automatic retry or staging-to-static credential path.
 
 Execution accepts a caller-supplied `BlockingArtifactTransport`,
-`LocalArtifactTransport` or `AsyncArtifactTransport`. Commit 20 adds
+`LocalArtifactTransport` or `AsyncArtifactTransport`. The SDK also provides
 `bundled::ArtifactTransport` over neutral live HTTP/1 sources
 and `Sha256Checksum` over the already admitted RustCrypto implementation.
 These optional features leave default/alloc/Serde graphs transport-free.
-Integration evidence, real Unix transactional-storage tests and the current
-pentest boundary are listed in [the implementation ledger](CRATESIO_UNIFIED_CLIENT.md).
+The [Commit 20 ledger](CRATESIO_UNIFIED_CLIENT.md) records integration
+evidence, real Unix transactional-storage tests and the scope of that review.
 Do not substitute a buffered adapter and claim bounded streaming. A live adapter must
 open the exact request on its immutable bound origin, without authentication,
 redirects, retries, decompression or whole-body buffering, and enforce TLS,
@@ -98,7 +98,7 @@ No transport or hashing dependency was added to the default provider graph.
 
 ### Filesystem Contract Qualification
 
-Commit 20 adds Unix-only tests under `downloads/artifact/tests/storage` with
+Commit 20 added Unix-only tests under `downloads/artifact/tests/storage` with
 `std,artifact-sha256`. They exercise real files through blocking, local-async
 and Send-async downloads, not an in-memory substitute. A newly created private
 0700 directory contains a 0600 tentative file. The final path appears only after
@@ -122,37 +122,38 @@ qualify its storage and crash policy separately.
 
 ## Source And Drift Review
 
-The source lock remains at upstream commit
-`9ae7f769cea32f38ebc2ea9ec2ce455b47641511`. Added byte-locked controllers:
+Commit 11 pinned these controllers at upstream commit
+`9ae7f769cea32f38ebc2ea9ec2ce455b47641511`. The
+[request policy](CRATESIO_REQUEST_POLICY.md#source-contract) records the current pin.
 
 - [crate counts](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/krate/downloads.rs)
 - [version location/counts](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/version/downloads.rs)
 - [reverse dependencies](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/krate/rev_deps.rs)
 
-The 2026-09-15 OpenAPI refresh only adds `add_owners` prose documenting owner
+The 2026-09-15 OpenAPI refresh only added `add_owners` prose documenting owner
 name prefixes. All 51 normalized operations, schemas, parameters, auth, Cargo
-compatibility and typed data-access policy remain unchanged. Policy-page bytes
+compatibility and typed data-access policy remained unchanged. Policy-page bytes
 changed without typed policy changes. The stage/verify workflow reviewed and
-accepted only these source digests; ownership implementation remains later work.
+accepted only these source digests; [Commit 16](CRATESIO_OWNERSHIP_POLICY.md)
+later added ownership mutations.
 
 Hetzner Robot's live lock check passed. Hetzner Cloud and changelog checks
 detected the new [network-members endpoint](https://docs.hetzner.cloud/changelog#2026-09-15-network-members-endpoint),
-raising active Cloud operations from 208 to 209. That addition is NOT accepted
-into the coverage lock by this checkpoint. The live drift gate intentionally
-continues to fail until endpoint models/client/schema coverage are implemented
-and reviewed in a separate maintenance change. Do not report current live
-Hetzner coverage as complete on the strength of the older lock.
+raising active Cloud operations from 208 to 209. Commit 11 did not accept
+that addition into the coverage lock. The live drift gate failed until
+[Commit 22](SPEC_LOCK.md#reviewed-live-drift-2026-09-26) added and reviewed
+endpoint, model, client and schema coverage.
 
-## Verification And Stop
+## Verification
 
 Local qualification on 2026-09-15 passed `scripts/checks.sh` (including full
 workspace tests, doctests, Clippy, package checks and fail-closed test policies),
 the complete twelve-toolchain Rust matrix, the portable/native platform matrix,
 allocation-only and default provider tests, all four SBOM freshness comparisons,
 and live crates.io/controller checks. Direct dependency pins and Cargo tools
-are current. No live credentialed requests, mutations, tag or publication ran.
-The Hetzner Cloud/changelog checks are the explicit outstanding drift described
-above; they are not included in a claim that every live API check is green.
+were current. No live credentialed requests, mutations, tag or publication ran.
+The Hetzner Cloud/changelog checks failed as described above; these results
+do not establish that every live API check passed.
 
 Regression coverage exercises exact requests, response schemas, bad statistics,
 duplicate IDs/dates, correlations, paging ceilings, all three JSON execution
@@ -164,5 +165,4 @@ The new generator has offline malformed-schema and allocation/client guard tests
 The [incremental pentest](../security/pentest/cratesio-commit-11.md) passed for
 `51a7d946..03301ac5`, including the README convention and source-lock changes.
 The user confirmed GitHub green on `5c925018` and authorized Commit 12.
-Do not tag or publish.
-The full `1.1.0` train remains pending.
+This checkpoint did not authorize tagging or publication.

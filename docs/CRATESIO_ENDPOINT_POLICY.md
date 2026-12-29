@@ -39,8 +39,9 @@ segments, ambiguous separators, lowercase or malformed percent triplets,
 encoded separators and controls, and needless encoding of unreserved bytes.
 
 `StaticDownloadTarget` additionally requires a query-free
-`/crates/{name}/{archive}.crate` path. Operation-specific crate-name and version
-construction remains assigned to later checkpoints.
+`/crates/{name}/{archive}.crate` path. For a known crate and version,
+[`ArtifactDownload::write_target`](CRATESIO_DOWNLOAD_POLICY.md#artifact-streaming)
+constructs the static path from validated identifiers.
 
 ## Redirects
 

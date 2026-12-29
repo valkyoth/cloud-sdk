@@ -1,14 +1,16 @@
-# crates.io Unified Client Work
+# crates.io Unified Client
 
-Status: Commit 20 **accepted after user-confirmed pentest and GitHub green**.
-Baseline: `f49b7712` (Commit 19, user-confirmed pentest and GitHub pass).
-Commit 21 is also accepted; Commit 22 qualification is in progress. No tag or
-workspace publication is authorized. The dated implementation entries below
-are historical; their earlier stop/pending statements are superseded by this
-status and the [candidate ledger](CRATESIO_CANDIDATE.md).
-The increment sections below retain historical evidence. The final checkpoint
-section records implementation qualification. Acceptance is recorded in
-[the Commit 20 report](../security/pentest/cratesio-commit-20.md).
+`client::RegistryClient` supports blocking, local async and Send async execution
+for all 53 [admitted operations](CRATESIO_API_SCOPE.tsv). See
+[measured execution coverage](#measured-execution-coverage) for the fixture
+boundary and [Cargo profiles](#cargo-compatibility-profiles) for wire differences.
+
+The dated increments below record the original 51-operation `1.1.0` scope.
+[Commit 20](../security/pentest/cratesio-commit-20.md) was accepted at
+`df5892e7` after user-confirmed pentest and GitHub checks against accepted
+Commit 19 (`f49b7712`). [Commit 21](CRATESIO_QUALIFICATION.md) and
+[Commit 22](CRATESIO_CANDIDATE.md) record the subsequent qualification.
+These checkpoints do not authorize tagging or publication.
 
 ## Implemented Foundation
 
@@ -47,7 +49,7 @@ section records implementation qualification. Acceptance is recorded in
   It accepts only status 200 and identity coding, rejects duplicate headers and
   declared/observed trailers, and never follows redirects. Dropping a pending
   read invalidates the source and closes its unpooled body.
-- `downloads::Sha256Checksum` uses the already admitted `sha2 0.11.0` with
+- `downloads::Sha256Checksum` uses `sha2` (0.11.0 at Commit 20) with
   defaults disabled and a single-use state. Expected hashes must originate from
   trusted registry metadata; hashing alone does not authenticate that metadata.
 - Optional `blocking-rustls`, `async-rustls` and `artifact-sha256` features do
@@ -58,7 +60,7 @@ section records implementation qualification. Acceptance is recorded in
   whole-archive buffering or implicit replay. Early final responses before
   source completion fail closed. Local sources need not be Send. Source storage
   and non-cooperative source execution remain caller responsibilities.
-- Platform-verifier 0.7.1 and its Android helper 0.2.0 are recorded in all
+- At Commit 20, platform-verifier 0.7.1 and its Android helper 0.2.0 were recorded in all
   affected locks and the dependency-review digest. Android bundled transport
   support is not added by this dependency refresh.
 - Artifact execution has real Unix host-filesystem sink tests, using the
@@ -70,29 +72,24 @@ section records implementation qualification. Acceptance is recorded in
 
 ## Commit 20 Qualification Gates
 
-1. Retain unified execution and bundled adapter qualification in the final
-   checkpoint. All 51 facade rows now have successful three-mode witnesses,
+1. The final checkpoint qualified unified execution and bundled adapters.
+   All 51 facade rows had successful three-mode witnesses,
    including publication with both API and trusted-publishing credentials.
    This does not establish live mutation or per-operation TLS qualification.
-2. Retain the live authenticated streaming-upload qualification in the final
-   gate. Transport loopback tests, Cargo framing tests and facade preflight/
-   cancellation checks now exist alongside integrated publication fixtures.
-3. Retain the passing generated execution gate against all 51 operation rows.
+2. Authenticated streaming-upload qualification included transport loopback
+   tests, Cargo framing tests, facade preflight and cancellation checks,
+   and integrated publication fixtures.
+3. The generated execution gate passed for all 51 operation rows, including
+   secret-path URI ownership, exact-wire and cancellation evidence.
    Trait implementations alone do not prove each variant executes correctly.
-   Retain the secret-path URI ownership, exact-wire and cancellation evidence
-   in that generated qualification.
-4. Retain the seven independent Cargo wire-contract fixtures described below,
-   including the explicit owner profile and strict publication response boundary.
+4. The seven independent Cargo wire-contract fixtures described below covered
+   the explicit owner profile and strict publication response boundary.
    These cover higher-level publish/owner/yank/unyank/search execution.
-5. Retain the real-filesystem qualification in the final integration gate.
-   Unix host tests now cover cancellation, checksum failure and commit failure;
+5. Real-filesystem tests on the Unix host covered cancellation, checksum failure and commit failure;
    other storage adapters and platforms still require their own qualification.
 6. Local adapter/provider integration, compile-checked examples and complete
    repository/MSRV/platform/dependency/SBOM checks passed at the final checkpoint.
-   The incremental pentest and GitHub acceptance remain required.
-
-Do not advance the accepted baseline or start Commit 21 until the user confirms
-the incremental pentest and GitHub checks are green.
+   The separate incremental pentest and GitHub acceptance preceded Commit 21.
 
 ## Foundation Verification
 
@@ -130,8 +127,8 @@ currently enabled reads and permits. Checked locally on 2026-09-26:
 - Documentation links, source-length/modularity policy, AST fail-closed test
   policy, response cleanup, SBOM freshness and whitespace checks: passed.
 
-No manifests or lockfiles changed in this increment. These tests do not replace
-the outstanding generated matrix, bundled integration, storage and pentest gates.
+No manifests or lockfiles changed in this increment. These tests preceded
+the generated matrix, bundled integration, storage and pentest gates.
 
 ## Storage Increment Verification
 
@@ -148,7 +145,7 @@ Checked locally on 2026-09-26 after the async increment:
 The tests cover 38 transfer cases using actual host files: three successful
 mode variants, 21 error cases, six publication collisions and eight cancellation
 cases. This evidence qualifies the test sink on this Unix host, not arbitrary
-caller storage or crash recovery. The full Commit 20 checkpoint remains open.
+caller storage or crash recovery. Commit 20 was still open at this stage.
 
 ## Upload Increment Verification
 
@@ -199,8 +196,8 @@ Checked locally on 2026-09-26 after the upload increment:
 
 These guarantees cover SDK-owned URI staging, not external HTTP/TLS wire
 buffers, process-abort cleanup or remote access logs. Custom executors must
-implement the documented secret-target storage/logging policy. Final integrated
-operation coverage and the Commit 20 pentest stop remain outstanding.
+implement the documented secret-target storage/logging policy. This increment
+preceded final integrated operation coverage and the Commit 20 review.
 
 ## Measured Execution Coverage
 
@@ -213,7 +210,9 @@ call counts and scratch-cleanup assertions pass. Only public operation IDs and
 execution modes are emitted, never targets, tokens or payloads.
 
 Current measured result: **53/53** operation rows have blocking/local/Send
-witnesses. Publication now executes through the same provider runners used by
+witnesses. [Version 1.1.2](../release-notes/RELEASE_NOTES_1.1.2.md) added
+invitation listing and update by invitation ID to the original 51 rows.
+Publication executes through the same provider runners used by
 the bundled adapters, with independent Cargo framing bytes, exact raw/Bearer
 authorization checks, partial writes, checked crate/warning responses and
 scratch cleanup. Both credential kinds pass all three modes and three chunk
@@ -284,7 +283,7 @@ octet-stream type. Authorization assertions never print credentials on failure.
 The fixtures live in `client/asynchronous/tests/{cargo,operations,publish}.rs`.
 Run them with `cargo test --locked -p cloud-sdk-cratesio --all-features
 client::asynchronous::tests --lib`; the ordinary repository suite runs them too.
-The separate strict generated gate must still pass all 51 operation rows.
+The separate strict generated gate requires witnesses for every admitted row.
 
 This qualifies request protocol interoperability and the documented response
 profiles, not generic-registry response interchangeability or live publication.
@@ -332,8 +331,8 @@ Checked locally on 2026-09-26:
   whitespace and all four SBOM graphs passed.
 
 No manifest or lockfile changed, and no live mutation or publication ran.
-Commit 20 still needs final Cargo compatibility qualification and its pentest;
-this is a tested implementation increment, not acceptance of the checkpoint.
+Final Cargo compatibility qualification and the independent review followed
+this increment; these results alone did not establish checkpoint acceptance.
 
 ## Cargo Owner Increment Verification
 
@@ -358,8 +357,8 @@ Checked locally on 2026-09-26:
   overlaps. No source refresh, dependency or manifest changes were needed.
 - AST fail-closed checks, mandatory cleanup policy, documentation links,
   file-length/modularity policies, whitespace and all four SBOM graphs passed.
-- Progress coverage remains 50/51. Publication still lacks the three integrated
-  witnesses; this is not acceptance of Commit 20 or a green release gate.
+- Progress coverage was 50/51. Publication still lacked the three integrated
+  witnesses; this was not acceptance of Commit 20 or a green release gate.
 
 ## Coverage Increment Verification
 
@@ -398,7 +397,7 @@ Checked locally on 2026-09-26:
   tests passed. Portable cross-compilation is not native runtime qualification;
   live credential-dependent tests remain intentionally ignored.
 - Live crates.io schema, source-lock, endpoint and request-policy checks: passed.
-  The source inventory remains 51 operations with seven Cargo overlaps.
+  The source inventory was 51 operations with seven Cargo overlaps.
 - Direct dependency-pin and pinned Cargo-tool freshness queries: passed.
   Fresh RustSec audit and cargo-deny checks: passed. All four SBOM graphs match.
 - Documentation links, README checks, plan contracts, source-length/modularity
@@ -409,7 +408,7 @@ response boundary. No generic-registry fallback, live mutation, publication,
 tag or external deployment was performed. No manifest or lockfile changed in
 this final qualification increment.
 
-Pentest range: accepted Commit 19 `f49b7712d742c1d17eacd0821fd99c4d2995bdff`
-through the commit containing this checkpoint (HEAD when handed off). Review
-the complete Commit 20 range, not only this final test/documentation increment.
-Stop here for incremental pentest and GitHub; Commit 21 is not authorized.
+The [incremental review](../security/pentest/cratesio-commit-20.md) covered
+accepted Commit 19 `f49b7712d742c1d17eacd0821fd99c4d2995bdff` through
+`df5892e712281ac5d27aeae900d89b754aa60a49`, not only the final test and
+documentation increment. The user confirmed GitHub green before Commit 21.

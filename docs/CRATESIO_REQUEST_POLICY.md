@@ -1,12 +1,13 @@
 # crates.io Identifiers, Queries And Pagination
 
-Status: unreleased `1.1.0`; Commit 8 is accepted at `71e3f972`.
-[Discovery execution](CRATESIO_DISCOVERY_POLICY.md) remains covered by that
-checkpoint. Commit 9 [catalog execution](CRATESIO_CATALOG_POLICY.md) passed
-incremental pentest and remediation retest; GitHub passed on `38d493a1`.
-Commit 10 [version execution](CRATESIO_VERSION_POLICY.md) requires explicit
+The [version list](CRATESIO_VERSION_POLICY.md#pagination) requires explicit
 `per_page` and rejects numeric pages per the pinned controller, even though the
-shared low-level query schema advertises page. No tag or publication is authorized.
+shared low-level query schema advertises `page`.
+
+Release history: `1.1.0` Commit 8 [discovery execution](CRATESIO_DISCOVERY_POLICY.md)
+was accepted at `71e3f972`. Commit 9 [catalog execution](CRATESIO_CATALOG_POLICY.md)
+passed incremental pentest and remediation retest; GitHub passed on `38d493a1`.
+Commit 10 added the version operations. These checkpoints did not authorize publication.
 
 ## Source Contract
 
@@ -23,8 +24,8 @@ to `rust-lang/crates.io` commit `3965bae7eec33dd062565b90869f30498bb57602`:
 - [pagination](https://github.com/rust-lang/crates.io/blob/3965bae7eec33dd062565b90869f30498bb57602/src/controllers/helpers/pagination.rs)
   defaults to ten entries, caps `per_page` at 100, and keeps seek payloads opaque.
 
-The request-policy checker pins all four complete source files by size and
-SHA-256. Live verification also compares every public query parameter name
+The request-policy checker pins these four files and additional controllers
+by size and SHA-256. Live verification also compares every public query parameter name
 against the Rust contract fixtures. Existing drift checks additionally cover
 schema, requiredness, descriptions, media and status changes. Source refresh
 must explicitly review these supplementary pins; updating the primary lock
@@ -35,8 +36,9 @@ python3 scripts/check_cratesio_request_policy.py --fetch
 scripts/check_cratesio_drift.py --fetch
 ```
 
-The first command is part of the final `1.1.0` gate. Offline request-policy
-checks and their mutation tests run in `scripts/checks.sh`.
+The first command was part of the `1.1.0` gate and still runs in
+`scripts/check_cratesio_candidate.sh`. Offline request-policy checks and
+their mutation tests run in `scripts/checks.sh`.
 
 ## Identifier And Query Profiles
 
@@ -111,10 +113,10 @@ destination transfer. The caller still controls its borrowed input lifetimes.
 `Traversal` wraps the neutral transactional request/item budget with fixed page
 size and state limits. It handles validated links and legacy Cargo `more`
 responses. Call admission once for every decoded response before continuing.
-No full metadata JSON decoder or operation driver is claimed by these helper
-types: later operation decoders pass checked meta fields into them. Every
-actual attempt also needs the Commit 6 rate gate; response counting is not a
-substitute for request scheduling, retry policy, or credential authorization.
+Operation decoders validate returned links; callers control traversal.
+These helpers do not decode a full JSON response or execute requests.
+Each attempt also needs the [rate gate](CRATESIO_WIRE_POLICY.md#scheduling-and-identity).
+Response counting cannot replace scheduling, retry policy or authorization.
 
 ## Verification And Dependency Admission
 
@@ -125,8 +127,10 @@ links, changed filters and origins, array matching, traversal ceilings and
 cleanup. A transport fixture verifies that a transferred continuation cannot
 dispatch against another origin, method or operation.
 
-`semver = 1.0.28` is newly direct as a **dev-only** independent Cargo grammar
-oracle. It was already present transitively in the lockfile. Defaults remain
+Commit 7 added `semver = 1.0.28` as a dev-only independent Cargo grammar
+oracle. Commit 18 also enabled it under `alloc` for
+[publish dependency requirements](CRATESIO_PUBLISH_POLICY.md#metadata-profile).
+It was already present transitively in the lockfile. Defaults remain
 disabled; it has no selected dependencies or build script, uses MIT/Apache-2.0,
 and declares Rust 1.68. Archive SHA-256:
 `8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd`.
@@ -141,4 +145,4 @@ graphs, fresh four-lockfile advisory scans, dependency policy and SBOM freshness
 Live crates.io drift and request-policy checks passed. The independent
 [Hetzner live drift](SPEC_LOCK.md#reviewed-live-drift-2026-09-10) was resolved
 in Commit 8 with schema, fixture, changelog and compatibility tests.
-Publication remains disabled for this candidate.
+Publication was disabled at this checkpoint.

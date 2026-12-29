@@ -1,8 +1,19 @@
 # crates.io Commit Plan
 
-Status: `1.1.0` implementation complete; release qualification in progress.
-The following records the accepted checkpoint history. Commits 1 through 9
-are accepted; the user confirmed GitHub green on the Commit 9 evidence
+Status: completed with the [`1.1.0` release](RELEASE_PLAN.md). This plan
+records the original 51 operations and each checkpoint's review requirements.
+It does not authorize tagging or publication.
+
+For current usage, see the [provider guide](../crates/cloud-sdk-cratesio/README.md),
+[source lock](CRATESIO_SOURCE_LOCK.md) and
+[unified client](CRATESIO_UNIFIED_CLIENT.md#measured-execution-coverage).
+Invitation listing and update by invitation ID joined the original scope
+in [`1.1.2`](../release-notes/RELEASE_NOTES_1.1.2.md), for 53 operations
+and the same seven Cargo overlaps.
+
+## Checkpoint History
+
+Commits 1 through 9 were accepted; the user confirmed GitHub green on the Commit 9 evidence
 checkpoint `38d493a17c6741691e676be16fa6ac341ed28642` and authorized Commit 10.
 Version-detail pentest/retest passed at `94c004b2`; the user confirmed GitHub
 green on evidence checkpoint `51a7d946` and authorized Commit 11.
@@ -20,48 +31,42 @@ Commit 19 passed incremental pentest and GitHub at `f49b7712`.
 Commit 20 passed incremental pentest and GitHub at `df5892e7`.
 Commit 21 passed incremental pentest/retest and GitHub at `cbcaf17f`.
 Commit 22 full-service review and focused remediation retest passed at `96ae9a2c`.
-Final release qualification, GitHub acceptance and maintainer publication approval remain required.
-Do not tag or publish.
+Final release qualification, GitHub acceptance and maintainer publication
+approval were separate from these checkpoints. See [Release Decision](#release-decision).
 
 ## Decision Summary
 
-The estimated implementation train is **22 planned commits** followed by one
-service release. These are logical reviewed implementation commits, not a
-promise that remediation, documentation corrections, or merge mechanics will
-produce exactly 22 Git objects. Security fixes may add commits without changing
-the numbered scope.
+The train comprised **22 logical checkpoints** followed by one service release.
+Remediation, documentation corrections and merges could add Git commits without
+changing the numbered scope.
 
-The target is every operation in the source-locked public crates.io OpenAPI
-document plus exact compatibility with the stable Cargo Registry Web API
-operations represented there. The SDK is a client, not a registry server or a
-replacement for Cargo. It will not expose crates.io's private OpenAPI document,
+The target was every operation in the original public crates.io OpenAPI lock
+and the [seven Cargo compatibility profiles](CRATESIO_UNIFIED_CLIENT.md#cargo-compatibility-profiles).
+The SDK is a client, not a registry server or a replacement for Cargo.
+It does not expose crates.io's private OpenAPI document,
 browser-only session handling, undocumented routes, or bulk-data behavior that
 contradicts the crates.io data-access policy.
 
-Every numbered commit is an implementation stop. It must be locally green and
-receive an incremental pentest against the preceding accepted commit before
-the next numbered commit begins. The final commit additionally receives a full
-service pentest and final retest before any version is selected, tagged, or
-published.
+Each checkpoint required passing local checks and an incremental pentest
+against the preceding accepted commit before the next checkpoint could begin.
+The final checkpoint additionally required a full-service pentest and retest
+before version selection, tagging or publication.
 
 ## Commit Checkpoint Workflow
 
-`Commit N` names an accepted implementation checkpoint, not one literal Git
-object and not a release. Work remains on `main` throughout the train:
+`Commit N` names a logical checkpoint, not one literal Git object or a
+release. The original workflow on `main` required:
 
-1. The first comparison baseline is the approved release tag when the train
-   begins; for the current candidate plans that baseline is `v1.0.0`.
-2. Implement the numbered scope and commit it normally.
-3. Pentest the complete diff from the preceding accepted baseline to `HEAD`.
-4. Commit every remediation normally and retest the same complete range until
-   it is green.
-5. Record the accepted `HEAD` commit hash as that numbered checkpoint's
-   baseline. Do not create a tag or publish crates.
-6. Start the next numbered scope and compare its eventual `HEAD` against the
-   preceding accepted checkpoint hash.
+1. The approved `v1.0.0` release tag as the initial comparison baseline.
+2. Normal commits for the numbered scope.
+3. An incremental pentest of the complete diff from the accepted baseline
+   through that checkpoint's `HEAD`.
+4. Committed fixes and retesting of the complete range until green.
+5. Recording the accepted commit hash without tagging or publishing.
+6. Using that hash as the next checkpoint's comparison baseline.
 
-Only the final qualified service candidate receives a release decision and,
-if approved, a signed release tag and crate publication.
+Only the final qualified candidate was eligible for a release decision and,
+if approved, a signed tag and crate publication.
 
 ## Preliminary Survey
 
@@ -76,9 +81,9 @@ This assessment was refreshed on 2026-08-31 against:
   secondary implementation evidence.
 
 The observed OpenAPI 3.1 document exposed 40 paths and 51 public operations.
-Seven operations overlap the stable Cargo Registry Web API contract: publish,
+Seven operations overlapped the stable Cargo Registry Web API contract: publish,
 yank, unyank, owner list/add/remove, and crate search. The remaining 44
-operations are crates.io-specific and explicitly described as experimental and
+operations were crates.io-specific and explicitly described as experimental and
 subject to change. Cargo's `/me` login URL is an instruction target rather than
 an API request and is not counted as an operation.
 
@@ -88,18 +93,17 @@ The OpenAPI document exposed three authentication schemes:
 - a bearer-format temporary trusted-publishing token; and
 - a browser session cookie.
 
-The public API offers an anonymous, API-token, trusted-publishing-token, or
-one-time path-token route for every admitted operation. The SDK therefore does
-not ingest or replay browser session cookies. This avoids turning a server-side
-SDK into a browser-session automation surface while retaining all 51 public
-operations.
+Every observed operation had a non-cookie route: anonymous, API token,
+trusted-publishing token, OIDC body or one-time path token. The SDK could
+therefore cover all 51 original operations without ingesting or replaying
+browser session cookies.
 
 The linked data-access policy requires clients to prefer the sparse index,
 static crate downloads, RSS feeds, or database dumps when those sources fit the
 task. Direct crates.io API use is limited to one request per second and requires
-an identifying `User-Agent`. The deployed policy route is content-negotiated:
-requests without an HTML `Accept` header currently return `404`, while
-`Accept: text/html` returns the crates.io application. Commit 1 therefore binds
+an identifying `User-Agent`. The deployed policy route used content negotiation:
+requests without an HTML `Accept` header returned `404`, while
+`Accept: text/html` returned the crates.io application. Commit 1 therefore bound
 both the deployed route and the policy component in the official source
 repository at the pinned commit.
 
@@ -116,8 +120,8 @@ The survey copies had these SHA-256 digests:
 - pinned data-access policy source:
   `db5078a31e412c395321b95124ba5e4b3db7954e1d2a66a9a5847c3cbbaca802`.
 
-Commit 2 additionally observes the current policy file on the official `main`
-branch. At this checkpoint it has the same digest as the pinned policy source;
+Commit 2 also observed the policy file on the official `main` branch.
+At this checkpoint it had the same digest as the pinned policy source;
 the separate identity exists so a future policy edit becomes semantic drift.
 
 The maintained manifest, operation matrix, and Cargo compatibility matrix are
@@ -130,7 +134,7 @@ documented in [`CRATESIO_SOURCE_LOCK.md`](CRATESIO_SOURCE_LOCK.md).
    execution controls remain in existing neutral crates.
 3. Default provider features remain empty and `no_std` compatible.
 4. No generated source file or hand-written code file may exceed 500 lines.
-5. All 51 source-locked public operations receive request, response, error,
+5. All 51 operations in the original lock receive request, response, error,
    authentication, retry, idempotency, and authority classifications.
 6. Publish, owner changes, yanking, token revocation, and account changes never
    execute implicitly.
@@ -169,15 +173,14 @@ Exit criteria: the exact public operation count and seven stable Cargo overlaps
 are reviewable, no row is unclassified, the deployed access policy is resolved,
 and any change to the 22-commit estimate is made here before implementation.
 
-Pentest stop: run an incremental pentest for the exact Commit 1 source-lock and
-scope-classification boundary.
+Incremental pentest scope: Commit 1 source-lock and scope-classification boundary.
 
 ## Commit 2 - Drift, Policy, And Compatibility Detection
 
 Checkpoint status: accepted at
 `17650825a067b0748399ddfbf8cb9f066bd6b66d` after incremental pentest,
-remediation, green retest, and complete local verification. The next checkpoint
-must use this commit as its comparison baseline.
+remediation, green retest, and complete local verification. This was the
+comparison baseline for Commit 3.
 
 Goal: turn upstream API, Cargo contract, and access-policy changes into
 fail-closed maintenance events.
@@ -196,16 +199,15 @@ that failed or incomplete observations never update accepted evidence.
 Exit criteria: one command reports every classified drift category and cannot
 silently accept a changed experimental operation or weakened access rule.
 
-Pentest stop: run an incremental pentest for the exact Commit 2 drift and
-policy-observation boundary.
+Incremental pentest scope: Commit 2 drift and policy-observation boundary.
 
 ## Commit 3 - Crate, Identity, And Module Boundaries
 
 Checkpoint status: accepted at reviewed implementation commit
 `5b05e70732f5ffc62949617b22829a613c55388c` after incremental pentest,
 remediation, green retest, and complete local verification. The evidence commit
-containing the permanent report becomes Commit 4's comparison baseline after
-its GitHub checks pass.
+containing the permanent report became Commit 4's comparison baseline after
+its GitHub checks passed.
 
 Goal: add the service without coupling crates.io behavior to neutral core code.
 
@@ -223,16 +225,15 @@ Exit criteria: the new crate is independently consumable, contains no endpoint
 implementation yet, and preserves all workspace platform and dependency
 boundaries.
 
-Pentest stop: run an incremental pentest for the exact Commit 3 crate and
-feature topology.
+Incremental pentest scope: Commit 3 crate and feature topology.
 
 ## Commit 4 - Endpoint And Request-Target Safety
 
 Checkpoint status: accepted at reviewed implementation commit
 `b613b1a25b31a85a04b0d79b955364a8e2a65ee9` after incremental pentest,
 remediation, green retest, and complete local verification. The evidence commit
-containing the permanent report becomes Commit 5's comparison baseline after
-its GitHub checks pass.
+containing the permanent report became Commit 5's comparison baseline after
+its GitHub checks passed.
 
 Goal: make official routing safe before credentials or operations exist.
 
@@ -255,8 +256,7 @@ validated and bounded before transport execution. Production redirect proof is
 causally bound to the exact executor that produced its committed source
 response.
 
-Pentest stop: run an incremental pentest for the exact Commit 4 endpoint and
-redirect boundary.
+Incremental pentest scope: Commit 4 endpoint and redirect boundary.
 
 ## Commit 5 - Credentials And Authentication Contexts
 
@@ -265,16 +265,15 @@ Reviewed range: accepted Commit 4 evidence commit
 `3c9b2ad6c230f069b75b1138cbbebecbe350aba7` through
 `e79273b7f4d4bafa0520e0b7105dd11012b782af`. The permanent
 [pentest report](../security/pentest/cratesio-commit-5.md) records the resolved
-test-coverage finding. The evidence commit containing that report becomes
-Commit 6's comparison baseline after GitHub CI and CodeQL pass. They have now
-passed, including the code-identical CI retrigger at `2f1c8582`. Do not tag or
-publish this candidate checkpoint.
+test-coverage finding. GitHub CI and CodeQL passed, including the code-identical
+CI retrigger at `2f1c8582`, the Commit 6 comparison baseline. This checkpoint
+did not authorize tagging or publication.
 
 Implemented contract: [credential policy](CRATESIO_CREDENTIAL_POLICY.md).
 Protected storage and adapter preparation are available under `alloc`, without
-changing default features. Actual authenticated execution, remote token
-revocation and trusted-publishing exchange workflows remain in their later
-numbered checkpoints; the callback here is an explicit trusted adapter API.
+changing default features. Later checkpoints added authenticated execution,
+remote token revocation and trusted-publishing exchange. The callback here
+is an explicit trusted adapter API.
 
 Goal: represent each non-cookie authentication mode without accidental leaks or
 header confusion.
@@ -293,8 +292,7 @@ Exit criteria: credentials are context-bound, never stored in ordinary owned
 strings by the SDK, never appear in request-target diagnostics, and cannot be
 attached to static downloads or foreign hosts.
 
-Pentest stop: run an incremental pentest for the exact Commit 5 credential and
-authentication surface.
+Incremental pentest scope: Commit 5 credential and authentication surface.
 
 ## Commit 6 - Wire, Error, Rate, And Response Foundations
 
@@ -302,17 +300,16 @@ Implementation status: incremental pentest and remediation retest passed.
 Reviewed range: `2f1c858293dfa472e0aba753d129872e01f82fa1` through
 `d2a7105002f129da7dcba5d8dc0d3661362d4290`. The permanent
 [pentest report](../security/pentest/cratesio-commit-6.md) records the contact
-validation finding and regression tests. Its evidence commit becomes Commit 7's
-comparison baseline after GitHub CI and CodeQL pass. They have now passed at
-`f079a65cec1fefb529371f2e8128beb4098f6e6f`. Do not tag or publish.
+validation finding and regression tests. GitHub CI and CodeQL passed at
+`f079a65cec1fefb529371f2e8128beb4098f6e6f`, the Commit 7 comparison baseline.
+This checkpoint did not authorize tagging or publication.
 
 Implemented contract: [wire policy](CRATESIO_WIRE_POLICY.md). The existing
 bounded incremental decoder is now provider-neutral under `cloud-sdk/alloc`,
 with unchanged Hetzner compatibility exports. Response admission uses that
 decoder without introducing another JSON parser or ordinary payload tree.
-The synchronous process-wide gate is a trusted adapter boundary; it does not
-claim completed authenticated or async clients. Later operation/client commits
-must bind these foundations to their exact execution paths.
+The synchronous process-wide gate is a trusted adapter boundary. Later
+checkpoints integrated it into authenticated and async client execution.
 
 Goal: define one checked wire contract for all crates.io operations.
 
@@ -331,18 +328,17 @@ Exit criteria: callers cannot accidentally treat a crates.io error as success,
 the official client cannot exceed the source-locked API rate, and diagnostics
 contain no credentials or response payloads.
 
-Pentest stop: run an incremental pentest for the exact Commit 6 wire, error,
-rate, and diagnostics boundary.
+Incremental pentest scope: Commit 6 wire, error, rate, and diagnostics boundary.
 
 ## Commit 7 - Identifiers, Queries, And Pagination
 
 Implementation status: GitHub green at `89910ad7`; user authorized advancing to Commit 8.
 Original comparison baseline: `f079a65cec1fefb529371f2e8128beb4098f6e6f`.
-Pentest the entire range through the implementation and any remediation commits.
+The required review range included implementation and any remediation commits.
 The [request policy](CRATESIO_REQUEST_POLICY.md) records source-owned versus SDK
 limits, exact query coverage, continuation bindings, the SemVer oracle and tests.
-Default builds remain allocation-free. These components do not claim completed
-operation clients or resource-specific JSON metadata decoders.
+Default builds remain allocation-free. Operation clients and resource-specific
+JSON metadata decoders followed in later checkpoints.
 
 Goal: make all path and query construction canonical, bounded, and policy aware.
 
@@ -360,8 +356,7 @@ Exit criteria: no operation performs ad hoc path/query interpolation, returned
 pagination links are revalidated against the official authority, and access
 policy limits remain enforceable across pages.
 
-Pentest stop: run an incremental pentest for the exact Commit 7 identifier,
-query, and pagination surface.
+Incremental pentest scope: Commit 7 identifier, query, and pagination surface.
 
 ## Commit 8 - Taxonomy And Site Discovery
 
@@ -375,8 +370,8 @@ commit is the Commit 9 incremental comparison baseline.
 The [discovery contract](CRATESIO_DISCOVERY_POLICY.md) documents all seven
 executable operations, model bounds, anonymous transport identity and cleanup.
 The same checkpoint resolves [Hetzner live drift](SPEC_LOCK.md#reviewed-live-drift-2026-09-10),
-including the announced legacy-field removal. Review the complete range, not
-only the crates.io directory. No publication is authorized.
+including the announced legacy-field removal. The review requirement covered
+the complete range, not only the crates.io directory. It did not authorize publication.
 
 Goal: implement the anonymous low-risk discovery foundation.
 
@@ -391,8 +386,7 @@ collections, operation metadata, and transport-parity tests.
 Exit criteria: all source-locked category, keyword, site metadata, and summary
 rows are executable and independently documented.
 
-Pentest stop: run an incremental pentest for the exact Commit 8 discovery
-surface.
+Incremental pentest scope: Commit 8 discovery surface.
 
 ## Commit 9 - Crate Search And Metadata
 
@@ -404,16 +398,16 @@ three resolved findings, verification and bounded availability caveat.
 Comparison baseline: `71e3f972ee68995be7b0be048dc7a856c5f1a611`.
 The [catalog contract](CRATESIO_CATALOG_POLICY.md) records all three source
 operations, the stable Cargo response profile, include/schema rules and limits.
-Anonymous execution supports blocking/local/Send async. Optional raw API-token
-list execution uses a checked blocking trusted-adapter callback; built-in token
-transports and async authenticated workflows remain later client work, not an
-implicit Bearer-header conversion. Version expansions are source-schema-checked
-protected field views; standalone version endpoints remain Commit 10.
+Anonymous execution supports blocking/local/Send async. Commit 9 offered
+API-token list execution through a checked blocking callback. Commit 20 added
+integrated token execution in all three modes without converting raw tokens to
+Bearer headers. Version expansions are source-schema-checked protected field
+views; Commit 10 added standalone version endpoints.
 Live crates.io and Hetzner source checks found no drift on 2026-09-11.
 Implementation commit: `a9bce255`. The [local qualification record](CRATESIO_CATALOG_POLICY.md#local-qualification)
 records repository, compatibility, platform, package, source and freshness
-checks. Pentest the complete range from the comparison baseline through HEAD,
-including any qualification-only documentation commit.
+checks. The review requirement covered the complete range from the comparison
+baseline through the checkpoint, including qualification-only documentation.
 
 Goal: implement crate discovery and single-crate metadata without bulk crawling.
 
@@ -429,8 +423,7 @@ execution; and one-request-per-second workflow tests.
 Exit criteria: every source-locked crate search and metadata operation is
 executable without encouraging API use where the sparse index is more suitable.
 
-Pentest stop: run an incremental pentest for the exact Commit 9 crate discovery
-and metadata surface.
+Incremental pentest scope: Commit 9 crate discovery and metadata surface.
 
 ## Commit 10 - Versions, Dependencies, Authors, And Readmes
 
@@ -462,8 +455,7 @@ parity.
 Exit criteria: every source-locked version, dependency, author, and README row
 is executable with no unbounded allocation or lossy schema interpretation.
 
-Pentest stop: run an incremental pentest for the exact Commit 10 version-detail
-surface.
+Incremental pentest scope: Commit 10 version-detail surface.
 
 ## Commit 11 - Downloads, Statistics, And Reverse Dependencies
 
@@ -474,9 +466,9 @@ Comparison baseline: `51a7d946`.
 The [download contract](CRATESIO_DOWNLOAD_POLICY.md) records the four JSON
 operations, static streaming adapter/checksum hooks, limits and source choices.
 Consumer installation examples use `cargo add`; audited workspace pins stay exact.
-The crates.io lock refresh is documentation-only. A new Hetzner network-members
-endpoint is detected but not accepted into the Hetzner coverage lock; see the
-same contract's drift record. Stop before Commit 12.
+The crates.io lock refresh was documentation-only. The new Hetzner network-members
+endpoint was detected but not accepted into the Hetzner coverage lock until
+Commit 22; see the same contract's drift record.
 
 Goal: implement artifact and usage reads without credential forwarding or bulk
 API misuse.
@@ -495,12 +487,13 @@ Exit criteria: crate artifacts can be streamed without buffering the complete
 body, credentials never reach the static authority, and all three read areas
 are documented with their preferred data source.
 
-Pentest stop: run an incremental pentest for the exact Commit 11 artifact,
+Incremental pentest scope: Commit 11 artifact,
 statistics, and reverse-dependency surface.
 
 ## Commit 12 - Public Users, Teams, And Ownership Reads
 
-Implementation status: incremental pentest passed at `7d98a087`; GitHub pending.
+Implementation status: incremental pentest passed at `7d98a087`; the user
+confirmed GitHub green on evidence checkpoint `7d4c147b`.
 The [checkpoint report](../security/pentest/cratesio-commit-12.md) records no
 confirmed security findings or fundamental coding flaws in the reviewed increment.
 Baseline: accepted Commit 11 evidence `5c925018`.
@@ -520,8 +513,7 @@ owner lists, route construction, and response identity tests.
 Exit criteria: every source-locked public user, team, and ownership read is
 executable without implying mutation authority.
 
-Pentest stop: run an incremental pentest for the exact Commit 12 public identity
-and ownership surface.
+Incremental pentest scope: Commit 12 public identity and ownership surface.
 
 ## Commit 13 - Authenticated Personal Workflows
 
@@ -541,17 +533,16 @@ Exit criteria: every source-locked personal workflow is executable only with
 the correct credential and explicit action authority, and token-bearing paths
 remain redacted.
 
-Pentest stop: run an incremental pentest for the exact Commit 13 authenticated
-personal workflow surface.
+Incremental pentest scope: Commit 13 authenticated personal workflow surface.
 
 Implementation checkpoint: [personal workflow contract](CRATESIO_PERSONAL_POLICY.md).
-Eight operations now use exact consumed permits and a trusted blocking adapter
-callback; bundled authenticated and async adapter integration remains part of
-Commit 20's no-manual-HTTP exit gate. The deprecated notification body's source
+Eight operations used exact consumed permits and a trusted blocking adapter
+callback. Commit 20 added bundled authenticated and async execution without
+manual HTTP assembly. The deprecated notification body's source
 exception and non-atomic upstream user-update behavior are documented explicitly.
 Maintenance includes all four lockfiles, isolated parser tooling, the fuzz
-nightly and auxiliary-manifest freshness regressions. Pentest the whole diff
-from accepted checkpoint `7d4c147b`, not only the personal-workflow directory.
+nightly and auxiliary-manifest freshness regressions. Review scope included the
+whole diff from `7d4c147b`, not only the personal-workflow directory.
 Accepted after remediation, clean pentest and GitHub at `9a1f2020`; see the
 [checkpoint report](../security/pentest/cratesio-commit-13.md).
 
@@ -560,8 +551,8 @@ Accepted after remediation, clean pentest and GitHub at `9a1f2020`; see the
 Implementation checkpoint: [token contract](CRATESIO_TOKEN_POLICY.md).
 All three public operations use consumed permits and a trusted blocking
 credential-adapter callback. Exact empty 204 self-revocation is separate from
-the JSON response boundary. Bundled authenticated/async integration remains
-Commit 20 work. Accepted after remediation, clean pentest and GitHub at
+the JSON response boundary. Commit 20 added bundled authenticated and async
+execution. Commit 14 was accepted after remediation, clean pentest and GitHub at
 `fae5b5a1`; see the [checkpoint report](../security/pentest/cratesio-commit-14.md).
 
 Goal: support the complete public token-management surface without inventing an
@@ -579,8 +570,7 @@ Exit criteria: all three source-locked token operations are executable, token
 creation remains explicitly out of scope, and revocation cannot be retried or
 triggered implicitly.
 
-Pentest stop: run an incremental pentest for the exact Commit 14 API-token
-management surface.
+Incremental pentest scope: Commit 14 API-token management surface.
 
 ## Commit 15 - Crate And Version Settings Mutations
 
@@ -604,8 +594,7 @@ retry classification, wrong crate scope, and response validation.
 Exit criteria: both source-locked settings operations require explicit mutation
 authority and cannot silently clear fields or target another crate/version.
 
-Pentest stop: run an incremental pentest for the exact Commit 15 crate and
-version settings surface.
+Incremental pentest scope: Commit 15 crate and version settings surface.
 
 ## Commit 16 - Ownership Mutations
 
@@ -632,14 +621,13 @@ Exit criteria: add and remove owner operations match both source locks, removal
 is never implicit or automatically retried, and contradictory provider results
 fail closed.
 
-Pentest stop: run an incremental pentest for the exact Commit 16 ownership
-mutation surface.
+Incremental pentest scope: Commit 16 ownership mutation surface.
 
 ## Commit 17 - Yank And Unyank
 
 Implementation checkpoint: [yank contract](CRATESIO_YANK_POLICY.md).
-Incremental pentest baseline: `9fabe832`. Stop before Commit 18. Cargo
-acknowledgements are separate from explicitly requested, identity-checked
+Incremental pentest baseline: `9fabe832`; [accepted at `04f24c38`](../security/pentest/cratesio-commit-17.md).
+Cargo acknowledgements are separate from explicitly requested, identity-checked
 version snapshots. Neither proves index propagation or prevents concurrent edits.
 
 Goal: implement reversible publication visibility changes with exact Cargo
@@ -656,15 +644,14 @@ timeouts after send, and Cargo-compatible fixtures.
 Exit criteria: both source-locked operations are executable, require explicit
 authority, and never infer success solely from an HTTP status.
 
-Pentest stop: run an incremental pentest for the exact Commit 17 yank and
-unyank surface.
+Incremental pentest scope: Commit 17 yank and unyank surface.
 
 ## Commit 18 - Publish Metadata And Binary Framing
 
 Implementation checkpoint: [publish contract](CRATESIO_PUBLISH_POLICY.md).
-Incremental pentest baseline: `04f24c38`. Stop before Commit 19. Execution
-requires an explicitly trusted blocking streaming callback; bundled and async
-transport integration remains Commit 20. Metadata validation is a bounded
+Incremental pentest baseline: `04f24c38`; [accepted at `ddb12f74`](../security/pentest/cratesio-commit-18.md).
+Commit 18 used an explicitly trusted blocking streaming callback; Commit 20
+added bundled and async execution. Metadata validation is a bounded
 conservative profile, not Cargo packaging or archive-manifest verification.
 
 Goal: implement the stable Cargo publish protocol without reimplementing Cargo
@@ -685,15 +672,14 @@ Exit criteria: a caller-provided `.crate` artifact can be published through the
 exact stable protocol, package bytes need not be fully duplicated in memory,
 and no API can publish without explicit one-shot authority.
 
-Pentest stop: run an incremental pentest for the exact Commit 18 publish and
-binary-framing surface.
+Incremental pentest scope: Commit 18 publish and binary-framing surface.
 
 ## Commit 19 - Trusted Publishing
 
 Implementation checkpoint: [trusted publishing policy](CRATESIO_TRUSTED_PUBLISHING_POLICY.md).
-Incremental pentest baseline: `ddb12f74`. Stop before Commit 20. All eight
-operations use explicit single-attempt blocking adapter execution; bundled and
-async integration remains Commit 20. OIDC preflight is deliberately unverified;
+Incremental pentest baseline: `ddb12f74`; [accepted at `f49b7712`](../security/pentest/cratesio-commit-19.md).
+All eight operations used explicit single-attempt blocking adapter execution;
+Commit 20 added bundled and async execution. OIDC preflight is deliberately unverified;
 only crates.io authenticates assertions. Temporary-token time and intended-crate
 restrictions are local policy, not scope/expiry claims returned by the registry.
 
@@ -714,47 +700,47 @@ Exit criteria: all eight source-locked trusted-publishing operations are
 executable, temporary credentials cannot escape their context, and the SDK does
 not claim to authenticate or cryptographically validate an external OIDC token.
 
-Pentest stop: run an incremental pentest for the exact Commit 19 trusted
-publishing surface.
+Incremental pentest scope: Commit 19 trusted publishing surface.
 
 ## Commit 20 - Unified Client And Cargo Compatibility
 
 Goal: make the checked path the easiest path for every admitted operation.
 
-Implementation status: implementation stop reached; pentest required.
+Implementation status: [incremental pentest](../security/pentest/cratesio-commit-20.md)
+and GitHub checks passed at `df5892e7`.
 Local repository, complete compiler/platform, live source, dependency and SBOM
 qualification passed on 2026-09-26; see the final checkpoint in the ledger.
-The first working increment adds the
-blocking registry facade, explicit destination-bound raw authorization,
+The first working increment added the blocking registry facade,
+explicit destination-bound raw authorization,
 official transport constructors, live anonymous artifact reads and SHA-256.
-See [the implementation ledger](CRATESIO_UNIFIED_CLIENT.md) for tested pieces
-and the exact security boundaries. This is not pentest or GitHub acceptance.
-The second increment adds guarded local/Send async execution for the currently
-enabled reads and permits, including explicit API-token catalog requests.
-The storage increment adds real Unix filesystem qualification for transactional
+See [the implementation ledger](CRATESIO_UNIFIED_CLIENT.md) for the tested
+components and the distinction between local checks and independent acceptance.
+The second increment added guarded local/Send async execution for the reads
+and permits available then, including explicit API-token catalog requests.
+The storage increment added real Unix filesystem qualification for transactional
 downloads, including cancellation and non-overwriting publication failure.
-The upload increment adds bundled blocking/local/Send Cargo publication with
+The upload increment added bundled blocking/local/Send Cargo publication with
 live bounded raw transport, without a caller HTTP callback. Final qualification
-covers the integrated 51-operation and documented Cargo-compatibility gates.
-The secret-path increment enables consumed confirmation and invitation tokens
+covered the integrated 51-operation and documented Cargo-compatibility gates.
+The secret-path increment enabled consumed confirmation and invitation tokens
 in all modes, with protected URI staging and exact-wire/lifetime regressions.
-Generated runtime coverage now measures 51/51 operation rows in all three
-facade modes. Publication has integrated witnesses for both credential kinds;
-the strict checker passes. These are executable fixtures, not live mutations
+At Commit 20, generated runtime coverage measured 51/51 operation rows in all three
+facade modes. Publication had integrated witnesses for both credential kinds;
+the strict checker passed. These are executable fixtures, not live mutations
 or a coverage claim based only on trait implementations. Independent fixtures
-now qualify all seven Cargo request contracts, including exact authorization,
+qualified all seven Cargo request contracts, including exact authorization,
 media types and framing. They retain the documented strict crates.io versus
 minimal Cargo publish-response distinction, without widening the decoder.
-The Cargo cross-check now includes an explicit owner-list compatibility profile:
+The Cargo cross-check included an explicit owner-list compatibility profile:
 its authenticated request and minimal response differ from the anonymous,
 website-schema account operation. Three-mode independent fixtures preserve that
-operation's existing security boundary; retain them in the final qualification.
+operation's existing security boundary and were required for final qualification.
 
 Dependency follow-up from Commit 18 was admitted in the Commit 20 foundation:
-`rustls-platform-verifier 0.7.1` and its Android helper `0.2.0` are recorded in
-the affected locks, dependency-review digest and SBOM evidence. This does not
+`rustls-platform-verifier 0.7.1` and its Android helper `0.2.0` were recorded in
+the affected locks, dependency-review digest and SBOM evidence. This did not
 add Android bundled-transport qualification. Final freshness and platform
-checks passed at this implementation checkpoint; repeat them before release.
+checks passed at this checkpoint and had to run again before release.
 
 Deliverables: official crates.io client constructors; operation-to-prepared
 request bindings for all 51 rows; automatic method, target, headers, body,
@@ -762,13 +748,12 @@ response bound, and decoder selection; sync, local-async, async, raw, and
 streaming execution parity; and higher-level Cargo-compatible publish, owner,
 yank, unyank, and search workflows.
 
-Close the Commit 11 adapter boundary: integrate a provider-neutral bundled
-streaming transport and reviewed SHA-256 implementation with ArtifactDownload,
+Commit 20 integrated a provider-neutral bundled streaming transport and
+reviewed SHA-256 implementation with `ArtifactDownload` from Commit 11,
 without a new provider helper crate. Contract-only or buffered-download
-substitutes do not satisfy this unified-client exit gate. Include actual
+substitutes did not satisfy this exit gate. Adapter conformance required actual
 loopback HTTP streaming, redirect rejection, truncated bodies, deadlines and
-cancellation in the adapter conformance tests before claiming bundled support.
-Qualify actual transactional storage under cancellation and commit failure:
+cancellation. Transactional storage tests covered cancellation and commit failure:
 tentative bytes must remain hidden and be discarded on abort.
 
 Verification: generated coverage assertions against the operation matrix;
@@ -780,7 +765,7 @@ Exit criteria: no supported operation requires manual HTTP assembly, all 51
 matrix rows execute through the official client, and the seven stable Cargo
 operations have independently verified compatibility evidence.
 
-Pentest stop: run an incremental pentest for the exact Commit 20 unified client
+Incremental pentest scope: Commit 20 unified client
 and Cargo-compatibility surface.
 
 ## Commit 21 - Live Evidence, Fuzzing, And Platform Qualification
@@ -791,7 +776,7 @@ actual CI rejection probes, four provider fuzz targets with shared deterministic
 tests, a 128-case OpenAPI mutation campaign and reproducible archive checks.
 See [the qualification ledger](CRATESIO_QUALIFICATION.md) for completed local
 gates, operator-authorized live mutation evidence, manual cleanup and the
-Hetzner drift subsequently resolved in Commit 22. Publication remains blocked.
+Hetzner drift subsequently resolved in Commit 22. Commit 21 did not authorize publication.
 
 Goal: produce current adversarial and platform evidence without granting CI
 publication or account-mutation authority.
@@ -811,21 +796,19 @@ Exit criteria: every public support, policy, platform, dependency, and live
 claim has executable evidence, and CI cannot publish, mutate, revoke, yank, or
 change ownership on crates.io.
 
-Pentest stop: run an incremental pentest for the exact Commit 21 qualification
-surface.
+Incremental pentest scope: Commit 21 qualification surface.
 
 ## Commit 22 - Scope Freeze And Release Candidate
 
-Cross-provider prerequisite: rerun the live Hetzner gates before qualification.
+Cross-provider prerequisite: the live Hetzner gates had to pass before qualification.
 The [September drift](SPEC_LOCK.md#reviewed-live-drift-2026-09-10) was resolved
 with schema, fixture and compatibility changes in Commit 8.
 Do not treat passing crates.io source checks as evidence that Hetzner is current.
 Commit 21's 2026-09-26 live check detected new drift: Cloud active-operation
-count 209 versus locked 208, and a changed changelog digest. Review and implement
-the new Network members endpoint and Primary IP unassigned-assignee semantics
-against the full live schemas; refresh generated models, tests and evidence.
-Also review the new deprecation notices. These are release blockers, not a
-permission to accept a changed hash without implementation review.
+count 209 versus locked 208, and a changed changelog digest. Resolution required
+reviewing the new Network members endpoint, Primary IP unassigned-assignee
+semantics and deprecation notices against the full live schemas, with updated
+models, tests and evidence. A changed hash alone was insufficient.
 
 Implementation and evidence: [candidate ledger](CRATESIO_CANDIDATE.md).
 The September 26 source refresh implements the Network members operation and
@@ -853,14 +836,14 @@ excluded surface has a precise reason; no API, dependency, feature, or scope
 change occurs after qualification; and the candidate can receive a version only
 after a separate release decision.
 
-Pentest stop: run a full-service pentest for the exact Commit 22 candidate,
-remediate and retest every finding, rerun the complete release gate, then wait
-for green GitHub CI and CodeQL before selecting a version, signing a tag, or
-publishing crates.
+Release requirements: full-service pentest of the exact Commit 22 candidate,
+remediation and retesting of every finding, a complete release-gate rerun,
+and green GitHub CI and CodeQL before version selection, tag signing or
+publication.
 
 ## Deferred Surfaces
 
-Commit 1 records exact exclusions. These surfaces are outside this candidate:
+Commit 1 recorded the following exclusions for `1.1.0`:
 
 - crates.io private OpenAPI operations and undocumented backend routes;
 - browser session-cookie ingestion and web-frontend session automation;
@@ -887,10 +870,14 @@ unsupported, not deferred. Future features must preserve those policy boundaries
 
 ## Release Decision
 
-The workspace uses unreleased `1.1.0` as its working candidate version, not as
-publication authorization. After Commit 22
-passes its full-service pentest, complete release gate, GitHub CI, and CodeQL,
-maintainers decide whether the accumulated compatible workspace changes warrant
-a minor workspace release or another SemVer version. The
-`cloud-sdk-cratesio` crate receives its own independently appropriate package
-version under the post-1.0 workspace versioning policy.
+The [release table](CRATE_VERSION_MATRIX.md#v110-release-table) records the
+coordinated `1.1.0` release of six SDK packages, including the first
+`cloud-sdk-cratesio`, under the workspace's
+[independent versioning policy](CRATE_VERSION_MATRIX.md#version-rules).
+The [candidate record](CRATESIO_CANDIDATE.md) and
+[review report](../security/pentest/v1.1.0.md) document qualification, not
+publication approval. The candidate version alone did not authorize a release.
+
+The [current package matrix](CRATE_VERSION_MATRIX.md) distinguishes the
+published `1.1.4` baseline from the unpublished `1.2.0` Scaleway candidate.
+The [release plan](../release-crates.toml) selects no packages for upload.

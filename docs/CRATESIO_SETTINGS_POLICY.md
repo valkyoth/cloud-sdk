@@ -1,13 +1,15 @@
 # crates.io Settings Mutations
 
-Commit 15 implements the two public PATCH operations in `settings`, with
-`alloc` for models/permits and `blocking` for the trusted credential-adapter
-callback. No dependency, default feature or transport capability is added.
+The two public PATCH operations in `settings` use `alloc` for models and permits.
+Pass a `SettingsPermit` to [`RegistryClient`](CRATESIO_UNIFIED_CLIENT.md) for
+blocking, local async or Send async execution. The trusted credential-adapter
+callback requires `blocking`. Commit 15 added no dependency, default feature
+or transport capability.
 
 ## Source Contract
 
-The [public schema](https://crates.io/api/openapi.json) and pinned controllers
-at upstream `9ae7f769cea32f38ebc2ea9ec2ce455b47641511` define the contract:
+Commit 15 used the [public schema](https://crates.io/api/openapi.json) and
+controllers at upstream `9ae7f769cea32f38ebc2ea9ec2ce455b47641511`:
 [crate settings](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/krate/update.rs)
 and [version settings](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/version/update.rs).
 
@@ -19,7 +21,8 @@ and [version settings](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32
 `scripts/generate_cratesio_settings.py` verifies request fields, nullable shapes,
 authority, response schema and exact success status in CI and the release gate.
 Version PATCH and GET use the same source schema and checked decoder. Pinned
-controller bytes are verified by `scripts/check_cratesio_request_policy.py --fetch`.
+controller bytes are verified at the [current revision](CRATESIO_REQUEST_POLICY.md#source-contract)
+by `scripts/check_cratesio_request_policy.py --fetch`.
 
 ## Patch Semantics
 
@@ -55,10 +58,9 @@ The callback is a trusted integration boundary: it must send exactly once to
 the bound executor, add sensitive Authorization exactly once, enforce the raw
 policy and body limits, and disable cookies, redirects and retries. Content-Type,
 Content-Encoding and Retry-After are retained for provider validation. All four
-caller scratch buffers clear on every exit. Commit 20 adds unified local/Send
-execution with the same checked postconditions and pre-poll cleanup guards.
-Complete bundled qualification remains in the
-[implementation ledger](CRATESIO_UNIFIED_CLIENT.md).
+caller scratch buffers clear on every exit. The unified async paths use the
+same checked postconditions and pre-poll cleanup guards. See the
+[Commit 20 ledger](CRATESIO_UNIFIED_CLIENT.md) for integration evidence.
 
 The API exposes no revision/ETag compare-and-swap contract. Desired-state
 postconditions describe only the returned snapshot; another writer can change
@@ -69,7 +71,7 @@ fails. Even a server error may follow an applied mutation. Success does not
 mean background index synchronization has completed. An already matching state
 can succeed without a new upstream action; it is not proof of a fresh change.
 
-## Verification And Stop
+## Verification
 
 Tests cover exact paths/body omission/null/escaping, bounded storage, conflicts,
 empty strings, no-op snapshots, mismatched crate/version/message/state, archived
@@ -78,8 +80,10 @@ and storage rejection, cleanup and single-send behavior. Compile-fail tests
 cover permit duplication/replay. Generator regressions reject schema/auth/status
 drift and stale artifacts. No live mutation is part of testing.
 
-Incremental pentest baseline: `fae5b5a1`. Stop before Commit 16; no tag or
-publication is authorized. Known Hetzner drift remains a final-1.1.0 task.
+The [Commit 15 review](../security/pentest/cratesio-commit-15.md) covered
+`fae5b5a1..42e534bd`. GitHub acceptance followed before Commit 16, without
+authorizing a tag or publication. [Commit 22](SPEC_LOCK.md#reviewed-live-drift-2026-09-26)
+later resolved the known Hetzner drift.
 
 ## Local Checkpoint Evidence
 
@@ -90,7 +94,7 @@ Provider all-feature tests passed (169 unit tests, two integration tests and
 28 doctests), and default-feature tests passed. Rust 1.92.0 all-feature
 compilation and all four SBOM freshness checks passed.
 
-Live crates.io drift is clean. The settings generator and its adversarial
+Live crates.io drift was clean. The settings generator and its adversarial
 regressions passed, as did all 27 pinned implementation-source digest checks
 and the settings feature-boundary regressions. No dependency manifest, lockfile,
 default feature or neutral transport API changed. These are local verification

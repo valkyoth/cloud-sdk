@@ -1,17 +1,19 @@
 # crates.io Token Management
 
-Commit 14 implements the three public API-token operations under
-`accounts::tokens`, using `alloc` for protected models and `blocking` for the
-trusted credential-adapter execution callback. No dependency or feature is added.
+`accounts::tokens` provides three public API-token operations. Protected
+models require `alloc`. Pass a `TokenPermit` to [`RegistryClient`](CRATESIO_UNIFIED_CLIENT.md)
+for blocking, local async or Send async execution. The original trusted
+credential-adapter callback requires `blocking`. Commit 14 added no dependency
+or feature.
 
 ## Source Contract
 
 The OpenAPI projection is checked by `scripts/generate_cratesio_tokens.py`
 in both CI's local check gate and the final release gate. It binds operation
-names, methods, paths, success statuses and body contracts. The pinned
-`src/controllers/token.rs` at upstream commit
-`9ae7f769cea32f38ebc2ea9ec2ce455b47641511` is verified by
-`scripts/check_cratesio_request_policy.py --fetch`.
+names, methods, paths, success statuses and body contracts. Commit 14 pinned
+`src/controllers/token.rs` at `9ae7f769cea32f38ebc2ea9ec2ce455b47641511`.
+`scripts/check_cratesio_request_policy.py --fetch` verifies the
+[current pin](CRATESIO_REQUEST_POLICY.md#source-contract).
 
 | Operation | Request | Success |
 | --- | --- | --- |
@@ -48,10 +50,10 @@ rejects any encoding header, including identity.
 
 The callback is trusted to add sensitive Authorization exactly once, enforce
 raw framing/body limits, send only to the bound executor, and disable redirects,
-cookies and retries. Commit 20 adds unified blocking/local/Send execution for
-all three token operations, with identical JSON/empty response policies. Async
-guards also clear unpolled/cancelled futures. Final bundled integration
-qualification remains tracked in the [implementation ledger](CRATESIO_UNIFIED_CLIENT.md).
+cookies and retries. The unified client uses the same JSON and empty
+response policies. Async guards also clear scratch on unpolled or cancelled
+futures. The [Commit 20 ledger](CRATESIO_UNIFIED_CLIENT.md) records bundled
+integration qualification.
 Credential and response scratch are cleared on success, errors and unwinding.
 Process abort and caller-made copies remain outside that cleanup guarantee.
 
@@ -87,7 +89,7 @@ Do not automatically retry or roll back to that credential. Reconcile through
 an independently authorized channel. These steps are not an atomic transaction,
 and a lookup alone cannot establish that the replacement has sufficient scopes.
 
-## Verification And Stop
+## Verification
 
 Tests cover source contracts, exact verbs/targets, ID binding, required scope
 fields, invalid dates, bounds, null/empty distinctions, malformed acknowledgements,
@@ -95,10 +97,10 @@ redaction, missing destructive permits, replay, credential rotation borrows,
 wrong origins, storage limits, provider errors, no-retry behavior and cleanup.
 No live authenticated read or destructive request is used in these tests.
 
-The accepted incremental baseline is `9a1f2020`. Stop for an independent pentest
-of this complete increment, then wait for GitHub before Commit 15. No tag or
-publication is authorized. Known Hetzner drift remains a separate final-1.1.0
-qualification requirement, not a silently accepted coverage baseline.
+The [Commit 14 review](../security/pentest/cratesio-commit-14.md) covered
+`9a1f2020..fae5b5a1`. GitHub acceptance followed before Commit 15, without
+authorizing a tag or publication. Known Hetzner drift was resolved separately
+in [Commit 22](SPEC_LOCK.md#reviewed-live-drift-2026-09-26).
 
 ### Local Checkpoint Evidence
 
@@ -120,7 +122,7 @@ remediation retains encoding metadata in both policies and adds a policy-honorin
 adapter regression for all three token operations, case-insensitive header names,
 valid controls, rejection paths and scratch cleanup. Shared discovery executor
 tests also assert retention across blocking and async execution. The regression
-failed before the fix; independent remediation retest is required.
+failed before the fix; remediation required an independent retest.
 
 Remediation verification passed: `scripts/checks.sh`, all-feature provider tests
 (162 unit tests, two integration tests and 27 doctests), Rust 1.92.0 all-feature
@@ -133,7 +135,7 @@ self-revocation; the forbidden media policy for successful 204 responses is
 unchanged. The regression adapter now filters both media headers and covers
 provider-error classification for every token operation, as well as success,
 encoding rejection and cleanup. This regression failed before the fix.
-Independent remediation retest is required.
+The independent retest closed both header-retention findings.
 
 Follow-up verification passed: the complete `scripts/checks.sh` suite,
 all-feature provider tests, Rust 1.92.0 all-feature compilation and all four

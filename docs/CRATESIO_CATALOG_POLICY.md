@@ -1,12 +1,12 @@
 # crates.io Catalog Contract
 
-Status: unreleased `1.1.0`, logical Commit 9 passed incremental pentest and
+Release history: `1.1.0` Commit 9 passed incremental pentest and
 remediation retest at `41fd2611ebe4468fca56e0ab12891d06eb06b622` against
 accepted checkpoint `71e3f972ee68995be7b0be048dc7a856c5f1a611`. The
 [permanent report](../security/pentest/cratesio-commit-9.md) records the evidence.
-GitHub was confirmed green on evidence checkpoint `38d493a1`; Commit 9 is accepted.
+GitHub was confirmed green on evidence checkpoint `38d493a1`; Commit 9 was accepted.
 Commit 10 [version operations](CRATESIO_VERSION_POLICY.md) passed pentest
-and GitHub; accepted evidence checkpoint `51a7d946` starts Commit 11's range.
+and GitHub; accepted evidence checkpoint `51a7d946` started Commit 11's range.
 
 ## Executable Scope
 
@@ -26,8 +26,9 @@ static downloads for artifacts and the database dump for bulk analysis.
 ## Source And Schema
 
 The [source lock](CRATESIO_SOURCE_LOCK.md) covers all OpenAPI rows. Additional
-implementation evidence at `9ae7f769cea32f38ebc2ea9ec2ce455b47641511` is pinned by
-`check_cratesio_request_policy.py`:
+implementation evidence for Commit 9 was pinned at
+`9ae7f769cea32f38ebc2ea9ec2ce455b47641511`. See the
+[request policy](CRATESIO_REQUEST_POLICY.md#source-contract) for the current pin.
 
 - [search controller](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/krate/search.rs)
   binds filters, numbered/seek pagination, sort defaults and the relevance limit;
@@ -64,9 +65,9 @@ checked timestamps and the full source-owned nested schema.
 
 Public crate fields use the existing complete `SummaryCrate` model, re-exported
 as `CrateRecord`. `IncludedVersion::fields()` exposes a schema-checked protected
-JSON view, preserving unknown version fields and numeric spelling. Dedicated
-version APIs and ergonomic version-domain models remain Commit 10. Other
-unknown fields are fully parsed and bounded before being discarded. Crate
+JSON view, preserving unknown version fields and numeric spelling. For
+standalone lists and details, use [`VersionRequest`](CRATESIO_VERSION_POLICY.md#executable-scope).
+Other unknown fields are fully parsed and bounded before being discarded. Crate
 links are bounded inert strings, not validated routing capabilities; applications
 must not use them as credential destinations or render descriptions as HTML.
 
@@ -125,10 +126,11 @@ target and shared gate, and clears secret scratch and response/header storage
 on every exit. The callback must apply raw `Authorization` once as sensitive,
 honor the supplied response policy and execute only the supplied request.
 This is not a Bearer token. Ordinary anonymous raw reqwest executors do not
-inject it. Commit 20 adds explicit `RegistryClient::catalog_with_token`,
-`catalog_with_token_local` and `catalog_with_token_async` methods using the
-neutral authorization contract, without a caller callback. They install cleanup
-before polling and share the same gate. The `following` filter fails before anonymous dispatch;
+inject it. The [unified client](CRATESIO_UNIFIED_CLIENT.md) provides
+`RegistryClient::catalog_with_token`, `catalog_with_token_local` and
+`catalog_with_token_async` using the neutral authorization contract, without
+a caller callback. They install cleanup before polling and share the same gate.
+The `following` filter fails before anonymous dispatch;
 metadata and the minimal Cargo profile cannot opt into token execution.
 
 ## Verification
@@ -153,7 +155,7 @@ Use generator `--write` only after reviewing upstream source changes.
 
 ## Local Qualification
 
-The implementation is committed as `a9bce255`. Local qualification on
+The implementation was committed as `a9bce255`. Local qualification on
 2026-09-11 passed:
 
 - `scripts/checks.sh`, including workspace default/all-feature tests, doctests,
@@ -167,10 +169,10 @@ The implementation is committed as `a9bce255`. Local qualification on
   live crates.io/Hetzner drift, direct dependency and Cargo-tool freshness;
 - GitHub checkout freshness (`v7.0.1`), README parity and documentation links.
 
-The all-feature provider suite has 99 unit tests, one integration test and
-16 doctests. The alloc-only suite has 88 unit tests plus the same integration
+The all-feature provider suite had 99 unit tests, one integration test and
+16 doctests. The alloc-only suite had 88 unit tests plus the same integration
 and documentation tests. No dependencies, lockfiles or publication flags changed;
-all six crates remain unpublished candidates. This is local implementation
+all six packages remained unpublished candidates for `1.1.0`. This is local implementation
 evidence, not an independent pentest result or GitHub approval for Commit 9.
 
 ## Pentest Remediation
@@ -202,7 +204,7 @@ local qualification does not substitute for the independent assessment.
 
 Remediation verification passed `scripts/checks.sh`, including workspace tests,
 Clippy, doctests, package checks and the fail-closed fixture lint. The provider
-passes 104 all-feature unit tests on Rust 1.98.1 and the 1.92.0 MSRV, 90
+passed 104 all-feature unit tests on Rust 1.98.1 and the 1.92.0 MSRV, 90
 alloc-only unit tests, one integration test and 16 doctests. Separate std-only,
 blocking and async builds, generator regression/source verification, document
 links, file-length checks and all four SBOM freshness graphs passed. No

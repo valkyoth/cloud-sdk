@@ -1,12 +1,14 @@
 # crates.io Commit 21 Qualification
 
-Status: Commit 21 accepted at `cbcaf17f`; Commit 22 full review and retest accepted at `96ae9a2c`.
+Historical evidence for the `1.1.0` release. Commit 21 was accepted at
+`cbcaf17f`; Commit 22 full review and focused retest were accepted at `96ae9a2c`.
 Commit 20 was accepted after user-confirmed pentest and
 GitHub green at `df5892e712281ac5d27aeae900d89b754aa60a49`.
 The user confirmed pentest/retest and GitHub green and authorized Commit 22.
-No tag or workspace publication is authorized.
+The checkpoint itself authorized no tag or workspace publication.
 
-Final candidate status and gates: [Commit 22](CRATESIO_CANDIDATE.md).
+See [Commit 22](CRATESIO_CANDIDATE.md) for final candidate qualification and
+the [source lock](CRATESIO_SOURCE_LOCK.md) for current scope.
 
 ## Read Harness Increment
 
@@ -111,26 +113,27 @@ arguments are used, and Clippy failure stops the gate before tests.
 The review's warning fixes are confined to fuzz harnesses; SDK behavior is
 unchanged. Verification passed: full `scripts/checks.sh`, all-target fuzz
 Clippy, all 39 fuzz smoke campaigns, inventory/shell regressions, SBOM freshness,
-documentation links, formatting and shell syntax. User retest acceptance remains
-pending.
+documentation links, formatting and shell syntax. The
+[Commit 21 report](../security/pentest/cratesio-commit-21.md) records the
+subsequent retest and GitHub acceptance at `cbcaf17f`.
 
-Repeat the credential-free checkpoint with:
+The credential-free checkpoint used this command (including live source checks):
 
 ```sh
 scripts/check_cratesio_qualification.sh
 ```
 
 This command never performs registry mutations. Opt-in live reads remain a
-separate operator activity. Stop for incremental pentest and GitHub acceptance
-before Commit 22; no tag or workspace publication is authorized.
+separate operator activity. The review and GitHub checks were prerequisites
+for Commit 22, not authorization to release.
 
 ## Hetzner Release Blocker
 
-The extra 2026-09-26 live check failed closed: Cloud active operation count is
-209 versus the locked 208. The changelog also changed, including the new
+The extra 2026-09-26 live check failed closed: the Cloud active operation count
+was 209 versus the locked 208. The changelog also changed, including the new
 [Network members endpoint and Primary IP assignee semantics](https://docs.hetzner.cloud/changelog).
-The observed Cloud schema SHA-256 is
+The observed Cloud schema SHA-256 was
 `592b22eb5a71b960d4d4b9cd13a026f8948828bf7ca7c5d88ea73ce9259b0fd5`.
-Do not refresh fingerprints alone or claim that Hetzner is current. Commit 22
-must reconcile live schemas, new operations, models, deprecations, tests and
-documentation before any 1.1.0 release decision.
+Refreshing fingerprints alone was insufficient. [Commit 22](SPEC_LOCK.md#reviewed-live-drift-2026-09-26)
+resolved this `1.1.0` blocker by reconciling schemas, operation coverage,
+models, deprecations, tests and documentation.

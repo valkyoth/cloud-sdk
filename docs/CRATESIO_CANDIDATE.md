@@ -1,7 +1,13 @@
-# crates.io Candidate Qualification
+# crates.io 1.1.0 Candidate Qualification
 
-Status: full-scope review and remediation retest accepted at `96ae9a2c`.
-Release: workspace `1.1.0`; final local/GitHub qualification and publication approval remain required.
+This is the historical Commit 22 record for the
+[first release of `cloud-sdk-cratesio`](CRATE_VERSION_MATRIX.md#v110-release-table).
+The provider shipped in `1.1.0` with 51 operations. For the 53 operations
+in the current lock, see the [source inventory](CRATESIO_SOURCE_LOCK.md) and
+[client coverage](CRATESIO_UNIFIED_CLIENT.md#measured-execution-coverage).
+This record does not qualify or authorize publication of a later candidate.
+
+Full-scope review and focused remediation retest were accepted at `96ae9a2c`.
 Previous accepted checkpoint: `cbcaf17f54b50918b9b6f6fb29f76cbd9656b537`.
 
 The complete candidate gate passed on 2026-09-26 at
@@ -13,22 +19,26 @@ live IANA IPv6 and Robot wire-source checks also passed.
 The subsequent full review found two availability issues; both were fixed and
 independently retested at `96ae9a2c`, with no new confirmed finding. The
 [permanent release report](../security/pentest/v1.1.0.md) distinguishes the
-full assessment from its focused remediation retest. Release preparation now
-reruns `scripts/release_1_1_gate.sh` on the committed publication metadata.
-Final tooling qualification also covers all workspace patches in the legacy
+full assessment from its focused remediation retest. Release preparation
+required rerunning `scripts/release_1_1_gate.sh` on the committed publication metadata.
+Final tooling qualification also covered all workspace patches in the legacy
 archive/SBOM reproducer. Live governance checks require existing crate ownership;
 only an explicitly initial package with Cargo's exact namespace-absent 404 is
 reported as awaiting first publication. Any other retrieval or ownership failure
-remains fatal. Recheck the new package's owner immediately after its first upload.
+remains fatal. The first upload required an immediate owner recheck.
 
 ## Frozen Scope
 
-The [51-operation scope matrix](CRATESIO_API_SCOPE.tsv) is authoritative.
-All selected rows have named executable clients; none is model-only. Seven
-operations overlap the stable Cargo Registry Web API. Other public crates.io
-operations remain provider-specific/experimental, not promises of upstream
-stability. The two upstream-deprecated public rows remain explicitly classified.
+The `1.1.0` [operation matrix](CRATESIO_API_SCOPE.tsv) had 51 rows, each
+with a named executable client; none was model-only. Seven
+operations overlapped the stable Cargo Registry Web API. Other public crates.io
+operations were provider-specific/experimental, not promises of upstream
+stability. The two upstream-deprecated public rows were explicitly classified.
 New upstream operations require a new scope decision rather than automatic admission.
+
+The linked matrix tracks the current checkout. To inspect the original
+matrix and public release plan offline, use `git show 1f9634df:docs/CRATESIO_API_SCOPE.tsv`
+and `git show 1f9634df:release-crates.toml`.
 
 The [provider README](../crates/cloud-sdk-cratesio/README.md) contains examples
 and feature selection. Execution includes blocking, local async and Send async;
@@ -49,9 +59,11 @@ silently marked supported.
 - [Download policy](CRATESIO_DOWNLOAD_POLICY.md) and
   [live-read policy](CRATESIO_LIVE_READ.md) retain their explicit trusted-adapter,
   storage, checksum, resource-limit and operator boundaries.
-- [Source lock](CRATESIO_SOURCE_LOCK.md), [commit plan](cratesio-commit-plan.md),
+- The [source lock](CRATESIO_SOURCE_LOCK.md), [commit plan](cratesio-commit-plan.md),
   [platform policy](PLATFORM_SUPPORT.md), and
-  [release notes](../release-notes/RELEASE_NOTES_1.1.0.md) remain candidate documents.
+  [release notes](../release-notes/RELEASE_NOTES_1.1.0.md) informed qualification.
+  Pending statuses in those release notes describe preparation, not the
+  [completed release](RELEASE_PLAN.md).
 
 No new cryptography, unsafe code, implicit retry, or mutation
 authority is introduced by Commit 22. Network members are read-only. Responses
@@ -101,23 +113,23 @@ notices. No retired operation is reintroduced.
 
 ## Reproducible Gate
 
-From a clean committed checkout:
+The `1.1.0` candidate used this command from a clean committed checkout:
 
 ```sh
 scripts/check_cratesio_candidate.sh
 ```
 
-This composes the full repository checks (including all preceding incremental
-contracts), 39-target fuzz smoke, every admitted Rust version and platform,
+At that revision it combined the full repository checks (including all preceding
+incremental contracts), 39-target fuzz smoke, every admitted Rust version and platform,
 six packaged feature graphs, advisory/deny/SBOM checks, live crates.io and
-Hetzner drift, and tool/dependency freshness. It then packages all six crates
-from two independent clean clones of the same HEAD and compares archive bytes
+Hetzner drift, and tool/dependency freshness. It then packaged all six crates
+from two independent clean clones of the same HEAD and compared archive bytes
 and members. Archive creation does not publish and does not replace package
 compilation, which is separately mandatory. The clone gate rejects dirty roots,
 dirty clones, changed HEAD, missing packages and mismatched artifacts.
 
-Pentest and GitHub acceptance are intentionally not inferred from local checks.
-After qualification, stop for full-service pentest covering `v1.0.0..HEAD`;
-use `cbcaf17f..HEAD` for the incremental Commit 22 review. Remediate/retest,
-run the release gate, wait for GitHub CI/CodeQL, then obtain an explicit release
-decision before changing candidate status, tagging or publishing.
+Local checks did not establish independent review or GitHub acceptance.
+The incremental Commit 22 review covered `cbcaf17f..78dc2165`, the full review
+covered `v1.0.0..78dc2165`, and the focused retest covered `78dc2165..96ae9a2c`.
+The release gate, GitHub CI/CodeQL and an explicit maintainer decision were
+separate prerequisites for tagging and publication.

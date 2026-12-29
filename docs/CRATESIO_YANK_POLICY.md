@@ -1,7 +1,8 @@
 # crates.io Yank And Unyank Contract
 
-Commit 17 of the unreleased 1.1.0 train. Incremental pentest baseline:
-`9fabe832`. Stop before Commit 18; no tag or publication is authorized.
+Release history: the [`1.1.0` Commit 17 review](../security/pentest/cratesio-commit-17.md)
+covered `9fabe832..04f24c38`. The user confirmed the remediation retest and
+GitHub checks before Commit 18. This checkpoint did not authorize tagging or publication.
 
 ## Source Contract
 
@@ -12,9 +13,10 @@ Accept JSON. The admitted crates.io success status is exactly 200 with boolean
 `ok: true`, not an echoed resource or version snapshot. Cargo error envelopes
 take precedence even when the status is 200.
 
-The [yank controller](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/version/yank.rs)
+Commit 17 pinned the [yank controller](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/version/yank.rs)
 and shared [version update implementation](https://github.com/rust-lang/crates.io/blob/9ae7f769cea32f38ebc2ea9ec2ce455b47641511/src/controllers/version/update.rs)
-source-lock the semantics. The controller invokes the shared update with the
+for these semantics. See the [request policy](CRATESIO_REQUEST_POLICY.md#source-contract)
+for the current pin. The controller invokes the shared update with the
 desired yank flag and no message: **both Cargo operations clear any existing
 yank message**, including a repeated yank. They do not delete an archive or
 invalidate existing lockfiles. Use `settings::SettingsRequest` for explicit
@@ -40,10 +42,10 @@ honor the raw response policy, attach sensitive Authorization exactly once,
 send through the supplied bound executor, and disable redirects/cookies/retries.
 Credential, response-body and header scratch are cleared on every exit. No
 request-body scratch is needed because these Cargo requests are bodyless.
-Commit 20 adds unified blocking/local/Send execution with consumed permits,
+The [unified client](CRATESIO_UNIFIED_CLIENT.md) supports blocking, local
+async and Send async execution with consumed permits,
 matching bodyless requests and strict acknowledgements. Cancellation clears
-scratch but does not prove the upstream mutation failed. Complete bundled
-qualification remains in the [implementation ledger](CRATESIO_UNIFIED_CLIENT.md).
+scratch but does not prove the upstream mutation failed.
 
 Both operations are state-convergent only in the absence of intervening writes.
 Neither has compare-and-swap semantics, an idempotency key, or automatic retry.
@@ -69,7 +71,7 @@ confirmation. Stale reads or concurrent writes can explain disagreement.
 Even a matching snapshot does not prove index synchronization or future state.
 No hidden polling, sleeps, retries, index reads or live mutations are introduced.
 
-## Verification And Stop
+## Verification
 
 Tests cover both exact Cargo verbs/paths, body and content-type absence,
 prerelease/build metadata, malformed versions, atomic target bounds, consumed
@@ -79,8 +81,7 @@ responses, timeout-after-send behavior, origin/gate/capacity rejection, cleanup,
 wrong crate/version read-back, and both matching and stale state observations.
 No dependency, feature or neutral transport contract changes are needed.
 
-Independent incremental pentest and GitHub acceptance are required before
-Commit 18. This implementation does not constitute complete 1.1.0 qualification.
+The incremental review was separate from [full `1.1.0` qualification](CRATESIO_CANDIDATE.md).
 
 ## Local Checkpoint Evidence
 
@@ -109,9 +110,8 @@ non-version segment authorization is unchanged.
 Tests cover PATCH settings authorization as well as DELETE yank and PUT unyank,
 maximum/oversized versions, and build-metadata execution through every existing
 success/failure scenario with exactly one callback and scratch cleanup. Release
-notes now have only the `9fabe832` baseline and Commit 18 stop for this increment;
+notes recorded only the `9fabe832` baseline and the review required before Commit 18;
 the yank regression script rejects the contradictory historical text.
-Independent remediation retest is required before Commit 18.
 
 Remediation verification passed: full `scripts/checks.sh`, warning-denied
 provider Clippy, all-feature provider tests (181 unit tests, two integration

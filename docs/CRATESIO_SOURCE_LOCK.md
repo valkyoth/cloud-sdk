@@ -1,9 +1,12 @@
 # crates.io Source Lock
 
-Status: the full provider was published in `1.1.0`. The `1.2.0` Scaleway
-candidate retains the published `1.1.4` crates.io implementation and
-reruns source-lock and drift checks. Earlier checkpoint records below
-describe their historical scope, not outstanding implementation work.
+The [initial release](CRATE_VERSION_MATRIX.md#v110-release-table) shipped
+51 operations in `1.1.0`. [Version 1.1.2](../release-notes/RELEASE_NOTES_1.1.2.md)
+added invitation listing and update by invitation ID, bringing the total to 53.
+The unpublished [`1.2.0` Scaleway candidate](SCALEWAY_QUALIFICATION.md) uses the
+published `1.1.4` baseline and reruns the source-lock and drift checks.
+Earlier checkpoint records describe their historical scope, not outstanding
+implementation work.
 See the [catalog contract](CRATESIO_CATALOG_POLICY.md),
 [discovery contract](CRATESIO_DISCOVERY_POLICY.md), [request policy](CRATESIO_REQUEST_POLICY.md),
 [credential contract](CRATESIO_CREDENTIAL_POLICY.md) and
@@ -22,7 +25,8 @@ reviewed Cargo overlap is
 
 ## Reviewed Sources
 
-The observation, refreshed on 2026-12-01, binds six official HTTPS representations:
+The [2026-12-25 refresh](../release-notes/RELEASE_NOTES_1.1.4.md#cratesio)
+supersedes the 2026-12-01 observation and binds six official HTTPS representations:
 
 | Evidence | Exact source | Bound |
 | --- | --- | --- |
@@ -97,19 +101,22 @@ Re-fetch every official source and reconstruct both inventories in memory:
 scripts/check_cratesio_source_lock.py --fetch
 ```
 
-Emit a canonical payload-free semantic drift report from current official
-bytes:
+The read-only [Provider API Drift workflow](../.github/workflows/hetzner-api-drift.yml)
+compares the semantic contract and endpoint sources on Mondays and on manual
+dispatch. To repeat both comparisons locally without credentials:
 
 ```console
 scripts/check_cratesio_drift.py --fetch
+scripts/check_cratesio_endpoints.py --fetch
 ```
 
-The live command never rewrites accepted evidence. Digest, size, redirect,
+Neither command rewrites accepted evidence. Digest, size, redirect,
 media-type, OpenAPI version, reference, operation identity, auth, Cargo
 contract, policy, or classification changes fail closed and require explicit
-review. The manifest also binds both committed TSV artifacts by SHA-256, and the
-final `scripts/release_1_1_gate.sh` reconstructs the observation from the
-approved authorities. The semantic adapter fingerprints every operation,
+review. The manifest also binds both committed TSV artifacts by SHA-256.
+The `1.1.0` gate (`scripts/release_1_1_gate.sh`) required live reconstruction.
+`scripts/check_cratesio_qualification.sh` still checks the approved authorities.
+The semantic adapter fingerprints every operation,
 parameter/request structure, component schema, authentication route, content
 type, response status, stability classification, stable Cargo overlap, and
 access-policy rule. Additions, removals, renames, and changed fields are
@@ -199,9 +206,10 @@ public operation list and Cargo protocol classifications are unchanged.
 Cargo and deployed policy bytes changed; the current policy source only
 changes frontend import paths from `$lib` to `#lib`. Rate limits, identifying
 user-agent rules and preferred alternative data sources are unchanged.
-The pinned controller/source commit remains historical evidence at
-`e37aa705b096b0f64b8ad5c0312d8e8fc8637315`, not a claim to audit every backend
-commit. Live semantic and exact-source checks pass against the refreshed locks.
+The controller/source pin was `9ae7f769cea32f38ebc2ea9ec2ce455b47641511`
+at this checkpoint and moved to `e37aa705b096b0f64b8ad5c0312d8e8fc8637315`
+in `1.1.2`. These pins do not imply review of every backend commit.
+Live semantic and exact-source checks passed against the refreshed locks.
 
 ## Reviewed Drift 2026-09-15
 
@@ -209,7 +217,7 @@ The live OpenAPI changed the `Owner` component and the response fingerprints
 for `add_owners` and `remove_owners`. The reviewed schema distinguishes user and
 team owners, including user `github_username_matches` and the tagged kind.
 No operation, request parameter or authentication inventory changed. Ownership
-is not implemented by Commit 10; later ownership checkpoints use this refreshed
+was outside Commit 10; later ownership checkpoints used this refreshed
 schema. The generated Version projection and existing catalog/discovery
 fixtures are unchanged. The semantic drift tool correctly reported the three
 schema entries plus source digests rather than declaring the API clean.
@@ -219,7 +227,7 @@ current/pinned Svelte source remain identical: identifying user agent, one
 request per second, and preferred sparse index/static/RSS/dump sources are
 unchanged. All five related lock/observation/inventory artifacts were rebuilt
 in a staged candidate and reviewed together; no admission rule was loosened.
-The reviewed implementation source commit remains `e37aa705b096b0f64b8ad5c0312d8e8fc8637315`.
+The reviewed implementation source commit was `9ae7f769cea32f38ebc2ea9ec2ce455b47641511`.
 
 Version-list, README, author and dependency controller byte digests are now
 also checked by the request-policy fetch gate. This captures seek-only
@@ -236,8 +244,9 @@ unchanged. The staged source-only refresh was reviewed and accepted. Three
 additional download/reverse-dependency controller byte locks now preserve
 inclusive count-window and numbered-page behavior not fully described by OpenAPI.
 The subsequent Hetzner check detected a newly added network-members endpoint;
-unlike documentation-only crates.io drift, it remains unaccepted until SDK
-coverage is added. Details are in the [download checkpoint drift record](CRATESIO_DOWNLOAD_POLICY.md#source-and-drift-review).
+unlike documentation-only crates.io drift, it required SDK coverage before
+acceptance. See the [download checkpoint drift record](CRATESIO_DOWNLOAD_POLICY.md#source-and-drift-review)
+and [Commit 22 resolution](SPEC_LOCK.md#reviewed-live-drift-2026-09-26).
 
 ### 1.1.3 Release-Track Refresh
 

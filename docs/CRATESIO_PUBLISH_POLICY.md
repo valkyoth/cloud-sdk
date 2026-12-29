@@ -1,9 +1,10 @@
 # crates.io Publish Contract
 
-Commit 18 implements the stable Cargo publish framing over an explicitly
-trusted blocking streaming adapter. It does not package, unpack, inspect or
-build a crate. Stop before Commit 19 and pentest `04f24c38..HEAD`. No tag,
-registry publication or live mutation is authorized by this checkpoint.
+Use `RegistryClient::publish`, `publish_local` or `publish_async` to stream
+a caller-supplied archive with Cargo framing. The SDK does not package,
+unpack, inspect or build a crate. The original trusted blocking callback
+remains available. This contract does not authorize tagging, registry
+publication or any live mutation.
 
 ## Source Contract
 
@@ -15,9 +16,11 @@ length, then the exact caller-provided `.crate` bytes. The media type is
 
 The [crates.io source lock](CRATESIO_SOURCE_LOCK.md), public OpenAPI and
 `src/controllers/krate/publish.rs` plus `crates/crates_io_validation/src/lib.rs`
-at upstream `9ae7f769cea32f38ebc2ea9ec2ce455b47641511` are digest-verified by
-`scripts/generate_cratesio_publish.py`. CI also checks the generated success
-schema and fixture. Authority, status, inherited parameters and media changes
+are digest-verified by `scripts/generate_cratesio_publish.py`. Commit 18 used
+`9ae7f769cea32f38ebc2ea9ec2ce455b47641511`; the
+[request policy](CRATESIO_REQUEST_POLICY.md#source-contract) records the current pin.
+CI also checks the generated success schema and fixture. Authority, status,
+inherited parameters and media changes
 require review rather than silently expanding the contract.
 
 The pinned crates.io success response requires `crate` and `warnings`, unlike
@@ -81,7 +84,8 @@ and waits. `SlicePackage` borrows a preexisting byte buffer; any caller-owned
 
 `confirm_api` or `confirm_trusted` consumes the request and creates a non-cloneable
 permit tied to credential origin. Temporary-token expiry, issuer, scope and
-configuration must be qualified separately; Commit 19 owns their management.
+configuration must be qualified separately; see
+[trusted publishing](CRATESIO_TRUSTED_PUBLISHING_POLICY.md#temporary-credentials).
 `PublishClient` only constructs fixed production/staging endpoints, checks the
 bound transport and identifying user agent, and uses the shared rate gate.
 
@@ -93,7 +97,7 @@ retries, stream into that same exchange's direct sink, and commit the response
 only after that exchange. The SDK checks upload completion before admitting
 the reply, but a malicious adapter can lie about its actual network behavior.
 This is the same explicit transport trust boundary as other mutation clients.
-Commit 20 adds `PublishClient::execute_bundled`, `execute_bundled_local` and
+Commit 20 added `PublishClient::execute_bundled`, `execute_bundled_local` and
 `execute_bundled_async` plus the corresponding `RegistryClient::publish`,
 `publish_local` and `publish_async` conveniences. These opt-in methods retain
 the permit, origin, user-agent, shared admission and checked acknowledgement
@@ -113,10 +117,11 @@ and response, and disables retries, redirects, cookies and decompression.
 Underlying transport/TLS buffers remain within their documented trust boundary.
 Deadline enforcement cannot preempt non-cooperative caller source code.
 Integrated qualification is recorded in the [Commit 20 ledger](CRATESIO_UNIFIED_CLIENT.md).
-The strict generated facade
-coverage check now passes all 51 rows, including actual successful publication
-fixtures in three modes with both credential schemes. This is not live registry
-publication or proof that arbitrary custom adapters satisfy the contract.
+The strict generated facade coverage check passed all 51 original rows,
+including successful publication fixtures in three modes with both credential
+schemes. See [current coverage](CRATESIO_UNIFIED_CLIENT.md#measured-execution-coverage).
+These fixtures do not establish live registry publication or prove that
+arbitrary custom adapters satisfy the contract.
 
 Short/overlong archives, source failure, sink failure, exhausted waits and
 incomplete responses fail closed. Partial remote writes cannot be rolled back.
@@ -151,7 +156,9 @@ integration tests and 44 doctests. The alloc-only test run, Rust 1.92.0
 all-feature compilation and `thumbv7em-none-eabi` alloc-only compilation passed.
 Fresh RustSec scans, cargo-deny and all four SBOM freshness checks passed.
 
-The separate live direct-pin query found the transport dependency follow-up
-recorded in [Commit 20](cratesio-commit-plan.md#commit-20---unified-client-and-cargo-compatibility);
-it is not claimed to pass. No live archive publication or independent pentest
-of Commit 18 was performed by this implementation checkpoint.
+The separate live direct-pin query identified a transport dependency update
+and was not counted as a pass. The update was resolved in
+[Commit 20](cratesio-commit-plan.md#commit-20---unified-client-and-cargo-compatibility).
+No live archive publication or independent pentest was part of these local checks.
+The subsequent [Commit 18 review](../security/pentest/cratesio-commit-18.md)
+covered `04f24c38..ddb12f74`. GitHub checks passed before Commit 19.

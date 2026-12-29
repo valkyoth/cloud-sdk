@@ -1,9 +1,9 @@
 # crates.io Wire Contract
 
-Status: unreleased `1.1.0`, Commit 6 incremental pentest and remediation retest
+Release history: the `1.1.0` Commit 6 incremental pentest and remediation retest
 passed. The [permanent report](../security/pentest/cratesio-commit-6.md) records
 the reviewed range. GitHub CI and CodeQL passed on evidence checkpoint
-`f079a65c`. No tag or publication is authorized.
+`f079a65c`. This checkpoint did not authorize tagging or publication.
 
 ## Source Contract
 
@@ -31,8 +31,11 @@ The media policy requires `application/json` (case-insensitive), optionally
 one `charset=utf-8` parameter (quoted UTF-8 is allowed). Missing/invalid media,
 other charsets, extra or duplicate parameters, and non-identity content encoding
 fail closed. Transport header collection rejects duplicate header names.
-Empty-body/204/205 and binary-download contracts are separate future operation
-policies, not silently admitted by the JSON path.
+The JSON path rejects empty bodies and statuses 204 and 205.
+[Token self-revocation](CRATESIO_TOKEN_POLICY.md) and specific
+[trusted-publishing operations](CRATESIO_TRUSTED_PUBLISHING_POLICY.md) check
+empty 204 responses separately. [Archive streaming](CRATESIO_DOWNLOAD_POLICY.md#artifact-streaming)
+has its own binary response contract.
 
 The complete JSON document is checked before a success wrapper is exposed.
 The root must be an object. Unknown fields are accepted but fully checked,
@@ -59,8 +62,9 @@ not itself implement operation-specific models. The [discovery layer](CRATESIO_D
 decodes seven anonymous operations. The [catalog layer](CRATESIO_CATALOG_POLICY.md)
 adds search/list and named/literal-new metadata with the same checked runner;
 the [version layer](CRATESIO_VERSION_POLICY.md) adds version, dependency,
-deprecated author and JSON README-location responses. Token-response models
-remain later work. Static HTML is not admitted through the JSON boundary.
+deprecated author and JSON README-location responses. The
+[token layer](CRATESIO_TOKEN_POLICY.md) checks token metadata and revocation
+acknowledgements. Static HTML is not admitted through the JSON boundary.
 
 ## Parser Continuity
 
@@ -104,7 +108,7 @@ their interval; rollback and overflow reject; deferral cannot shorten a wait.
 
 Under `std`, `OfficialApiGate` shares a process-wide mutex and monotonic clock
 across instances, origins and credentials. It conservatively serializes whole
-blocking and discovery async attempts and enforces one second of quiet time
+blocking, local async and Send async API attempts and enforces one second of quiet time
 after completion or cancellation. An owned admission guard releases the mutex
 before dispatch; no mutex is held across await.
 Busy, early or poisoned calls fail rather than sleep. Reentrant use fails;
@@ -121,10 +125,11 @@ The callback is a trusted blocking adapter extension: perform exactly one
 immediate exchange, apply the supplied user agent, disable redirects/retries,
 and do not return a future/deferred task. It does not verify endpoint or
 credential binding on its own; combine those separately reviewed boundaries.
-It is not a finished official client, and cannot constrain deliberately
-bypassing adapters, other processes, or other applications sharing an egress IP.
-Those require external coordination. Commit 8 discovery clients bind transport
-origin and identifying user-agent and hold owned admission through blocking,
+Use the [unified client](CRATESIO_UNIFIED_CLIENT.md) for checked execution.
+The gate cannot constrain bypassing adapters, other processes or other
+applications sharing an egress IP. Those require external coordination.
+Discovery clients bind transport origin and identifying user-agent and hold
+owned admission through blocking,
 local-async or Send-async execution and decoding. Static downloads are outside
 this API gate.
 

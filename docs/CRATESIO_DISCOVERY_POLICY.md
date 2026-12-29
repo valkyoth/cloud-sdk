@@ -1,11 +1,11 @@
 # crates.io Discovery Contract
 
-Status: unreleased `1.1.0`, logical Commit 8 passed incremental pentest and
+Release history: `1.1.0` Commit 8 passed incremental pentest and
 remediation retest for `89910ad7cab7a1549a67f16e7bea7556557c4f3e` through
 `2c0746982c927929f63a08ff034bd3d132f0a4d3`. The user confirmed GitHub green
 on evidence checkpoint `71e3f972ee68995be7b0be048dc7a856c5f1a611`.
-This checkpoint also includes the [Hetzner drift review](SPEC_LOCK.md#reviewed-live-drift-2026-09-10).
-Commit 9 reuses the private checked GET runner for the
+This checkpoint also included the [Hetzner drift review](SPEC_LOCK.md#reviewed-live-drift-2026-09-10).
+Commit 9 reused the private checked GET runner for the
 [catalog surface](CRATESIO_CATALOG_POLICY.md); its pentest and remediation
 retest passed, with GitHub approval confirmed on evidence checkpoint `38d493a1`.
 
@@ -88,8 +88,9 @@ caller copies and transport/OS buffers remain outside cleanup guarantees.
 
 Category and keyword controllers use numbered offset pagination. The pinned
 implementation files `src/controllers/category.rs` and
-`src/controllers/keyword.rs` are verified by the request-policy checker at
-`9ae7f769cea32f38ebc2ea9ec2ce455b47641511`. Although the shared OpenAPI query
+`src/controllers/keyword.rs` were checked at `9ae7f769cea32f38ebc2ea9ec2ce455b47641511`
+for Commit 8. The [request policy](CRATESIO_REQUEST_POLICY.md#source-contract)
+identifies the current revision. Although the shared OpenAPI query
 parameters include `seek`, these operation constructors reject it.
 
 Current controllers return `meta.total`. Continuation is derived from the
@@ -164,11 +165,11 @@ Local implementation qualification on 2026-09-10 passed `scripts/checks.sh`,
 the complete Rust 1.92.0 through 1.98.1 matrix, configured portable/native
 platform checks, all six packaged feature graphs, workspace Clippy/tests/docs,
 default/alloc-only tests and separate blocking/async feature checks.
-The provider suite contains 82 unit tests, one integration test and 14 doctests.
+The provider suite contained 82 unit tests, one integration test and 14 doctests.
 Four fresh RustSec lockfile scans, cargo-deny policies, direct dependency/tool
 freshness, all four SBOM graphs and live crates.io/Hetzner source gates passed.
-All six candidate publication flags remain false. These are local checks,
-not an independent pentest result or GitHub approval for this new checkpoint.
+All six candidate publication flags remained false. These local checks did
+not constitute independent pentest acceptance or GitHub approval.
 
 The subsequent pagination pentest finding was reproduced by two regression
 matrices that failed on the original decoder. Both now pass for category and

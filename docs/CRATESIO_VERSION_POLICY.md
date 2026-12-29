@@ -1,9 +1,9 @@
 # crates.io Version Contract
 
-Status: unreleased `1.1.0`, logical Commit 10 accepted after pentest and GitHub.
-Compare against accepted checkpoint `38d493a17c6741691e676be16fa6ac341ed28642`.
-Follow the [commit plan](cratesio-commit-plan.md) for the current stop boundary.
-No tag or publication is authorized.
+Release history: `1.1.0` Commit 10 was accepted after pentest and GitHub checks.
+The [commit plan](cratesio-commit-plan.md) records the comparison baseline
+`38d493a17c6741691e676be16fa6ac341ed28642`. The checkpoint itself did not
+authorize tagging or publication.
 
 ## Executable Scope
 
@@ -21,9 +21,9 @@ the fixed official authority and identifying user agent. The shared checked
 GET runner enforces one attempt, exact status 200, JSON content type, complete
 bounded parsing, response/header erasure and the process-wide scheduling gate.
 No new transport, authentication, retry or dependency boundary is introduced.
-Separately, this checkpoint admits the rustls `0.23.45` security patch for the
+Separately, Commit 10 admitted the rustls `0.23.45` security patch for the
 existing optional neutral transport, with unchanged features and graph edges.
-Its lockfiles, SBOMs and boundary gates are part of the same pentest range.
+Its lockfiles, SBOMs and boundary gates were part of the same pentest range.
 The source is the [locked API](CRATESIO_SOURCE_LOCK.md); implementation details
 are additionally pinned by `scripts/check_cratesio_request_policy.py --fetch`.
 
@@ -63,6 +63,13 @@ closures with redacted Debug. Crate names use canonical case/hyphen comparison;
 exact SemVer identity includes build metadata. Checksums require 64 hex digits;
 they are metadata, not evidence that an artifact was downloaded and verified.
 
+Use `VersionRecord::with_identity` to borrow the registry's spelling of the
+crate name and exact version for a follow-up request. `crate_size()` and
+`checksum()` return the expected byte length and 32-byte archive digest, and
+`yanked()` reports the snapshot's yank flag. These accessors do not initiate
+a download. [Artifact verification](CRATESIO_DOWNLOAD_POLICY.md) still checks
+the actual bytes before committing a download to storage.
+
 Each returned release track requires `highest`, `yanked`, `count` (1 through
 the signed 64-bit maximum), and RFC 3339 `first_published` and
 `last_published` timestamps. The registry counts prerelease and yanked
@@ -77,9 +84,10 @@ performed implicitly. Repeated crate names across distinct records are legal.
 Unknown dependency kinds are exposed as `Unknown`, with the spelling retained.
 Requirements are bounded, nonempty inert strings rather than parsed Cargo
 requirements: future syntax is not silently normalized or executed. The
-existing dev-only `semver` oracle tests representative requirements and exact
-version grammar; no parser dependency enters the runtime graph. Sparse index
-data remains the preferred source for dependency resolution.
+test suite uses `semver` as an oracle for representative requirements and exact
+version grammar. The separate [publication validator](CRATESIO_PUBLISH_POLICY.md#metadata-profile)
+also uses it for outgoing dependency requirements. Sparse index data remains
+the preferred source for dependency resolution.
 
 The existing parser bounds remain: 8 MiB maximum response (lowerable), 16,384
 model nodes, 32 builder frames, 1,024 entries per array, 64 object fields,
@@ -102,11 +110,11 @@ JSON with `Accept: application/json`; HTML/plain-text responses and redirects
 are rejected, not parsed as JSON or followed. Static README HTML is separate
 untrusted content. `ReadmeLocation` does not fetch, render, sanitize HTML, or
 authorize its URL; callers must apply their own destination and rendering
-policy without forwarding API credentials. This checkpoint implements the
-API operation, not an HTML browser. The subsequent artifact checkpoint owns
-binary download workflows.
+policy without forwarding API credentials. Commit 10 implemented the API
+operation, not an HTML browser. [Commit 11](CRATESIO_DOWNLOAD_POLICY.md)
+added binary download workflows.
 
-## Verification And Stop
+## Verification
 
 Regression coverage includes golden schema fixtures, required/null fields,
 identity and checksum rejection, duplicate IDs, exact filters, feature and
@@ -122,9 +130,9 @@ python3 scripts/check_cratesio_source_lock.py --fetch
 python3 scripts/check_cratesio_drift.py --fetch
 ```
 
-The independent pentest must include the shared schema-validator refactoring
-and source refresh as well as the new version surface. Stop for the user's
-review; local verification does not substitute for pentest or GitHub approval.
+The Commit 10 review scope included the shared schema-validator refactoring
+and source refresh as well as the new version surface. Local verification
+did not substitute for pentest or GitHub approval.
 
 ## Dynamic Metadata Inspection
 
@@ -155,14 +163,14 @@ Implementation checkpoint: `6db21a77`. Local qualification passed:
   and all-feature rustdoc with warnings denied.
 - All 35 existing fuzz targets built and passed 64-iteration smoke campaigns.
   This is bounded existing-harness evidence, not exhaustive version fuzzing;
-  the dedicated provider fuzz checkpoint remains planned.
+  [Commit 21](CRATESIO_QUALIFICATION.md) later added dedicated provider fuzz targets.
 - Fresh RustSec scans of all four lockfiles (1,246 advisories), configured
   cargo-deny checks on the root and both changed secondary graphs, and complete
   freshness checks for all four SBOMs.
 - Live crates.io source/semantic drift checks, catalog/version fixture
   regeneration and all 12 pinned request/controller source digests. Hetzner
   Cloud/Storage, Robot and changelog checks reported no drift.
-- Direct dependency pins and Cargo security/fuzz tools are current after the
+- Direct dependency pins and Cargo security/fuzz tools were current after the
   rustls patch. Documentation links, review digests, release-plan structure,
   README parity and candidate release metadata passed.
 

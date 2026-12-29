@@ -1,8 +1,10 @@
 # crates.io Credential Contract
 
-Status: Commit 5 incremental pentest, remediation retest, and GitHub checks
-passed. Candidate `1.1.0` is not publishable. No authenticated API
-workflow is claimed complete.
+For authenticated execution, use [`RegistryClient`](CRATESIO_UNIFIED_CLIENT.md)
+with the operation's credential or permit. The lower-level
+`with_material_for_adapter` prepares credentials but leaves dispatch to
+the caller's trusted callback. Commit 5 of `1.1.0` covered that preparation
+boundary, not the later client workflows.
 
 ## Source And Context
 
@@ -13,28 +15,32 @@ The admitted modes come from the reviewed
 and temporary Bearer authentication; the
 [Cargo Registry Web API](https://doc.rust-lang.org/cargo/reference/registry-web-api.html)
 also specifies the raw token header. The OIDC exchange carries a required JSON
-`jwt`; email and invitation operations carry path tokens. Browser cookies and
-private operations remain excluded. Source commit:
+`jwt`; email confirmation and token-based invitation acceptance carry path
+tokens. Browser cookies and private operations remain excluded.
+Commit 5 source snapshot:
 `9ae7f769cea32f38ebc2ea9ec2ce455b47641511`.
 
-The literal API-token route table contains all 23 admitted method/template
-pairs, including the explicitly tracked deprecated email notification route.
+The literal API-token route table contains all 25 admitted method/template
+pairs, including the deprecated email notification route. The original 23
+were joined by [two invitation routes](CRATESIO_PERSONAL_POLICY.md) in `1.1.2`.
 CI compares that table with the complete source inventory; missing, duplicate,
 added and modified authentication routes fail. Temporary tokens have only
-publish and self-revoke contexts. OIDC, email and invitation contexts have one
-fixed operation each. Compile-fail tests cover mismatched credential kinds.
+publish and self-revoke contexts. OIDC assertions, email confirmation tokens
+and owner invitation tokens each have one fixed operation. Compile-fail tests
+cover mismatched credential kinds.
 
-API route admission is not full request-field validation: dynamic segments use
-a conservative unescaped ASCII profile, numeric IDs admit decimal digits, and
-queries are disallowed on non-GET contexts. Later domain builders own complete
-field, query, body, permission and mutation policy.
+API route admission is not full request-field validation. Dynamic segments use
+a conservative ASCII profile; version segments also admit the canonical
+[`%2B` escape for build metadata](CRATESIO_YANK_POLICY.md#commit-17-remediation).
+Numeric IDs admit decimal digits, and non-GET contexts disallow queries.
+Operation builders own field, query, body, permission and mutation policy.
 
 ## Dependency Admission
 
 `cloud-sdk-cratesio/alloc` opts into the existing provider-neutral
-`cloud-sdk-sanitization/alloc`. This reuses the already admitted exact
-`sanitization = 2.0.4` graph. No new third-party package, network, TLS, runtime,
-clock, filesystem, random source or default feature is introduced.
+`cloud-sdk-sanitization/alloc`. Commit 5 reused the already admitted exact
+`sanitization = 2.0.4` graph. It introduced no new third-party package, network,
+TLS, runtime, clock, filesystem, random source or default feature.
 
 Owned secret bytes go directly into fallibly allocated `SecretString` storage;
 already protected strings transfer ownership without copying. The SDK does not
@@ -65,12 +71,13 @@ and on drop, including rejection, short output, callback errors and unwind.
 Path secrets cannot escape through SDK diagnostics.
 
 This is a trusted extension point, not atomic authenticated dispatch. The
-callback must honor method, target, destination and material; emit exactly one
-sensitive Authorization header; set application/json for OIDC; omit cookies;
-disable redirects; and clear any additional copies. The core forbids competing
+callback must honor method, target, destination and material. Send the supplied
+Authorization value exactly once as a sensitive header. Omit Authorization for
+OIDC and path tokens; set `application/json` for OIDC. Omit cookies, disable
+redirects and clear any additional copies. The core forbids competing
 ordinary Authorization/Proxy-Authorization headers. Arbitrary callback code
 can copy raw bytes or choose another destination; this is not prevented by a
-closure lifetime. Later client checkpoints enforce execution policy.
+closure lifetime. The unified client enforces the operation's execution policy.
 
 Drop clears storage through sanitization, but process abort, intentional leaks,
 caller/adapter/OS copies and remote storage remain outside this guarantee.

@@ -1,26 +1,28 @@
 # crates.io Trusted Publishing Policy
 
-Commit 19 implements all eight source-locked operations: GitHub and GitLab
+The SDK supports eight source-locked operations: GitHub and GitLab
 configuration list/create/delete, OIDC exchange and temporary-token revocation.
-This is an unreleased 1.1.0 checkpoint, not a completed unified client.
+Pass a `TrustedPublishingPermit` to [`RegistryClient`](CRATESIO_UNIFIED_CLIENT.md)
+for blocking, local async or Send async execution.
 
 ## Source And Execution
 
 `scripts/generate_cratesio_trusted_publishing.py` checks the pinned public
 OpenAPI and 15 controller, validation, claim, workflow and token source digests
-at upstream commit `9ae7f769cea32f38ebc2ea9ec2ce455b47641511`. It produces exact
+at the [request-policy revision](CRATESIO_REQUEST_POLICY.md#source-contract)
+(`9ae7f769cea32f38ebc2ea9ec2ce455b47641511` at Commit 19). It produces exact
 request contracts, response schema nodes and non-secret configuration fixtures.
 Both repository and candidate gates run it and its mutation regressions.
 Live upstream drift remains the separate [source-lock process](CRATESIO_SOURCE_LOCK.md).
 
 The default graph stays no_std and allocation-free. Models, protected JSON and
-credentials require `alloc`; the single-attempt client requires `blocking`.
+credentials require `alloc`; the `TrustedPublishingClient` callback requires `blocking`.
 The existing trusted callback must enforce TLS, fixed origin, identifying user
 agent, raw response bounds/media, deadlines and no cookies/redirects/retries.
-Commit 20 adds unified blocking/local/Send execution for these permits, preserving
+The unified client accepts the same permits, preserving
 OIDC preflight and strict empty acknowledgements. Guards precede future creation;
-owned temporary credentials drop with the future. Complete bundled qualification
-remains in the [implementation ledger](CRATESIO_UNIFIED_CLIENT.md). CI uses fixtures,
+owned temporary credentials drop with the future. The [Commit 20 ledger](CRATESIO_UNIFIED_CLIENT.md)
+records bundled integration evidence. CI uses fixtures,
 never real assertion exchange, configuration mutation, publication or revocation.
 
 Config routes require a non-legacy API token (no cookie support). The registry
@@ -107,7 +109,7 @@ resource limits, clocks and process-abort handling. See [the threat model](threa
 
 ## Checkpoint Verification
 
-The checkpoint has 16 regular regression tests and one optimized stack test,
+Commit 19 had 16 regular regression tests and one optimized stack test,
 including the eight wire operations,
 GitLab exchange/publish/revoke composition, unverified claim confusion,
 configuration binding and duplicate rejection, checked continuation, expiry,
@@ -125,9 +127,11 @@ regression now duplicates a valid issuer in a completely valid claims object:
 both the original and an independent last-value parser's result pass the control,
 while the duplicate document must fail specifically at JSON validation.
 
-`scripts/checks.sh` passes with full workspace tests, doctests, feature-isolated
+`scripts/checks.sh` passed with full workspace tests, doctests, feature-isolated
 Clippy and package verification. MSRV 1.92.0 all-feature compilation and alloc
 regressions, `thumbv7em-none-eabi` alloc compilation, advisory/license checks and
-all four SBOM completeness/freshness checks also pass. The known verifier
-freshness follow-up remains explicitly assigned to Commit 20. Incremental
-pentest is still required against `ddb12f74`; stop before Commit 20.
+all four SBOM completeness/freshness checks also passed. The
+[Commit 19 review](../security/pentest/cratesio-commit-19.md) covered
+`ddb12f74..f49b7712`. The user confirmed the retest and GitHub checks before
+[Commit 20](cratesio-commit-plan.md#commit-20---unified-client-and-cargo-compatibility),
+which resolved the verifier freshness follow-up.
