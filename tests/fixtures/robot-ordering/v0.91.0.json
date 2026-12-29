@@ -5,10 +5,10 @@
     "url": "https://robot.hetzner.com/doc/webservice/en.html",
     "sha256": "9f19edaa1a90d5987fe8e58d0cb3868fc64cbed8177aa0fdcbbe012dbc058018",
     "examples": [
-      {"path":"tests/fixtures/robot-ordering/standard.json","sha256":"31a802fc33728e7720d10e202e95b7d65083d8ecd734d61f676356e4cf57b8c2"},
-      {"path":"tests/fixtures/robot-ordering/market.json","sha256":"5d13dd016a99c08708278ade7f49b6bbf7502edc11166d587393f73ea54d562d"},
-      {"path":"tests/fixtures/robot-ordering/addons.json","sha256":"0be316ca5c4e05ca4e7f2d19beba385bd5a48b3b981836bfa00faa697bc06ca8"},
-      {"path":"tests/fixtures/robot-ordering/currency.json","sha256":"44c2a33eae91d4122c94ed2197999a3f6155515b63f3d79fab8aa51ee1a788c5"}
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-ordering/standard.json","sha256":"31a802fc33728e7720d10e202e95b7d65083d8ecd734d61f676356e4cf57b8c2"},
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-ordering/market.json","sha256":"5d13dd016a99c08708278ade7f49b6bbf7502edc11166d587393f73ea54d562d"},
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-ordering/addons.json","sha256":"0be316ca5c4e05ca4e7f2d19beba385bd5a48b3b981836bfa00faa697bc06ca8"},
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-ordering/currency.json","sha256":"44c2a33eae91d4122c94ed2197999a3f6155515b63f3d79fab8aa51ee1a788c5"}
     ]
   },
   "inventory": "tests/fixtures/robot-api/v0.74.0.json",

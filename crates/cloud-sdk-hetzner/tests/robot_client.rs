@@ -40,32 +40,19 @@ impl PermitClock for FixedClock {
 
 #[test]
 fn public_client_inventory_matches_active_and_supported_retiring_operations() {
-    let source: serde_json::Value = serde_json::from_str(include_str!(
-        "../../../tests/fixtures/robot-api/v0.74.0.json"
-    ))
-    .unwrap_or_else(|_| unreachable!("Robot inventory fixture failed"));
-    let supported = source
-        .get("operations")
-        .and_then(serde_json::Value::as_array)
-        .unwrap_or_else(|| unreachable!("Robot operation inventory is not an array"))
-        .iter()
-        .filter(|operation| {
-            matches!(
-                (
-                    operation.get("status").and_then(serde_json::Value::as_str),
-                    operation.get("id").and_then(serde_json::Value::as_str)
-                ),
-                (Some("active"), _) | (Some("deprecated"), Some("update_ip" | "update_subnet"))
-            )
-        })
-        .collect::<Vec<_>>();
+    let expected = include_str!("fixtures/robot-api/client_methods.tsv");
     assert_eq!(ROBOT_CLIENT_METHODS.len(), 89);
-    assert_eq!(supported.len(), ROBOT_CLIENT_METHODS.len());
-    for (source, client) in supported.into_iter().zip(ROBOT_CLIENT_METHODS) {
-        let field = |key: &str| source.get(key).and_then(serde_json::Value::as_str);
-        assert_eq!(field("id"), Some(client.id()));
-        assert_eq!(field("method"), Some(client.method().as_str()));
-        assert_eq!(field("path"), Some(client.path()));
+    assert_eq!(expected.lines().count(), ROBOT_CLIENT_METHODS.len());
+    for (row, client) in expected.lines().zip(ROBOT_CLIENT_METHODS) {
+        assert_eq!(
+            row,
+            format!(
+                "{}\t{}\t{}",
+                client.id(),
+                client.method().as_str(),
+                client.path()
+            )
+        );
     }
 }
 

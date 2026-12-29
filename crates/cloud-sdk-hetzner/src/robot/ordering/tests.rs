@@ -13,12 +13,10 @@ use crate::robot::RobotServerNumber;
 
 mod credential_observation;
 
-const STANDARD: &[u8] =
-    include_bytes!("../../../../../tests/fixtures/robot-ordering/standard.json");
-const MARKET: &[u8] = include_bytes!("../../../../../tests/fixtures/robot-ordering/market.json");
-const ADDONS: &[u8] = include_bytes!("../../../../../tests/fixtures/robot-ordering/addons.json");
-const CURRENCY: &[u8] =
-    include_bytes!("../../../../../tests/fixtures/robot-ordering/currency.json");
+const STANDARD: &[u8] = include_bytes!("../../../tests/fixtures/robot-ordering/standard.json");
+const MARKET: &[u8] = include_bytes!("../../../tests/fixtures/robot-ordering/market.json");
+const ADDONS: &[u8] = include_bytes!("../../../tests/fixtures/robot-ordering/addons.json");
+const CURRENCY: &[u8] = include_bytes!("../../../tests/fixtures/robot-ordering/currency.json");
 
 #[test]
 fn exact_decimal_and_selector_values_are_bounded_and_redacted() {

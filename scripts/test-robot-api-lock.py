@@ -47,6 +47,22 @@ def test_committed_lock_passes_every_local_validator() -> None:
     value = lock()
     checker.validate_metadata(value)
     checker.validate_operations(value)
+    checker.validate_client_fixture(value, checker.CLIENT_FIXTURE)
+
+
+def test_packaged_client_fixture_requires_exact_supported_operations() -> None:
+    value = lock()
+    rows = checker.client_methods(value).splitlines(keepends=True)
+    assert len(rows) == 89
+    assert all("/storagebox" not in row for row in rows)
+    assert {row.split("\t")[0] for row in rows} >= {"update_ip", "update_subnet"}
+    with tempfile.TemporaryDirectory() as temporary:
+        path = Path(temporary) / "client_methods.tsv"
+        check = checker.validate_client_fixture
+        assert_exits("cannot read client fixture", check, value, path)
+        for changed in (rows[1:], rows + rows[:1], rows[::-1], ["wrong\n", *rows[1:]]):
+            path.write_text("".join(changed), encoding="ascii")
+            assert_exits("differs from lock", check, value, path)
 
 
 def test_documented_source_and_operation_digests_match_the_lock() -> None:

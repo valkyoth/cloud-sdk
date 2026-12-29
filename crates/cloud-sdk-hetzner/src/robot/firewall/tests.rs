@@ -245,7 +245,7 @@ fn checked_get_is_strict_bound_and_redacted() {
 #[test]
 fn official_source_examples_decode_and_expose_complete_policy() {
     let firewall = decode_get(include_str!(
-        "../../../../../tests/fixtures/robot-firewall/official-firewall-response.json"
+        "../../../tests/fixtures/robot-firewall/official-firewall-response.json"
     ))
     .unwrap_or_else(|_| unreachable!("official firewall response failed"));
     let Some(rule) = firewall.rules().input().first() else {
@@ -265,9 +265,7 @@ fn official_source_examples_decode_and_expose_complete_policy() {
     );
     let template = decode_template_get(
         &request,
-        include_str!(
-            "../../../../../tests/fixtures/robot-firewall/official-template-response.json"
-        ),
+        include_str!("../../../tests/fixtures/robot-firewall/official-template-response.json"),
     )
     .unwrap_or_else(|_| unreachable!("official template response failed"));
     assert_eq!(

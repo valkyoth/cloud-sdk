@@ -80,6 +80,13 @@ retiring and all 16 legacy `/storagebox` headings as deprecated and excluded.
 The supported replacement for the legacy routes is the Hetzner
 Console Storage Box API already implemented by `cloud-sdk-hetzner`.
 
+The full inventory stays outside every package. The
+[packaged client fixture](../crates/cloud-sdk-hetzner/tests/fixtures/robot-api/client_methods.tsv)
+contains only the 89 supported operation IDs, methods and paths in source
+order. `scripts/check_robot_api_lock.py` compares it with the validated lock;
+`--print-client-fixture` emits the expected rows after a reviewed update.
+The packaged integration test compares each row with the public client.
+
 The lock assigns every active operation to its implementation milestone from
 `v0.78.0` through `v0.93.0`. Deprecated server-IP aliases and deprecated input
 or output fields are not separate operation headings and remain excluded under

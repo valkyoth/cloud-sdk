@@ -5,9 +5,9 @@
     "url": "https://robot.hetzner.com/doc/webservice/en.html",
     "sha256": "9f19edaa1a90d5987fe8e58d0cb3868fc64cbed8177aa0fdcbbe012dbc058018",
     "examples": [
-      {"path":"tests/fixtures/robot-transactions/standard.json","sha256":"a60c780548dab11eecd77d539326aeb18a942f07a55d35c3f979aa75e0964b15"},
-      {"path":"tests/fixtures/robot-transactions/market.json","sha256":"f9515aba25ed66bd58f618eed43e18b6cce09f263c725c2172efe7bb5df9a900"},
-      {"path":"tests/fixtures/robot-transactions/addon.json","sha256":"1102fc9f1cc50878cf72b100791996ffc5df0262bdceda6bd6bcf6c83c4d7677"}
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-transactions/standard.json","sha256":"a60c780548dab11eecd77d539326aeb18a942f07a55d35c3f979aa75e0964b15"},
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-transactions/market.json","sha256":"f9515aba25ed66bd58f618eed43e18b6cce09f263c725c2172efe7bb5df9a900"},
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-transactions/addon.json","sha256":"1102fc9f1cc50878cf72b100791996ffc5df0262bdceda6bd6bcf6c83c4d7677"}
     ]
   },
   "inventory": "tests/fixtures/robot-api/v0.74.0.json",

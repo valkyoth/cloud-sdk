@@ -11,11 +11,9 @@ use super::*;
 use crate::robot::ordering::{RobotOrderRequestError, RobotOrderTransactionId};
 
 const STANDARD: &[u8] =
-    include_bytes!("../../../../../../tests/fixtures/robot-transactions/standard.json");
-const MARKET: &[u8] =
-    include_bytes!("../../../../../../tests/fixtures/robot-transactions/market.json");
-const ADDON: &[u8] =
-    include_bytes!("../../../../../../tests/fixtures/robot-transactions/addon.json");
+    include_bytes!("../../../../tests/fixtures/robot-transactions/standard.json");
+const MARKET: &[u8] = include_bytes!("../../../../tests/fixtures/robot-transactions/market.json");
+const ADDON: &[u8] = include_bytes!("../../../../tests/fixtures/robot-transactions/addon.json");
 
 const STANDARD_DETAIL: &[u8] = br#"{"transaction":{"id":"B-ready","date":"2026-08-15T12:30:43+02:00","status":"ready","server_number":107239,"server_ip":"188.40.1.1","authorized_key":[],"host_key":[],"comment":null,"product":{"id":"EX40","name":"EX40","description":[],"traffic":"30 TB","dist":"Rescue system","@deprecated arch":"64","lang":"en","location":"FSN1"},"addons":[]}}"#;
 const MARKET_DETAIL: &[u8] = br#"{"transaction":{"id":"B-market","date":"2026-08-15T12:30:43Z","status":"in process","server_number":null,"server_ip":null,"authorized_key":[],"host_key":[],"comment":null,"product":{"id":283693,"name":"SB110","description":[],"traffic":"20 TB","dist":"Rescue system","@deprecated arch":"64","lang":"en","cpu":"CPU","cpu_benchmark":8944,"memory_size":24,"hdd_size":1536,"hdd_text":"HDD","hdd_count":2,"datacenter":"FSN1-DC5","network_speed":"1 Gbit/s","fixed_price":true,"next_reduce":0,"next_reduce_date":"2026-08-15 12:30:43"}}}"#;

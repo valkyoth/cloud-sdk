@@ -5,8 +5,8 @@
     "url": "https://robot.hetzner.com/doc/webservice/en.html",
     "sha256": "9f19edaa1a90d5987fe8e58d0cb3868fc64cbed8177aa0fdcbbe012dbc058018",
     "examples": [
-      {"path":"tests/fixtures/robot-firewall/official-firewall-response.json","sha256":"9801694f6488c98cf2f4a340f12ad2ccb74d2439423f5e8650b98c00c714092d"},
-      {"path":"tests/fixtures/robot-firewall/official-template-response.json","sha256":"9df462ec80cc1dc8e7a669d113b04f331b8ea00ecfa2feaadf89e929b71adec2"}
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-firewall/official-firewall-response.json","sha256":"9801694f6488c98cf2f4a340f12ad2ccb74d2439423f5e8650b98c00c714092d"},
+      {"path":"crates/cloud-sdk-hetzner/tests/fixtures/robot-firewall/official-template-response.json","sha256":"9df462ec80cc1dc8e7a669d113b04f331b8ea00ecfa2feaadf89e929b71adec2"}
     ]
   },
   "inventory": "tests/fixtures/robot-api/v0.74.0.json",

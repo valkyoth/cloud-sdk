@@ -19,7 +19,7 @@ RECONCILE_SOURCE = ROOT / "crates/cloud-sdk-hetzner/src/robot/firewall/reconcile
 EXCHANGE_SOURCE = ROOT / "crates/cloud-sdk-hetzner/src/robot/firewall/exchange.rs"
 NAME_SOURCE = ROOT / "crates/cloud-sdk-hetzner/src/robot/firewall/types.rs"
 MAX_BYTES = 64 * 1024
-FIXTURE_SHA256 = "8d2039c3a15d04b4df7b4bff22de064c1aa3962bb8cc0d56e2fd5679c82a06c7"
+FIXTURE_SHA256 = "95f852bf607bced43470507ec7e7571c6aa05adeed2484d54beec83137d1970c"
 
 
 def fail(message: str) -> None:
@@ -109,10 +109,10 @@ def validate(
     ):
         fail("template-name source contradiction is not recorded")
     expected_examples = {
-        "tests/fixtures/robot-firewall/official-firewall-response.json": (
+        "crates/cloud-sdk-hetzner/tests/fixtures/robot-firewall/official-firewall-response.json": (
             "9801694f6488c98cf2f4a340f12ad2ccb74d2439423f5e8650b98c00c714092d"
         ),
-        "tests/fixtures/robot-firewall/official-template-response.json": (
+        "crates/cloud-sdk-hetzner/tests/fixtures/robot-firewall/official-template-response.json": (
             "9df462ec80cc1dc8e7a669d113b04f331b8ea00ecfa2feaadf89e929b71adec2"
         ),
     }
@@ -138,7 +138,7 @@ def validate(
             "input"
         ][0]
         source_template = decoded_examples[
-            "tests/fixtures/robot-firewall/official-template-response.json"
+            "crates/cloud-sdk-hetzner/tests/fixtures/robot-firewall/official-template-response.json"
         ]["firewall_template"]
     except (KeyError, IndexError, TypeError):
         fail("official examples no longer have the reviewed shape")

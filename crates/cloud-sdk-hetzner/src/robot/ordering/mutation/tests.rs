@@ -19,14 +19,12 @@ mod adversarial;
 mod basic;
 mod permit;
 
-const STANDARD: &[u8] =
-    include_bytes!("../../../../../../tests/fixtures/robot-ordering/standard.json");
+const STANDARD: &[u8] = include_bytes!("../../../../tests/fixtures/robot-ordering/standard.json");
 const STANDARD_MULTISET: &[u8] =
-    include_bytes!("../../../../../../tests/fixtures/robot-order-mutations/standard-multiset.json");
-const MARKET: &[u8] = include_bytes!("../../../../../../tests/fixtures/robot-ordering/market.json");
-const ADDONS: &[u8] = include_bytes!("../../../../../../tests/fixtures/robot-ordering/addons.json");
-const CURRENCY: &[u8] =
-    include_bytes!("../../../../../../tests/fixtures/robot-ordering/currency.json");
+    include_bytes!("../../../../tests/fixtures/robot-order-mutations/standard-multiset.json");
+const MARKET: &[u8] = include_bytes!("../../../../tests/fixtures/robot-ordering/market.json");
+const ADDONS: &[u8] = include_bytes!("../../../../tests/fixtures/robot-ordering/addons.json");
+const CURRENCY: &[u8] = include_bytes!("../../../../tests/fixtures/robot-ordering/currency.json");
 
 fn credential(byte: u8) -> CredentialBinding {
     CredentialBinding::new([byte; CREDENTIAL_BINDING_BYTES])
