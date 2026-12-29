@@ -263,6 +263,19 @@ def test_cargo_add_examples_match_workspace_features() -> None:
     assert "Hetzner Cloud & Robot" in table
 
 
+def test_default_dependencies_match_cargo() -> None:
+    lines = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()
+    [row] = [line for line in lines if line.startswith("| Default runtime dependencies |")]
+    packages = subprocess.run(
+        ["cargo", "tree", "--locked", "-p", "cloud-sdk", "--target", "all",
+         "--edges", "normal", "--prefix", "none"],
+        cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True,
+    ).stdout.splitlines()
+    assert packages and packages[0].startswith("cloud-sdk v"), packages
+    expected = {line.split()[0] for line in packages[1:]}
+    assert sorted(row.split("`")[1::2]) == sorted(expected), (row, expected)
+
+
 def test_offline_examples_match_the_checked_commands() -> None:
     commands = [
         line for line in (ROOT / "scripts/checks.sh").read_text().splitlines()
@@ -296,8 +309,9 @@ def main() -> None:
     test_non_toml_blocks_without_dependencies_are_ignored()
     test_unterminated_toml_variants_fail_closed()
     test_cargo_add_examples_match_workspace_features()
+    test_default_dependencies_match_cargo()
     test_offline_examples_match_the_checked_commands()
-    print("14 publishable README regression groups passed.")
+    print("15 publishable README regression groups passed.")
 
 
 if __name__ == "__main__":

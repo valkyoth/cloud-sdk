@@ -36,6 +36,9 @@ graph at the time, not the current release.
 - [Cleanup](dependency-admission-sanitization.md): `cloud-sdk-sanitization`
   is the only direct consumer of `sanitization`. The core requires this
   boundary even without features. Owned secret storage is opt-in.
+- The core also uses `subtle` for comparisons in authentication, execution
+  permits and retry handling. The [default graph](../README.md#trust-dashboard)
+  is checked against Cargo across all targets.
 - [Serialization](dependency-admission-serde.md): Serde and JSON support
   sit behind explicit provider features. The default SDK graph does not
   select them.

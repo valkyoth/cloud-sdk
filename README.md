@@ -69,7 +69,7 @@ please report it so it can be fixed.
 | MSRV | Rust `1.92.0` |
 | Pinned toolchain | Rust `1.101.0` |
 | Default target | `no_std` |
-| Default runtime dependencies | only the first-party cleanup boundary and admitted `sanitization` primitive; provider crates remain transport-free |
+| Default runtime dependencies | `cloud-sdk-sanitization` (which uses `sanitization`) and `subtle`; no transport or async runtime |
 | Unsafe policy | first-party crates use `#![forbid(unsafe_code)]` |
 | Default features | empty |
 | Network defaults | none |

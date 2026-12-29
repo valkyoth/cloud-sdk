@@ -22,8 +22,9 @@ project at <https://github.com/serde-rs/serde> and
 The provider's `serde` feature enables its existing `alloc` boundary, Serde's
 `alloc` and `derive` features, and the first-party sanitization crate's `alloc`
 storage. Applications choose their own serializer for request/envelope APIs.
-None enables `std`. The provider's default graph contains the provider, core,
-first-party cleanup boundary, and admitted `sanitization` primitive only.
+None enables `std`. With default features the Hetzner provider uses only the
+core and its [default dependencies](../README.md#trust-dashboard), without
+Serde or a JSON parser dependency.
 
 Checked response admission uses a private direct parser because serde_json's
 escaped-string scratch allocation cannot be inspected or cleared. The parser
