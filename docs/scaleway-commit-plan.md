@@ -1,7 +1,7 @@
 # Scaleway Commit Plan
 
 Status: implementation checkpoints 1-80 assembled for review, 2026-12-28.
-The [review candidate](SCALEWAY_QUALIFICATION.md) is on `scaleway`.
+The [review candidate](SCALEWAY_QUALIFICATION.md) is on `main`.
 Commit 1 was independently reviewed through `545cfae3`. The December scope review supersedes the
 September follow-up allowance. Final independent review and GitHub acceptance
 are still required.
@@ -73,47 +73,21 @@ implementation sequence with a single end-of-branch independent review.
 This supersedes every incremental "Pentest stop" below for checkpoints 2-79;
 it does not waive implementation, local verification, or final release criteria.
 
-Implementation takes place on the temporary `scaleway` branch. Keep `main`
-available for Hetzner, crates.io, and shared maintenance fixes and qualified
-patch releases such as `1.1.1`. Do not merge incomplete Scaleway work into a
-maintenance release. Merge `7f95c470` includes `main` through `f2947425`
-(v1.1.4 plus publisher maintenance). Its complete repository gate passed.
+Implementation took place on a temporary branch to keep `main` available for
+maintenance through v1.1.4. Merge `7f95c470` included `main` through `f2947425`
+(v1.1.4 plus publisher maintenance). On 2026-12-29 the maintainer chose to
+integrate the complete candidate before final review. Continue corrections
+and qualification on `main`. Integration does not promote the release stage.
 Use `v1.1.4` as the published baseline for package qualification,
 including compatibility, dependency review and the new provider. The
 final independent review includes the complete provider and merge
 resolutions, not just patches since the last checkpoint.
 
-The initial accepted release baseline is `v1.1.0`; record its full commit hash
-and the branch starting hash when starting Commit 1. Include intervening changes
-in the review record. If another release replaces that baseline, explicitly
-approve and record the replacement rather than silently skipping changes.
-
-Merge maintenance fixes from `main` into `scaleway` regularly, before checkpoint
-qualification. Include merge resolutions and imported changes in the next gate
-and review record; do not rewrite already accepted checkpoint history. Review
-the entire delta from the preceding accepted checkpoint, not only first-parent
-changes. Shared fixes discovered on `scaleway` should also be brought to `main`
-as isolated, tested fixes where applicable, without importing provider work.
-
-Rust CI runs for pushes to `scaleway` and pull requests targeting it. Verify
-GitHub CodeQL Default Setup coverage for this branch or its pull request before
-accepting the first checkpoint; a green Rust CI run alone is insufficient.
-Retain Default Setup rather than introducing an advanced CodeQL workflow.
-
-1. Implement each numbered scope in order and run its local gate and regressions.
-2. Record limitations and commit tested changes on `scaleway`. Use Git history
-   for implementation hashes; implementation does not advance the independent
-   review baseline. Do not tag or publish intermediate checkpoints.
-3. Keep the final review inclusive of all provider work and merge resolutions.
-   Record the exact reviewed hash only after maintainer confirmation.
-
-The final checkpoint additionally receives a full-provider and affected-neutral
-code review, remediation retest, complete release gate, and green GitHub CI and
-CodeQL. Version selection, signed tagging, pushing, and publishing require the
-maintainer's explicit release approval; finishing implementation grants none.
-Integrate the latest `main`, qualify the combined result, and merge the completed
-provider through a pull request. Require green checks on the final release
-commit before tagging. Retire `scaleway` only after integration is complete.
+Use the [checkpoint index](SCALEWAY_QUALIFICATION.md#checkpoint-index) to
+locate implementation commits. Do not tag or publish intermediate work.
+Record the exact reviewed hash only after maintainer confirmation. Require
+the complete release gate, Rust CI and CodeQL Default Setup on the final
+release commit. Tagging and publication require separate approval.
 
 ## Survey Evidence And Source Discrepancies
 

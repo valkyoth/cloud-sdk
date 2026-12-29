@@ -25,7 +25,7 @@ For `1.2.0` run `scripts/check_scaleway_candidate.sh` on a clean commit
 after installing the [release tools](SCALEWAY_QUALIFICATION.md). It checks
 the proposed seven-package order without selecting or uploading packages.
 For public promotion, refresh the repository and core READMEs together
-and replace the provider's branch-only instructions and links. Keep both
+and remove unpublished status from the provider README. Keep both
 installation examples in the provider README: a local checkout (no specific
 branch required), then crates.io. Recheck the examples with
 `python3 scripts/check_scaleway_consumer.py --self-test`. Stage and selection

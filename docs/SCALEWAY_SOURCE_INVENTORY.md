@@ -204,11 +204,11 @@ Python and Actions. No advanced workflow is introduced. GitHub documents that
 default setup scans pushes to default/protected branches and pull requests
 targeting those branches. See [GitHub setup types](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types).
 
-Keep Default Setup coverage for the development branch or its pull request.
+Keep Default Setup coverage for `main` and pull requests targeting it.
 Verify an actual successful CodeQL run on the checkpoint's final revision; merely
 having the configuration enabled or Rust CI green is not sufficient.
 
-The first complete review range is `v1.1.0..HEAD`, including the intervening
-planning changes. The branch setup hash is
-`49ee09d7284b187d4b1d4b032de20765a6b3e524`. Independent end-of-branch review
-is pending.
+Commit 1 began after `v1.1.0`, including the intervening planning changes
+and branch setup at `49ee09d7284b187d4b1d4b032de20765a6b3e524`. The current
+[combined candidate](SCALEWAY_QUALIFICATION.md) uses the subsequent published
+`v1.1.4` baseline. Independent review is pending.

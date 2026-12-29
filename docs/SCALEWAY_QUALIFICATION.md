@@ -1,6 +1,6 @@
 # Scaleway 1.2.0 qualification
 
-This is the unpublished `scaleway` candidate, not an independent review
+This is the unpublished Scaleway candidate on `main`, not an independent review
 report. All seven packages target `1.2.0`. The [release plan](../release-crates.toml)
 is in candidate mode: **no package is selected for publication**.
 See the [service index](SCALEWAY_SERVICES.md) for what applications can call.

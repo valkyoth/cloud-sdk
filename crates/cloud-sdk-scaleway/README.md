@@ -1,15 +1,15 @@
 # cloud-sdk-scaleway
 
 Scaleway provider for [cloud-sdk](https://github.com/valkyoth/cloud-sdk).
-This crate is not yet published. See the [service index](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_SERVICES.md)
+This crate is not yet published. See the [service index](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SERVICES.md)
 for the supported versions, protocol features and limits. Execution counts
 refer to offline fixtures, not live access to every service.
 
 The remote SDK manages Instance user data and IAM SCIM configuration and
 tokens. In-VM metadata access and identity-provider synchronization are
-[separate integrations](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
+[separate integrations](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
 
-From a checkout of the `scaleway` branch, replace `/path/to/cloud-sdk`
+From a checkout of the repository, replace `/path/to/cloud-sdk`
 with its absolute path. The identity example imports the core traits
 directly, so it needs both dependencies:
 
@@ -48,11 +48,11 @@ does not acquire a stable API guarantee by shipping in a stable crate. Select
 a documented version explicitly. Control, S3, SQS, SNS, registry distribution,
 Cockpit and Generative APIs have separate service identities.
 
-Use the [endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_ENDPOINTS.md)
+Use the [endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_ENDPOINTS.md)
 to bind a location, resource and project to a destination. A URL returned
 by an API is metadata, not permission to send a credential there.
 
-With `alloc`, [credentials](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CREDENTIALS.md)
+With `alloc`, [credentials](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_CREDENTIALS.md)
 support ingestion from mutable storage, account and origin bindings,
 explicit rotation and revocation. Select the credential family required by
 the operation. Rotating a local credential does not revoke a remote key.
@@ -64,10 +64,10 @@ the current Unix time and one organization's ID. The SDK will not guess
 an account, switch regions or silently fetch more pages.
 
 For version discovery, bounded multi-page reads and job polling, see the
-[client guide](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CLIENT.md).
-The [cross-service recipes](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_RECIPES.md)
+[client guide](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_CLIENT.md).
+The [cross-service recipes](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_RECIPES.md)
 show how to keep identity and locality consistent between clients. For
-Functions, approve the [archive transfer](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_FUNCTION_ARCHIVES.md)
+Functions, approve the [archive transfer](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_FUNCTION_ARCHIVES.md)
 separately from deployment.
 
 ```no_run
@@ -100,8 +100,8 @@ fn count_projects(organization: &str, key: &mut [u8], now: u64)
 
 With `control` and `async-rustls`, use `asynchronous` with `read_async`
 or `read_local_async`. Neither read helper can send a mutation or a billable
-read. See [control operations](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CONTROL.md)
-and [account policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_ACCOUNT.md)
+read. See [control operations](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_CONTROL.md)
+and [account policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_ACCOUNT.md)
 for approval, scope, field handling and success validation.
 
 ## Read Edge Services nodes
@@ -143,27 +143,27 @@ client requirement. `alloc` enables allocation-backed SDK facilities. `serde`
 adds exact wire-version serialization; `std` enables standard-library
 support without selecting a network client.
 
-`sigv4` enables [Signature Version 4](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_SIGNING.md)
+`sigv4` enables [Signature Version 4](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SIGNING.md)
 for prepared S3, SQS and SNS requests without an implicit clock or credential
 lookup. Presigned URLs grant access and must be kept out of logs.
 
-For [Generative APIs](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_GENERATIVE.md), use `generative` and a service-scoped bearer token. Execution of a priced request needs a cost decision.
+For [Generative APIs](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_GENERATIVE.md), use `generative` and a service-scoped bearer token. Execution of a priced request needs a cost decision.
 
-Use `ingestion` for bounded [HTTP telemetry uploads](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_INGESTION.md). Authorization and the paid-write budget are explicit.
+Use `ingestion` for bounded [HTTP telemetry uploads](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_INGESTION.md). Authorization and the paid-write budget are explicit.
 
-Enable `remote-read` for [Cockpit Remote Read](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_REMOTE_READ.md) with bounded Snappy decoding and protobuf sample validation.
+Enable `remote-read` for [Cockpit Remote Read](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_REMOTE_READ.md) with bounded Snappy decoding and protobuf sample validation.
 
-The `cockpit` feature provides [metrics, log and trace queries and administration](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COCKPIT.md). Use a separate data-source token with only the required grants, never a control-plane credential.
+The `cockpit` feature provides [metrics, log and trace queries and administration](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_COCKPIT.md). Use a separate data-source token with only the required grants, never a control-plane credential.
 
-Enable `topics` for [signed topic requests](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_TOPICS.md). Publication and subscription are independent permissions. Review destinations before confirming delivery.
+Enable `topics` for [signed topic requests](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_TOPICS.md). Publication and subscription are independent permissions. Review destinations before confirming delivery.
 
-Enable `queues` for [signed queue requests](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_QUEUES.md). Use project- and region-scoped messaging credentials, not control-plane keys.
+Enable `queues` for [signed queue requests](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_QUEUES.md). Use project- and region-scoped messaging credentials, not control-plane keys.
 
-`registry` enables the [Distribution v2 client](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_REGISTRY.md)
+`registry` enables the [Distribution v2 client](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_REGISTRY.md)
 for digest-checked pulls and explicit upload sessions, separately from
 registry administration under `control`.
 
-`s3` enables the [Object Storage API](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_STORAGE.md)
+`s3` enables the [Object Storage API](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_STORAGE.md)
 with explicit regional addressing, signed operation checks and no implicit
 transport or automatic retry.
 
@@ -177,5 +177,5 @@ rate gates and response header parsing with no default retries or sleeps.
 Choose the operation's declared count source and bound the whole traversal
 as well as individual responses.
 
-[Project roadmap](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/scaleway-commit-plan.md)
-and [coverage policy](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md).
+[Project roadmap](https://github.com/valkyoth/cloud-sdk/blob/main/docs/scaleway-commit-plan.md)
+and [coverage policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_COVERAGE.md).

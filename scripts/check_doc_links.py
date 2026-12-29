@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
+from functools import cache
 import re
 import sys
 from pathlib import Path
@@ -12,6 +14,11 @@ from urllib.parse import unquote, urlsplit
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 HTML_LINK = re.compile(r"(?:href|src)=[\"']([^\"']+)[\"']")
 FENCE = re.compile(r"^\s*(```|~~~)")
+MAIN_LINKS = (
+    "https://github.com/valkyoth/cloud-sdk/blob/main/",
+    "https://github.com/valkyoth/cloud-sdk/tree/main/",
+    "https://raw.githubusercontent.com/valkyoth/cloud-sdk/main/",
+)
 
 
 def documentation_files(root: Path) -> list[Path]:
@@ -26,8 +33,7 @@ def documentation_files(root: Path) -> list[Path]:
     return sorted({path for path in files if path.is_file()})
 
 
-def destinations(path: Path) -> list[str]:
-    found: list[str] = []
+def prose(path: Path) -> Iterator[str]:
     fenced = False
     for line in path.read_text(encoding="utf-8").splitlines():
         if FENCE.match(line):
@@ -35,9 +41,32 @@ def destinations(path: Path) -> list[str]:
             continue
         if fenced:
             continue
-        found.extend(match.group(1) for match in MARKDOWN_LINK.finditer(line))
-        found.extend(match.group(1) for match in HTML_LINK.finditer(line))
-    return found
+        yield line
+
+
+def destinations(path: Path) -> Iterator[str]:
+    for line in prose(path):
+        yield from (match.group(1) for match in MARKDOWN_LINK.finditer(line))
+        yield from (match.group(1) for match in HTML_LINK.finditer(line))
+
+
+@cache
+def headings(path: Path) -> set[str]:
+    """GitHub-style anchors for the ATX headings used in our guides."""
+    seen = set()
+    counts = {}
+    for line in prose(path):
+        heading = re.match(r"^ {0,3}#{1,6}\s+(.+)", line)
+        if not heading:
+            continue
+        title = heading.group(1).strip().lower()
+        base = re.sub(r"[^\w -]", "", title).replace(" ", "-")
+        key = base
+        while key in seen:
+            counts[base] = counts.get(base, 0) + 1
+            key = f"{base}-{counts[base]}"
+        seen.add(key)
+    return seen
 
 
 def normalized_destination(raw: str) -> str:
@@ -51,6 +80,14 @@ def normalized_destination(raw: str) -> str:
 
 def local_target(root: Path, source: Path, raw: str) -> Path | None:
     destination = normalized_destination(raw)
+    # Published README links need absolute URLs. Only map the current tree,
+    # never historical tags, pinned commits or another project's files.
+    for prefix in MAIN_LINKS:
+        if destination.startswith(prefix):
+            destination = "/" + destination.removeprefix(prefix)
+            break
+    if destination.startswith("#"):
+        return source
     parsed = urlsplit(destination)
     if parsed.scheme or parsed.netloc or not parsed.path:
         return None
@@ -65,6 +102,7 @@ def local_target(root: Path, source: Path, raw: str) -> Path | None:
 
 
 def check(root: Path) -> list[str]:
+    headings.cache_clear()
     failures: list[str] = []
     for source in documentation_files(root):
         for destination in destinations(source):
@@ -77,6 +115,12 @@ def check(root: Path) -> list[str]:
                 failures.append(
                     f"missing local link target: {source.relative_to(root)} -> {destination}"
                 )
+            elif target and target.is_file() and target.suffix == ".md":
+                fragment = unquote(urlsplit(normalized_destination(destination)).fragment)
+                if fragment and fragment not in headings(target):
+                    failures.append(
+                        f"missing heading: {source.relative_to(root)} -> {destination}"
+                    )
     return failures
 
 

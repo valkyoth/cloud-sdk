@@ -81,7 +81,7 @@ please report it so it can be fixed.
 | Release evidence | complete local and GitHub gates, reproducible packages and SBOMs, and a full-project pentest for stable 1.0 |
 | Platform support | explicit tiers and targets in [`docs/PLATFORM_SUPPORT.md`](https://github.com/valkyoth/cloud-sdk/blob/main/docs/PLATFORM_SUPPORT.md) |
 | Crate versions | tracked in [`docs/CRATE_VERSION_MATRIX.md`](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATE_VERSION_MATRIX.md) |
-| Provider scope | [Hetzner](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_MATRIX.md), [crates.io](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md) and [Scaleway](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md) have separate contracts |
+| Provider scope | [Hetzner](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_MATRIX.md), [crates.io](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md) and [Scaleway](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_COVERAGE.md) have separate contracts |
 
 ## Provider Roadmap
 
@@ -89,7 +89,7 @@ please report it so it can be fixed.
 | --- | --- | --- |
 | [`Hetzner Cloud & Robot`](https://www.hetzner.com/) | `1.0.0` | stable in [`cloud-sdk-hetzner`](https://crates.io/crates/cloud-sdk-hetzner) |
 | [`crates.io`](https://crates.io/) | `1.1.0` | supported: 53 source-locked public operations and Cargo Registry Web API compatibility through [`cloud-sdk-cratesio`](https://crates.io/crates/cloud-sdk-cratesio) |
-| [`Scaleway`](https://www.scaleway.com/en/developers/api/) | `1.2.0` | [`cloud-sdk-scaleway`](https://github.com/valkyoth/cloud-sdk/tree/scaleway/crates/cloud-sdk-scaleway): control, storage, messaging, observability and AI; explicitly experimental SDK-backed interfaces |
+| [`Scaleway`](https://www.scaleway.com/en/developers/api/) | `1.2.0` | [`cloud-sdk-scaleway`](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-scaleway): control, storage, messaging, observability and AI; explicitly experimental SDK-backed interfaces |
 | [`DigitalOcean`](https://docs.digitalocean.com/reference/api/) | planned | full public API roadmap, including preview APIs, Paperspace and supported HTTP data planes |
 | [`OVHcloud`](https://docs.ovhcloud.com/en/) full provider | later candidate | follows a dedicated v1/v2 and product-scope plan |
 
@@ -842,7 +842,7 @@ assert_eq!(value, Some("\"line\\n\\\"quoted\\\"\""));
 | --- | --- | --- |
 | [`cloud-sdk`](https://crates.io/crates/cloud-sdk) | no | Provider-neutral domains, prepared operations, checked responses, and bounded streaming policy. |
 | [`cloud-sdk-cratesio`](https://crates.io/crates/cloud-sdk-cratesio) | no | crates.io public API, downloads and Cargo registry operations. |
-| [`cloud-sdk-scaleway`](https://github.com/valkyoth/cloud-sdk/tree/scaleway/crates/cloud-sdk-scaleway) | no | Typed Scaleway requests and responses with opt-in protocol features. |
+| [`cloud-sdk-scaleway`](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-scaleway) | no | Typed Scaleway requests and responses with opt-in protocol features. |
 | [`cloud-sdk-hetzner`](https://crates.io/crates/cloud-sdk-hetzner) | no | Hetzner provider APIs and provider-specific documentation. |
 | [`cloud-sdk-reqwest`](https://crates.io/crates/cloud-sdk-reqwest) | no | Provider-neutral optional blocking and async reqwest/rustls transports; transport-free by default. |
 | [`cloud-sdk-testkit`](https://crates.io/crates/cloud-sdk-testkit) | no | Provider-neutral mock transports, stream fixtures, prepared-request records, response fixtures, and adversarial corpus. |
@@ -864,8 +864,8 @@ For Hetzner, see the
 and the
 [source-lock policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SPEC_LOCK.md) and the
 [API drift maintenance runbook](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_DRIFT_MAINTENANCE.md).
-For Scaleway, start with the [client examples](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_CLIENT.md)
-and [coverage ledger](https://github.com/valkyoth/cloud-sdk/blob/scaleway/docs/SCALEWAY_COVERAGE.md).
+For Scaleway, start with the [client examples](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_CLIENT.md)
+and [coverage ledger](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_COVERAGE.md).
 Checked dates refer to source comparisons, not live operations on customer accounts.
 
 ## Verification

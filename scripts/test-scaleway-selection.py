@@ -37,6 +37,9 @@ class SelectionTests(unittest.TestCase):
         for stage, root, core, text in (
             ("public", draft, draft, provider), ("candidate", ready, ready, provider),
             ("candidate", draft, draft, "Available"), ("public", ready, draft, "Scaleway"),
+            ("candidate", draft, draft, provider + " Use the `scaleway` branch."),
+            ("candidate", draft, draft, provider + " /blob/scaleway/docs/"),
+            ("candidate", draft + "\n/tree/scaleway/", draft + "\n/tree/scaleway/", provider),
             ("public", ready, ready, provider), ("public", ready, ready, "After publication"),
             ("public", ready, ready, "/blob/scaleway/docs/"), ("public", ready, ready, "/tree/scaleway/"),
             ("public", ready + "\n" + ready, ready + "\n" + ready, "Scaleway"),

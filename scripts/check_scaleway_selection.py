@@ -22,6 +22,10 @@ EXPECTED = (
 def check_readmes(stage, root, core, provider):
     if root != core:
         raise ValueError("the repository and cloud-sdk README differ")
+    for doc in (root, provider):
+        if any(fragment in doc.lower() for fragment in
+               ("`scaleway` branch", "/blob/scaleway/", "/tree/scaleway/")):
+            raise ValueError("README depends on the temporary Scaleway branch")
     statuses = [line.split("|")[2].strip() for line in root.splitlines()
                 if line.startswith("| [Scaleway](") and line.count("|") == 4]
     if stage == "candidate":
@@ -30,8 +34,7 @@ def check_readmes(stage, root, core, provider):
         return
     if stage != "public" or statuses != ["\u2705 Ready to use"]:
         raise ValueError("public README status missing")
-    stale = ("review candidate", "not yet published", "after publication",
-             "`scaleway` branch", "/blob/scaleway/", "/tree/scaleway/")
+    stale = ("review candidate", "not yet published", "after publication")
     if any(fragment in doc.lower() for doc in (root, provider) for fragment in stale):
         raise ValueError("candidate-only Scaleway text in a public README")
 
