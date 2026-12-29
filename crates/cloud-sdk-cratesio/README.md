@@ -23,78 +23,38 @@ provider identities, API models, request preparation, checked response
 decoding, authentication rules, and high-level workflows while reusing the
 provider-neutral execution contracts from `cloud-sdk`.
 
-Version `1.2.0` supports all 53 selected public crates.io API operations.
+This provider supports [53 public operations](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_API_SCOPE.tsv)
+through blocking, local async and Send async clients. Seven overlap the
+stable Cargo Registry Web API. Other public routes follow crates.io's
+experimental API policy. Private routes, browser sessions, archive creation
+and registry hosting are outside this provider's scope.
 
-Use `accounts::personal::invitations::InvitationPermit` for filtered invitation
-lists or a single accept, decline, or revoke by **invitation ID**. Invitees need
-the `crate-owner-invitations` token scope; crate owners listing or revoking use
-`change-owners`. Legacy unscoped tokens are not accepted. The older crate-ID
-handler remains available for compatibility. Inspect all token scope names with
-`TokenPermit::inspect_all_scopes` and `TokenMetadata::all_endpoint_scopes`.
-The original inspector rejects an unrepresentable scope rather than reporting
-an incomplete list to existing callers.
-Seven discovery, three catalog
-and five version operations, four download/statistics operations and six public
-account/ownership operations have checked blocking, local-async and Send-async
-execution.
-The `RegistryClient` facade executes eight personal mutation operations,
-including both API-token and consumed secret-path variants, in all three modes.
-Three token-management operations use the same checked execution boundary.
-Two settings PATCH operations also use explicit permits and checked postconditions.
-Owner additions/removals use consumed consent, conservative acknowledgements
-and an optional local removal preflight.
-Cargo yank/unyank uses bodyless single-attempt mutations, checked acknowledgements
-and explicit version-state read-back.
-Publishing adds validated metadata, exact binary framing, single-use authority
-and bounded streaming through bundled blocking/local-async/Send-async adapters,
-or custom adapters implementing the neutral streaming contracts.
-Trusted publishing adds GitHub/GitLab configuration management, unverified OIDC
-preflight and exchange, and protected temporary-token revocation.
-Authentication preparation, endpoint, query and response foundations
-are available. The blocking/local/Send facade, official bundled constructors and
-anonymous artifact streaming have three-mode fixture coverage for all 53 API
-operations. Seven operations overlap the stable Cargo Registry Web API;
-other public operations remain subject to crates.io's experimental API policy.
-Private routes, browser sessions, archive creation and registry hosting are
-outside this provider's scope.
+## Install
 
-## Current Boundary
+Use `cargo add` to select the provider and optional bundled transport:
 
-| Area | State |
-| --- | --- |
-| Provider identity | `crates-io` |
-| Service identity | `registry` |
-| Default features | empty |
-| Default target | `no_std` |
-| Official endpoints | production API, staging API, and anonymous static downloads |
-| Request targets | bounded `/api/v1/` API and `/crates/` static-download forms |
-| Redirects | atomic production source proof plus atomic credential-free download execution |
-| Custom API endpoints | HTTPS plus explicit trusted-operator acknowledgement |
-| Credentials | five protected token kinds, origin-bound contexts, scoped adapter material (`alloc`) |
-| JSON wire admission | exact status, bounded complete JSON, Cargo error detection and cleanup (`alloc`) |
-| Request policy | identifying user agent and a process-wide gate across blocking and async discovery |
-| Identifiers and queries | bounded public identifiers, operation-specific values and atomic percent encoding |
-| Pagination | checked meta links, legacy `more`, and explicit traversal limits |
-| Discovery operations | categories, category slugs, keywords, site metadata and complete front-page summary |
-| Catalog operations | web/Cargo search, named and literal-new metadata, includes and checked continuation |
-| Version operations | seek-paged versions, exact detail, dependencies, deprecated empty authors and JSON README location |
-| Download operations | JSON archive location, crate/version count windows and bounded reverse dependencies |
-| Public accounts and owners | user lookup with linked accounts, user statistics, team lookup and combined/user/team owner lists |
-| Personal workflows | follow/unfollow, invitation accept/decline, token acceptance, email confirmation/resend, single-setting user updates and legacy notifications; explicit permits and three-mode unified execution |
-| Token management | lookup by ID, explicit revoke-by-ID and self-revocation; protected scope/expiry metadata and single-use permits |
-| Crate/version settings | trusted-publishing-only policy, yank state and explicit message replacement/clearing; three-mode unified execution |
-| Ownership mutations | Cargo-compatible additions/removals, explicit namespaces, destructive confirmation and optional self/last-owner preflight; three-mode unified execution |
-| Cargo yank/unyank | exact bodyless DELETE/PUT, consumed consent, checked acknowledgements and explicit state observation; three-mode unified execution |
-| Cargo publish | bounded metadata, exact little-endian framing, borrowed/streaming archives, API or temporary token consent and checked warnings; opt-in bundled blocking/local-async/Send-async upload |
-| Trusted publishing | GitHub/GitLab list/create/delete, assertion exchange and temporary-token revocation; local deadline/crate restrictions, not a JWT authenticator; three-mode unified execution |
-| Artifact streaming | opt-in bundled static-origin live body sources and SHA-256; caller-supplied transactional sink remains required |
-| Unified execution | blocking, local-async and Send-async typed reads and permits, including secret-path personal operations, plus streaming publish methods accepting a source; all 53 operations have three-mode fixture coverage |
+```sh
+cargo add cloud-sdk
+cargo add cloud-sdk-cratesio --features blocking-rustls
+```
 
-See the [qualification record](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_CANDIDATE.md)
-for tested guarantees and deployment boundaries.
-Public ownership reads do not grant mutation authority.
-The complete 51-operation scope is maintained in the
-[crates.io source lock](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md).
+`cargo add` selects registry metadata
+and writes version requirements to your application's manifest. Workspace
+security pins and lockfile review remain separate from these install examples.
+
+For the async client, select `async-rustls` instead. For offline decoding,
+`alloc` is enough. See [Features](#features) and [Current Boundary](#current-boundary)
+for the full selection.
+
+## Try Offline
+
+Run the [version decoder](https://github.com/valkyoth/cloud-sdk/blob/main/crates/cloud-sdk-cratesio/examples/version_record.rs)
+from the repository root to inspect a synthetic crate release without an API
+request or credentials:
+
+```sh
+cargo run --locked -p cloud-sdk-cratesio --features alloc --example version_record
+```
 
 ## Crate Metadata and Pagination
 
@@ -379,6 +339,15 @@ for exact response semantics, limits, cleanup and adapter requirements.
 
 ## Personal Workflow Intent
 
+Use `accounts::personal::invitations::InvitationPermit` for filtered invitation
+lists or a single accept, decline, or revoke by **invitation ID**. Invitees need
+the `crate-owner-invitations` token scope; crate owners listing or revoking use
+`change-owners`. Legacy unscoped tokens are not accepted. The older crate-ID
+handler remains available for compatibility. Inspect all token scope names with
+`TokenPermit::inspect_all_scopes` and `TokenMetadata::all_endpoint_scopes`.
+The original inspector rejects an unrepresentable scope rather than reporting
+an incomplete list to existing callers.
+
 ```rust
 # #[cfg(feature = "alloc")] {
 use cloud_sdk_cratesio::{accounts::personal::PersonalRequest,
@@ -471,19 +440,6 @@ where T: BlockingAuthorizedRawHttpExecutor + BoundUserAgent, T::Error: 'static,
 
 The same request supports `execute_local` and `execute_async` under `async`.
 All supplied scratch is cleared; caller-created copies remain caller-owned.
-
-## Install
-
-Use `cargo add` to select the provider and optional bundled transport:
-
-```sh
-cargo add cloud-sdk
-cargo add cloud-sdk-cratesio --features blocking-rustls
-```
-
-`cargo add` selects registry metadata
-and writes version requirements to your application's manifest. Workspace
-security pins and lockfile review remain separate from these install examples.
 
 ## Download Counts Example
 
@@ -729,6 +685,43 @@ generic API targets never reach the executor. Callers cannot combine an
 unrelated response with a separately verified transport. The redirect does not expose endpoint or target pieces
 that could be reused by an authenticated request. The complete contract is
 documented in the [crates.io endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_ENDPOINT_POLICY.md).
+
+## Current Boundary
+
+| Area | State |
+| --- | --- |
+| Provider identity | `crates-io` |
+| Service identity | `registry` |
+| Default features | empty |
+| Default target | `no_std` |
+| Official endpoints | production API, staging API, and anonymous static downloads |
+| Request targets | bounded `/api/v1/` API and `/crates/` static-download forms |
+| Redirects | atomic production source proof plus atomic credential-free download execution |
+| Custom API endpoints | HTTPS plus explicit trusted-operator acknowledgement |
+| Credentials | five protected token kinds, origin-bound contexts, scoped adapter material (`alloc`) |
+| JSON wire admission | exact status, bounded complete JSON, Cargo error detection and cleanup (`alloc`) |
+| Request policy | identifying user agent and a process-wide gate across blocking and async discovery |
+| Identifiers and queries | bounded public identifiers, operation-specific values and atomic percent encoding |
+| Pagination | checked meta links, legacy `more`, and explicit traversal limits |
+| Discovery operations | categories, category slugs, keywords, site metadata and complete front-page summary |
+| Catalog operations | web/Cargo search, named and literal-new metadata, includes and checked continuation |
+| Version operations | seek-paged versions, exact detail, dependencies, deprecated empty authors and JSON README location |
+| Download operations | JSON archive location, crate/version count windows and bounded reverse dependencies |
+| Public accounts and owners | user lookup with linked accounts, user statistics, team lookup and combined/user/team owner lists |
+| Personal workflows | follow/unfollow, invitation accept/decline, token acceptance, email confirmation/resend, single-setting user updates and legacy notifications; explicit permits and three-mode unified execution |
+| Token management | lookup by ID, explicit revoke-by-ID and self-revocation; protected scope/expiry metadata and single-use permits |
+| Crate/version settings | trusted-publishing-only policy, yank state and explicit message replacement/clearing; three-mode unified execution |
+| Ownership mutations | Cargo-compatible additions/removals, explicit namespaces, destructive confirmation and optional self/last-owner preflight; three-mode unified execution |
+| Cargo yank/unyank | exact bodyless DELETE/PUT, consumed consent, checked acknowledgements and explicit state observation; three-mode unified execution |
+| Cargo publish | bounded metadata, exact little-endian framing, borrowed/streaming archives, API or temporary token consent and checked warnings; opt-in bundled blocking/local-async/Send-async upload |
+| Trusted publishing | GitHub/GitLab list/create/delete, assertion exchange and temporary-token revocation; local deadline/crate restrictions, not a JWT authenticator; three-mode unified execution |
+| Artifact streaming | opt-in bundled static-origin live body sources and SHA-256; caller-supplied transactional sink remains required |
+| Unified execution | blocking, local-async and Send-async typed reads and permits, including secret-path personal operations, plus streaming publish methods accepting a source; all 53 operations have three-mode fixture coverage |
+
+Public ownership reads do not grant mutation authority. See the
+[current source lock](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md)
+and [unified client](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_UNIFIED_CLIENT.md)
+for scope and fixture coverage.
 
 ## Features
 

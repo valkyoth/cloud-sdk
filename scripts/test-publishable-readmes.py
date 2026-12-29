@@ -236,6 +236,10 @@ def test_cargo_add_examples_match_workspace_features() -> None:
         commands = [shlex.split(line) for line in text.splitlines() if line.startswith("cargo add ")]
         assert commands, path
         for command in commands:
+            if command[2:3] == ["serde_json"]:
+                assert path.parent.name == "cloud-sdk-hetzner"
+                assert command[3:] == ["--no-default-features", "--features", "alloc"]
+                continue
             crates, features = [], []
             tokens = iter(command[2:])
             for token in tokens:
@@ -259,6 +263,25 @@ def test_cargo_add_examples_match_workspace_features() -> None:
     assert "Hetzner Cloud & Robot" in table
 
 
+def test_offline_examples_match_the_checked_commands() -> None:
+    commands = [
+        line for line in (ROOT / "scripts/checks.sh").read_text().splitlines()
+        if line.startswith("cargo run --locked -p ") and " --example " in line
+    ]
+    assert len(commands) == 3
+    root = (ROOT / "README.md").read_text()
+    providers = set()
+    for command in commands:
+        args = shlex.split(command)
+        name = args[args.index("-p") + 1]
+        providers.add(name)
+        provider = ROOT / "crates" / name
+        assert command in root.splitlines()
+        assert command in (provider / "README.md").read_text().splitlines()
+        assert (provider / "examples" / f"{args[-1]}.rs").is_file()
+    assert providers == {"cloud-sdk-hetzner", "cloud-sdk-cratesio", "cloud-sdk-scaleway"}
+
+
 def main() -> None:
     test_repository_readmes()
     test_stable_wording()
@@ -273,7 +296,8 @@ def main() -> None:
     test_non_toml_blocks_without_dependencies_are_ignored()
     test_unterminated_toml_variants_fail_closed()
     test_cargo_add_examples_match_workspace_features()
-    print("13 publishable README regression groups passed.")
+    test_offline_examples_match_the_checked_commands()
+    print("14 publishable README regression groups passed.")
 
 
 if __name__ == "__main__":

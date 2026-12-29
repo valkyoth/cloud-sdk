@@ -144,6 +144,17 @@ def test_explicit_target_substitution_is_rejected() -> None:
     assert_rejected(root, "test target inventory changed")
     shutil.rmtree(root)
 
+    root = fixture()
+    manifest = root / checker.CRATE / "Cargo.toml"
+    manifest.write_text(
+        manifest.read_text(encoding="ascii").replace(
+            'path = "examples/version_record.rs"', 'path = "tests/live_read.rs"'
+        ),
+        encoding="ascii",
+    )
+    assert_rejected(root, "explicit example targets changed")
+    shutil.rmtree(root)
+
     for target in ("bin", "example", "bench"):
         root = fixture()
         manifest = root / checker.CRATE / "Cargo.toml"

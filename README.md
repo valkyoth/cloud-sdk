@@ -27,10 +27,10 @@
 
 | API | Status | Last Checked |
 | :--- | :--- | :---: |
-| [Hetzner Cloud](https://docs.hetzner.cloud/reference/cloud) | ✅ Ready to use | 2026/12/28 |
-| [Hetzner Robot](https://robot.hetzner.com/doc/webservice/en.html) | ✅ Ready to use | 2026/12/28 |
-| [crates.io](https://crates.io) | ✅ Ready to use | 2026/12/28 |
-| [Scaleway](https://www.scaleway.com/en/developers/api/) | `1.2.0` review candidate | 2026/12/28 |
+| [Hetzner Cloud](https://docs.hetzner.cloud/reference/cloud) | ✅ Ready to use | 2026/12/29 |
+| [Hetzner Robot](https://robot.hetzner.com/doc/webservice/en.html) | ✅ Ready to use | 2026/12/29 |
+| [crates.io](https://crates.io) | ✅ Ready to use | 2026/12/29 |
+| [Scaleway](https://www.scaleway.com/en/developers/api/) | `1.2.0` review candidate | 2026/12/29 |
 
 # cloud-sdk
 
@@ -39,13 +39,9 @@ SDKs for cloud services. Provider APIs use shared, provider-neutral contracts
 while retaining ownership of their request models, response models, endpoint
 rules, and errors.
 
-The workspace keeps networking, TLS, async runtimes, serialization,
-filesystem access, clocks, and secret storage outside the default dependency
-graph. These capabilities are explicit optional boundaries so applications
-can select the transport, runtime, trust policy, and platform integration that
-fit their environment. The project emphasizes validated inputs, bounded
-memory use, caller-controlled behavior, cross-platform compatibility,
-security review, and reproducible release evidence.
+By default there is no network client, TLS stack, async runtime, filesystem
+or clock. Choose the [provider](#install) and features your application needs,
+or [try a complete example offline](#try-offline).
 
 Use `cloud-sdk-hetzner` for Hetzner Cloud and Robot,
 `cloud-sdk-cratesio` for crates.io and Cargo's registry protocol, or
@@ -116,16 +112,48 @@ Portable and native platform evidence is documented in
 
 ## Install
 
-Use `cargo add` in your application to select published dependencies and write
-version requirements to its manifest. These examples need no wildcard or
-manually maintained version pin. Review the resulting manifest and lockfile.
-Select the provider needed by your application:
+Choose the provider you need. Add `cloud-sdk` itself if you import core
+types such as request buffers or transport traits directly.
 
 ```sh
 cargo add cloud-sdk
-cargo add cloud-sdk-hetzner
+```
+
+For the published [Hetzner client](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-hetzner),
+enable checked responses. Add the bundled blocking transport only if needed:
+
+```sh
+cargo add cloud-sdk-hetzner --features serde
+cargo add cloud-sdk-reqwest --features blocking-rustls
+```
+
+For the published [crates.io client](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-cratesio),
+the provider can select the transport for you:
+
+```sh
 cargo add cloud-sdk-cratesio --features blocking-rustls
 ```
+
+For Scaleway, use the [checkout instructions](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-scaleway)
+to try the control client or select individual storage, messaging and AI features.
+
+## Try Offline
+
+Run any of these from the repository root. They use local fixtures, need no
+credentials and make no provider requests. Cargo may need to download build
+dependencies on the first run.
+
+```sh
+cargo run --locked -p cloud-sdk-hetzner --features serde --example cloud_client
+cargo run --locked -p cloud-sdk-cratesio --features alloc --example version_record
+cargo run --locked -p cloud-sdk-scaleway --features control --example list_projects
+```
+
+See the [Hetzner client](https://github.com/valkyoth/cloud-sdk/blob/main/crates/cloud-sdk-hetzner/examples/cloud_client.rs),
+[crates.io version decoder](https://github.com/valkyoth/cloud-sdk/blob/main/crates/cloud-sdk-cratesio/examples/version_record.rs)
+and [Scaleway project list](https://github.com/valkyoth/cloud-sdk/blob/main/crates/cloud-sdk-scaleway/examples/list_projects.rs)
+for the complete programs. The [guides](#guides) cover authentication, retries
+and deployment choices.
 
 ## cloud-sdk Features
 
@@ -138,60 +166,21 @@ cargo add cloud-sdk-cratesio --features blocking-rustls
 Docs.rs builds this crate with all features so every public optional API is
 visible. Applications should enable only the features they use.
 
-## Guides
-
-- [Provider-neutral quickstart](https://github.com/valkyoth/cloud-sdk/blob/main/docs/QUICKSTART.md)
-- [Hetzner workflow examples](https://github.com/valkyoth/cloud-sdk/blob/main/docs/HETZNER_EXAMPLES.md)
-- [Finite Hetzner 1.0 scope](https://github.com/valkyoth/cloud-sdk/blob/main/docs/HETZNER_1_0_SCOPE.md)
-- [Hetzner live smoke testing](https://github.com/valkyoth/cloud-sdk/blob/main/docs/LIVE_SMOKE_TESTING.md)
-- [Mutation safety qualification](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CONTROLLED_MUTATION.md)
-- [Security recipes](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SECURITY_RECIPES.md)
-- [Release governance and recovery](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RELEASE_GOVERNANCE.md)
-- [Raw bounded HTTP executor](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RAW_HTTP_EXECUTOR.md)
-- [Bearer and Basic authentication policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/AUTHENTICATION_POLICY.md)
-- [Canonical signing input policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SIGNING_INPUT_POLICY.md)
-- [Robot wire source lock](https://github.com/valkyoth/cloud-sdk/blob/main/docs/ROBOT_WIRE_SOURCE_LOCK.md)
-- [Pagination strategies](https://github.com/valkyoth/cloud-sdk/blob/main/docs/PAGINATION_STRATEGIES.md)
-- [Schema version validation](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCHEMA_VERSION_VALIDATION.md)
-- [Bounded asynchronous resources](https://github.com/valkyoth/cloud-sdk/blob/main/docs/ASYNC_RESOURCES.md)
-- [Quota and retry policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/QUOTA_AND_RETRY.md)
-- [Retry and idempotency policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RETRY_AND_IDEMPOTENCY.md)
-- [Plan-confirm execution permits](https://github.com/valkyoth/cloud-sdk/blob/main/docs/EXECUTION_PERMITS.md)
-- [Provider-generic client kernel](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CLIENT_KERNEL.md)
-- [Hetzner client foundation](https://github.com/valkyoth/cloud-sdk/blob/main/docs/HETZNER_CLIENT.md)
-- [Pager and action workflow drivers](https://github.com/valkyoth/cloud-sdk/blob/main/docs/WORKFLOW_DRIVERS.md)
-- [Payload-free diagnostics](https://github.com/valkyoth/cloud-sdk/blob/main/docs/DIAGNOSTICS.md)
-- [Dynamic testkit scenarios](https://github.com/valkyoth/cloud-sdk/blob/main/docs/DYNAMIC_TESTKIT.md)
-- [Local async contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/LOCAL_ASYNC.md)
-- [Streaming transport contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/STREAMING.md)
-- [Release runbook](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RELEASE_RUNBOOK.md)
-- [Versioning and error policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/VERSIONING_POLICY.md)
-- [Provider-generic drift evidence](https://github.com/valkyoth/cloud-sdk/blob/main/docs/PROVIDER_DRIFT.md)
-- [Migration digest](https://github.com/valkyoth/cloud-sdk/blob/main/docs/MIGRATION.md)
-- [Compile-time Hetzner operation associations](https://github.com/valkyoth/cloud-sdk/blob/main/docs/OPERATION_ASSOCIATIONS.md)
-- [Incremental provider decoding](https://github.com/valkyoth/cloud-sdk/blob/main/docs/INCREMENTAL_DECODING.md)
-- [Deprecated endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/DEPRECATED_ENDPOINT_POLICY.md)
-- [crates.io 1.1 implementation plan](https://github.com/valkyoth/cloud-sdk/blob/main/docs/cratesio-commit-plan.md)
-- [crates.io source lock and finite scope](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md)
-- [crates.io endpoint and redirect policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_ENDPOINT_POLICY.md)
-- [crates.io response and scheduling policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_WIRE_POLICY.md)
-- [crates.io search and metadata contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_CATALOG_POLICY.md)
-- [crates.io version, dependency and README contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_VERSION_POLICY.md)
-
 ## Provider-Neutral Quickstart
 
 ```rust
 use cloud_sdk::Method;
 use cloud_sdk::transport::{RequestTarget, TransportRequest};
 
-let Ok(target) = RequestTarget::new("/resources?page=1") else {
-    return;
-};
-let request = TransportRequest::new(Method::Get, target);
+fn main() -> Result<(), Box<dyn core::error::Error>> {
+    let target = RequestTarget::new("/resources?page=1")?;
+    let request = TransportRequest::new(Method::Get, target);
 
-assert_eq!(request.method(), Method::Get);
-assert_eq!(request.target().as_str(), "/resources?page=1");
-assert!(request.body().is_empty());
+    assert_eq!(request.method(), Method::Get);
+    assert_eq!(request.target().as_str(), "/resources?page=1");
+    assert!(request.body().is_empty());
+    Ok(())
+}
 ```
 
 Bound concurrent typed execution with caller-owned storage:
@@ -850,6 +839,46 @@ assert_eq!(value, Some("\"line\\n\\\"quoted\\\"\""));
 
 Each provider has one primary crate for its APIs and documentation. Reusable
 transport, testing, and secret-handling capabilities remain provider-neutral.
+
+## Guides
+
+- [Provider-neutral quickstart](https://github.com/valkyoth/cloud-sdk/blob/main/docs/QUICKSTART.md)
+- [Hetzner workflow examples](https://github.com/valkyoth/cloud-sdk/blob/main/docs/HETZNER_EXAMPLES.md)
+- [Finite Hetzner 1.0 scope](https://github.com/valkyoth/cloud-sdk/blob/main/docs/HETZNER_1_0_SCOPE.md)
+- [Hetzner live smoke testing](https://github.com/valkyoth/cloud-sdk/blob/main/docs/LIVE_SMOKE_TESTING.md)
+- [Mutation safety qualification](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CONTROLLED_MUTATION.md)
+- [Security recipes](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SECURITY_RECIPES.md)
+- [Release governance and recovery](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RELEASE_GOVERNANCE.md)
+- [Raw bounded HTTP executor](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RAW_HTTP_EXECUTOR.md)
+- [Bearer and Basic authentication policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/AUTHENTICATION_POLICY.md)
+- [Canonical signing input policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SIGNING_INPUT_POLICY.md)
+- [Robot wire source lock](https://github.com/valkyoth/cloud-sdk/blob/main/docs/ROBOT_WIRE_SOURCE_LOCK.md)
+- [Pagination strategies](https://github.com/valkyoth/cloud-sdk/blob/main/docs/PAGINATION_STRATEGIES.md)
+- [Schema version validation](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCHEMA_VERSION_VALIDATION.md)
+- [Bounded asynchronous resources](https://github.com/valkyoth/cloud-sdk/blob/main/docs/ASYNC_RESOURCES.md)
+- [Quota and retry policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/QUOTA_AND_RETRY.md)
+- [Retry and idempotency policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RETRY_AND_IDEMPOTENCY.md)
+- [Plan-confirm execution permits](https://github.com/valkyoth/cloud-sdk/blob/main/docs/EXECUTION_PERMITS.md)
+- [Provider-generic client kernel](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CLIENT_KERNEL.md)
+- [Hetzner client foundation](https://github.com/valkyoth/cloud-sdk/blob/main/docs/HETZNER_CLIENT.md)
+- [Pager and action workflow drivers](https://github.com/valkyoth/cloud-sdk/blob/main/docs/WORKFLOW_DRIVERS.md)
+- [Payload-free diagnostics](https://github.com/valkyoth/cloud-sdk/blob/main/docs/DIAGNOSTICS.md)
+- [Dynamic testkit scenarios](https://github.com/valkyoth/cloud-sdk/blob/main/docs/DYNAMIC_TESTKIT.md)
+- [Local async contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/LOCAL_ASYNC.md)
+- [Streaming transport contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/STREAMING.md)
+- [Release runbook](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RELEASE_RUNBOOK.md)
+- [Versioning and error policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/VERSIONING_POLICY.md)
+- [Provider-generic drift evidence](https://github.com/valkyoth/cloud-sdk/blob/main/docs/PROVIDER_DRIFT.md)
+- [Migration digest](https://github.com/valkyoth/cloud-sdk/blob/main/docs/MIGRATION.md)
+- [Compile-time Hetzner operation associations](https://github.com/valkyoth/cloud-sdk/blob/main/docs/OPERATION_ASSOCIATIONS.md)
+- [Incremental provider decoding](https://github.com/valkyoth/cloud-sdk/blob/main/docs/INCREMENTAL_DECODING.md)
+- [Deprecated endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/DEPRECATED_ENDPOINT_POLICY.md)
+- [crates.io 1.1 implementation plan](https://github.com/valkyoth/cloud-sdk/blob/main/docs/cratesio-commit-plan.md)
+- [crates.io source lock and finite scope](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_SOURCE_LOCK.md)
+- [crates.io endpoint and redirect policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_ENDPOINT_POLICY.md)
+- [crates.io response and scheduling policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_WIRE_POLICY.md)
+- [crates.io search and metadata contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_CATALOG_POLICY.md)
+- [crates.io version, dependency and README contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_VERSION_POLICY.md)
 
 ## Provider Documentation
 

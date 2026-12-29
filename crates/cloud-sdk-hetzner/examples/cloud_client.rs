@@ -52,5 +52,6 @@ fn main() -> Result<(), Box<dyn core::error::Error>> {
     let checked = client.list_locations_blocking(&operation, lease)?;
     assert!(matches!(checked.success(), HetznerSuccess::Locations(_)));
     assert!(client.transport().is_complete());
+    println!("Verified a sample Hetzner location page.");
     Ok(())
 }

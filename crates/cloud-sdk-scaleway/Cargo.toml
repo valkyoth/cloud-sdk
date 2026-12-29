@@ -59,6 +59,10 @@ serde_json.workspace = true
 [target.'cfg(unix)'.dev-dependencies]
 rustix.workspace = true
 
+[[example]]
+name = "list_projects"
+required-features = ["control"]
+
 [[test]]
 name = "scaleway_live"
 path = "tests/scaleway_live/runner.rs"

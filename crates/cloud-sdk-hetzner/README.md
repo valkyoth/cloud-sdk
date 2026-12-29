@@ -29,8 +29,6 @@ Hetzner provider crate for the main GitHub
 [`cloud-sdk`](https://github.com/valkyoth/cloud-sdk) workspace and the
 [`cloud-sdk`](https://crates.io/crates/cloud-sdk) crate on crates.io.
 
-This crate is part of the cloud-sdk 1.2.0 release.
-
 This is the main documentation surface for stable Hetzner support in
 `cloud-sdk`. It covers the complete claimed non-deprecated Hetzner Cloud, DNS,
 Security, Console Storage Box, Console Inference management, Server Metadata, and Robot APIs with validated
@@ -45,6 +43,16 @@ manually maintained version pin. Review the resulting manifest and lockfile.
 ```sh
 cargo add cloud-sdk
 cargo add cloud-sdk-hetzner
+```
+
+Enable `serde` for the checked client examples. For model construction and
+request preparation only, the default features suffice.
+
+Run the [cloud_client example](https://github.com/valkyoth/cloud-sdk/blob/main/crates/cloud-sdk-hetzner/examples/cloud_client.rs) from the repository root.
+It uses a local fixture, not a live account:
+
+```sh
+cargo run --locked -p cloud-sdk-hetzner --features serde --example cloud_client
 ```
 
 ## Features
@@ -807,11 +815,9 @@ The construction, storage, and trust boundaries are described in the
 Upstream source monitoring and lock-refresh decisions follow the
 [API drift maintenance runbook](https://github.com/valkyoth/cloud-sdk/blob/main/docs/API_DRIFT_MAINTENANCE.md).
 
-Version 1.2.0 retains the September 2026
+Use the replacement `deprecation` metadata. The decoder accepts both present
+and omitted legacy `deprecated` fields on the affected resources. See the
 [schema and deprecation review](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SPEC_LOCK.md#reviewed-live-drift-2026-09-10).
-Use the replacement `deprecation` metadata: Hetzner has announced removal of
-legacy `deprecated` fields on November 2. Both present and omitted legacy
-fields are handled at the affected resource paths.
 
 The October 2026 maintenance refresh adds existing Primary IP selection during
 load-balancer creation and asynchronous deletion responses. Typed deletion

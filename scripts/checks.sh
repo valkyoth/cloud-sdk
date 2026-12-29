@@ -60,6 +60,9 @@ python3 scripts/test-scaleway-drift.py
 python3 scripts/test-scaleway-live.py
 scripts/check_scaleway_features.sh
 python3 scripts/check_guide_examples.py
+cargo run --locked -p cloud-sdk-hetzner --features serde --example cloud_client
+cargo run --locked -p cloud-sdk-cratesio --features alloc --example version_record
+cargo run --locked -p cloud-sdk-scaleway --features control --example list_projects
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin source-yaml-json
 cargo test --locked --manifest-path tools/prepared-coverage-check/Cargo.toml --bin scaleway-projections
 scripts/test-provider-identities.py

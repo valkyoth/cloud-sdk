@@ -1,5 +1,17 @@
 # cloud-sdk-scaleway
+## Try Offline
 
+Run the [list_projects example](https://github.com/valkyoth/cloud-sdk/blob/main/crates/cloud-sdk-scaleway/examples/list_projects.rs) from the repository root.
+It uses a local fixture, not a live account:
+
+```sh
+cargo run --locked -p cloud-sdk-scaleway --features control --example list_projects
+```
+
+The mock verifies the request path and headers. The real client below uses
+the same typed `ListProjects` request and response.
+
+## Install
 Scaleway provider for [cloud-sdk](https://github.com/valkyoth/cloud-sdk).
 This crate is not yet published. See the [service index](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SERVICES.md)
 for the supported versions, protocol features and limits. Execution counts

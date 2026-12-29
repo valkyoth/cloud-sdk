@@ -50,6 +50,11 @@ workspace = true
 [lib]
 path = "src/lib.rs"
 
+[[example]]
+name = "version_record"
+path = "examples/version_record.rs"
+required-features = ["alloc"]
+
 [[test]]
 name = "identity"
 path = "tests/identity.rs"

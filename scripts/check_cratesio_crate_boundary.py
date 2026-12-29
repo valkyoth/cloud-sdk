@@ -41,6 +41,9 @@ EXPECTED_DEPENDENCIES = {
     "cloud-sdk-reqwest": {"workspace": True, "optional": True, "default-features": False},
 }
 EXPECTED_LIBRARY = {"path": "src/lib.rs"}
+EXPECTED_EXAMPLES = [
+    {"name": "version_record", "path": "examples/version_record.rs", "required-features": ["alloc"]},
+]
 EXPECTED_TESTS = [
     {"name": "identity", "path": "tests/identity.rs"},
     {"name": "version_metadata", "path": "tests/version_metadata.rs", "required-features": ["alloc"]},
@@ -180,7 +183,9 @@ def validate(root: Path) -> None:
         raise BoundaryError("provider library target changed")
     if manifest.get("test") != EXPECTED_TESTS:
         raise BoundaryError("provider test target inventory changed")
-    for target in ("bin", "example", "bench"):
+    if manifest.get("example") != EXPECTED_EXAMPLES:
+        raise BoundaryError("provider explicit example targets changed")
+    for target in ("bin", "bench"):
         if manifest.get(target, []) != []:
             raise BoundaryError(f"provider explicit {target} targets changed")
     if manifest.get("dev-dependencies") != {"semver": {"workspace": True}, "serde_json": {"workspace": True}}:
