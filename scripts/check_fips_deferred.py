@@ -61,7 +61,8 @@ def collect_failures(root: Path) -> list[str]:
         if any(term.lower() in exception_text.lower() for term in FORBIDDEN_DENY_TERMS):
             failures.append("deny.toml retains an obsolete FIPS-specific ban exception")
 
-    for relative in ("README.md", "crates/cloud-sdk/README.md", "crates/cloud-sdk-reqwest/README.md"):
+    for relative in ("README.md", "docs/QUICKSTART.md", "crates/cloud-sdk/README.md",
+                     "crates/cloud-sdk-reqwest/README.md"):
         text = (root / relative).read_text(encoding="utf-8")
         if FORBIDDEN_FEATURE in text or FORBIDDEN_SYMBOL in text:
             failures.append(f"{relative} still advertises the retired FIPS API")

@@ -27,8 +27,11 @@ telemetry backend, or starts a task.
 
 Applications opt in with the corresponding `*_observed` method:
 
-```rust,ignore
+```rust
+use cloud_sdk::authentication::BlockingAuthenticatedTransport;
+use cloud_sdk::client::{ClientExecutionError, ClientKernel, ClientOperation, ClientWorkspaceLease};
 use cloud_sdk::diagnostics::{DiagnosticEvent, DiagnosticObserver};
+use cloud_sdk::transport::BoundTransport;
 
 struct Observer;
 
@@ -41,7 +44,17 @@ impl DiagnosticObserver for Observer {
     }
 }
 
-let result = kernel.execute_blocking_observed(&operation, lease, &Observer);
+fn execute<T, O, const N: usize>(
+    kernel: &ClientKernel<T>,
+    operation: &O,
+    lease: ClientWorkspaceLease<'_, '_, N>,
+) -> Result<O::Output, ClientExecutionError<O::Error, T::Error, O::DecodeError>>
+where
+    T: BlockingAuthenticatedTransport + BoundTransport,
+    O: ClientOperation,
+{
+    kernel.execute_blocking_observed(operation, lease, &Observer)
+}
 ```
 
 The observer receives a shared reference. A cross-thread async observer must

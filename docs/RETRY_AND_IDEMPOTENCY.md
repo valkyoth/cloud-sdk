@@ -88,25 +88,31 @@ The binding is local policy evidence and is not automatically transmitted.
 Create one `RetryController` from a fingerprint guard's inseparable subject,
 an optional binding, complete budgets, and a caller-observed monotonic start:
 
-```rust,ignore
+```rust
 use cloud_sdk::retry::{
-    IdempotencyBinding, IdempotencyIntent, MaxAttempts, MonotonicDuration,
+    CanonicalFingerprint, IdempotencyBinding, IdempotencyIntent, MaxAttempts, MonotonicDuration,
     MonotonicInstant, RetryController, RetryPolicy,
 };
 
-let policy = RetryPolicy::new(
-    MaxAttempts::new(3)?,
-    MonotonicDuration::new(30_000),
-    MonotonicDuration::new(120_000),
-);
-let intent = IdempotencyIntent::new(&mut csprng_bytes)?;
-let binding = IdempotencyBinding::bind(intent, fingerprint.as_ref());
-let mut retries = RetryController::new(
-    fingerprint.subject(),
-    Some(binding),
-    policy,
-    MonotonicInstant::new(started_ticks),
-)?;
+fn controller<'request, 'binding>(
+    fingerprint: &'binding CanonicalFingerprint<'_, 'request>,
+    csprng_bytes: &'binding mut [u8],
+    started_ticks: u64,
+) -> Result<RetryController<'request, 'binding>, Box<dyn core::error::Error>> {
+    let policy = RetryPolicy::new(
+        MaxAttempts::new(3)?,
+        MonotonicDuration::new(30_000),
+        MonotonicDuration::new(120_000),
+    );
+    let intent = IdempotencyIntent::new(csprng_bytes)?;
+    let binding = IdempotencyBinding::bind(intent, fingerprint.as_ref());
+    Ok(RetryController::new(
+        fingerprint.subject(),
+        Some(binding),
+        policy,
+        MonotonicInstant::new(started_ticks),
+    )?)
+}
 ```
 
 `RetryController` is neither `Copy` nor `Clone`, and decisions require

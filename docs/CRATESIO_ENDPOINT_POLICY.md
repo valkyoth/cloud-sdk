@@ -1,13 +1,13 @@
 # crates.io Endpoint Policy
 
-Status: Commit 4 endpoint and request-target boundary accepted for the
-unreleased `1.1.0` candidate.
+The [crates.io provider](../crates/cloud-sdk-cratesio/README.md) uses
+distinct origins for the production API, staging and artifact downloads.
 
 ## Official Authorities
 
 | Purpose | Exact origin | Base path | Authorization |
 | --- | --- | --- | --- |
-| Production API | `https://crates.io` | `/` | operation policy decides in Commit 5 and later |
+| Production API | `https://crates.io` | `/` | [operation policy](CRATESIO_REQUEST_POLICY.md) |
 | Staging API | `https://staging.crates.io` | `/` | separate staging context; production credentials are not implied |
 | Static package downloads | `https://static.crates.io` | `/` | always omitted |
 

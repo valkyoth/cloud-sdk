@@ -72,17 +72,13 @@ use cloud_sdk::transport::{
     StreamPolicy, StreamSinkMode,
 };
 
-let Ok(limits) = StreamLimits::new(8, 4, 2, 4, 1) else {
-    return;
-};
-let Ok(policy) = StreamPolicy::new(
+let limits = StreamLimits::new(8, 4, 2, 4, 1)?;
+let policy = StreamPolicy::new(
     StreamKind::FiniteDownload,
     StreamFraming::Declared(4),
     StreamSinkMode::Transactional,
     limits,
-) else {
-    return;
-};
+)?;
 let mut outcome = StreamOutcome::new();
 let mut attempt = StreamAttempt::new(policy, &mut outcome);
 assert!(attempt.begin_source_observation().is_ok());
@@ -97,6 +93,7 @@ assert!(completion.is_ok_and(|value| value.requires_sink_commit()));
 assert!(attempt.commit_sink().is_ok());
 drop(attempt);
 assert_eq!(outcome.progress().bytes(), 4);
+# Ok::<(), Box<dyn core::error::Error>>(())
 ```
 
 The manual accounting API is for transport adapters. Applications normally

@@ -1,6 +1,6 @@
 # Incremental Provider Decoding
 
-The `1.1.0` candidate exposes the bounded incremental JSON visitor through
+The core exposes the bounded incremental JSON visitor through
 `cloud-sdk::incremental_json` under `alloc`. `cloud-sdk-hetzner` retains its
 existing exports under the optional `serde` feature. Both paths use the same
 implementation, tests and protected staging; there is no parser fork. It
@@ -12,9 +12,8 @@ The repository also contains a compile-checked
 
 ## Install
 
-```toml
-[dependencies]
-cloud-sdk-hetzner = { version = "0.38.0", features = ["serde"] }
+```sh
+cargo add cloud-sdk-hetzner --features serde
 ```
 
 ## Visitor

@@ -40,5 +40,5 @@ own transport outside cloud-sdk.
 ## Enforcement
 
 `scripts/check_fips_deferred.py` rejects the retired feature or dependency in
-active manifests, locks, reqwest source, CI, and public README files. Its
+active manifests, locks, reqwest source, CI, the quickstart and public README files. Its
 regression tests run in the complete repository gate.

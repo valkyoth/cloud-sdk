@@ -6,17 +6,24 @@ usable in `no_std` environments.
 
 ## Install
 
-```toml
-[dependencies]
-cloud-sdk = "0.50.0"
-```
+Start with the provider you need. Add the core directly if you use
+`cloud_sdk::` types in your own code. The provider crates are **not**
+features of the core. Run the relevant command in your application's directory:
 
-Provider-specific request models are separate dependencies. For Hetzner:
+| Goal | Dependency | Next step |
+| --- | --- | --- |
+| Build requests without a runtime | `cargo add cloud-sdk` | [Build a request](#build-a-transport-request) |
+| Use Hetzner Cloud or Robot with checked decoding | `cargo add cloud-sdk-hetzner --features serde` | [Client and transport](HETZNER_CLIENT.md) |
+| Query crates.io with a native blocking client | `cargo add cloud-sdk-cratesio --features blocking-rustls` | [Metadata and pagination](../crates/cloud-sdk-cratesio/README.md#crate-metadata-and-pagination) |
+| Use Scaleway from this checkout | [Local path dependencies](../crates/cloud-sdk-scaleway/README.md) | [Select a service and version](SCALEWAY_CLIENT.md#choose-a-service-and-version) |
+| Test without credentials or network access | `cargo add --dev cloud-sdk-testkit` | [Mock transport](../crates/cloud-sdk-testkit/README.md#mock-transport) |
 
-```toml
-[dependencies]
-cloud-sdk = "0.50.0"
-cloud-sdk-hetzner = "0.38.0"
+For a complete offline example, run this from the repository root. It
+prepares a Hetzner request, executes it against a fixture and decodes the
+response. No API key, account or billable action is involved.
+
+```sh
+cargo run --locked -p cloud-sdk-hetzner --example cloud_client --features serde
 ```
 
 ## Build A Transport Request
@@ -58,9 +65,8 @@ assert_eq!(target.query_bytes(), Some(query.as_str().as_bytes()));
 ```
 
 Absent and present-empty queries are distinct. `CanonicalQuery` requires `%20`
-for spaces; provider-specific form semantics use `FormQuery`. See
-[`MIGRATION.md#v0350`](MIGRATION.md#v0350).
-Only `output[..target.len()]` is initialized; never consume the untouched
+for spaces; provider-specific form semantics use `FormQuery`.
+Only the target's prefix of `storage` was written; never consume the untouched
 scratch-buffer tail, which may contain bytes from an earlier use.
 
 Headers are explicit provider policy rather than transport defaults:
@@ -79,36 +85,9 @@ assert_eq!(headers.as_slice().len(), 2);
 # Ok::<(), cloud_sdk::transport::HeaderError>(())
 ```
 
-See [`MIGRATION.md#v0360`](MIGRATION.md#v0360) for reserved ownership,
-duplicate handling, limits, response metadata, and adapter changes.
-See [`MIGRATION.md#v0380`](MIGRATION.md#v0380) for mandatory response
-cleanup, protected request identifiers, and complete checked decode workspace
-ownership.
-See [`MIGRATION.md#v0390`](MIGRATION.md#v0390) for transactional request
-encoding, guarded preparation storage, and named capacity profiles.
-See [`MIGRATION.md#v0400`](MIGRATION.md#v0400) for raw bounded HTTP
-execution, delivery phases, and response-wire policy.
-See [`MIGRATION.md#v0410`](MIGRATION.md#v0410) for mandatory bearer scope,
-generation-safe rotation, and compare-and-swap refresh.
-See [`MIGRATION.md#v0420`](MIGRATION.md#v0420) for Basic authentication and
-canonical signing inputs.
-See [`MIGRATION.md#v0430`](MIGRATION.md#v0430) for mandatory prepared
-authentication and raw-response policy, authenticated execution, and the
-complete Hetzner wire migration.
-See [`MIGRATION.md#v0440`](MIGRATION.md#v0440) for distinct numbered,
-offset, cursor, marker, and provider-link pagination strategies.
-See [`MIGRATION.md#v0450`](MIGRATION.md#v0450) for provider-owned quota
-decoding, exact `Retry-After`, and pure bounded delay decisions.
-See [`MIGRATION.md#v0460`](MIGRATION.md#v0460) for canonical request
-fingerprints, fresh intent binding, and single-owner retry budgets.
-See [`MIGRATION.md#v0470`](MIGRATION.md#v0470) for local `!Send` futures,
-explicit cancellation policy, and local prepared execution.
-See [`MIGRATION.md#v0480`](MIGRATION.md#v0480) for bounded streaming policy,
-source/sink contracts, replay identity, and partial-state cleanup.
-See [`MIGRATION.md#v0490`](MIGRATION.md#v0490) for bounded incremental
-provider decoding across arbitrary input chunks.
-See [`MIGRATION.md#v0500`](MIGRATION.md#v0500) for exhaustive compile-time
-Hetzner operation associations.
+For checked responses, retries and cleanup, follow the
+[client guide](CLIENT_KERNEL.md) and [response guide](OBSERVED_RESPONSES.md).
+For changes between SDK releases, see the [migration digest](MIGRATION.md).
 
 ## Guard Preparation Storage
 
@@ -198,28 +177,21 @@ sent. See [`MIGRATION.md#v0340`](MIGRATION.md#v0340).
 - Use `cloud-sdk-testkit` for deterministic blocking and async unit tests.
 - Implement `BlockingTransport`, `AsyncTransport`, or `LocalAsyncTransport`
   for a platform-native transport.
-- Enable `cloud-sdk-reqwest/blocking-rustls`,
-  `blocking-rustls-webpki-roots`, `blocking-rustls-fips`, or `async-rustls`
-  when the supported native reqwest boundary fits the target.
+- For native HTTP, enable `blocking-rustls`, `blocking-rustls-webpki-roots`
+  or `async-rustls` on [cloud-sdk-reqwest](../crates/cloud-sdk-reqwest/README.md).
+  [FIPS is deferred](FIPS_DEFERMENT.md).
 
 The reqwest crate also exposes credential-free `RawBlockingClient` and
 `RawAsyncClient` executors. They consume an explicit `RawResponsePolicy`,
 retain only admitted response headers, and return delivery-phased failures.
 See [`RAW_HTTP_EXECUTOR.md`](RAW_HTTP_EXECUTOR.md).
 
-All transport traits send through `&self`. Thread-safe implementations can be
+Thread-safe transports taking `&self` can be
 shared under caller-selected concurrency limits without a mutex held across I/O
 or `.await`; local implementations may return `!Send` futures and use `!Sync`
-state. The SDK does not create tasks, queues, retries, sleeps, or an executor.
-
-The FIPS blocking feature additionally requires an explicit `FipsTlsPolicy`
-containing deployment-managed trust roots and complete, current CRLs. Missing,
-unknown, malformed, or expired revocation state fails closed.
-
-Provider crates do not depend on transport crates. This keeps cloud request
-models portable to Linux, Windows, BSD, macOS, Android, iOS, WASM, embedded
-targets, and future operating systems while allowing each application to own
-its networking and runtime policy.
+state. The core does not select an executor. The native async adapter uses
+Tokio. See the [platform matrix](PLATFORM_SUPPORT.md) before choosing an
+adapter. No provider requires a transport in its default build.
 
 ## Prepare And Check Operations
 
@@ -239,8 +211,8 @@ that clears uncommitted body and header state on failure, unwind, timeout, or
 async cancellation before writer reuse. Blocking custom transports call
 `ResponseWriter::begin_attempt`; async implementations receive only
 `AsyncResponseStaging` and must be invoked through SDK-owned drivers.
-an optional `ResponseStorageSanitizer` can add platform cleanup without
-replacing the mandatory core clear. They return
+An optional `ResponseStorageSanitizer` can add platform cleanup without
+replacing the mandatory core clear. The execution methods return
 `CheckedResponseGuard` only after status, body shape, initialized length, and
 validated response content type pass. Borrowed decoding is closure-scoped;
 owned decoding clears body, temporary metadata, request identifiers, cursor or
