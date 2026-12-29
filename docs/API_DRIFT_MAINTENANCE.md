@@ -15,8 +15,9 @@ procedure.
 ## Monitoring
 
 The read-only `Provider API Drift` GitHub workflow runs every Monday and can be
-started manually. [Scaleway](SCALEWAY_CONTROL_DRIFT.md) is compared in an
-independent job. The complete Hetzner check is one local command:
+started manually. [Scaleway](SCALEWAY_CONTROL_DRIFT.md) and
+[crates.io](CRATESIO_SOURCE_LOCK.md) run in independent jobs. The complete
+Hetzner check is one local command:
 
 ```bash
 scripts/check_hetzner_api_surface.sh --fetch
@@ -34,7 +35,8 @@ The Robot checker independently rejects redirects, limits the document to
 8 MiB, enforces a 90-second POSIX wall-clock deadline, verifies the exact
 reviewed source SHA-256 and operation-policy SHA-256, compares all 105 HTTP
 operation headings in source order, and requires upstream deprecation markers
-for the 16 excluded legacy Storage Box operations. Robot lock refreshes are
+for both retiring traffic-warning updates and the 16 excluded legacy Storage
+Box operations. Robot lock refreshes are
 manual reviewed changes; the checker has no write mode.
 
 The changelog checker separately authenticates and bounds Hetzner's official

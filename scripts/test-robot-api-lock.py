@@ -49,6 +49,12 @@ def test_committed_lock_passes_every_local_validator() -> None:
     checker.validate_operations(value)
 
 
+def test_documented_source_and_operation_digests_match_the_lock() -> None:
+    guide = (ROOT / "docs/ROBOT_WIRE_SOURCE_LOCK.md").read_text(encoding="utf-8")
+    for expected in (checker.SOURCE_SHA256, checker.OPERATIONS_POLICY_SHA256):
+        assert f"`{expected}`" in guide
+
+
 def test_unknown_top_level_fields_fail_closed() -> None:
     value = copy.deepcopy(lock())
     value["authorization"] = "Basic example"

@@ -15,7 +15,7 @@ transitions are implemented in `v0.83.0`; Wake-on-LAN is implemented in
 Traffic, SSH keys, firewalls, and vSwitches are implemented in
 `v0.87.0-v0.90.0`; all active read-only ordering catalogs and transactions are
 implemented in `v0.91.0-v0.92.0`; billable ordering mutations are implemented
-in `v0.93.0`; all 89 active operations are exposed through the typed Robot
+in `v0.93.0`; all 89 supported operations are exposed through the typed Robot
 client in `v0.94.0`; and `v0.95.0` adds separately sealed read-only live
 evidence for only `GET /server`.
 
@@ -75,8 +75,9 @@ custom endpoint, and GitHub execution paths.
 
 [`v0.74.0.json`](../tests/fixtures/robot-api/v0.74.0.json) records all 105
 operation headings from the same authenticated source document in exact source
-order. It classifies 89 headings as active and all 16 legacy `/storagebox`
-headings as deprecated and excluded. The supported replacement is the Hetzner
+order. It classifies 87 headings as active, two traffic-warning updates as
+retiring and all 16 legacy `/storagebox` headings as deprecated and excluded.
+The supported replacement for the legacy routes is the Hetzner
 Console Storage Box API already implemented by `cloud-sdk-hetzner`.
 
 The lock assigns every active operation to its implementation milestone from
@@ -86,7 +87,7 @@ the repository's deprecated-endpoint policy. No Robot runtime module, request,
 decoder, credential, or client is introduced by the source lock.
 
 Local validation binds the complete canonical operation array to SHA-256
-`896e23812d536999ad0deb1509fec9a23f92eae28ca0a404e11063b3644a5d76`.
+`f3d74d3c3d34069c5888bb84f2fa9698e5bf545ed8f4c020a1b847dc02f38292`.
 Structural totals therefore cannot conceal swapped IDs or cross-family
 ownership and milestone changes. The lock reader consumes at most 256 KiB
 before rejecting an oversized file.

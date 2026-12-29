@@ -25,6 +25,19 @@ jobs:
       - name: Compare official Hetzner API specs
         run: scripts/check_hetzner_api_surface.sh --fetch
 
+  compare-cratesio:
+    name: Compare crates.io, Cargo and registry endpoints
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare the public API, access policy and endpoint sources
+        run: |
+          python3 scripts/check_cratesio_drift.py --fetch
+          python3 scripts/check_cratesio_endpoints.py --fetch
+
   compare-scaleway:
     name: Compare Scaleway documentation, protocols and SDKs
     runs-on: ubuntu-latest

@@ -388,6 +388,20 @@ def test_every_documented_live_setting_drift_fails() -> None:
         )
 
 
+def test_scheduled_drift_checks_cover_every_provider() -> None:
+    workflow = (ROOT / ".github/workflows/hetzner-api-drift.yml").read_text(encoding="utf-8")
+    assert "permissions:\n  contents: read\n" in workflow
+    for command in (
+        "scripts/check_hetzner_api_surface.sh --fetch",
+        "python3 scripts/check_cratesio_drift.py --fetch",
+        "python3 scripts/check_cratesio_endpoints.py --fetch",
+        "python3 scripts/check_scaleway_drift.py --fetch",
+    ):
+        assert workflow.count(command + "\n") == 1, command
+    for forbidden in ("secrets.", "--write", "--capture", "stage_cratesio_lock_refresh"):
+        assert forbidden not in workflow
+
+
 def test_current_repository_policy_passes() -> None:
     config = checker.load_toml(checker.CONFIG)
     checker.check_package_policy(ROOT, config)
@@ -397,6 +411,7 @@ def test_current_repository_policy_passes() -> None:
 def main() -> None:
     tests = (
         test_pinned_read_only_workflow_passes,
+        test_scheduled_drift_checks_cover_every_provider,
         test_unpinned_action_fails,
         test_write_permission_fails,
         test_job_permissions_fail,
