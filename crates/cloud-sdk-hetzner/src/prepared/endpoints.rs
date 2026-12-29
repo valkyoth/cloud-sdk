@@ -116,6 +116,39 @@ impl crate::prepared::EndpointWire for CatalogListEndpoint {
         write_catalog_path(output, path.as_str())
     }
 
+    fn write_scoped_query(
+        self,
+        query: impl crate::prepared::QueryWire,
+        output: &mut [u8],
+    ) -> Result<usize, HetznerPreparationError> {
+        let mut len = query.write_query(output)?;
+        let Self::PublicImages(kind) = self else {
+            return Ok(len);
+        };
+        // All sealed query writers escape delimiters and emit literal enum values.
+        let mut types = output
+            .get(..len)
+            .ok_or(HetznerPreparationError::Query)?
+            .split(|byte| *byte == b'&')
+            .filter_map(|pair| pair.strip_prefix(b"type="));
+        if let Some(value) = types.next() {
+            if value != kind.as_api_str().as_bytes() || types.next().is_some() {
+                return Err(HetznerPreparationError::OperationMismatch);
+            }
+        } else {
+            let mut first = len == 0;
+            cloud_sdk::buffer::write_query_pair(
+                output,
+                &mut len,
+                &mut first,
+                "type",
+                kind.as_api_str(),
+                HetznerPreparationError::Query,
+            )?;
+        }
+        Ok(len)
+    }
+
     fn request_shape(self) -> RequestShape {
         RequestShape::OptionalQuery
     }

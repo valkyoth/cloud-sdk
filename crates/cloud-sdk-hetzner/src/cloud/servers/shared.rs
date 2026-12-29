@@ -75,9 +75,9 @@ impl_static_error!(ServerRequestError,
 pub struct ResourceId(u64);
 
 impl ResourceId {
-    /// Creates a nonzero identifier.
+    /// Creates an identifier in the Cloud resource ID range.
     pub const fn new(value: u64) -> Option<Self> {
-        if value == 0 {
+        if crate::cloud::shared::CloudResourceId::new(value).is_none() {
             return None;
         }
         Some(Self(value))

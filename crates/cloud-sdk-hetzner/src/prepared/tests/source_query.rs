@@ -60,6 +60,34 @@ fn network_members_prepare_repeated_filters_and_reject_wrong_operation() {
 }
 
 #[test]
+fn repeated_image_types_require_an_unscoped_endpoint() {
+    use crate::cloud::catalog::{CatalogListEndpoint, PublicImageKind};
+
+    let types = ["system", "snapshot"].map(|kind| {
+        let text = SourceQueryText::new(kind).unwrap_or_else(|_| unreachable!());
+        SourceQueryArgument::text(SourceQueryParameter::Type, text)
+    });
+    let query = SourceLockedQuery::try_new(SourceQueryOperation::LIST_IMAGES, &types)
+        .unwrap_or_else(|_| unreachable!());
+    let mut target = [0; 64];
+    let prepared = HetznerPreparedOperation::query(ImageEndpoint::List, query)
+        .prepare(PreparationStorage::new(&mut target, &mut []))
+        .unwrap_or_else(|_| unreachable!());
+    assert_eq!(
+        prepared.transport_request().target().as_str(),
+        "/images?type=system&type=snapshot"
+    );
+
+    let scoped = CatalogListEndpoint::PublicImages(PublicImageKind::System);
+    assert!(matches!(
+        HetznerPreparedOperation::query(scoped, query)
+            .prepare(PreparationStorage::new(&mut target, &mut [])),
+        Err(HetznerPreparationError::OperationMismatch)
+    ));
+    assert_eq!(target, [0; 64]);
+}
+
+#[test]
 fn source_locked_query_prepares_complete_repeated_filters() {
     let image_type = SourceQueryText::new("system");
     let status = SourceQueryText::new("available");

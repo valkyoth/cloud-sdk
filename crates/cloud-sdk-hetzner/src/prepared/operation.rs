@@ -73,6 +73,14 @@ pub(crate) trait EndpointWire: Copy {
     fn operation_key(self) -> &'static str;
     fn expected_response_identity(self) -> crate::association::ExpectedResponseIdentity;
 
+    fn write_scoped_query(
+        self,
+        query: impl QueryWire,
+        output: &mut [u8],
+    ) -> Result<usize, HetznerPreparationError> {
+        query.write_query(output)
+    }
+
     fn path_template(self) -> &'static str {
         crate::association::operation_path_template(self.operation_key()).unwrap_or("")
     }
@@ -392,10 +400,9 @@ where
     let query_start = path_len
         .checked_add(1)
         .ok_or(HetznerPreparationError::Query)?;
-    let query_output = target_storage
-        .get_mut(query_start..)
-        .ok_or(HetznerPreparationError::Query)?;
-    let query_len = query.write_query(query_output)?;
+    // A path that fills the target can still accommodate an empty query.
+    let query_output = target_storage.get_mut(query_start..).unwrap_or_default();
+    let query_len = endpoint.write_scoped_query(query, query_output)?;
     let target_len = if query_len == 0 {
         path_len
     } else {

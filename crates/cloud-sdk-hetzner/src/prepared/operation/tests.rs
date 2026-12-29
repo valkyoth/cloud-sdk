@@ -6,6 +6,33 @@ use crate::endpoint::official_endpoint_policy;
 use crate::prepared::wire_policy::provider_service;
 
 #[test]
+fn exact_path_storage_needs_no_query_separator_for_empty_queries() {
+    use cloud_sdk::operation::{PreparationStorage, PrepareOperation};
+
+    use crate::cloud::images::{ImageEndpoint, ImageListRequest, ImageTypeFilter};
+    use crate::prepared::HetznerPreparationError;
+
+    let mut target = [0; b"/images".len()];
+    let prepared = ImageEndpoint::List
+        .prepare(PreparationStorage::new(&mut target, &mut []))
+        .unwrap_or_else(|_| unreachable!());
+    assert_eq!(prepared.transport_request().target().as_str(), "/images");
+    let request = ImageListRequest::new();
+    let prepared = request
+        .prepare(PreparationStorage::new(&mut target, &mut []))
+        .unwrap_or_else(|_| unreachable!());
+    assert_eq!(prepared.transport_request().target().as_str(), "/images");
+
+    assert!(matches!(
+        request
+            .with_type(ImageTypeFilter::App)
+            .prepare(PreparationStorage::new(&mut target, &mut [])),
+        Err(HetznerPreparationError::Query)
+    ));
+    assert!(target.iter().all(|byte| *byte == 0));
+}
+
+#[test]
 fn prepared_services_use_the_canonical_official_policies() {
     for group in [EndpointGroup::Servers, EndpointGroup::StorageBoxes] {
         let base = group.api_base_url();

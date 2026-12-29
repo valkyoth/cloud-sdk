@@ -1,9 +1,12 @@
+use cloud_sdk::operation::{PreparationStorage, PrepareOperation};
+
 use super::{
     CatalogGetEndpoint, CatalogId, CatalogListEndpoint, CatalogListRequest, CatalogRequestError,
     CatalogSingletonEndpoint, PublicImageKind, validate_written_path,
 };
 use crate::EndpointGroup;
 use crate::pagination::{Page, PerPage, Sort, SortDirection, SortKey};
+use crate::prepared::{HetznerPreparationError, HetznerPreparedOperation};
 use crate::request::{ApiBaseUrl, EndpointPathError};
 
 #[test]
@@ -175,8 +178,59 @@ fn catalog_public_image_query_is_restricted_to_public_types() {
 }
 
 #[test]
+fn catalog_public_image_endpoint_preserves_kind_during_preparation() {
+    use crate::association::{AssociatedOperation, operations::ListImages};
+
+    for (kind, expected) in [
+        (PublicImageKind::System, "/images?type=system"),
+        (PublicImageKind::App, "/images?type=app"),
+    ] {
+        let endpoint = CatalogListEndpoint::PublicImages(kind);
+        let operation = AssociatedOperation::<ListImages, _>::endpoint(endpoint)
+            .unwrap_or_else(|_| unreachable!());
+        let mut target = [0; 32];
+        let prepared = endpoint
+            .prepare(PreparationStorage::new(&mut target, &mut []))
+            .unwrap_or_else(|_| unreachable!());
+        assert_eq!(prepared.transport_request().target().as_str(), expected);
+        let prepared = operation
+            .prepare_typed(PreparationStorage::new(&mut target, &mut []))
+            .unwrap_or_else(|_| unreachable!());
+        assert_eq!(
+            prepared.as_untyped().transport_request().target().as_str(),
+            expected
+        );
+    }
+}
+
+#[test]
+fn public_image_queries_keep_one_matching_type() {
+    use crate::cloud::images::{ImageListRequest, ImageTypeFilter};
+
+    let endpoint = CatalogListEndpoint::PublicImages(PublicImageKind::System);
+    let page = Page::new(2).unwrap_or_else(|_| unreachable!());
+    let mut target = [0; 32];
+    let query = ImageListRequest::new().with_page(page);
+    for request in [query, query.with_type(ImageTypeFilter::System)] {
+        let prepared = HetznerPreparedOperation::query(endpoint, request)
+            .prepare(PreparationStorage::new(&mut target, &mut []))
+            .unwrap_or_else(|_| unreachable!());
+        assert_eq!(
+            prepared.transport_request().target().as_str(),
+            "/images?page=2&type=system"
+        );
+    }
+    let conflicting = query.with_type(ImageTypeFilter::Snapshot);
+    assert!(matches!(
+        HetznerPreparedOperation::query(endpoint, conflicting)
+            .prepare(PreparationStorage::new(&mut target, &mut [])),
+        Err(HetznerPreparationError::OperationMismatch)
+    ));
+    assert_eq!(target, [0; 32]);
+}
+
+#[test]
 fn sorted_catalog_pages_prepare_the_expected_get_targets() {
-    use cloud_sdk::operation::{PreparationStorage, PrepareOperation};
     for (endpoint, key, direction, expected) in [
         (
             CatalogListEndpoint::Isos,
@@ -216,14 +270,25 @@ fn sorted_catalog_pages_prepare_the_expected_get_targets() {
 }
 
 #[test]
-fn iso_and_server_type_catalog_sort_rejects_non_catalog_keys() {
+fn catalog_sort_fields_follow_each_list_contract() {
     let key = SortKey::new("created").unwrap_or_else(|_| unreachable!("valid key syntax"));
-    for endpoint in [CatalogListEndpoint::Isos, CatalogListEndpoint::ServerTypes] {
+    for endpoint in [
+        CatalogListEndpoint::Isos,
+        CatalogListEndpoint::ServerTypes,
+        CatalogListEndpoint::Locations,
+    ] {
         assert_eq!(
             CatalogListRequest::new(endpoint).with_sort(Sort::new(key, SortDirection::Asc)),
             Err(CatalogRequestError::UnsupportedSorting)
         );
     }
+    let images = CatalogListRequest::new(CatalogListEndpoint::PublicImages(PublicImageKind::App));
+    assert!(images.with_sort(Sort::new(key, SortDirection::Asc)).is_ok());
+    let status = SortKey::new("status").unwrap_or_else(|_| unreachable!());
+    assert_eq!(
+        images.with_sort(Sort::new(status, SortDirection::Desc)),
+        Err(CatalogRequestError::UnsupportedSorting)
+    );
 }
 
 #[test]

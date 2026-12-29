@@ -42,9 +42,9 @@ impl_static_error!(CatalogRequestError,
 pub struct CatalogId(u64);
 
 impl CatalogId {
-    /// Creates a nonzero catalog identifier.
+    /// Creates a catalog identifier in the Cloud resource ID range.
     pub const fn new(value: u64) -> Option<Self> {
-        if value == 0 {
+        if crate::cloud::shared::CloudResourceId::new(value).is_none() {
             return None;
         }
         Some(Self(value))
@@ -298,21 +298,22 @@ impl<'a> CatalogListRequest<'a> {
 
     /// Sets the sort value.
     pub fn with_sort(mut self, sort: Sort<'a>) -> Result<Self, CatalogRequestError> {
-        if (self.endpoint == CatalogListEndpoint::LoadBalancerTypes
-            && !matches!(
-                sort.key().as_str(),
+        let key = sort.key().as_str();
+        let supported = match self.endpoint {
+            CatalogListEndpoint::Locations
+            | CatalogListEndpoint::Isos
+            | CatalogListEndpoint::ServerTypes => matches!(key, "id" | "name"),
+            CatalogListEndpoint::PublicImages(_) => matches!(key, "id" | "name" | "created"),
+            CatalogListEndpoint::LoadBalancerTypes => matches!(
+                key,
                 "id" | "name"
                     | "max_connections"
                     | "max_services"
                     | "max_targets"
                     | "max_assigned_certificates"
-            ))
-            || !self.endpoint.supports_sorting()
-            || (matches!(
-                self.endpoint,
-                CatalogListEndpoint::Isos | CatalogListEndpoint::ServerTypes
-            ) && !matches!(sort.key().as_str(), "id" | "name"))
-        {
+            ),
+        };
+        if !supported {
             return Err(CatalogRequestError::UnsupportedSorting);
         }
         self.sort = Some(sort);

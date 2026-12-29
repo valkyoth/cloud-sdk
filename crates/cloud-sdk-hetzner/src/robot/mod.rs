@@ -107,12 +107,12 @@ pub use form::{
 pub use boot::{
     MAX_ROBOT_BOOT_AUTHORIZED_KEYS, MAX_ROBOT_BOOT_KEY_BYTES, MAX_ROBOT_BOOT_RESPONSE_BYTES,
     MAX_ROBOT_BOOT_VALUE_BYTES, ROBOT_BOOT_QUOTA, RobotBootGetRequest, RobotBootKey,
-    RobotBootQuota, RobotBootRequestError, RobotBootValue, RobotKeyboardLayout,
-    RobotLinuxActivateRequest, RobotLinuxDeactivateRequest, RobotLinuxGetRequest,
-    RobotLinuxLastRequest, RobotRescueActivateRequest, RobotRescueDeactivateRequest,
-    RobotRescueGetRequest, RobotRescueLastRequest, RobotVncActivateRequest,
-    RobotVncDeactivateRequest, RobotVncGetRequest, RobotWindowsActivateRequest,
-    RobotWindowsDeactivateRequest, RobotWindowsGetRequest,
+    RobotBootQuota, RobotBootRequestError, RobotBootValue, RobotBootValueError,
+    RobotKeyboardLayout, RobotLinuxActivateRequest, RobotLinuxDeactivateRequest,
+    RobotLinuxGetRequest, RobotLinuxLastRequest, RobotRescueActivateRequest,
+    RobotRescueDeactivateRequest, RobotRescueGetRequest, RobotRescueLastRequest,
+    RobotVncActivateRequest, RobotVncDeactivateRequest, RobotVncGetRequest,
+    RobotWindowsActivateRequest, RobotWindowsDeactivateRequest, RobotWindowsGetRequest,
 };
 
 #[cfg(feature = "serde")]

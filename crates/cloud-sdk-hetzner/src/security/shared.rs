@@ -87,9 +87,9 @@ impl_static_error!(SecurityRequestError,
 pub struct SecurityId(u64);
 
 impl SecurityId {
-    /// Creates a nonzero security resource identifier.
+    /// Creates a security identifier in the Cloud resource ID range.
     pub const fn new(value: u64) -> Option<Self> {
-        if value == 0 {
+        if crate::cloud::shared::CloudResourceId::new(value).is_none() {
             return None;
         }
         Some(Self(value))

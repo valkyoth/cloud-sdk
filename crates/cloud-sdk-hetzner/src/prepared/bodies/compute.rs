@@ -179,6 +179,9 @@ fn write_server_action(
             writer.field_u64(first, "network", network.get())
         }
         ServerActionRequest::ChangeAliasIps { network, alias_ips } => {
+            if alias_ips.is_empty() {
+                return Err(HetznerPreparationError::Body);
+            }
             writer.field(first, "alias_ips")?;
             writer.begin_array()?;
             let mut item = true;

@@ -12,15 +12,30 @@ fn request() -> LoadBalancerCreateRequest<'static> {
 
 #[test]
 fn cloud_resource_ids_enforce_provider_bounds() {
+    use crate::cloud::catalog::CatalogId;
+    use crate::cloud::servers::ServerId;
     use crate::cloud::shared::{CloudResourceId, MAX_CLOUD_RESOURCE_ID};
+    use crate::security::certificates::CertificateId;
+    use crate::security::ssh_keys::SshKeyId;
     for value in [1, MAX_CLOUD_RESOURCE_ID] {
         let id = CloudResourceId::new(value)
             .unwrap_or_else(|| unreachable!("boundary identifier must be accepted"));
         assert_eq!(id.get(), value);
+        assert_eq!(CatalogId::new(value).map(CatalogId::get), Some(value));
+        assert_eq!(ServerId::new(value).map(ServerId::get), Some(value));
+        assert_eq!(
+            CertificateId::new(value).map(CertificateId::get),
+            Some(value)
+        );
+        assert_eq!(SshKeyId::new(value).map(SshKeyId::get), Some(value));
     }
     for value in [0, 9_007_199_254_740_992, u64::MAX] {
         assert!(CloudResourceId::new(value).is_none());
         assert!(PrimaryIpId::new(value).is_none());
+        assert!(CatalogId::new(value).is_none());
+        assert!(ServerId::new(value).is_none());
+        assert!(CertificateId::new(value).is_none());
+        assert!(SshKeyId::new(value).is_none());
     }
 }
 

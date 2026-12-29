@@ -8,7 +8,7 @@ use cloud_sdk::operation::{
 use cloud_sdk::transport::{HeaderSensitivity, ResponseBuffer, ResponseMetadata, StatusCode};
 
 use super::*;
-use crate::robot::RobotServerNumber;
+use crate::robot::{RobotBootValueError, RobotServerNumber};
 
 const RESCUE_ACTIVE: &[u8] = br#"{"rescue":{"server_ip":"192.0.2.10","server_ipv6_net":"2001:db8::","server_number":321,"os":"linux","@deprecated arch":64,"active":true,"password":"generated-password","authorized_key":["SHA256:key"],"host_key":["ssh-ed25519 host"]}}"#;
 const LINUX_INACTIVE: &[u8] = br#"{"linux":{"server_ip":"192.0.2.10","server_ipv6_net":"2001:db8::","server_number":321,"dist":["Debian 13 minimal"],"@deprecated arch":[64],"lang":["en"],"active":false,"password":null,"authorized_key":[],"host_key":[]}}"#;
@@ -227,7 +227,15 @@ fn strict_decoder_rejects_unknown_fields_bad_families_and_state_mismatch() {
 
 #[test]
 fn invalid_inputs_and_failed_preparation_fail_closed() {
-    assert!(RobotBootValue::new("").is_err());
+    assert_eq!(RobotBootValue::new(""), Err(RobotBootValueError::Empty));
+    assert_eq!(
+        RobotBootKey::new("invalid\nkey"),
+        Err(RobotBootValueError::InvalidByte)
+    );
+    assert_eq!(
+        RobotKeyboardLayout::new(&"a".repeat(MAX_ROBOT_BOOT_VALUE_BYTES + 1)),
+        Err(RobotBootValueError::TooLong)
+    );
     assert!(RobotBootValue::new("line\nbreak").is_err());
     assert!(RobotBootValue::new("hidden\u{202e}text").is_err());
     let keys = vec![

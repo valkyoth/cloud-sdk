@@ -31,7 +31,7 @@ pub use request::{
 };
 pub use value::{
     MAX_ROBOT_BOOT_AUTHORIZED_KEYS, MAX_ROBOT_BOOT_KEY_BYTES, MAX_ROBOT_BOOT_VALUE_BYTES,
-    RobotBootKey, RobotBootValue, RobotKeyboardLayout,
+    RobotBootKey, RobotBootValue, RobotBootValueError, RobotKeyboardLayout,
 };
 
 #[cfg(all(test, feature = "serde"))]
