@@ -14,6 +14,7 @@ pub(super) fn check(s: Subject<'_>, spec: &Spec, name: &str, data: &Value) -> Re
         ("TransferToIpam", Method::Post) => {
             // The new IPAM ID does not have to equal the old flexible-IP ID.
             checked(data.required("id")?, uuid)?;
+            resources::reference(s, data, "ip_srn")?;
             checked(data.required("ip_address")?, syntax::ip)
         }
         ("AttachPrivateNetwork", Method::Post) => {

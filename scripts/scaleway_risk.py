@@ -55,17 +55,17 @@ def evidence(entry: dict, schema: dict, row: dict, op: dict) -> dict:
 # Independent pins: a manifest edit is a review, not a side effect of refreshing C3.
 PINS = {
     "account-containers.jsonl": (290,
-        "82b1639f262c1c95979ebf2125530fbcc3be136129ab763e5c707c8a05da2778"),
+        "0c6c20f61a994a021fe2d817966a0c2a37cbf11c88d4f608355c452832b07990"),
     "data_orchestrator-functions.jsonl": (332,
-        "7d97fbfdff6267a2aee85a772ebc6599358842d158288237559c716cd90b5338"),
+        "16f3b1b27280d00d65edb7b6f04fec898a9ea88913ce0d2a9a4e176b2536e3ad"),
     "generative_apis-instance.jsonl": (263,
-        "333332d0841189a76d21ba55381d6cbf60205fbe3643df0d11a1f6b7d36afaac"),
+        "1e601bf2d028795bd8be47447cf17e1b4d31bffbbac915d79e3543167d90b12a"),
     "interlink-mnq.jsonl": (271,
-        "d5ab60dc586a4c9d974da2d458a114c619949f8fb630e8e856c118c9c06ad190"),
+        "3367d4163b4df7e584f4c30e981e3dac7906a18b6d81bb7866ac32783003ca43"),
     "mongodb-secret_manager.jsonl": (246,
-        "e573f323d55292bd6268429563164e7d220dd18a694371d24cc0c35fab681ebd"),
+        "e3400525346e86c6b4e24ce7a454d2cf08fc05982c5e9e245e20ae642f05f735"),
     "serverless_jobs-webhosting.jsonl": (200,
-        "b2b200fbc5f995f7d23cf449fedab68c49115eea1e8444c86725713007e3def5"),
+        "9565b4173784d806acc22aeb65960a6a6dc76ec0c671917879badc1e4edfc6bb"),
 }
 
 # Validation vocabulary, never a selector. A row must spell out all five fields.

@@ -7,7 +7,7 @@ sdk::define::model! { RemoveBackendServers, "Remove a set of servers for a given
 }
 sdk::define::constructor! { RemoveBackendServers, request; backend_id: sdk::Text = BACKEND_ID, server_ip: sdk::Array<sdk::Text> = SERVER_IP }
 
-// lb/v1/ZonedApi/RemoveBackendServers 2712d1d8a071d3a93e6bb2f470680470d98218a81d70ac8f7cbc535a74caf085
+// lb/v1/ZonedApi/RemoveBackendServers 639be241670c268a7f9ae8c0e7fbfe2e145dac07c5877643b2c04275ca06aa6a
 sdk::define::operation! { RemoveBackendServers => super::Backend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/RemoveBackendServers", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_remove_backend_servers"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -25,7 +25,7 @@ sdk::define::model! { AddBackendServers, "Add a set of backend servers to a give
 }
 sdk::define::constructor! { AddBackendServers, request; backend_id: sdk::Text = BACKEND_ID, server_ip: sdk::Array<sdk::Text> = SERVER_IP }
 
-// lb/v1/ZonedApi/AddBackendServers a2d1a56694d425adde661588445fdb9f5e8c1fe506363d32fbbcc296b70a8d95
+// lb/v1/ZonedApi/AddBackendServers 8a221606239858534c09826701b2dade9d302814903c76a0c54c1a7393f8e8ab
 sdk::define::operation! { AddBackendServers => super::Backend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/AddBackendServers", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_add_backend_servers"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -43,7 +43,7 @@ sdk::define::model! { SetBackendServers, "Define all backend servers for a given
 }
 sdk::define::constructor! { SetBackendServers, request; backend_id: sdk::Text = BACKEND_ID, server_ip: sdk::Array<sdk::Text> = SERVER_IP }
 
-// lb/v1/ZonedApi/SetBackendServers f0ecc703440890a76a1152336eb067818f07919157505f6a34ec570b14428184
+// lb/v1/ZonedApi/SetBackendServers 333e8b4eb4c8effc574fad26bba232604ced862ae7999a5e4aeb99c6fc429790
 sdk::define::operation! { SetBackendServers => super::Backend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/SetBackendServers", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_set_backend_servers"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -78,7 +78,7 @@ sdk::define::model! { UpdateCertificate, "Update an SSL/TLS certificate (Mutatio
 }
 sdk::define::constructor! { UpdateCertificate, request; certificate_id: sdk::Text = CERTIFICATE_ID, name: sdk::Text = NAME }
 
-// lb/v1/ZonedApi/UpdateCertificate 27e790f247b8fd5c28063628d03ace6216c4b763120526bfc42ac521e6d57d0e
+// lb/v1/ZonedApi/UpdateCertificate 41ac133f246101d5d031a644a1be950ca1e680edc1c3f560bc1b8064f9bf6207
 sdk::define::operation! { UpdateCertificate => super::Certificate, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/UpdateCertificate", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_certificate"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -121,7 +121,7 @@ sdk::define::model! { UpdateFrontend, "Update a frontend (Destructive).", &[], &
 }
 sdk::define::constructor! { UpdateFrontend, request; frontend_id: sdk::Text = FRONTEND_ID, name: sdk::Text = NAME, inbound_port: i32 = INBOUND_PORT, backend_id: sdk::Text = BACKEND_ID, enable_http3: bool = ENABLE_HTTP3 }
 
-// lb/v1/ZonedApi/UpdateFrontend 08b59b62a5a0cac371f574e828c02a94cec0d55dded61f3b22748a85c3e79395
+// lb/v1/ZonedApi/UpdateFrontend ac3dd870119cb61b7e8307ac1e8ef6a360201bc54455876f37a25e99c1a52ade
 sdk::define::operation! { UpdateFrontend => super::Frontend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/UpdateFrontend", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_frontend"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -143,7 +143,7 @@ sdk::define::model! { CreateAcl, "Create an ACL for a given frontend (Mutation).
 }
 sdk::define::constructor! { CreateAcl, request; frontend_id: sdk::Text = FRONTEND_ID, name: sdk::Text = NAME, action: sdk::Object<super::AclActionInput> = ACTION, match_: sdk::Object<super::AclMatchInput> = MATCH_, index: i32 = INDEX }
 
-// lb/v1/ZonedApi/CreateAcl f60bffb4b3b32fe91110afc4b54bbbbfbcb3600a6945f0dedb15d0b2bdf0e71d
+// lb/v1/ZonedApi/CreateAcl 039470075cef3061888caa5e7363925b27342502bc1d610641c4544906c18287
 sdk::define::operation! { CreateAcl => super::Acl, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/CreateAcl", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_create_acl"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -170,7 +170,7 @@ sdk::define::model! { SetAcls, "Define all ACLs for a given frontend (Destructiv
 }
 sdk::define::constructor! { SetAcls, request; frontend_id: sdk::Text = FRONTEND_ID, acls: sdk::Array<sdk::Object<super::AclSpec>> = ACLS }
 
-// lb/v1/ZonedApi/SetAcls 96240c39434fb73c0a74729b55d32e4731eac365d90e52f9283675030f68c61f
+// lb/v1/ZonedApi/SetAcls f4b4ff4480e2c54a8a46b94f96651c4761791d815c92842422dc9f541208224a
 sdk::define::operation! { SetAcls => super::SetAclsResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/SetAcls", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_set_acls"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -196,7 +196,7 @@ sdk::define::model! { CreateIp, "Create an IP address (BillableMutation).", &[],
 }
 sdk::define::constructor! { CreateIp, request;  }
 
-// lb/v1/ZonedApi/CreateIp f601165b2c79d6cbd2aa4f88aefca4b8846d47f321b0ece8ddbef3d7dfe08ca8
+// lb/v1/ZonedApi/CreateIp d1b208c23116089d16688f5c3eff1f6c5c04fce0fcf5dde5bd317f91fdd92270
 sdk::define::operation! { CreateIp => super::Ip, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/CreateIp", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_create_ip"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -233,7 +233,7 @@ sdk::define::model! { UpdateIp, "Update an IP address (Destructive).", &[], &[],
 }
 sdk::define::constructor! { UpdateIp, request; ip_id: sdk::Text = IP_ID }
 
-// lb/v1/ZonedApi/UpdateIp c8eaa93cdad595142cda686aed705f015d0c63609155ec219fa593c749cca821
+// lb/v1/ZonedApi/UpdateIp f0a6de61da8d45b0e322a3d4c948756642742e640e9c9c2ebdde1e353f3b70dc
 sdk::define::operation! { UpdateIp => super::Ip, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/UpdateIp", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_ip"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -268,7 +268,7 @@ sdk::define::model! { SubscribeToLb, "Subscribe a subscriber to alerts for a giv
 }
 sdk::define::constructor! { SubscribeToLb, request; lb_id: sdk::Text = LB_ID, subscriber_id: sdk::Text = SUBSCRIBER_ID }
 
-// lb/v1/ZonedApi/SubscribeToLb fc0c1a34e27519fc2c98bc53f4a799d8e471aa15ebe58d84c864bc183e3e1017
+// lb/v1/ZonedApi/SubscribeToLb 14c7142cf050bedbe086ad4f825cd8fe2c9d978f90e622a14d5e7f652e2ce16e
 sdk::define::operation! { SubscribeToLb => super::Lb, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/SubscribeToLb", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_subscribe_to_lb"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -285,7 +285,7 @@ sdk::define::model! { UnsubscribeFromLb, "Unsubscribe a subscriber from alerts f
 }
 sdk::define::constructor! { UnsubscribeFromLb, request; lb_id: sdk::Text = LB_ID }
 
-// lb/v1/ZonedApi/UnsubscribeFromLb b1dff46637526f3682c612a5cf3aa5183b9bfbf33c22f741d6bc4d23e446238b
+// lb/v1/ZonedApi/UnsubscribeFromLb 8d5f75a47db33b9c93db2f5e2c32934b40fc49d941773e6e54c379d50017855a
 sdk::define::operation! { UnsubscribeFromLb => super::Lb, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/UnsubscribeFromLb", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_unsubscribe_from_lb"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -313,7 +313,7 @@ sdk::define::model! { CreateLb, "Create a Load Balancer (BillableMutation).", &[
 }
 sdk::define::constructor! { CreateLb, request; name: sdk::Text = NAME, assign_flexible_ip: bool = ASSIGN_FLEXIBLE_IP, type_: sdk::Text = TYPE_ }
 
-// lb/v1/ZonedApi/CreateLb ae2c44f2826d67de900c15b5c470e07e7771330bad3dbcc6e35cabf6d6690e76
+// lb/v1/ZonedApi/CreateLb bbe905237b4fe5c2813fe980d9b2a21904a7e8b5d966eaa180ce8f2f07c2a033
 sdk::define::operation! { CreateLb => super::Lb, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/CreateLb", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_create_lb"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -352,7 +352,7 @@ sdk::define::model! { UpdateLb, "Update a Load Balancer (Destructive).", &[], &[
 }
 sdk::define::constructor! { UpdateLb, request; lb_id: sdk::Text = LB_ID, name: sdk::Text = NAME, description: sdk::Text = DESCRIPTION }
 
-// lb/v1/ZonedApi/UpdateLb cc431aa2c48096c7ff3983c8dd57e3d89cc5143c5447500efe06d680bc346de3
+// lb/v1/ZonedApi/UpdateLb d7ee3da155475f6a4a7b3ed930db25be810d44c68bec0f68e72f463d44a8a4bd
 sdk::define::operation! { UpdateLb => super::Lb, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/UpdateLb", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_lb"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -370,7 +370,7 @@ sdk::define::model! { AttachIpamIP, "Attach a public IPAM IP address to a Load B
 }
 sdk::define::constructor! { AttachIpamIP, request; lb_id: sdk::Text = LB_ID, ipam_ip_ids: sdk::Array<sdk::Text> = IPAM_IP_IDS }
 
-// lb/v1/ZonedApi/AttachIpamIP 7413110505a70b73dae118a3b9c9d8424df90aaee87c1aacf454f5ff602039f0
+// lb/v1/ZonedApi/AttachIpamIP 80cd7897f37b63db176bf386a1bdee540a261d740ccd2e5f682876a8fea36aa1
 sdk::define::operation! { AttachIpamIP => super::Lb, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/AttachIpamIP", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_attach_ipam_ip"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -389,7 +389,7 @@ sdk::define::model! { AttachPrivateNetwork, "Attach a Load Balancer to a Private
 }
 sdk::define::constructor! { AttachPrivateNetwork, request; lb_id: sdk::Text = LB_ID, private_network_id: sdk::Text = PRIVATE_NETWORK_ID }
 
-// lb/v1/ZonedApi/AttachPrivateNetwork e4715fd9f0ccd67f0e38d8d20350458a27dbb676279617ae8cb2797f9d48078f
+// lb/v1/ZonedApi/AttachPrivateNetwork 229886e44066ac02256d292a1848c80b742d21afa38fae29d6cbc983282bd461
 sdk::define::operation! { AttachPrivateNetwork => super::PrivateNetwork, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/AttachPrivateNetwork", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_attach_private_network"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -445,7 +445,7 @@ sdk::define::model! { CreateBackend, "Create a backend for a given Load Balancer
 }
 sdk::define::constructor! { CreateBackend, request, CreateBackendFields; lb_id: sdk::Text = LB_ID, name: sdk::Text = NAME, forward_protocol: sdk::Text = FORWARD_PROTOCOL, forward_port: i32 = FORWARD_PORT, forward_port_algorithm: sdk::Text = FORWARD_PORT_ALGORITHM, sticky_sessions: sdk::Text = STICKY_SESSIONS, health_check: sdk::Object<super::HealthCheckInput> = HEALTH_CHECK, server_ip: sdk::Array<sdk::Text> = SERVER_IP }
 
-// lb/v1/ZonedApi/CreateBackend c9b9ec26aeab3d8ef29f8c18a8105b86c59ac48bf0bcbbb091a8dc8f527a8427
+// lb/v1/ZonedApi/CreateBackend a0a6bf249336de79e0a0ece8da65dd971bf7d1458d91b9f0b95d40edd2d5e183
 sdk::define::operation! { CreateBackend => super::Backend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/CreateBackend", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_create_backend"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,

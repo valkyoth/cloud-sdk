@@ -14,6 +14,9 @@ pub(super) fn identity(s: Subject<'_>, v: &Value, kind: &str, path: &str) -> Res
     }
     location(s, v)?;
     check_account(s.account(), v)?;
+    if kind == "ips" {
+        reference(s, v, "ipam_ip_srn")?;
+    }
     if let Some(srn) = v.get("srn")? {
         srn.with_text(|text| {
             let resource = Srn::parse(text).map_err(|_| ContractError::Value)?;
@@ -91,6 +94,35 @@ pub(super) fn ip(s: Subject<'_>, v: &Value) -> Result<()> {
     tags(s, v)
 }
 
+// A flexible IP and its IPAM allocation can have different IDs. Check each
+// optional reference against its own service, locality and associated ID.
+pub(super) fn reference(s: Subject<'_>, item: &Value, field: &str) -> Result<()> {
+    let Some(value) = present(item, field)? else {
+        return Ok(());
+    };
+    let z = zone(s)?;
+    let (product, kind, id) = match field {
+        "ip_srn" => ("ipam", "ips", "id"),
+        "ipam_ip_srn" => ("ipam", "ips", "ipam_ip_id"),
+        "private_network_srn" => ("vpc", "private-networks", "private_network_id"),
+        _ => return Err(ContractError::Route),
+    };
+    value.with_text(|text| {
+        let name = Srn::parse(text).map_err(|_| ContractError::Value)?;
+        if name.product() != product
+            || name.resource_type() != kind
+            || name.parent().is_some()
+            || ![Locality::Regional(z.region()), Locality::Zonal(z)].contains(&name.locality())
+        {
+            return Err(ContractError::Scope);
+        }
+        if let Some(expected) = present(item, id)? {
+            equal(expected, name.resource_id())?;
+        }
+        Ok(())
+    })?
+}
+
 pub(super) fn balancer(s: Subject<'_>, v: &Value) -> Result<()> {
     identity(s, v, "lbs", "lb_id")?;
     owner(s, v)?;
@@ -132,6 +164,9 @@ fn lb_fields(s: Subject<'_>, v: &Value, id: &Value) -> Result<()> {
                         same(parent, id)?;
                     }
                 }
+                if field == "ipam_ips" {
+                    reference(s, item, "ip_srn")?;
+                }
                 if field == "instances" {
                     location(s, item)?;
                     optional_text(item, "status", syntax::label)?;
@@ -161,6 +196,7 @@ pub(super) fn parent(s: Subject<'_>, v: &Value) -> Result<()> {
 pub(super) fn network(s: Subject<'_>, item: &Value) -> Result<()> {
     parent(s, item)?;
     checked(item.required("private_network_id")?, uuid)?;
+    reference(s, item, "private_network_srn")?;
     checked(item.required("status")?, syntax::label)?;
     if let Some(ids) = item.get("ipam_ids")? {
         for id in ids.array()? {

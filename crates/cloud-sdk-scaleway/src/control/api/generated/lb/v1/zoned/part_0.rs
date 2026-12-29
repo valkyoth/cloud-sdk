@@ -6,7 +6,7 @@ sdk::define::model! { GetAcl, "Get an ACL (Read).", &[], &[], false;
 }
 sdk::define::constructor! { GetAcl, request; acl_id: sdk::Text = ACL_ID }
 
-// lb/v1/ZonedApi/GetAcl 86177a583ef903a38cf69c780419295b19e51275b6fbe3da3da371d7aac6a70e
+// lb/v1/ZonedApi/GetAcl d107dcde20cf09218a6bb0a4fdaffb984090b40c98f75ba01e27e57df82c38ff
 sdk::define::operation! { GetAcl => super::Acl, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/GetAcl", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_get_acl"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -192,6 +192,8 @@ sdk::define::model! { Ip, "scaleway.lb.v1.Ip", &[], &[], false;
     LB_ID: sdk::Text = ("lb_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body lb_id. Load Balancer ID.");
     REVERSE: sdk::Text = ("reverse", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body reverse. Reverse DNS (domain name) of the IP address.");
     TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. IP tags.");
+    IPAM_IP_ID: sdk::Text = ("ipam_ip_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Uuid) }, "Body ipam_ip_id. ID of the IPAM IP address associated with the flexible IP. (UUID format)");
+    IPAM_IP_SRN: sdk::Text = ("ipam_ip_srn", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body ipam_ip_srn. The SRN of the IPAM IP address associated with the flexible IP.");
     REGION: sdk::Text = ("region", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body region. The region the IP address is in.");
     ZONE: sdk::Text = ("zone", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body zone. The zone the IP address is in.");
     SRN: sdk::Text = ("srn", Body, false, sdk::Rule { pattern: Some(include_bytes!("../../../patterns/cdff1b30432aaa9d2f453cbc7d022833f09b44ea9ee20ce6f6df42a6cc01789f.dfa")), ..sdk::Rule::new(sdk::schema::Kind::Srn) }, "Body srn. The SRN of the IP address.");
@@ -200,6 +202,7 @@ sdk::define::model! { Ip, "scaleway.lb.v1.Ip", &[], &[], false;
 sdk::define::model! { IpamIP, "scaleway.lb.v1.IpamIP", &[], &[], false;
     ID: sdk::Text = ("id", Body, false, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body id. IPAM IP ID. (UUID format)");
     IP_ADDRESS: sdk::Text = ("ip_address", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body ip_address. Actual IP address.");
+    IP_SRN: sdk::Text = ("ip_srn", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body ip_srn. The SRN of the IPAM IP.");
 }
 
 sdk::define::model! { Subscriber, "scaleway.lb.v1.Subscriber", &[], &[&["email_config","webhook_config"]], false;
@@ -242,7 +245,7 @@ sdk::define::model! { GetBackend, "Get a backend of a given Load Balancer (Read)
 }
 sdk::define::constructor! { GetBackend, request; backend_id: sdk::Text = BACKEND_ID }
 
-// lb/v1/ZonedApi/GetBackend 582358749fdb5b688ec43cf4006c62909f74827c98d269097cae6923016c3efa
+// lb/v1/ZonedApi/GetBackend 53ac0c3054e9f07c967a8991eccb354092a8de4d60eedc5dc04fb797f4b3e243
 sdk::define::operation! { GetBackend => super::Backend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/GetBackend", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_get_backend"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -259,7 +262,7 @@ sdk::define::model! { GetCertificate, "Get an SSL/TLS certificate (Read).", &[],
 }
 sdk::define::constructor! { GetCertificate, request; certificate_id: sdk::Text = CERTIFICATE_ID }
 
-// lb/v1/ZonedApi/GetCertificate 3f7879381823b40ca8b560357d3a8d74d33c07f520516f801ffaa86f6a5de23a
+// lb/v1/ZonedApi/GetCertificate 45b072afeaac0cd08ef4ac6e347e6634b6a75c4e536ee97becaaa57e1d4da523
 sdk::define::operation! { GetCertificate => super::Certificate, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/GetCertificate", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_get_certificate"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -314,7 +317,7 @@ sdk::define::model! { GetFrontend, "Get a frontend (Read).", &[], &[], false;
 }
 sdk::define::constructor! { GetFrontend, request; frontend_id: sdk::Text = FRONTEND_ID }
 
-// lb/v1/ZonedApi/GetFrontend 470f55fe0851368d805b29c2fd1cf7d3b99b80fac4d5fbb20f320fff9c3e9e7e
+// lb/v1/ZonedApi/GetFrontend 8833360d89b177e2adf90e38546626f83450221464a0682a980ec108c52e6019
 sdk::define::operation! { GetFrontend => super::Frontend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/GetFrontend", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_get_frontend"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -335,7 +338,7 @@ sdk::define::model! { ListAcls, "List ACLs for a given frontend (Read).", &[], &
 }
 sdk::define::constructor! { ListAcls, request; frontend_id: sdk::Text = FRONTEND_ID }
 
-// lb/v1/ZonedApi/ListAcls 7398b0a836ba2a747198109785972130aeb7dba650407f0c1f3d217e79b88253
+// lb/v1/ZonedApi/ListAcls edfcafc7a667cf4282a3a2c774b2e8b0dcec920c58010d81f7f7900751da1875
 sdk::define::operation! { ListAcls => super::ListAclResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/ListAcls", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_list_acls"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -363,7 +366,7 @@ sdk::define::model! { ListIPs, "List IP addresses (Read).", &[], &[], false;
 }
 sdk::define::constructor! { ListIPs, request;  }
 
-// lb/v1/ZonedApi/ListIPs fcf70d5a221d5e9fbc4bc8b2ac7ab20059624377f5e4b58f1edcbc41320216e8
+// lb/v1/ZonedApi/ListIPs 0f715d8e8de045a66afb385d687873c20abd6e1c7e6f4f69c837059eced09867
 sdk::define::operation! { ListIPs => super::ListIpsResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/ListIPs", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_list_i_ps"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -385,7 +388,7 @@ sdk::define::model! { GetIp, "Get an IP address (Read).", &[], &[], false;
 }
 sdk::define::constructor! { GetIp, request; ip_id: sdk::Text = IP_ID }
 
-// lb/v1/ZonedApi/GetIp c87896bc8d56fee8158b7b641f2c5b7f6c300103bcee3f524f725dd9bc77b1aa
+// lb/v1/ZonedApi/GetIp f199a57fb712985f756962b2bbd34f2960714f26a5efd7b71307a60d92c30314
 sdk::define::operation! { GetIp => super::Ip, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/GetIp", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_get_ip"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -443,7 +446,7 @@ sdk::define::model! { ListLbs, "List Load Balancers (Read).", &[], &[], false;
 }
 sdk::define::constructor! { ListLbs, request;  }
 
-// lb/v1/ZonedApi/ListLbs e38289a0cfa9005fa8cf9045e76f806f33bc07f8560d98cec309037282bfae4c
+// lb/v1/ZonedApi/ListLbs aef41baa05484cd65ab89a500d961c4f5d8b26e56a3fa99f7973952926f08a83
 sdk::define::operation! { ListLbs => super::ListLbsResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/ListLbs", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_list_lbs"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -465,7 +468,7 @@ sdk::define::model! { GetLb, "Get a Load Balancer (Read).", &[], &[], false;
 }
 sdk::define::constructor! { GetLb, request; lb_id: sdk::Text = LB_ID }
 
-// lb/v1/ZonedApi/GetLb cde6e461328a6173d8e45abda02195d5c04045048b49ead34e9555cdfd591271
+// lb/v1/ZonedApi/GetLb 4d9b54c5bb3f7fec7dce419a4d6d276c6827a92169f7f09cf57b09b6929276de
 sdk::define::operation! { GetLb => super::Lb, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/GetLb", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_get_lb"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,

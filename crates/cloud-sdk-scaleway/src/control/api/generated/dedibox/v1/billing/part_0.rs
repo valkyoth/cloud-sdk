@@ -6,7 +6,7 @@ sdk::define::model! { CanOrder, "dedibox/v1/BillingApi/CanOrder (Read). Experime
 }
 sdk::define::constructor! { CanOrder, request; project_id: sdk::Text = PROJECT_ID }
 
-// dedibox/v1/BillingApi/CanOrder 86a87b77fbde02ecaf8f0c12d1e2fc6f7817dcc1c2e26634ae2487b17a7ef5e4
+// dedibox/v1/BillingApi/CanOrder edeb3d654ac786faef7de8656311092fb5b7b07b22b045ebe1f4806cc526bf8c
 sdk::define::operation! { CanOrder => super::CanOrderResponse, sdk::schema::Spec {
     key: "dedibox/v1/BillingApi/CanOrder", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_billing_api_can_order"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -37,7 +37,7 @@ sdk::define::model! { ListInvoices, "dedibox/v1/BillingApi/ListInvoices (Read). 
 }
 sdk::define::constructor! { ListInvoices, request;  }
 
-// dedibox/v1/BillingApi/ListInvoices 9daa4c9110c27f63e7ab78a1a20308a8b7649b3cf9a0dcae38c05c5e2da0a767
+// dedibox/v1/BillingApi/ListInvoices ad97ef5be43c4b20b0f1ca37c1ed302245553ad7d5aea18e3862f30afc4784cb
 sdk::define::operation! { ListInvoices => super::ListInvoicesResponse, sdk::schema::Spec {
     key: "dedibox/v1/BillingApi/ListInvoices", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_billing_api_list_invoices"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -76,7 +76,7 @@ sdk::define::model! { GetInvoice, "dedibox/v1/BillingApi/GetInvoice (Read). Expe
 }
 sdk::define::constructor! { GetInvoice, request; invoice_id: u64 = INVOICE_ID }
 
-// dedibox/v1/BillingApi/GetInvoice 6946a6159bda44082a7bec0846ee9e1c10437f2293d1a9549fc73fe31706a2ad
+// dedibox/v1/BillingApi/GetInvoice 58800558a431a66bb1d50c8f7b792a83b66469081f6381fa7c95f0bd2cd1bcb2
 sdk::define::operation! { GetInvoice => super::Invoice, sdk::schema::Spec {
     key: "dedibox/v1/BillingApi/GetInvoice", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_billing_api_get_invoice"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -105,7 +105,7 @@ sdk::define::model! { DownloadInvoice, "dedibox/v1/BillingApi/DownloadInvoice (R
 }
 sdk::define::constructor! { DownloadInvoice, request; invoice_id: u64 = INVOICE_ID }
 
-// dedibox/v1/BillingApi/DownloadInvoice 633345dbf3097431ab6f468f019d74d56e5af80a3069eae240988e22abfdcca0
+// dedibox/v1/BillingApi/DownloadInvoice ec2c470587e2039cd46f0a6e05ffacbdeedc4facbad06fd1ffc86a14cb789c28
 sdk::define::operation! { DownloadInvoice => super::ScwFile, sdk::schema::Spec {
     key: "dedibox/v1/BillingApi/DownloadInvoice", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_billing_api_download_invoice"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -131,7 +131,7 @@ sdk::define::model! { ListRefunds, "dedibox/v1/BillingApi/ListRefunds (Read). Ex
 }
 sdk::define::constructor! { ListRefunds, request;  }
 
-// dedibox/v1/BillingApi/ListRefunds 4f558b3ed903e77cbd6e8101b79cf034634e0ed5f145cf8d7c2beb56021a4823
+// dedibox/v1/BillingApi/ListRefunds e3fb206dee4be989c5579b851adc62c41cf3bdde07906dc892e7842e172ee4bf
 sdk::define::operation! { ListRefunds => super::ListRefundsResponse, sdk::schema::Spec {
     key: "dedibox/v1/BillingApi/ListRefunds", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_billing_api_list_refunds"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -163,7 +163,7 @@ sdk::define::model! { GetRefund, "dedibox/v1/BillingApi/GetRefund (Read). Experi
 }
 sdk::define::constructor! { GetRefund, request; refund_id: u64 = REFUND_ID }
 
-// dedibox/v1/BillingApi/GetRefund 777d24043b7721f7def4d40e5e46dec5b9046b9888d345b8eefcbeda7943c332
+// dedibox/v1/BillingApi/GetRefund ddaca475fffe76c56d7b97c00988e5d4ad45e8c1a4bf6c8fedeed3a4302f78e9
 sdk::define::operation! { GetRefund => super::Refund, sdk::schema::Spec {
     key: "dedibox/v1/BillingApi/GetRefund", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_billing_api_get_refund"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -191,7 +191,7 @@ sdk::define::model! { DownloadRefund, "dedibox/v1/BillingApi/DownloadRefund (Rea
 }
 sdk::define::constructor! { DownloadRefund, request; refund_id: u64 = REFUND_ID }
 
-// dedibox/v1/BillingApi/DownloadRefund 666899e43473fd6a10c8b29e6fe7648905ba29b9abe749e9193e5233d96e0b4c
+// dedibox/v1/BillingApi/DownloadRefund 622b5fb54fd7202127e7a62e7a06e995930f0edb2fd37f5d45766f8f4ee4ba51
 sdk::define::operation! { DownloadRefund => super::ScwFile, sdk::schema::Spec {
     key: "dedibox/v1/BillingApi/DownloadRefund", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_billing_api_download_refund"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,

@@ -10,20 +10,20 @@ interpret their contents, follow result links, or authenticate to another servic
 ## Evidence
 
 - [Public v1alpha1 schema](https://www.scaleway.com/en/developers/api/qaas/v1alpha1/schema.yml):
-  inventory observed 2026-12-28 14:07:10 UTC, documentation build `v1.9503.0`,
+  inventory observed 2026-12-29 20:05:32 UTC, documentation build `v1.9516.0`,
   91,972 bytes, SHA-256
   `262b2a821df8aaaf2c8848d68b756fb432baf2760b843741c4372e6e8a68a966`.
   Use the locked copy for reproducibility. `info.description` covers locality and
   SLA. Each resource's `srn.pattern` uses `quantum`, **not** `qaas`, followed
   by the resource collection and ID. This client checks the global locality,
   collection and exact ID, never treating an SRN as a URL.
-- [Generated Go API at 12bf62ae](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/qaas/v1alpha1/qaas_sdk.go):
+- [Generated Go API at 5b23725a](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/qaas/v1alpha1/qaas_sdk.go):
   `CreateJobRequest`, `CreateSessionRequest`, `UpdateSessionRequest` and
   `Job.JobDuration` use `*scw.Duration`. The schema fields and
-  [Python marshalling at 39bcd444](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async/qaas/v1alpha1/marshalling.py)
+  [Python marshalling at 39bcd444](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-async/scaleway_async/qaas/v1alpha1/marshalling.py)
   use string values. Send normalized seconds strings such as `"30s"` or
   `"2.5s"`, not the older object example in the schema introduction.
-- [Async Python API](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async/qaas/v1alpha1/api.py):
+- [Async Python API](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-async/scaleway_async/qaas/v1alpha1/api.py):
   `create_process` requires `name`, already included by the shared requiredness
   supplement. [C70 decisions](../scripts/scaleway_catalog/qaas.py) additionally
   require `max_duration` for job and session creation, and `project_id` and

@@ -87,7 +87,7 @@ def main() -> None:
     values = [value for pattern in sorted(counts) for value in witnesses(pattern)]
     print(f"Scaleway: {counts.total()} declarations, {len(counts)} distinct SRN patterns, "
           f"{len(values)} branches", flush=True)
-    if (counts.total(), len(counts), len(values)) != (187, 166, 167):
+    if (counts.total(), len(counts), len(values)) != (188, 167, 168):
         raise ValueError("review changed SRN pattern coverage against the inventory lock")
     with TemporaryDirectory(prefix="scaleway-srn-") as directory:
         probe = Path(directory) / "probe"

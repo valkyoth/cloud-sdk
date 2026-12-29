@@ -6,7 +6,7 @@ sdk::define::model! { DeleteArtifacts, "artifactregistry/v1alpha1/Api/DeleteArti
 }
 sdk::define::constructor! { DeleteArtifacts, request; artifact_ids: sdk::Array<sdk::Text> = ARTIFACT_IDS }
 
-// artifactregistry/v1alpha1/Api/DeleteArtifacts 82dd9714c20957b65b78413ac00aa4ab158a19f3f3b02a809942b6abbb28b4f8
+// artifactregistry/v1alpha1/Api/DeleteArtifacts ab1ee107d9abb72b2732009f509eb79045183d011cd618964e2c6fb7e6dfe840
 sdk::define::operation! { DeleteArtifacts => super::Empty, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/DeleteArtifacts", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_delete_artifacts"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -30,7 +30,7 @@ sdk::define::model! { ListArtifacts, "artifactregistry/v1alpha1/Api/ListArtifact
 }
 sdk::define::constructor! { ListArtifacts, request; repository_id: sdk::Text = REPOSITORY_ID }
 
-// artifactregistry/v1alpha1/Api/ListArtifacts 29b3894bc3b60fd1904cc3e45a06d7af5fb48ccd3e039337015b98a34f393c89
+// artifactregistry/v1alpha1/Api/ListArtifacts 6448b54d69e99270d0d4f9c714da3b371dc0c43fd79681e11d1c635005a64225
 sdk::define::operation! { ListArtifacts => super::ListArtifactsResponse, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/ListArtifacts", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_list_artifacts"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -65,7 +65,7 @@ sdk::define::model! { GetArtifact, "artifactregistry/v1alpha1/Api/GetArtifact (R
 }
 sdk::define::constructor! { GetArtifact, request; artifact_id: sdk::Text = ARTIFACT_ID }
 
-// artifactregistry/v1alpha1/Api/GetArtifact 8583e659bca4d7d7b9e11c6d34289253446ddc78735352cbf70c076d4c781b9c
+// artifactregistry/v1alpha1/Api/GetArtifact 914606bb0aecd002c6de35a99004e3821560041cbc75d35b54b5d0f711d83929
 sdk::define::operation! { GetArtifact => super::Artifact, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/GetArtifact", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_get_artifact"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -83,7 +83,7 @@ sdk::define::model! { DeleteArtifactTags, "artifactregistry/v1alpha1/Api/DeleteA
 }
 sdk::define::constructor! { DeleteArtifactTags, request; artifact_id: sdk::Text = ARTIFACT_ID, names: sdk::Array<sdk::Text> = NAMES }
 
-// artifactregistry/v1alpha1/Api/DeleteArtifactTags 0844eb9480bea48265b14cb2f26089a7e2bf41fddf13e546449840cd2bb2d624
+// artifactregistry/v1alpha1/Api/DeleteArtifactTags 0bbc254a47d7fbc688ffae7f18f47640b5dbee1017cdeabbaaaa4a78b63b8aab
 sdk::define::operation! { DeleteArtifactTags => super::Artifact, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/DeleteArtifactTags", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_delete_artifact_tags"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -101,7 +101,7 @@ sdk::define::model! { CreateArtifactTag, "artifactregistry/v1alpha1/Api/CreateAr
 }
 sdk::define::constructor! { CreateArtifactTag, request; artifact_id: sdk::Text = ARTIFACT_ID, name: sdk::Text = NAME }
 
-// artifactregistry/v1alpha1/Api/CreateArtifactTag 09574480230edf7329d8dd5a6769b1ac23d60083195cc657222f43c7140f650a
+// artifactregistry/v1alpha1/Api/CreateArtifactTag 42f17a6f63abeb14c8eb963c8cc81e2268e6adec7d3a9d7f2309a4591562bef3
 sdk::define::operation! { CreateArtifactTag => super::Artifact, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/CreateArtifactTag", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_create_artifact_tag"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -122,7 +122,7 @@ sdk::define::model! { ListNamespaces, "artifactregistry/v1alpha1/Api/ListNamespa
 }
 sdk::define::constructor! { ListNamespaces, request; registry_id: sdk::Text = REGISTRY_ID }
 
-// artifactregistry/v1alpha1/Api/ListNamespaces a7f8a570894f658263d7dd1ab8b56d669b709f0ac7f6bffb454667a79e28d0fa
+// artifactregistry/v1alpha1/Api/ListNamespaces 76adfcfb23e459ce5ccdbff76d9dda630182651d8e2ad9db6bb13ea6c7d577a1
 sdk::define::operation! { ListNamespaces => super::ListNamespacesResponse, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/ListNamespaces", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_list_namespaces"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -161,7 +161,7 @@ sdk::define::model! { CreateNamespace, "artifactregistry/v1alpha1/Api/CreateName
 }
 sdk::define::constructor! { CreateNamespace, request; name: sdk::Text = NAME, registry_id: sdk::Text = REGISTRY_ID }
 
-// artifactregistry/v1alpha1/Api/CreateNamespace ff52859a2ef27034c72fc5d95f28da39344a2309bab1ba48acb0549b0a462dcf
+// artifactregistry/v1alpha1/Api/CreateNamespace da9ddbc9e52c0b96a88c5649901aa3f6fdcb1434fe0549a5cf6299f06cf0c7c4
 sdk::define::operation! { CreateNamespace => super::Namespace, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/CreateNamespace", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_create_namespace"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -178,7 +178,7 @@ sdk::define::model! { DeleteNamespace, "artifactregistry/v1alpha1/Api/DeleteName
 }
 sdk::define::constructor! { DeleteNamespace, request; namespace_id: sdk::Text = NAMESPACE_ID }
 
-// artifactregistry/v1alpha1/Api/DeleteNamespace d231654b87cfbf60f7b622d558b6f2c1437ec88d19e615152c13a29d7e50aded
+// artifactregistry/v1alpha1/Api/DeleteNamespace 2bb0766571811ae4a2802f9898ceab276fbf07d3532d51356fa9e8ef2de8b543
 sdk::define::operation! { DeleteNamespace => super::Namespace, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/DeleteNamespace", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_delete_namespace"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -195,7 +195,7 @@ sdk::define::model! { GetNamespace, "artifactregistry/v1alpha1/Api/GetNamespace 
 }
 sdk::define::constructor! { GetNamespace, request; namespace_id: sdk::Text = NAMESPACE_ID }
 
-// artifactregistry/v1alpha1/Api/GetNamespace 952e6d66217323723ebdba310c1615ee31663ef20f5770cf4a302c9125e9693e
+// artifactregistry/v1alpha1/Api/GetNamespace 7902214b3744566bf7962bdf376328f3876204b0b74909be25492e6a26bcb716
 sdk::define::operation! { GetNamespace => super::Namespace, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/GetNamespace", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_get_namespace"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -214,7 +214,7 @@ sdk::define::model! { UpdateNamespace, "artifactregistry/v1alpha1/Api/UpdateName
 }
 sdk::define::constructor! { UpdateNamespace, request; namespace_id: sdk::Text = NAMESPACE_ID }
 
-// artifactregistry/v1alpha1/Api/UpdateNamespace 04b4021b9b28a5950aac029efeef2c2bdba7138c42f22c5812498dbc3075daf7
+// artifactregistry/v1alpha1/Api/UpdateNamespace 841130790652e11c9eb37b433515d853d0b88da5a75e8d86987bd62651f324d9
 sdk::define::operation! { UpdateNamespace => super::Namespace, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/UpdateNamespace", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_update_namespace"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -236,7 +236,7 @@ sdk::define::model! { ListRegistries, "artifactregistry/v1alpha1/Api/ListRegistr
 }
 sdk::define::constructor! { ListRegistries, request;  }
 
-// artifactregistry/v1alpha1/Api/ListRegistries d98360081406dc966a61e9e3e39f2597097674d9c0ffa6df85f7a9c0e3235829
+// artifactregistry/v1alpha1/Api/ListRegistries 925f310d1ccf19eee3656f43d67788bace0ac839e59096dc0371be2c1b6423ab
 sdk::define::operation! { ListRegistries => super::ListRegistriesResponse, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/ListRegistries", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_list_registries"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -277,7 +277,7 @@ sdk::define::model! { CreateRegistry, "artifactregistry/v1alpha1/Api/CreateRegis
 }
 sdk::define::constructor! { CreateRegistry, request; name: sdk::Text = NAME, project_id: sdk::Text = PROJECT_ID }
 
-// artifactregistry/v1alpha1/Api/CreateRegistry b4ce1014347731e5d35d820c7d42861cecbd8ca3b7931dfeaecff58b03fe4e2d
+// artifactregistry/v1alpha1/Api/CreateRegistry c5a4e891da07d9478a2e5e2d015225a31eba17ba46245914327af0076f46953a
 sdk::define::operation! { CreateRegistry => super::Registry, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/CreateRegistry", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_create_registry"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -294,7 +294,7 @@ sdk::define::model! { DeleteRegistry, "artifactregistry/v1alpha1/Api/DeleteRegis
 }
 sdk::define::constructor! { DeleteRegistry, request; registry_id: sdk::Text = REGISTRY_ID }
 
-// artifactregistry/v1alpha1/Api/DeleteRegistry e7a4c72742e6555edab69dd45623d26625989651e4143e175e0b2713ff6e04a7
+// artifactregistry/v1alpha1/Api/DeleteRegistry 39c936fe2102c142cb4a6fa1ab6f192647565589697b08d4a2810d95f40d66a4
 sdk::define::operation! { DeleteRegistry => super::Registry, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/DeleteRegistry", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_delete_registry"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -311,7 +311,7 @@ sdk::define::model! { GetRegistry, "artifactregistry/v1alpha1/Api/GetRegistry (R
 }
 sdk::define::constructor! { GetRegistry, request; registry_id: sdk::Text = REGISTRY_ID }
 
-// artifactregistry/v1alpha1/Api/GetRegistry 48e5584a86a8eea1312650ab58dc67e8d17ed6560d64f9039eeea6220967962e
+// artifactregistry/v1alpha1/Api/GetRegistry ef936e959d9e31a9189606f5f80cef4dab732d252fd102feb821ee6638dc93ba
 sdk::define::operation! { GetRegistry => super::Registry, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/GetRegistry", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_get_registry"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -330,7 +330,7 @@ sdk::define::model! { UpdateRegistry, "artifactregistry/v1alpha1/Api/UpdateRegis
 }
 sdk::define::constructor! { UpdateRegistry, request; registry_id: sdk::Text = REGISTRY_ID }
 
-// artifactregistry/v1alpha1/Api/UpdateRegistry 14dd7402a2931c5ca299f724636df7d9ec873cd994aea75d07b81d5bf30845f1
+// artifactregistry/v1alpha1/Api/UpdateRegistry 17d8e554af1396f4a6fc1fa4d1a255b0b6c6a9a272427fa9685ce20691aa28a0
 sdk::define::operation! { UpdateRegistry => super::Registry, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/UpdateRegistry", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_update_registry"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -351,7 +351,7 @@ sdk::define::model! { ListRepositories, "artifactregistry/v1alpha1/Api/ListRepos
 }
 sdk::define::constructor! { ListRepositories, request; namespace_id: sdk::Text = NAMESPACE_ID }
 
-// artifactregistry/v1alpha1/Api/ListRepositories bd629157721e64365548be0966894074891e1856ef3e08809a835b9e2dae8274
+// artifactregistry/v1alpha1/Api/ListRepositories ec050099566fa328fb6396d22ebf1d22ff52544d11a455af59a343071c9ab8b7
 sdk::define::operation! { ListRepositories => super::ListRepositoriesResponse, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/ListRepositories", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_list_repositories"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -385,7 +385,7 @@ sdk::define::model! { DeleteRepository, "artifactregistry/v1alpha1/Api/DeleteRep
 }
 sdk::define::constructor! { DeleteRepository, request; repository_id: sdk::Text = REPOSITORY_ID }
 
-// artifactregistry/v1alpha1/Api/DeleteRepository a03a7e87c72a76ed88badbae434423b6a496013190453cdde7bc9ed61d31c6d4
+// artifactregistry/v1alpha1/Api/DeleteRepository 4b6e5d0f09ff732c49c2117f802a9342a8f7166a4afef107cdd078f1279bb9fa
 sdk::define::operation! { DeleteRepository => super::Repository, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/DeleteRepository", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_delete_repository"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,
@@ -402,7 +402,7 @@ sdk::define::model! { GetRepository, "artifactregistry/v1alpha1/Api/GetRepositor
 }
 sdk::define::constructor! { GetRepository, request; repository_id: sdk::Text = REPOSITORY_ID }
 
-// artifactregistry/v1alpha1/Api/GetRepository df6c92de6d3989d3162f4682b81707caf87a90ba3ab10e3bec70c814c0147003
+// artifactregistry/v1alpha1/Api/GetRepository 0b542545bff33e9427026dca9237af30b5707cabf57852ed9f0cd4c253b599d1
 sdk::define::operation! { GetRepository => super::Repository, sdk::schema::Spec {
     key: "artifactregistry/v1alpha1/Api/GetRepository", owner: 28, operation: cloud_sdk::operation_id!("artifactregistry_v1alpha1_api_get_repository"),
     service: cloud_sdk::service_id!("artifact-registry"), version: sdk::ApiVersion::V1Alpha1,

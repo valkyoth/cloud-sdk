@@ -55,6 +55,16 @@ def fields(key: str) -> dict:
 
 
 class Coverage(unittest.TestCase):
+    def test_cdrom_option_does_not_make_a_boot_device_mandatory(self):
+        for action in ("CreateServer", "UpdateServer", "CreateTemplate", "UpdateTemplate"):
+            key = "instance/v2alpha1/Api/" + action
+            with self.subTest(operation=key):
+                decision = fields(key)["cdrom_option"]
+                self.assertEqual(decision["decision"], "hold")
+                self.assertEqual(decision["reason"], "schema-default")
+                self.assertFalse(decision["nullable"])
+                self.assertNotIn("cdrom_option", records[key]["declared"])
+
     def test_denominator_and_evidence(self):
         rows = list(records.values())
         self.assertEqual(inputs.keys(), records.keys())
@@ -63,7 +73,7 @@ class Coverage(unittest.TestCase):
         summary = audit.summarize(rows)
         self.assertEqual(summary["operations"], 1591)
         self.assertEqual(summary["experimental"], 142)
-        self.assertEqual(summary["fields"], 2334)
+        self.assertEqual(summary["fields"], 2338)
         self.assertEqual(summary["bodies"], {"json": 616, "empty-json": 100, "raw": 1, "absent": 874})
         self.assertEqual(summary["declared"], 405)
         self.assertEqual(summary["affected"], 154)

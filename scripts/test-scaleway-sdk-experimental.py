@@ -80,7 +80,7 @@ class Evidence(unittest.TestCase):
         with patch.object(coverage, "schemas", return_value=pairs):
             contracts = coverage.summarize(coverage.control_contracts(control))
         self.assertEqual(set(contracts), {k for k, r in index["routes"].items() if r["owner"]})
-        self.assertEqual(sum(r["fields"] for r in contracts.values()), 5986)
+        self.assertEqual(sum(r["fields"] for r in contracts.values()), 5988)
         self.assertEqual(Counter(c["owner"] for c in contracts.values()), {
             16: 1, 17: 16, 19: 2, 20: 2, 31: 1, 34: 12, 36: 1, 39: 34, 40: 31, 64: 19, 68: 3,
         })

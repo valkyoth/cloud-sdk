@@ -11,7 +11,7 @@ sdk::define::model! { ListElectronicAddresses, "billing/v2/ElectronicBillingApi/
 }
 sdk::define::constructor! { ListElectronicAddresses, request; organization_id: sdk::Text = ORGANIZATION_ID }
 
-// billing/v2/ElectronicBillingApi/ListElectronicAddresses 588044f5bdb255f389fda4e80bd7e8db7107066135fe15a3998bcb2d3c746484
+// billing/v2/ElectronicBillingApi/ListElectronicAddresses d8342b471e178a6e7652ba7011395722cd39d015fa84b1cf6a0be00b6da04ffe
 sdk::define::operation! { ListElectronicAddresses => super::ListElectronicAddressesResponse, sdk::schema::Spec {
     key: "billing/v2/ElectronicBillingApi/ListElectronicAddresses", owner: 17, operation: cloud_sdk::operation_id!("billing_v2_electronic_billing_api_list_electronic_addresses"),
     service: cloud_sdk::service_id!("billing"), version: sdk::ApiVersion::V2,
@@ -46,7 +46,7 @@ sdk::define::model! { CreateElectronicAddress, "billing/v2/ElectronicBillingApi/
 }
 sdk::define::constructor! { CreateElectronicAddress, request; organization_id: sdk::Text = ORGANIZATION_ID, value: sdk::Text = VALUE }
 
-// billing/v2/ElectronicBillingApi/CreateElectronicAddress d9324874a4994865f13bf3e3e4408e5739fb9fdf03fc56f795dbbcd1acf73b9e
+// billing/v2/ElectronicBillingApi/CreateElectronicAddress cd4bd1206da7770fd6e70d746841118b79d66d73d69c06281ab3ee3099a0e7f3
 sdk::define::operation! { CreateElectronicAddress => super::ElectronicAddress, sdk::schema::Spec {
     key: "billing/v2/ElectronicBillingApi/CreateElectronicAddress", owner: 17, operation: cloud_sdk::operation_id!("billing_v2_electronic_billing_api_create_electronic_address"),
     service: cloud_sdk::service_id!("billing"), version: sdk::ApiVersion::V2,
@@ -63,7 +63,7 @@ sdk::define::model! { DeleteElectronicAddress, "billing/v2/ElectronicBillingApi/
 }
 sdk::define::constructor! { DeleteElectronicAddress, request; electronic_address_id: sdk::Text = ELECTRONIC_ADDRESS_ID }
 
-// billing/v2/ElectronicBillingApi/DeleteElectronicAddress 1a4c0fd51921b6f097e89d5e91c504de6f34e23ac9fa95792d40dba55d65b465
+// billing/v2/ElectronicBillingApi/DeleteElectronicAddress 168103861483662cdc827dbd49302840f0b4c36fea2bf56e15c72ff8d3aaf073
 sdk::define::operation! { DeleteElectronicAddress => super::Empty, sdk::schema::Spec {
     key: "billing/v2/ElectronicBillingApi/DeleteElectronicAddress", owner: 17, operation: cloud_sdk::operation_id!("billing_v2_electronic_billing_api_delete_electronic_address"),
     service: cloud_sdk::service_id!("billing"), version: sdk::ApiVersion::V2,
@@ -83,7 +83,7 @@ sdk::define::model! { GetElectronicAddress, "billing/v2/ElectronicBillingApi/Get
 }
 sdk::define::constructor! { GetElectronicAddress, request; electronic_address_id: sdk::Text = ELECTRONIC_ADDRESS_ID }
 
-// billing/v2/ElectronicBillingApi/GetElectronicAddress 762ab518032e2181a0dbae6522bfa5258e7d2fc69d8a059458270bb6a7e8f82e
+// billing/v2/ElectronicBillingApi/GetElectronicAddress 4ec9d29b79fda994bfdc6d1dfc5077b08659ff76d57ad7ab54d5ee1e56995921
 sdk::define::operation! { GetElectronicAddress => super::ElectronicAddress, sdk::schema::Spec {
     key: "billing/v2/ElectronicBillingApi/GetElectronicAddress", owner: 17, operation: cloud_sdk::operation_id!("billing_v2_electronic_billing_api_get_electronic_address"),
     service: cloud_sdk::service_id!("billing"), version: sdk::ApiVersion::V2,
@@ -102,7 +102,7 @@ sdk::define::model! { UpdateElectronicAddress, "billing/v2/ElectronicBillingApi/
 }
 sdk::define::constructor! { UpdateElectronicAddress, request; electronic_address_id: sdk::Text = ELECTRONIC_ADDRESS_ID }
 
-// billing/v2/ElectronicBillingApi/UpdateElectronicAddress cbbdda04f8460e563fa70ac8a735260ee6310566ccff5d072b308ec89a45e248
+// billing/v2/ElectronicBillingApi/UpdateElectronicAddress 406e1ffdefb81de36dc75e97f1291233200cc2893a2a25a55b4f3517ea740014
 sdk::define::operation! { UpdateElectronicAddress => super::ElectronicAddress, sdk::schema::Spec {
     key: "billing/v2/ElectronicBillingApi/UpdateElectronicAddress", owner: 17, operation: cloud_sdk::operation_id!("billing_v2_electronic_billing_api_update_electronic_address"),
     service: cloud_sdk::service_id!("billing"), version: sdk::ApiVersion::V2,

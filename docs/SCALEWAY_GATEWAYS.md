@@ -51,7 +51,7 @@ let request = CreateGatewayNetwork::request(
 
 - Verify the target product before changing forwarding rules. Public
   Gateways forward IPv4 only, and static NAT does not support Managed
-  Databases for PostgreSQL or MySQL. See [provider limitations](https://github.com/scaleway/docs-content/blob/220b0a92aca99f8ead14d6806f940d21f4d41443/pages/public-gateways/troubleshooting/gw-limitations.mdx).
+  Databases for PostgreSQL or MySQL. See [provider limitations](https://github.com/scaleway/docs-content/blob/87dcf1a167d811bacd52a6585a6e18d4735a3ba8/pages/public-gateways/troubleshooting/gw-limitations.mdx).
 - `CreateGateway` and `CreateIP` are billable mutations. Confirm `offer`
   from ListGatewayTypes for creation and offer changes. UpgradeGateway
   is billable and disruptive even with `{}` (software only). Plan downtime.
@@ -74,7 +74,7 @@ let request = CreateGatewayNetwork::request(
   refresh. Recheck the existing allowlist: adding a narrow range does
   not remove a wider one. Delete uses the validated IPv4 network and
   prefix as separate final path components, matching the
-  [pinned SDK](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/vpcgw/v2/vpcgw_sdk.go).
+  [pinned SDK](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/vpcgw/v2/vpcgw_sdk.go).
 - For PAT changes, verify the existing rules, target reachability and
   active bastion port, then supply `pat_listener(Some(port))` or
   `pat_listener(None)` when disabled. This client accepts RFC 1918 targets

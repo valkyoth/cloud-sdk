@@ -22,7 +22,7 @@ sdk::define::model! { GetServer, "Get an Instance (Read).", &[], &[], false;
 }
 sdk::define::constructor! { GetServer, request; server_id: sdk::Text = SERVER_ID }
 
-// instance/v2alpha1/Api/GetServer 8cc045e00f707cd71d712c973262875e5bbfab11dc93d7cd65b656bc53f718ea
+// instance/v2alpha1/Api/GetServer 5cd952654ce4cbac4e65224765e31bc370584d2ee126117bb214b766b1d05c16
 sdk::define::operation! { GetServer => super::Server, sdk::schema::Spec {
     key: "instance/v2alpha1/Api/GetServer", owner: 18, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_get_server"),
     service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
@@ -58,6 +58,7 @@ sdk::define::model! { Server, "scaleway.instance.v2alpha1.Server", &[], &[], fal
     ZONE: sdk::Text = ("zone", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body zone. Zone in which the server is located.");
     RUNTIME_INFO: sdk::Object<super::ServerRuntimeInfo> = ("runtime_info", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::ServerRuntimeInfo as sdk::schema::Sealed>::definition)), "Body runtime_info. Runtime information of this server, only available only when it is running.");
     MAINTENANCE_INFO: sdk::Object<super::ServerMaintenanceInfo> = ("maintenance_info", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::ServerMaintenanceInfo as sdk::schema::Sealed>::definition)), "Body maintenance_info. Maintenance information of this server, only available when there is a planned maintenance on this server.");
+    CDROM_OPTION: sdk::Text = ("cdrom_option", Body, false, sdk::Rule { choices: &["unknown_cdrom_option","default","enabled","disabled"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body cdrom_option. The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.");
 }
 
 sdk::define::model! { ServerVolume, "scaleway.instance.v2alpha1.Server.Volume", &[], &[], false;
@@ -255,7 +256,7 @@ sdk::define::model! { GetTemplate, "Get a template (Read).", &[], &[], false;
 }
 sdk::define::constructor! { GetTemplate, request; template_id: sdk::Text = TEMPLATE_ID }
 
-// instance/v2alpha1/Api/GetTemplate 26925641b30a1b4fbad4b183a2bd7ed5447cba31090eea2b4327f24504749681
+// instance/v2alpha1/Api/GetTemplate e06f13b40e7f3878fae7d6ae0e762f1c1ddace967182f08418441de478c8e076
 sdk::define::operation! { GetTemplate => super::Template, sdk::schema::Spec {
     key: "instance/v2alpha1/Api/GetTemplate", owner: 18, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_get_template"),
     service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
@@ -285,6 +286,7 @@ sdk::define::model! { Template, "scaleway.instance.v2alpha1.Template", &[], &[],
     CREATED_AT: sdk::Text = ("created_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body created_at. Creation timestamp of the template. (RFC 3339 format)");
     UPDATED_AT: sdk::Text = ("updated_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body updated_at. Last update timestamp of the template. (RFC 3339 format)");
     WINDOWS_RDP_SSH_KEY_ID: sdk::Text = ("windows_rdp_ssh_key_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body windows_rdp_ssh_key_id. IAM ID of the SSH key used to encrypt the Windows Administrator password for RDP use.");
+    CDROM_OPTION: sdk::Text = ("cdrom_option", Body, false, sdk::Rule { choices: &["unknown_cdrom_option","default","enabled","disabled"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body cdrom_option. The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the default value is used.");
     ZONE: sdk::Text = ("zone", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body zone. Zone in which the template is located.");
 }
 
@@ -456,27 +458,5 @@ sdk::define::operation! { UpdatePlacementGroup => super::PlacementGroup, sdk::sc
     body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
     pages: None,
     risk: sdk::Risk::Mutation, precondition: true,
-    sensitive_read: false, experimental: false, deprecated: false,
-} }
-
-sdk::define::model! { CreatePrivateNetworkInterface, "Create a private network interface (Mutation).", &[], &[], false;
-    PRIVATE_NETWORK_ID: sdk::Text = ("private_network_id", Body, true, sdk::Rule::new(sdk::schema::Kind::String), "Body private_network_id (required). ID of the Private Network to attach to.");
-    PROJECT_ID: sdk::Text = ("project_id", Body, true, sdk::Rule::new(sdk::schema::Kind::Uuid), "Body project_id (required). Project ID for the private network interface.");
-    SERVER_ID: sdk::Text = ("server_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body server_id. ID of the Instance to attach the interface to.");
-    SECURITY_GROUP_ID: sdk::Text = ("security_group_id", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body security_group_id. ID of the security group to associate with the interface.");
-    IP_IDS: sdk::Array<sdk::Text> = ("ip_ids", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body ip_ids. List of IP IDs to attach to the interface.");
-    TAGS: sdk::Array<sdk::Text> = ("tags", Body, false, sdk::Rule::new(sdk::schema::Kind::List(&sdk::Rule::new(sdk::schema::Kind::String))), "Body tags. Tags to assign to the private network interface.");
-}
-sdk::define::constructor! { CreatePrivateNetworkInterface, request; private_network_id: sdk::Text = PRIVATE_NETWORK_ID, project_id: sdk::Text = PROJECT_ID }
-
-// instance/v2alpha1/Api/CreatePrivateNetworkInterface 58d6d028eca53b6ff85488763ad4e09b8a50cf85fe8459e95e1e1e9afa7f30e4
-sdk::define::operation! { CreatePrivateNetworkInterface => super::PrivateNetworkInterface, sdk::schema::Spec {
-    key: "instance/v2alpha1/Api/CreatePrivateNetworkInterface", owner: 20, operation: cloud_sdk::operation_id!("instance_v2alpha1_api_create_private_network_interface"),
-    service: cloud_sdk::service_id!("instance"), version: sdk::ApiVersion::V2Alpha1,
-    locations: crate::identity::LocalityPolicy::Zones(&[crate::identity::Zone::FrPar1, crate::identity::Zone::FrPar2, crate::identity::Zone::FrPar3, crate::identity::Zone::NlAms1, crate::identity::Zone::NlAms2, crate::identity::Zone::NlAms3, crate::identity::Zone::PlWaw1, crate::identity::Zone::PlWaw2, crate::identity::Zone::PlWaw3, crate::identity::Zone::ItMil1, crate::identity::Zone::ItMil2, crate::identity::Zone::ItMil3]),
-    method: sdk::Method::Post, template: "/instance/v2alpha1/zones/{zone}/private-network-interfaces",
-    body: sdk::schema::Body::Json, reply: sdk::schema::Reply::Json200,
-    pages: None,
-    risk: sdk::Risk::Mutation, precondition: false,
     sensitive_read: false, experimental: false, deprecated: false,
 } }

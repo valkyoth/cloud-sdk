@@ -6,7 +6,7 @@ offsets, topics or JetStream administration are implemented. The SDK never
 connects to returned broker addresses. SQS, SNS and Console are separate APIs.
 
 The [pinned inventory](../provider-drift/scaleway/inventory.json) (build
-`v1.9503.0`) and [control contracts](../provider-drift/scaleway/contracts.jsonl)
+`v1.9516.0`) and [control contracts](../provider-drift/scaleway/contracts.jsonl)
 select these two namespaces on `https://api.scaleway.com`:
 
 - [Kafka v1alpha1](https://www.scaleway.com/en/developers/api/clusters-for-kafka/v1alpha1/schema.yml):
@@ -16,8 +16,8 @@ select these two namespaces on `https://api.scaleway.com`:
   9 operations in `control::mnq::v1beta1::nats`, Paris and Amsterdam. Schema
   SHA-256 `0256529ebdd0685b3ab1286f34ecaff0f494e056b1ddcb505b63fdf86f646e60`.
 
-The pinned [Kafka](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/kafka/v1alpha1/kafka_sdk.go)
-and [NATS](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/mnq/v1beta1/mnq_sdk.go)
+The pinned [Kafka](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/kafka/v1alpha1/kafka_sdk.go)
+and [NATS](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/mnq/v1beta1/mnq_sdk.go)
 sources inform projection, not transmission. A Kafka CA is a standard Base64
 `File`. The similarly named NATS model contains **literal text**.
 

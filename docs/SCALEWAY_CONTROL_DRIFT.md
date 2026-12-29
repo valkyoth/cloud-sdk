@@ -24,13 +24,14 @@ compares the Markdown and MDX pages in complete Git trees and reprojects
 the reviewed provider support tables. New, removed or modified pages need
 review regardless of filename. Whitespace-only changes still count.
 
-The [reviewed discovery tree](https://github.com/scaleway/docs-content/tree/220b0a92aca99f8ead14d6806f940d21f4d41443)
+The [reviewed discovery tree](https://github.com/scaleway/docs-content/tree/87dcf1a167d811bacd52a6585a6e18d4735a3ba8)
 is independent of the immutable [compatibility references](SCALEWAY_PROTOCOL_INVENTORY.md).
-The December 28 comparison covered 1,843 pages. One VPC troubleshooting
-index was removed. Five pages updated public connectivity, gateway limits,
-security group guidance, Go samples and Terraform configuration. No locked
-protocol source changed. The [Instance](SCALEWAY_COMPUTE.md) and
-[gateway](SCALEWAY_GATEWAYS.md) guides record the relevant constraints.
+The December 29 comparison covered 1,844 pages. Data Orchestrator split
+out its task documentation and clarified workflow retries. That retry
+count belongs to the submitted workflow, not the SDK transport. The other
+edits concern serverless concepts, email privacy and web hosting setup.
+No locked protocol source changed. The separate [control refresh](SCALEWAY_SOURCE_INVENTORY.md#december-29-source-refresh)
+changed four schemas without changing the route set.
 
 When a tree changes, inspect the complete diff before moving `TREE_REV`.
 Compute `TREE_SHA256` over `canonical_bytes(pages(get, revision))` with

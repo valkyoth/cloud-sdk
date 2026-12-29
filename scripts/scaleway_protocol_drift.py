@@ -19,8 +19,8 @@ REF = REPO + "/git/ref/heads/main"
 REVISION = re.compile(r"[a-f0-9]{40}")
 PAGES = {f"pages/{path}.mdx" for path in DOCS.values()}
 # A reviewed navigation change need not move the archived protocol sources.
-TREE_REV = "220b0a92aca99f8ead14d6806f940d21f4d41443"
-TREE_SHA256 = "aca1ceef41a9dab2245cf49ac1ecfe87ccee0aff6819bd1953b1a4d622c87c41"
+TREE_REV = "87dcf1a167d811bacd52a6585a6e18d4735a3ba8"
+TREE_SHA256 = "77b5a79480ad29869a5dcc21008a632198300075c6a703b6b3c6af6745c9b279"
 
 
 def latest(raw: bytes) -> str:

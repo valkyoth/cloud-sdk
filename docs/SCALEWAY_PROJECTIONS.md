@@ -72,14 +72,14 @@ declaration is counted once per interface, even when reused by many calls.
 | --- | ---: |
 | Supported control operations / source schemas / Rust interfaces | 1,591 / 98 / 90 |
 | Experimental / deprecated / paginated operations | 142 / 46 / 326 |
-| Original wire positions | 44,089 |
-| Parameters / properties / collection element positions | 4,277 / 36,375 / 3,437 |
-| Generated models / field declarations (including one raw input) | 3,615 / 13,833 |
-| Logical member uses (excluding locality and raw bytes) | 46,963 |
-| Typed path / query / JSON input / JSON output members | 1,147 / 1,942 / 4,250 / 39,624 |
+| Original wire positions | 44,219 |
+| Parameters / properties / collection element positions | 4,277 / 36,505 / 3,437 |
+| Generated models / field declarations (including one raw input) | 3,615 / 13,846 |
+| Logical member uses (excluding locality and raw bytes) | 47,147 |
+| Typed path / query / JSON input / JSON output members | 1,147 / 1,942 / 4,254 / 39,804 |
 | Region / zone substitutions via locality policy | 767 / 421 |
 | Collection element uses / recursive back edges | 4,461 / 353 |
-| Nullable member / nullable element uses | 10,132 / 22 |
+| Nullable member / nullable element uses | 10,236 / 22 |
 | Exactly-one / at-most-one group uses | 135 / 715 |
 | Repeated / CSV query fields | 163 / 9 |
 
@@ -168,7 +168,7 @@ reviewed concrete-value requirements. No input signature is widened.
   [Project guide](https://www.scaleway.com/en/docs/organizations-and-projects/project/add-resources-project/)
   does not support moving resources between projects.
 
-The audit reads the [pinned Go declarations](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5/api)
+The audit reads the [pinned Go declarations](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402/api)
 without executing them. `omitempty` on the report date, both process IDs
 and the DNS name permits omission of an unset pointer, not evidence for an
 explicit null. The four restrictions are SDK policy, not a claim that the
@@ -184,7 +184,7 @@ stale cases fail, including a same-count replacement. Review changed evidence
 and update the decisions with a public API test, not a wildcard exemption.
 
 At C71, 2,173 member uses are schema-required, 243 additionally required by
-SDK review and 328 additionally required by product policy. Another 44,219
+SDK review and 328 additionally required by product policy. Another 44,403
 are individually optional, sometimes subject to choice groups. Of the extra
 requirements, `rdb/v1/Api/CreateDatabaseBackup.expires_at` and 57 product
 positions narrow explicit null. They are separate from the six above.

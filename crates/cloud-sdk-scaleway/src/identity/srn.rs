@@ -218,6 +218,7 @@ fn validate_root(
             "account",
             Global,
             "accounts"
+            | "contract-signatures"
             | "contracts"
             | "mailing-list-subscriptions"
             | "mfas"

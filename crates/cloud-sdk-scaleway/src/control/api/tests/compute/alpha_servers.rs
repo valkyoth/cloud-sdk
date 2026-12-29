@@ -43,6 +43,40 @@ fn quickstart_uses_tagged_lists_not_the_v1_disk_map() -> Result<()> {
 }
 
 #[test]
+fn cdrom_is_an_explicit_device_choice_not_a_synthesized_default() -> Result<()> {
+    let expected = ["unknown_cdrom_option", "default", "enabled", "disabled"];
+    for choices in [
+        CreateServer::CDROM_OPTION.choices(),
+        UpdateServer::CDROM_OPTION.choices(),
+        CreateTemplate::CDROM_OPTION.choices(),
+        UpdateTemplate::CDROM_OPTION.choices(),
+    ] {
+        assert_eq!(choices, expected);
+    }
+    let path = format!("{ALPHA}/servers/{ID}");
+    let review = review::<UpdateServer>(&[ID]).server(Stopped, false, false);
+    let case = write(&review);
+    for setting in ["default", "enabled", "disabled"] {
+        let response = case.exchange(
+            UpdateServer::request(ID)?.with(UpdateServer::CDROM_OPTION, setting)?,
+            Method::Patch,
+            &path,
+            Some(&format!(r#"{{"cdrom_option":"{setting}"}}"#)),
+            &format!(r#"{{{},"cdrom_option":"{setting}"}}"#, zonal()),
+        );
+        response
+            .data()?
+            .get(Server::CDROM_OPTION)?
+            .required()?
+            .inspect(|v| assert_eq!(v, setting))?;
+    }
+    let unknown =
+        UpdateServer::request(ID)?.with(UpdateServer::CDROM_OPTION, "unknown_cdrom_option")?;
+    case.rejects(&unknown, ContractError::Value);
+    Ok(())
+}
+
+#[test]
 fn resize_and_delete_with_explicit_resource_selection() -> Result<()> {
     let path = format!("{ALPHA}/servers/{ID}");
     let update = UpdateServer::request(ID)?

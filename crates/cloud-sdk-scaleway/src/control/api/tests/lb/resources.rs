@@ -96,7 +96,9 @@ fn flexible_ip_lifecycle_and_experimental_transfer() -> Result<()> {
         Method::Post,
         &format!("ips/{IP}/transfer-to-ipam"),
         Some("{}"),
-        &format!(r#"{{"id":"{NET}","ip_address":"2001:db8::1"}}"#),
+        &format!(
+            r#"{{"id":"{NET}","ip_address":"2001:db8::1","ip_srn":"srn://ipam.scw.eu/regions/fr-par/ips/{NET}"}}"#
+        ),
     )
 }
 
@@ -104,7 +106,7 @@ fn flexible_ip_lifecycle_and_experimental_transfer() -> Result<()> {
 fn attachments_and_regional_failover() -> Result<()> {
     let attached = lb().replace(
         r#""status""#,
-        &format!(r#""ipam_ips":[{{"id":"{IP}","ip_address":"192.0.2.1"}}],"status""#),
+        &format!(r#""ipam_ips":[{{"id":"{IP}","ip_address":"192.0.2.1","ip_srn":"srn://ipam.scw.eu/regions/fr-par/ips/{IP}"}}],"status""#),
     );
     write(
         LbChange::Add,

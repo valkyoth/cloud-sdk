@@ -162,7 +162,7 @@ def binding(rows: list[dict]) -> str:
     return canonical_sha256([go.REVISION, clients.PINS, clients.INDEX_SHA, rows])
 
 
-REVIEWED = "33f6ccaea12a62874121b0f49587f3feb62de51114b8c57e739573afa59f1b17"
+REVIEWED = "f86a1dccd6266194f53fbf7634f123cbc0ca8a45b0774d3a47e05a597983daec"
 
 
 def verify(archive: Path | None = None) -> list[dict]:

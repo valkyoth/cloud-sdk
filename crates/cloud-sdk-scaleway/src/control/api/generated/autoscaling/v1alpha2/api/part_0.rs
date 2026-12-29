@@ -324,7 +324,7 @@ sdk::define::model! { ListLogs, "autoscaling/v1alpha2/Api/ListLogs (Read). Exper
 }
 sdk::define::constructor! { ListLogs, request; group_id: sdk::Text = GROUP_ID }
 
-// autoscaling/v1alpha2/Api/ListLogs f75a3ceff1290ed6811f8ef54b2f32f0970975978e9e119c6163f78231c5614c
+// autoscaling/v1alpha2/Api/ListLogs 7df5b77fd37a3bc0a1dfad80eacdc96eeeb3092a1a18f49bded22ae87b89049c
 sdk::define::operation! { ListLogs => super::ListLogsResponse, sdk::schema::Spec {
     key: "autoscaling/v1alpha2/Api/ListLogs", owner: 20, operation: cloud_sdk::operation_id!("autoscaling_v1alpha2_api_list_logs"),
     service: cloud_sdk::service_id!("autoscaling"), version: sdk::ApiVersion::V1Alpha2,

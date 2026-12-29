@@ -1,6 +1,6 @@
 """Required Public Gateway v2 bodies, in addition to schema declarations."""
 
-# Compare vpcgw/v2 at 12bf62ae with the OpenAPI examples. The concrete
+# Compare vpcgw/v2 at 5b23725a with the OpenAPI examples. The concrete
 # network and access booleans must not silently acquire service defaults.
 # Omitted IPAM/public IP choices allow allocation. Upgrade {} updates
 # software only; refresh is also an intentional empty JSON object.

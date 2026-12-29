@@ -11,7 +11,7 @@ sdk::define::model! { ListPipelinesWithStages, "edge_services/v1beta1/Api/ListPi
 }
 sdk::define::constructor! { ListPipelinesWithStages, request;  }
 
-// edge_services/v1beta1/Api/ListPipelinesWithStages e6dbdfb0f85c334e31c0141f6c089b5b5acab7b206b787727ceed9fa6620f500
+// edge_services/v1beta1/Api/ListPipelinesWithStages cae50b320d8e9c4ca0c61fd0e5839da29a07d81a5ca1732d844ed9a021380685
 sdk::define::operation! { ListPipelinesWithStages => super::ListPipelinesWithStagesResponse, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/ListPipelinesWithStages", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_list_pipelines_with_stages"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -184,7 +184,7 @@ sdk::define::model! { SetPipelineVPCEndpoints, "edge_services/v1beta1/Api/SetPip
 }
 sdk::define::constructor! { SetPipelineVPCEndpoints, request; pipeline_id: sdk::Text = PIPELINE_ID, vpc_endpoint_ids: sdk::Array<sdk::Text> = VPC_ENDPOINT_IDS }
 
-// edge_services/v1beta1/Api/SetPipelineVPCEndpoints c38e402e422fb2b255e664ac702b5cdb02473b09cd4074ccad2b38978c53212f
+// edge_services/v1beta1/Api/SetPipelineVPCEndpoints 042623b6ad90251766897d37eaea25ff32b790c10e93cb48c7d26e7a5592e9b8
 sdk::define::operation! { SetPipelineVPCEndpoints => super::SetPipelineVPCEndpointsResponse, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/SetPipelineVPCEndpoints", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_set_pipeline_vpc_endpoints"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -222,7 +222,7 @@ sdk::define::model! { SearchBackendStages, "edge_services/v1beta1/Api/SearchBack
 }
 sdk::define::constructor! { SearchBackendStages, request; project_id: sdk::Text = PROJECT_ID }
 
-// edge_services/v1beta1/Api/SearchBackendStages c33adde1df95f06286ef4426ddd279527e1e8c419c261bf9612807b1570b153d
+// edge_services/v1beta1/Api/SearchBackendStages cb81eb636022aaf7b186d30af74c63100ed34ce433efacf950ddf6c9eefb7000
 sdk::define::operation! { SearchBackendStages => super::ListBackendStagesResponseOutput, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/SearchBackendStages", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_search_backend_stages"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -248,7 +248,7 @@ sdk::define::model! { SearchRouteRules, "edge_services/v1beta1/Api/SearchRouteRu
 }
 sdk::define::constructor! { SearchRouteRules, request;  }
 
-// edge_services/v1beta1/Api/SearchRouteRules 78447d27027f66392ca3b27a87d351b635c986f2aec840a7fb42ed33c935e1f9
+// edge_services/v1beta1/Api/SearchRouteRules e9f6b9e0f0c7257a8078e6e7bdc95fcad82426a59e6bb51bde8ea8b2bfa59874
 sdk::define::operation! { SearchRouteRules => super::ListRouteRulesResponseOutput, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/SearchRouteRules", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_search_route_rules"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -297,7 +297,7 @@ sdk::define::model! { SearchWafStages, "edge_services/v1beta1/Api/SearchWafStage
 }
 sdk::define::constructor! { SearchWafStages, request; project_id: sdk::Text = PROJECT_ID }
 
-// edge_services/v1beta1/Api/SearchWafStages 072d703c0e98e8dcb5b3475e2d1e2f25ccc06ca2c263fec4cd9d6991c9d7ba7c
+// edge_services/v1beta1/Api/SearchWafStages 5df569f1e0e6eb700d820fc141383380ae5c1af25e6c747d2acf45ce448833a4
 sdk::define::operation! { SearchWafStages => super::ListWafStagesResponseOutput, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/SearchWafStages", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_search_waf_stages"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -323,7 +323,7 @@ sdk::define::model! { ListVPCEndpoints, "edge_services/v1beta1/Api/ListVPCEndpoi
 }
 sdk::define::constructor! { ListVPCEndpoints, request;  }
 
-// edge_services/v1beta1/Api/ListVPCEndpoints 4eca8051a057a50e5e46b736bced19b350a391211a9c79abbd7e6b456f8ab353
+// edge_services/v1beta1/Api/ListVPCEndpoints a39d397459b531372d1dffdcb51c67ff287a598979d4af91e167a4c851467f31
 sdk::define::operation! { ListVPCEndpoints => super::ListVPCEndpointsResponse, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/ListVPCEndpoints", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_list_vpc_endpoints"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -347,7 +347,7 @@ sdk::define::model! { CreateVPCEndpoint, "edge_services/v1beta1/Api/CreateVPCEnd
 }
 sdk::define::constructor! { CreateVPCEndpoint, request; project_id: sdk::Text = PROJECT_ID, region: sdk::Text = REGION, private_network_id: sdk::Text = PRIVATE_NETWORK_ID }
 
-// edge_services/v1beta1/Api/CreateVPCEndpoint d9b859c1b6f16b80929e3f5f0eaeca838ff35d8b8151fa92576c0930b9453dcb
+// edge_services/v1beta1/Api/CreateVPCEndpoint 3c841a19c006b413d38f26f709566787d4ef287a7056ffaade589960e3e80e31
 sdk::define::operation! { CreateVPCEndpoint => super::VPCEndpoint, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/CreateVPCEndpoint", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_create_vpc_endpoint"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -364,7 +364,7 @@ sdk::define::model! { DeleteVPCEndpoint, "edge_services/v1beta1/Api/DeleteVPCEnd
 }
 sdk::define::constructor! { DeleteVPCEndpoint, request; vpc_endpoint_id: sdk::Text = VPC_ENDPOINT_ID }
 
-// edge_services/v1beta1/Api/DeleteVPCEndpoint d5135367f730e39742a0a9c789c236bbb2bf3b2a093df6e28bcecbf6c0144a89
+// edge_services/v1beta1/Api/DeleteVPCEndpoint 83dc8d455850feb763234804aca2fdad373d0ca8a6b7640f11e5a52f6ed68afb
 sdk::define::operation! { DeleteVPCEndpoint => super::Empty, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/DeleteVPCEndpoint", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_delete_vpc_endpoint"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,
@@ -381,7 +381,7 @@ sdk::define::model! { GetVPCEndpoint, "edge_services/v1beta1/Api/GetVPCEndpoint 
 }
 sdk::define::constructor! { GetVPCEndpoint, request; vpc_endpoint_id: sdk::Text = VPC_ENDPOINT_ID }
 
-// edge_services/v1beta1/Api/GetVPCEndpoint 424e9126826663c5918d576805e70c4bd47848c11ead3426986daaa3da346ccf
+// edge_services/v1beta1/Api/GetVPCEndpoint 851a2722db262df840fc9af568f57888669f0b5b3a8882be3f8ca66006536a8c
 sdk::define::operation! { GetVPCEndpoint => super::VPCEndpoint, sdk::schema::Spec {
     key: "edge_services/v1beta1/Api/GetVPCEndpoint", owner: 34, operation: cloud_sdk::operation_id!("edge_services_v1beta1_api_get_vpc_endpoint"),
     service: cloud_sdk::service_id!("edge-services"), version: sdk::ApiVersion::V1Beta1,

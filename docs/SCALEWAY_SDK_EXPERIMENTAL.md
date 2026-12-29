@@ -1,6 +1,6 @@
 # Experimental customer control methods
 
-**Review date: 2026-12-28.** This is a supplemental source denominator,
+**Review date: 2026-12-29.** This is a supplemental source denominator,
 not a claim that Scaleway officially supports direct HTTP calls, that
 any account can use them, or that cloud-sdk implements them. The 2026-12-28
 review includes corroborated customer operations as explicitly experimental.
@@ -15,15 +15,15 @@ schema hashes (sorted compact JSON before the final newline).
 
 ## Source boundary
 
-Start with the unmodified C1 inventory (documentation build `v1.9503.0`)
+Start with the unmodified C1 inventory (documentation build `v1.9516.0`)
 and [Go comparison](SCALEWAY_SDK_SUPPLEMENT.md). The 1,657 generated Go
 requests contain 1,449 catalog matches, 18 separately reviewed Artifact
 Registry operations and 53 deprecated regional LB operations. This leaves
 **137** SDK-only requests. The comparison's original `unresolved` labels
 stay intact. Neither these classifications nor this supplement alter C1.
 
-All 137 match the [pinned Python client](https://github.com/scaleway/scaleway-sdk-python/tree/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async)
-and [pinned Go client](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5/api)
+All 137 match the [pinned Python client](https://github.com/scaleway/scaleway-sdk-python/tree/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-async/scaleway_async)
+and [pinned Go client](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402/api)
 by method and path, ignoring only placeholder spelling. SDKs may share a
 generator, so agreement is corroboration, not independent evidence of
 deployment, official support, current availability or entitlement. No
@@ -88,7 +88,7 @@ the raw inventory digest, classifies the catalog and supplies both SDK
 supplements. Do not append the same schemas again. The 122 operations
 have `experimental=True` and source disposition `supported`. The graph
 records `x-sdk-stage`, `x-direct-http-support`, `x-review` and
-`x-preconditions` per operation. They contribute 5,986 reachable
+`x-preconditions` per operation. They contribute 5,988 reachable
 declarations; 32 use page and size and one uses a page token.
 
 The [ledger](SCALEWAY_COVERAGE.md) admits **1,591** contracts on
@@ -121,11 +121,11 @@ Source admission alone creates no execution links.
   operations. Validate refreshed evidence separately before changing pins.
 - Runtime bridge definitions are **reviewed translations**, not additional
   files fetched on replay. The index records SHA-256 digests for Python
-  [Money](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-core/scaleway_core/bridge/money.py),
-  [ScwFile](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-core/scaleway_core/bridge/scwfile.py)
-  and [ServiceInfo](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-core/scaleway_core/bridge/serviceinfo.py)
+  [Money](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-core/scaleway_core/bridge/money.py),
+  [ScwFile](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-core/scaleway_core/bridge/scwfile.py)
+  and [ServiceInfo](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-core/scaleway_core/bridge/serviceinfo.py)
   from the supplied pinned tarball. The matching
-  [Go definitions](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/custom_types.go)
+  [Go definitions](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/scw/custom_types.go)
   have Git blob ID `0f1ec3d4667582dc8e3661578b9331b25fe41278` in the C1 tree.
 
 ## Implementation caveats

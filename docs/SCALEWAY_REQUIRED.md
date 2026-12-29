@@ -1,7 +1,7 @@
 # Scaleway control body presence
 
-Review date: 2026-12-28. Basis: [control inventory](../provider-drift/scaleway/inventory.json),
-documentation build `v1.9503.0` observed at 14:07 UTC, plus the admitted experimental
+Review date: 2026-12-29. Basis: [control inventory](../provider-drift/scaleway/inventory.json),
+documentation build `v1.9516.0` observed at 20:05 UTC, plus the admitted experimental
 schemas. This is a conservative input contract for this SDK. It does not claim that
 the service rejects every other payload. No service requests were made.
 
@@ -50,9 +50,9 @@ for row in entry["operations"]:
 
 | Supported control scope | Rows | Nonempty JSON bodies | Top-level fields | Declared | Added |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Standard, excluding 11 OpenaiApi rows | 1,449 | 565 | 2,221 | 335 | 243 |
+| Standard, excluding 11 OpenaiApi rows | 1,449 | 565 | 2,225 | 335 | 243 |
 | Experimental | 142 | 51 | 113 | 70 | 0 |
-| Total | 1,591 | 616 | 2,334 | 405 | 243 |
+| Total | 1,591 | 616 | 2,338 | 405 | 243 |
 
 There are also 100 empty JSON schemas, 874 operations with no body and one raw
 `SetServerUserData`. Of 154 affected operations, 139 previously had no unconditional
@@ -79,10 +79,10 @@ No checked-in copy of that regenerated output is needed.
 
 [Static replay](../scripts/scaleway_required_sdk.py) uses these official sources:
 
-- [Go](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5)
+- [Go](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402)
   via [archived sources](../provider-drift/scaleway/sdk): exact method and route,
   `SetBody(req)`, JSON names, pointers, `omitempty`, union comments and assignments.
-- [Python](https://github.com/scaleway/scaleway-sdk-python/tree/39bcd4445c87f6c4d66e0f9f293434580f2269de)
+- [Python](https://github.com/scaleway/scaleway-sdk-python/tree/50a9355af28be8ff96c49e2db36ecbe334da2436)
   and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/tree/9656ffc7c4dc9633a9fe9f5c4a768028a1201535)
   via the [pinned client index](../provider-drift/scaleway/clients/index.json).
   For `package` in the record, Python uses `scaleway-async/scaleway_async/<package>/`

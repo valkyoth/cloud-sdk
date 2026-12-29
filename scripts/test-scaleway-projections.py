@@ -46,6 +46,23 @@ def member(model, name):
     return field
 
 
+class PublishedCounts(unittest.TestCase):
+    def test_exact_metrics_not_just_overall_total(self):
+        baseline = "| Measure | Count |\n| --- | ---: |\n| Members | 1,050 / 6 |\n\nDetails"
+        counts = {"requests": 1050, "responses": 6}
+        with patch.object(check, "BASELINE", {"Members": "requests responses"}):
+            check.check_baseline(baseline, counts)
+            for wrong in (
+                baseline.replace("1,050 / 6", "1,051 / 5"),
+                baseline.replace("Members", "Models"),
+                baseline.replace("\n\n", "\n| Members | 1,050 / 6 |\n\n"),
+                baseline + "\n" + baseline,
+                "",
+            ):
+                with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                    check.check_baseline(wrong, counts)
+
+
 class Projections(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

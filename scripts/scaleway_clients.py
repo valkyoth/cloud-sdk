@@ -20,8 +20,8 @@ from scaleway_source_fetch import InventoryError, fetch
 DIRECTORY = ROOT / "provider-drift/scaleway/clients"
 PINS = {
     # Never expand unreviewed archive members, even into an isolated directory.
-    "python": ("39bcd4445c87f6c4d66e0f9f293434580f2269de",
-               "4bd59f3da2ebf1cd6eb9cf070dc7bb88438fbe63d5a55b77784312ba4f43d2b6"),
+    "python": ("50a9355af28be8ff96c49e2db36ecbe334da2436",
+               "9decf5975a82a47b93b49cbcdcea05a03ea1f2787a4c709954499542c02f01ab"),
     "js": ("9656ffc7c4dc9633a9fe9f5c4a768028a1201535",
            "bb7519e1e33170fa5b9d4e2e713501b99635d7fdbbd86758dd434e0f0afa03b8"),
 }
@@ -162,7 +162,7 @@ def live() -> int:
     return status
 
 
-INDEX_SHA = "30c86330b3ee916244cf6aa582a6f9bcca6a8ac755db56b42c5f6b2d7a7f3774"
+INDEX_SHA = "1668feeedb1a4c80ab17d666a11d08e7ec3aef21fbf0eb09c47e79de42724c70"
 
 
 def main() -> int:

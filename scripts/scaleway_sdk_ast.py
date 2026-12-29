@@ -11,7 +11,7 @@ from scaleway_clients import MAX_FILE, PINS, read_source
 from scaleway_sdk_surface import key, require
 from scaleway_source_fetch import InventoryError
 
-PYTHON = "39bcd4445c87f6c4d66e0f9f293434580f2269de"
+PYTHON = "50a9355af28be8ff96c49e2db36ecbe334da2436"
 ROOT = "scaleway-async/scaleway_async/"
 MAX_NODES = 32000
 

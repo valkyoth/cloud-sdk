@@ -19,13 +19,13 @@ from scaleway_protocol_sources import DOC_REV, PROVIDER, URLS
 
 MAX_SOURCE = 10 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
-SDK_REVISION = "12bf62aead45535f1a6f537530fa84e81b78a2e5"
+SDK_REVISION = "5b23725addde5feee4fea5c961c1191f08f79402"
 SDK_TREE = f"https://api.github.com/repos/scaleway/scaleway-sdk-go/git/trees/{SDK_REVISION}?recursive=1"
 PUBLIC_REFS = frozenset({
     "https://api.github.com/repos/scaleway/scaleway-sdk-js/git/ref/heads/main",
     "https://api.github.com/repos/scaleway/scaleway-sdk-python/git/ref/heads/main",
     "https://codeload.github.com/scaleway/scaleway-sdk-js/tar.gz/9656ffc7c4dc9633a9fe9f5c4a768028a1201535",
-    "https://codeload.github.com/scaleway/scaleway-sdk-python/tar.gz/39bcd4445c87f6c4d66e0f9f293434580f2269de",
+    "https://codeload.github.com/scaleway/scaleway-sdk-python/tar.gz/50a9355af28be8ff96c49e2db36ecbe334da2436",
     "https://api.github.com/repos/scaleway/scaleway-sdk-go/git/ref/heads/main",
     "https://api.github.com/repos/scaleway/scaleway-sdk-go/releases",
     "https://api.github.com/repos/scaleway/docs-content/git/ref/heads/main",

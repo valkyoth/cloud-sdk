@@ -57,6 +57,12 @@ authorize every ID, especially child-only operations with no owner in the
 response. Check returned SRNs, scope and parent IDs when present; require the
 addressed parent on child lists. A summary is not a full parent observation.
 
+For a flexible IP, `Ip::IPAM_IP_ID` and `Ip::IPAM_IP_SRN` identify the
+associated allocation, not the flexible IP itself. Both may be null.
+An IPAM record's `ip_srn` refers to its own ID, including after a transfer.
+Private-network references use `private_network_srn`. When supplied, these
+names must match the service, locality and corresponding ID if present.
+
 All `List*` operations expose checked page metadata. Arrays use repeated query
 keys in source order. Do not infer completion from an unverified count, follow
 a response URL, or act on an unfamiliar state. Statistics are checked in one

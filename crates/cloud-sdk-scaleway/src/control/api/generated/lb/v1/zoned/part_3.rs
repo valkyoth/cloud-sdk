@@ -9,7 +9,7 @@ sdk::define::model! { CreateCertificate, "Create an SSL/TLS certificate (Mutatio
 }
 sdk::define::constructor! { CreateCertificate, request; lb_id: sdk::Text = LB_ID, name: sdk::Text = NAME }
 
-// lb/v1/ZonedApi/CreateCertificate 24ddf9d0f69b9a9ae1a1f14455e24946519402310cdd2f16f7b96c63ce37625d
+// lb/v1/ZonedApi/CreateCertificate e31ba15679a1aee93801be269b58c34b9b16b9be28c6fc60c714eca4c7f54475
 sdk::define::operation! { CreateCertificate => super::Certificate, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/CreateCertificate", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_create_certificate"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -53,7 +53,7 @@ sdk::define::model! { CreateFrontend, "Create a frontend in a given Load Balance
 }
 sdk::define::constructor! { CreateFrontend, request; lb_id: sdk::Text = LB_ID, name: sdk::Text = NAME, inbound_port: i32 = INBOUND_PORT, backend_id: sdk::Text = BACKEND_ID }
 
-// lb/v1/ZonedApi/CreateFrontend b3a242f04e7f12645cbd3c3bc3387a9a5ca23e19cac5a1491d8ff84f0355946b
+// lb/v1/ZonedApi/CreateFrontend df830d3ee9b17c0c536f31461365099fd7e3d2e1ee4fc64068791df8cde60940
 sdk::define::operation! { CreateFrontend => super::Frontend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/CreateFrontend", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_create_frontend"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -71,7 +71,7 @@ sdk::define::model! { MigrateLb, "Migrate a Load Balancer (BillableDestructive).
 }
 sdk::define::constructor! { MigrateLb, request; lb_id: sdk::Text = LB_ID, type_: sdk::Text = TYPE_ }
 
-// lb/v1/ZonedApi/MigrateLb cc40e1dbea38e20365df4ab85be319d06bb2fface3857a263bc0229614165c29
+// lb/v1/ZonedApi/MigrateLb a952f2ebc55acb4726dd0fa9d626465ec0f849c02835fab85598df7ff3eb3207
 sdk::define::operation! { MigrateLb => super::Lb, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/MigrateLb", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_migrate_lb"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -220,7 +220,7 @@ sdk::define::model! { TransferToIpam, "lb/v1/ZonedApi/TransferToIpam (Destructiv
 }
 sdk::define::constructor! { TransferToIpam, request; ip_id: sdk::Text = IP_ID }
 
-// lb/v1/ZonedApi/TransferToIpam fefc3880436636b561abfc3aa3a40dead2da1ee9c35224619100870803490630
+// lb/v1/ZonedApi/TransferToIpam 45f0e2effc6ac4e5923345df7dad01ab63a80037abc199d2b49bf4eec44351e6
 sdk::define::operation! { TransferToIpam => super::IpamIPOutput, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/TransferToIpam", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_transfer_to_ipam"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -235,4 +235,5 @@ sdk::define::operation! { TransferToIpam => super::IpamIPOutput, sdk::schema::Sp
 sdk::define::model! { IpamIPOutput, "IpamIP", &[], &[], false;
     ID: sdk::Text = ("id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body id. ID: iPAM IP ID.");
     IP_ADDRESS: sdk::Text = ("ip_address", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body ip_address. IPAddress: actual IP address.");
+    IP_SRN: sdk::Text = ("ip_srn", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body ip_srn. IPSrn: the SRN of the IPAM IP.");
 }

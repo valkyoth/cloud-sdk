@@ -155,7 +155,7 @@ def decisions() -> dict[tuple[str, str, str], tuple[Review, str]]:
 
     add("domain/v2beta1", "UnauthenticatedRegistrarAPI", "debug-only", None, "GET GetServiceInfo",
         "The generated client returns ServiceInfo, diagnostic metadata not intended for application reliance.",
-        "https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/"
+        "https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/"
         "scaleway-core/scaleway_core/bridge/serviceinfo.py")
     add("domain/v2beta1", "UnauthenticatedRegistrarAPI", "domain-console", None,
         "GET SearchAvailableDomainsConsole", "Console-specific domain search, not a generic customer contract.")

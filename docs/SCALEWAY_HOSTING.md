@@ -6,7 +6,7 @@ Enable [typed control](SCALEWAY_CONTROL.md). C60 covers the 22
 and [Backup](https://www.scaleway.com/en/developers/api/webhosting/backup/v1/schema.yml)
 operations in `control::webhosting::v1`. All requests use `X-Auth-Token`
 at `https://api.scaleway.com/webhosting/v1/regions/{region}`. Use `fr-par`,
-`nl-ams` or `pl-waw`: the path enums, [pinned SDK](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/webhosting/v1/webhosting_sdk.go)
+`nl-ams` or `pl-waw`: the path enums, [pinned SDK](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/webhosting/v1/webhosting_sdk.go)
 and [regional availability](https://www.scaleway.com/en/product-availability-by-region/)
 agree, despite older Paris-only prose. No fallback across regions or panels.
 

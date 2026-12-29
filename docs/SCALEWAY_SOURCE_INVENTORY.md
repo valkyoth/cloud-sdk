@@ -9,31 +9,36 @@ to a private or undocumented endpoint.
 
 ## Captured Evidence
 
-The 2026-12-28 public capture contains 95 sources (8,160,881 uncompressed
-bytes), documentation build `v1.9503.0`, 92 catalog entries, 91 OpenAPI schemas,
+The 2026-12-29 public capture contains 95 sources (8,164,256 uncompressed
+bytes), documentation build `v1.9516.0`, 92 catalog entries, 91 OpenAPI schemas,
 and 1,544 operations. Of those, 1,460 are listed, 76 unlisted and eight
 belong to the explicitly fake testing service. This includes all documented
 versions and is not an implemented operation count. The separate Object
 Storage link is covered by the [protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md).
 
-### Same-day source refresh
+### December 29 source refresh
 
-The C76 comparison on 2026-12-28 caught changed asset names and hydration
-timestamps for the same documentation build and a
-[Go SDK revision change](https://github.com/scaleway/scaleway-sdk-go/compare/38737a87b19ff8b28890d249267979fbbcd2b663...12bf62aead45535f1a6f537530fa84e81b78a2e5).
-The only changed SDK file was its lint workflow. A new capture at 14:07 UTC
-verified all 91 schema bodies and all 65 generated Go files byte for byte.
-No application credential or cloud operation was involved.
+The 20:05 UTC comparison with `v1.9503.0` changed four public schemas.
+No route, visibility, admission decision, required input or operation
+classification changed. The 1,878 ledger rows still include 1,762 supported
+contracts. No application credentials or cloud operations were involved.
 
-The new source URLs affect 140 SDK-backed contracts. The scope, fields,
-requiredness decisions, policy and execution labels were compared with
-the prior lock. The 1,878 ledger rows retain their prior classifications;
-only source URLs and corresponding fingerprints changed. Generated Rust
-changes are limited to evidence comments. No new API was admitted.
+| Interface | Contract change |
+| --- | --- |
+| [Instance v2alpha1](SCALEWAY_COMPUTE.md) | Optional `cdrom_option` on create/update and returned servers and templates. |
+| [Zoned Load Balancer v1](SCALEWAY_LB.md) | Flexible IP allocation ID and SRN, IPAM IP SRN and private network SRN. |
+| [Account v3](SCALEWAY_ACCOUNT.md) | Contract signatures now have their own global SRN pattern. |
+| [Audit Trail v1alpha1](SCALEWAY_AUDIT.md) | `account_contract_signature` is a resource filter value. |
+
+Compared the [Go SDK](https://github.com/scaleway/scaleway-sdk-go/compare/12bf62aead45535f1a6f537530fa84e81b78a2e5...5b23725addde5feee4fea5c961c1191f08f79402)
+and [Python SDK](https://github.com/scaleway/scaleway-sdk-python/compare/39bcd4445c87f6c4d66e0f9f293434580f2269de...50a9355af28be8ff96c49e2db36ecbe334da2436)
+against the prior pins. SDK-only models inherit the new server and IPAM
+fields. The SDK route sets are unchanged. Rebuilt the source ledger and
+remeasured all typed control operations using local fixtures.
 
 In addition to the complete Go tree and Billing discrepancy, the
 [Go supplement](SCALEWAY_SDK_SUPPLEMENT.md) compares 65 generated files
-at `12bf62aead45535f1a6f537530fa84e81b78a2e5`. The
+at `5b23725addde5feee4fea5c961c1191f08f79402`. The
 [Python and JavaScript index](../provider-drift/scaleway/clients/index.json)
 retains the selected generated sources and upstream licenses. These clients
 may share a generator. Matching routes corroborate a binding, not a
@@ -90,7 +95,7 @@ python3 scripts/check_scaleway_drift.py --release
 The inventory command checks scope only. The full drift release gate also
 requires live comparisons and complete execution links; a green scope
 decision alone is **not** release approval. The separate SDK fetch checks
-the branch tips of the [Python](https://github.com/scaleway/scaleway-sdk-python/tree/39bcd4445c87f6c4d66e0f9f293434580f2269de)
+the branch tips of the [Python](https://github.com/scaleway/scaleway-sdk-python/tree/50a9355af28be8ff96c49e2db36ecbe334da2436)
 and [JavaScript](https://github.com/scaleway/scaleway-sdk-js/tree/9656ffc7c4dc9633a9fe9f5c4a768028a1201535)
 clients. `scaleway_clients.py --capture NEW_DIR` downloads only the exact
 pinned archives; approve new source digests and review route changes before

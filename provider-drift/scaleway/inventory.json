@@ -1,21 +1,21 @@
 {
   "format": 1,
-  "documentation_build": "v1.9503.0",
-  "sdk_revision": "12bf62aead45535f1a6f537530fa84e81b78a2e5",
+  "documentation_build": "v1.9516.0",
+  "sdk_revision": "5b23725addde5feee4fea5c961c1191f08f79402",
   "sources": [
     {
       "url": "https://www.scaleway.com/en/developers/api",
-      "sha256": "16fad0c7f896fff9f2dc6ca10156382112886571f74d177a2bccaa28cdeb41d0",
+      "sha256": "54af191ffba473afba7afaa71bf0525ae5e1acb114412a07595a968c059cb1e2",
       "size_bytes": 242312
     },
     {
-      "url": "https://www.scaleway.com/en/developers/assets/entry.client-CBsFUCKm.js",
-      "sha256": "148f84a84fb744ff317019fead8c8ecf9d70b0b2738ecabec8037c79fb57e152",
+      "url": "https://www.scaleway.com/en/developers/assets/entry.client-B5rrctwx.js",
+      "sha256": "3231457ae68808f52abba1407504120a0cedafc78be47b0aca54912c755d2fcd",
       "size_bytes": 2015643
     },
     {
-      "url": "https://api.github.com/repos/scaleway/scaleway-sdk-go/git/trees/12bf62aead45535f1a6f537530fa84e81b78a2e5?recursive=1",
-      "sha256": "23a9ac31d2f6a99e6a35cddca8ac81ae0500d324bafd3a61f06e3c380040e04e",
+      "url": "https://api.github.com/repos/scaleway/scaleway-sdk-go/git/trees/5b23725addde5feee4fea5c961c1191f08f79402?recursive=1",
+      "sha256": "8b6227012b5359c8712a156e4c80d72354d1fbed05b234a8d3025364c4f59f11",
       "size_bytes": 102974
     },
     {
@@ -25,8 +25,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/instance/v2alpha1/schema.yml",
-      "sha256": "da603dfbb64e06f15fc207feae1e2fb2e7c965c1a2ac36b41ea39a91169a5870",
-      "size_bytes": 220618
+      "sha256": "eb3abc781bb853ec2e520f8b01cfd7d9d3386b8b2d583b4de3ab8b9352e415d5",
+      "size_bytes": 223097
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/instance/v1/schema.yml",
@@ -130,8 +130,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/load-balancer/zoned/v1/schema.yml",
-      "sha256": "d487167488c358fda592fd085c112743775649dc9efb8544fe5b36081e10e7da",
-      "size_bytes": 211078
+      "sha256": "e8ca6ca94f70189ee6547a21fc0fd245fd332ea6d81f99455e99fa7754e37576",
+      "size_bytes": 211765
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/edge-services/v1beta1/schema.yml",
@@ -350,8 +350,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/audit-trail/v1alpha1/schema.yml",
-      "sha256": "53cd033a8817f7f7cf480389916182b7069eadf0e698057f18b7f662761a7f70",
-      "size_bytes": 293057
+      "sha256": "10c9f2d00acbbeed4b0b1ec90109256db949b82f1d39a0a914445387d4a2edcc",
+      "size_bytes": 293092
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/cockpit/global/v1/schema.yml",
@@ -395,8 +395,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/contract/v3/schema.yml",
-      "sha256": "c2380f05a4b4d40c35a69d1ad764adcbe6161f55b29a6d967525e22204225c53",
-      "size_bytes": 14289
+      "sha256": "c6e03fde0de2c71989b7a9d9cc99d7f030c05f05e1d2f2dc5fb8a072336f3314",
+      "size_bytes": 14463
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/iso-code/v3/schema.yml",
@@ -474,7 +474,7 @@
       "size_bytes": 22993
     },
     {
-      "url": "https://raw.githubusercontent.com/scaleway/scaleway-sdk-go/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/billing/v2/billing_sdk.go",
+      "url": "https://raw.githubusercontent.com/scaleway/scaleway-sdk-go/5b23725addde5feee4fea5c961c1191f08f79402/api/billing/v2/billing_sdk.go",
       "sha256": "74abedb61ef16fb31bbafb8f32d7bbf97015bb1c013e44709b090afd507b149b",
       "size_bytes": 25146
     }
@@ -16651,5 +16651,5 @@
       "reason": "SDK version absent from documentation catalog; public support needs evidence"
     }
   ],
-  "observed_at": "2026-12-28T14:07:10.351534+00:00"
+  "observed_at": "2026-12-29T20:05:32.744657+00:00"
 }

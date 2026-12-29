@@ -8,7 +8,7 @@ sdk::define::model! { ListTags, "secret_manager/v1beta1/Api/ListTags (Read). Exp
 }
 sdk::define::constructor! { ListTags, request; project_id: sdk::Text = PROJECT_ID }
 
-// secret_manager/v1beta1/Api/ListTags 5d0e06096f29ab5d01f3ae7b044742b1c3809bb7ccc66f86e276f48ea4ef8d68
+// secret_manager/v1beta1/Api/ListTags 4b07865da6bc2928ae651b26731206da30d2daf2f1972929ccb0c2f18a72fde3
 sdk::define::operation! { ListTags => super::ListTagsResponse, sdk::schema::Spec {
     key: "secret_manager/v1beta1/Api/ListTags", owner: 68, operation: cloud_sdk::operation_id!("secret_manager_v1beta1_api_list_tags"),
     service: cloud_sdk::service_id!("secret-manager"), version: sdk::ApiVersion::V1Beta1,

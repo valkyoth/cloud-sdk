@@ -8,8 +8,8 @@ control operations, not an IPsec implementation or tunnel data transport.
 
 ## Sources and scope
 
-The December 28, 2026 [inventory](../provider-drift/scaleway/inventory.json)
-pins documentation build `v1.9503.0` and these public schema snapshots:
+The December 29, 2026 [inventory](../provider-drift/scaleway/inventory.json)
+pins documentation build `v1.9516.0` and these public schema snapshots:
 
 - [InterLink v1beta1](https://www.scaleway.com/en/developers/api/interlink/v1beta1/schema.yml)
   (`789b72b4af6b58c4ecafaff2b8703ead1b3e27762e0a026d68a69bfbe4800def`).
@@ -19,7 +19,7 @@ pins documentation build `v1.9503.0` and these public schema snapshots:
 Both use `api.scaleway.com`, regional routes and the operation-level region
 set `fr-par`, `it-mil`, `nl-ams` and `pl-waw`. The InterLink overview omits
 Amsterdam; the actual parameter enum and [pinned SDK sources](../provider-drift/scaleway/sdk/sources.json)
-at `12bf62aead45535f1a6f537530fa84e81b78a2e5` agree on four regions.
+at `5b23725addde5feee4fea5c961c1191f08f79402` agree on four regions.
 VPN gateway SRNs are zonal; the reported zone must belong to the region.
 
 Use `AccountScope::OrganizationProject` and the matching `PROJECT_ID` for

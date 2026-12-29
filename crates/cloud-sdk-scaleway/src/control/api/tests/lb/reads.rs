@@ -191,6 +191,57 @@ fn certificate_subscriber_and_routes() -> Result<()> {
 }
 
 #[test]
+fn address_and_network_references_bind_their_own_ids_and_region() -> Result<()> {
+    let cx = zonal();
+    let address = format!("srn://ipam.scw.eu/regions/fr-par/ips/{NET}");
+    let flexible = ip().replace(
+        r#""lb_id":null"#,
+        &format!(r#""lb_id":null,"ipam_ip_id":"{NET}","ipam_ip_srn":"{address}""#),
+    );
+    let path = format!("ips/{IP}");
+    let response = get(GetIp::request(IP)?, &path, &flexible);
+    response
+        .data()?
+        .get(Ip::IPAM_IP_SRN)?
+        .required()?
+        .inspect(|text| assert_eq!(text, address))?;
+    for wrong in [
+        address.replace(NET, IP),
+        address.replace("fr-par", "nl-ams"),
+        address.replace("ipam.", "lb."),
+    ] {
+        cx.rejects_body(
+            &GetIp::request(IP)?,
+            &format!("{BASE}/{path}"),
+            &flexible.replace(&address, &wrong),
+        );
+    }
+    let nullable = ip().replace(
+        r#""lb_id":null"#,
+        r#""lb_id":null,"ipam_ip_id":null,"ipam_ip_srn":null"#,
+    );
+    let reply = get(GetIp::request(IP)?, &path, &nullable);
+    assert!(matches!(
+        reply.data()?.get(Ip::IPAM_IP_SRN)?,
+        Presence::Null
+    ));
+    let name = format!("srn://vpc.scw.eu/regions/fr-par/private-networks/{NET}");
+    let linked = network().replace(
+        r#""status""#,
+        &format!(r#""private_network_srn":"{name}","status""#),
+    );
+    let networks = page("private_network", &linked);
+    let path = format!("lbs/{LB}/private-networks");
+    let _ = get(ListLbPrivateNetworks::request(LB)?, &path, &networks);
+    cx.rejects_body(
+        &ListLbPrivateNetworks::request(LB)?,
+        &format!("{BASE}/{path}"),
+        &networks.replace(&name, &name.replace(NET, IP)),
+    );
+    Ok(())
+}
+
+#[test]
 fn private_network_failover_and_ip_filters() -> Result<()> {
     let _ = get(
         ListLbPrivateNetworks::request(LB)?.with(ListLbPrivateNetworks::PAGE_SIZE, 1)?,

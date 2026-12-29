@@ -91,8 +91,8 @@ release commit. Tagging and publication require separate approval.
 
 ## Survey Evidence And Source Discrepancies
 
-The December 28 refresh supersedes the September survey as the build input:
-documentation `v1.9503.0`, 91 schemas, 1,544 operations. Search v1alpha1
+The December 29 refresh supersedes the September survey as the build input:
+documentation `v1.9516.0`, 91 schemas, 1,544 operations. Search v1alpha1
 belongs to 14; Data Orchestrator v1alpha2 to 53; consumption limits v1
 to 71, not the bearer-authenticated OpenAI interface. Both wire versions and
 product labels are retained (Data Orchestrator has a beta catalog badge and
@@ -134,10 +134,10 @@ do not execute downloaded code or equate a bundled route with a public API.
 Primary sources for discovery and ongoing maintenance:
 
 - [Scaleway API index](https://www.scaleway.com/en/developers/api/)
-- [Official Go SDK at the reviewed revision](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5)
+- [Official Go SDK at the reviewed revision](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402)
 - [Account and public project scope](https://www.scaleway.com/en/developers/api/account/project)
 - [Billing](https://www.scaleway.com/en/developers/api/billing) and
-  [pinned v2 SDK](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/billing/v2/billing_sdk.go)
+  [pinned v2 SDK](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/billing/v2/billing_sdk.go)
 - [Instance v1](https://www.scaleway.com/en/developers/api/instance/v1)
 - [Public Gateway v2 migration](https://www.scaleway.com/en/docs/public-gateways/reference-content/understanding-v2/)
 - [Elastic Metal private networking](https://www.scaleway.com/en/developers/api/elastic-metal/private-network)

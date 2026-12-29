@@ -1,6 +1,6 @@
 """Reviewed InterLink v1beta1 and Site-to-Site VPN v1alpha1 bodies."""
 
-# Concrete booleans in public examples and SDK 12bf62ae: never inherit
+# Concrete booleans in public examples and SDK 5b23725a: never inherit
 # an IP family or a propagation decision. Require a project even where
 # the SDK can fall back to a configured default. Runtime checks enforce
 # the choices of provider, tunnel family, BGP peer and policy.

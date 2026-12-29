@@ -195,6 +195,14 @@ let _start = ServerAction::request(server, "poweron")?;
 
 ## C20: alternate Instance actions
 
+On the v2alpha1 server and template create/update requests, set
+`CDROM_OPTION` to `"enabled"`, `"disabled"` or `"default"` to control the
+virtual CD-ROM that can expose cloud-init or user data to the guest.
+Omitting the field leaves the decision to Scaleway on creation and avoids
+requesting a change on update. The SDK never inserts the schema's
+`unknown_cdrom_option` sentinel. Inspect `Server::CDROM_OPTION` or
+`Template::CDROM_OPTION` on the reply; an absent field is not a disabled drive.
+
 Stay on the selected track. A v1 operation and an alpha operation with the
 same short name have unrelated IDs. To migrate, read and reconcile the
 old resources, verify the target product's availability, then rebuild the
@@ -214,7 +222,7 @@ When a private interface uses a security group, confirm that the group
 is stateful (`stateless = false` on v2alpha1) before approving the network
 policy. A group ID alone cannot establish that fact. The provider also
 filters traffic between Instances on the same Private Network; see
-[Scaleway's connectivity guidance](https://github.com/scaleway/docs-content/blob/220b0a92aca99f8ead14d6806f940d21f4d41443/pages/ipam/reference-content/public-connectivity-best-practices.mdx).
+[Scaleway's connectivity guidance](https://github.com/scaleway/docs-content/blob/87dcf1a167d811bacd52a6585a6e18d4735a3ba8/pages/ipam/reference-content/public-connectivity-best-practices.mdx).
 
 Use an organization for Dedicated Pools. Other changes need a trusted project.
 Server names use ASCII letters, numbers, spaces, dots and hyphens. Choose

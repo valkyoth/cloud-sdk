@@ -18,23 +18,29 @@ fn autoscaling_quickstart_template_and_explicit_nested_replacement() -> Result<(
     let networks = [&private];
     let create = CreateTemplate::request(PROJECT, "my_template", "PLAY2-NANO", 0, 0)?
         .with(CreateTemplate::VOLUMES, &volumes)?
-        .with(CreateTemplate::PRIVATE_NETWORKS, &networks)?;
+        .with(CreateTemplate::PRIVATE_NETWORKS, &networks)?
+        .with(CreateTemplate::CDROM_OPTION, "enabled")?;
     let path = format!("{ALPHA}/templates");
     let disk = r#"{"volume_type":"sbs","name":"boot volume","image_label":"ubuntu_noble"}"#;
     let network = format!(r#"{{"private_network_id":"{OTHER}"}}"#);
     let common = format!(
         r#""name":"my_template","server_type":"PLAY2-NANO","volumes":[{disk}],"private_networks":[{network}]"#
     );
-    let template = format!(r#"{{{},{common}}}"#, zonal());
-    let _ = write(&review::<CreateTemplate>(&[]).effects(&[NetworkPolicy])).exchange(
+    let template = format!(r#"{{{},{common},"cdrom_option":"enabled"}}"#, zonal());
+    let created = write(&review::<CreateTemplate>(&[]).effects(&[NetworkPolicy])).exchange(
         create,
         Method::Post,
         &path,
         Some(&format!(
-            r#"{{"project_id":"{PROJECT}",{common},"public_ip_v4_count":0,"public_ip_v6_count":0}}"#
+            r#"{{"project_id":"{PROJECT}",{common},"public_ip_v4_count":0,"public_ip_v6_count":0,"cdrom_option":"enabled"}}"#
         )),
         &template,
     );
+    created
+        .data()?
+        .get(Template::CDROM_OPTION)?
+        .required()?
+        .inspect(|v| assert_eq!(v, "enabled"))?;
     let path = format!("{path}/{ID}");
     let disks = Disks::object()?.with(Disks::VOLUMES, &volumes)?;
     let private = Networks::object()?.with(Networks::PRIVATE_NETWORKS, &networks)?;

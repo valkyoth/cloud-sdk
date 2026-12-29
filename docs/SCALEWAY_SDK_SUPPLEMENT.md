@@ -1,7 +1,7 @@
 # Scaleway Go SDK control-plane supplement
 
-**2026-12-28, source evidence only.** Against the C1 documentation build
-`v1.9503.0`, the [pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5)
+**2026-12-29, source evidence only.** Against the C1 documentation build
+`v1.9516.0`, the [pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402)
 adds 18 public experimental Artifact Registry requests. This is not a
 runtime implementation, a change to the catalog, an eligibility decision
 for a customer, or a release waiver.
@@ -9,7 +9,7 @@ for a customer, or a release waiver.
 ## Replay
 
 Use the December C1 source lock and fetch policy for revision
-`12bf62aead45535f1a6f537530fa84e81b78a2e5`. Run C1 first: it verifies the
+`5b23725addde5feee4fea5c961c1191f08f79402`. Run C1 first: it verifies the
 catalog and builds the offline YAML parser also used for historical
 Reseller. The supplement uses Python's standard library and local Git,
 not a Go toolchain. The following commands do not fetch anything:
@@ -57,7 +57,7 @@ Under [provider-drift/scaleway/sdk](../provider-drift/scaleway/sdk/):
   C1 recursive tree, the historical record and the ordered release and
   Go source records (URL, SHA-256, byte length). `sources/<sha256>.gz`
   contains 67 archives of original bytes. The SDK sources are unmodified
-  [Scaleway Go SDK](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/LICENSE)
+  [Scaleway Go SDK](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/LICENSE)
   evidence under [Apache-2.0](../LICENSE-APACHE). The derived JSON files
   are local projections, not upstream documents.
 - [routes.json](../provider-drift/scaleway/sdk/routes.json) lists each source
@@ -104,12 +104,12 @@ Billing v2 (16), DataViz v1alpha1 (19), VPS v1 (12) and 90 in cataloged
 families. The first three groups and 75 of the 90 were admitted.
 See the [operation comparison](SCALEWAY_SCOPE_RESEARCH.md#beyond-family-matching).
 
-- [Resource v1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/resource/v1/resource_sdk.go#L41)
-  defines `ResourceType`, consumed by [Audit Trail](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/audit_trail/v1alpha1/audit_trail_sdk.go#L1784).
+- [Resource v1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/resource/v1/resource_sdk.go#L41)
+  defines `ResourceType`, consumed by [Audit Trail](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/audit_trail/v1alpha1/audit_trail_sdk.go#L1784).
   It has no generated service. Standard models and Instance metadata also
   have zero **generated** requests. The latter contains five
   [handwritten guest operations](#guest-local-instance-metadata).
-- [Regional LB](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/lb/v1/lb_sdk.go#L7119)
+- [Regional LB](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/lb/v1/lb_sdk.go#L7128)
   is deprecated in favor of the [zoned API](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/changelog/may2023/2023-05-22-load-balancers-deprecated-regional-api-is-deprecated.mdx).
   The separate [zoned `TransferToIpam`](SCALEWAY_LB.md#c36-mutations)
   is experimental at C36. It is not the listed `MoveRegionalIpamIP`.
@@ -121,7 +121,7 @@ See the [operation comparison](SCALEWAY_SCOPE_RESEARCH.md#beyond-family-matching
 
 ## Guest-local Instance metadata
 
-The [pinned Go file](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go)
+The [pinned Go file](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go)
 contains a separate `MetadataAPI` using Go's HTTP client inside the running
 Instance. [Archived bytes](../provider-drift/scaleway/sdk/sources/eb650268790c50f04dc80e0db7b24c6d35c3b9cdd5a53bb681b18932c2b16f18.gz):
 14,633 uncompressed, SHA-256
@@ -132,17 +132,17 @@ generated routes. See the [scope decision](SCALEWAY_SCOPE_RESEARCH.md#additional
 
 | Go method (source line) | Guest-relative request | Go handling of HTTP 200 |
 | --- | --- | --- |
-| [`GetMetadataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L123) | `GET /conf?format=json` | Decode JSON into `Metadata`. |
-| [`ListUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L281) | `GET /user_data?format=json` | Decode `user_data` as an array of key names in a JSON object. |
-| [`GetUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L310) | `GET /user_data/{key}` | Return bytes, not a JSON envelope. |
-| [`SetUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L337) | `PATCH /user_data/{key}` with bytes | Discard the response body. |
-| [`DeleteUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L364) | `DELETE /user_data/{key}` | Discard the response body. |
+| [`GetMetadataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L123) | `GET /conf?format=json` | Decode JSON into `Metadata`. |
+| [`ListUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L281) | `GET /user_data?format=json` | Decode `user_data` as an array of key names in a JSON object. |
+| [`GetUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L310) | `GET /user_data/{key}` | Return bytes, not a JSON envelope. |
+| [`SetUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L337) | `PATCH /user_data/{key}` with bytes | Discard the response body. |
+| [`DeleteUserDataWithContext`](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L364) | `DELETE /user_data/{key}` | Discard the response body. |
 
-The [common user-data helper](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L391)
+The [common user-data helper](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L391)
 sets `Content-Type: text/plain` and expects 200, including for writes.
 The three keyed methods reject empty keys. A discarded reply is not proof
-of an empty body or a 204. Neither the [internal address probe](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L90)
-nor the [five deprecated wrappers](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_metadata_sdk.go#L446)
+of an empty body or a 204. Neither the [internal address probe](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L90)
+nor the [five deprecated wrappers](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_metadata_sdk.go#L446)
 constitutes another user-facing operation.
 
 The [offline supplement](../scripts/scaleway_supplement_evidence.py) checks
@@ -160,7 +160,7 @@ python3 -B -W error scripts/test-scaleway-supplement-evidence.py
 `--json` includes 108 field declarations local to this file: 99 in
 `Metadata` (34 top-level and 65 nested in anonymous structs),
 eight in `MetadataIP` and one in `UserData`. Named references are not
-expanded per use; [`Image` is declared separately](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_sdk.go#L1377).
+expanded per use; [`Image` is declared separately](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_sdk.go#L1377).
 The inventory preserves the literal `publc` tag at line 216 and the
 untagged `FileSystems` field at line 258. These are Go declarations,
 not proof of actual server keys, nullability or requiredness. Re-review
@@ -187,10 +187,10 @@ The projection itself supplies neither execution evidence nor approval.
 
 ### Wire contract
 
-The [generated API](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/artifactregistry/v1alpha1/artifactregistry_sdk.go#L925)
+The [generated API](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/artifactregistry/v1alpha1/artifactregistry_sdk.go#L925)
 uses `https://api.scaleway.com/artifact-registry/v1alpha1/regions/{region}`,
-the [standard token header](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/internal/auth/token.go#L12)
-and advertises only [it-mil](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/locality.go#L99).
+the [standard token header](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/internal/auth/token.go#L12)
+and advertises only [it-mil](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/scw/locality.go#L99).
 All path fields are nonempty. The table gives paths relative to that base.
 
 | Path | Methods | Additional input |
@@ -210,12 +210,12 @@ All path fields are nonempty. The table gives paths relative to that base.
   `name`; artifacts instead have `tags_filter` defaulting to `all`.
   Enforce `x-exactly-one-query` for ListRegistries; OpenAPI required
   flags on separate parameters cannot express that relation.
-- [Query encoding](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/parameter/query.go#L14)
+- [Query encoding](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/parameter/query.go#L14)
   omits nil pointers and repeats slice keys (`style: form`, `explode: true`).
   Requiring a nonempty DELETE selection is a **client guard**, marked
   `x-requirement-source`. Go itself serializes zero slice elements as no
   keys. Do not infer server validation, maximum sizes or safe retries.
-- [JSON encoding](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/request.go#L41)
+- [JSON encoding](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/scw/request.go#L41)
   applies only to the five `SetBody` calls. Non-omitted request fields
   are required on the wire. Optional description and KMS ID pointers
   distinguish absence from an explicit empty string, not an instruction
@@ -227,9 +227,9 @@ All path fields are nonempty. The table gives paths relative to that base.
   `x-go-field` and `x-go-json` retain the original bindings. Response
   pointer timestamps and key IDs admit null. No response property is
   asserted mandatory solely from Go's ability to decode it. Preserve
-  unknown future enum values. [Sizes in bytes](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/custom_types.go#L175)
+  unknown future enum values. [Sizes in bytes](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/scw/custom_types.go#L175)
   and list totals require unsigned 64-bit precision.
-- [SDK success handling](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/scw/errors.go#L84)
+- [SDK success handling](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/scw/errors.go#L84)
   establishes `2XX`, not specific success or per-operation error codes.
   `DeleteArtifacts` has no response target; that does not prove a 204.
   Other deletes decode a resource. Wait helpers are not extra HTTP

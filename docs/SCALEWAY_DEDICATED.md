@@ -188,7 +188,7 @@ outside these logical checks. Cancellation is **not** a rollback.
 
 ### Experimental action map
 
-The [pinned SDK comments](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/dedibox/v1/dedibox_sdk.go#L7969)
+The [pinned SDK comments](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/dedibox/v1/dedibox_sdk.go#L7969)
 give the IPv6 allocation hierarchy. One /48 per organization, /56s tied
 to server quota, and /64s tied to failover IP quota. For a root order
 confirm one remaining /48. For a subnet confirm nonzero remaining quota

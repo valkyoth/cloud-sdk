@@ -99,6 +99,7 @@ pub(super) fn response(subject: Subject<'_>, spec: &Spec, data: &Value) -> Resul
                 for item in data.required(name)?.array()? {
                     check_org(item)?;
                     let id = item.required("id")?;
+                    check_srn(item)?;
                     if name == "projects" {
                         check_filter(subject, id)?;
                     }

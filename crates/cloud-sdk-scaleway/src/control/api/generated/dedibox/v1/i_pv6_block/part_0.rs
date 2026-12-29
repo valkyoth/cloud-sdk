@@ -6,7 +6,7 @@ sdk::define::model! { GetIPv6Block, "dedibox/v1/IPv6BlockApi/GetIPv6Block (Read)
 }
 sdk::define::constructor! { GetIPv6Block, request;  }
 
-// dedibox/v1/IPv6BlockApi/GetIPv6Block cd853e547d66bf23d6f0fd86179df226eee6df01ee02933c5a120851e8a0e18d
+// dedibox/v1/IPv6BlockApi/GetIPv6Block 0724fd626f863d37318548646659ef8d25669558bc5d4034c9a352bc885aa5a9
 sdk::define::operation! { GetIPv6Block => super::IPv6Block, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/GetIPv6Block", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_get_i_pv6_block"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -33,7 +33,7 @@ sdk::define::model! { GetIPv6BlockQuotas, "dedibox/v1/IPv6BlockApi/GetIPv6BlockQ
 }
 sdk::define::constructor! { GetIPv6BlockQuotas, request;  }
 
-// dedibox/v1/IPv6BlockApi/GetIPv6BlockQuotas 1be2d8dbf08dd468c1c1764538ff1f1192dff63a73fd7d1f480ebd6e17e226a4
+// dedibox/v1/IPv6BlockApi/GetIPv6BlockQuotas dcbb42376539534744a09b6586a63aa7d0fc0cbdc67ebfe5925e95c1c748837e
 sdk::define::operation! { GetIPv6BlockQuotas => super::GetIPv6BlockQuotasResponse, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/GetIPv6BlockQuotas", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_get_i_pv6_block_quotas"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -60,7 +60,7 @@ sdk::define::model! { ListIPv6Blocks, "dedibox/v1/IPv6BlockApi/ListIPv6Blocks (R
 }
 sdk::define::constructor! { ListIPv6Blocks, request;  }
 
-// dedibox/v1/IPv6BlockApi/ListIPv6Blocks 4770e2cfae487ef2214b065d60661ec58c8ca2bce7b8647ca6cbfa8e858f609f
+// dedibox/v1/IPv6BlockApi/ListIPv6Blocks 5317897f498a348a9b614042138a274a3c4df0faf06970ed474c26bc95ecbd86
 sdk::define::operation! { ListIPv6Blocks => super::ListIPv6BlocksResponse, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/ListIPv6Blocks", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_list_i_pv6_blocks"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -82,7 +82,7 @@ sdk::define::model! { ListIPv6BlockSubnetsAvailable, "dedibox/v1/IPv6BlockApi/Li
 }
 sdk::define::constructor! { ListIPv6BlockSubnetsAvailable, request; block_id: u64 = BLOCK_ID }
 
-// dedibox/v1/IPv6BlockApi/ListIPv6BlockSubnetsAvailable 4899b82c7a4afa3181571bf3f105535aa3622bbafe39e852474f07e079d2182c
+// dedibox/v1/IPv6BlockApi/ListIPv6BlockSubnetsAvailable 391bc78fa52836bddd4092fb1f409263f1b5c983a90628f25459ed3f09a19deb
 sdk::define::operation! { ListIPv6BlockSubnetsAvailable => super::ListIPv6BlockSubnetsAvailableResponse, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/ListIPv6BlockSubnetsAvailable", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_list_i_pv6_block_subnets_available"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -109,7 +109,7 @@ sdk::define::model! { CreateIPv6Block, "dedibox/v1/IPv6BlockApi/CreateIPv6Block 
 }
 sdk::define::constructor! { CreateIPv6Block, request; project_id: sdk::Text = PROJECT_ID }
 
-// dedibox/v1/IPv6BlockApi/CreateIPv6Block 0f19a25c28ab8eb799df27f8ef658c388e92ee4c01cd432d21512f8a70712c16
+// dedibox/v1/IPv6BlockApi/CreateIPv6Block be8dccd6da0d54f7f43c1bd0ec7d2d74b6159c93b207c6481d7b9035b916f820
 sdk::define::operation! { CreateIPv6Block => super::IPv6Block, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/CreateIPv6Block", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_create_i_pv6_block"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -126,7 +126,7 @@ sdk::define::model! { DeleteIPv6Block, "dedibox/v1/IPv6BlockApi/DeleteIPv6Block 
 }
 sdk::define::constructor! { DeleteIPv6Block, request; block_id: u64 = BLOCK_ID }
 
-// dedibox/v1/IPv6BlockApi/DeleteIPv6Block 3944d48cdf3297e9f4b555fa43b07b815aa5110ce9d8d034da1d6902c80bf79e
+// dedibox/v1/IPv6BlockApi/DeleteIPv6Block a81cae569b28b87a18d14c33ecfd0af46bda4f62955158e1e2b8fdbb5dfb5bfb
 sdk::define::operation! { DeleteIPv6Block => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/DeleteIPv6Block", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_delete_i_pv6_block"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -147,7 +147,7 @@ sdk::define::model! { UpdateIPv6Block, "dedibox/v1/IPv6BlockApi/UpdateIPv6Block 
 }
 sdk::define::constructor! { UpdateIPv6Block, request; block_id: u64 = BLOCK_ID, nameservers: sdk::Array<sdk::Text> = NAMESERVERS }
 
-// dedibox/v1/IPv6BlockApi/UpdateIPv6Block 8fdeee303e455b776dd9461114bd14e1037d76575e5c1da0039206ee00512657
+// dedibox/v1/IPv6BlockApi/UpdateIPv6Block e884628d25622796261e6f7042bc338c2e8e69d83ce0ca725b34c23da8c2dede
 sdk::define::operation! { UpdateIPv6Block => super::IPv6Block, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/UpdateIPv6Block", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_update_i_pv6_block"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -166,7 +166,7 @@ sdk::define::model! { CreateIPv6BlockSubnet, "dedibox/v1/IPv6BlockApi/CreateIPv6
 }
 sdk::define::constructor! { CreateIPv6BlockSubnet, request; block_id: u64 = BLOCK_ID, address: sdk::Text = ADDRESS, cidr: u32 = CIDR }
 
-// dedibox/v1/IPv6BlockApi/CreateIPv6BlockSubnet 5c9814a012cd81475643001a0c7715983843a120d67b9876b082e4967abaa42a
+// dedibox/v1/IPv6BlockApi/CreateIPv6BlockSubnet 7a89ccb0575831047bd8c36cb5601c300b0eb4c20b0c36bc3f8a23a7d0cbca94
 sdk::define::operation! { CreateIPv6BlockSubnet => super::IPv6Block, sdk::schema::Spec {
     key: "dedibox/v1/IPv6BlockApi/CreateIPv6BlockSubnet", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_i_pv6_block_api_create_i_pv6_block_subnet"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,

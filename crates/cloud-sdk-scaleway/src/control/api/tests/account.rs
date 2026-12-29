@@ -137,14 +137,19 @@ fn contract_reads_and_signatures_require_independent_intent() -> Result<()> {
         ..read
     };
     let base = "/account/v3/contract-signatures";
-    let signature = format!(r#"{{"id":"{PROJECT}","organization_id":"{ORG}"}}"#);
-    let _ = read.exchange(
-        ListContractSignatures::request(ORG)?,
-        Method::Get,
-        &format!("{base}?organization_id={ORG}"),
-        None,
-        &format!(r#"{{"total_count":"1","contract_signatures":[{signature}]}}"#),
-    );
+    let srn = format!("srn://account.scw.eu/contract-signatures/{PROJECT}");
+    let signature = format!(r#"{{"id":"{PROJECT}","organization_id":"{ORG}","srn":"{srn}"}}"#);
+    let page = format!(r#"{{"total_count":"1","contract_signatures":[{signature}]}}"#);
+    let listing = format!("{base}?organization_id={ORG}");
+    let list = ListContractSignatures::request(ORG)?;
+    for mismatched in [
+        page.replace(&srn, &srn.replace(PROJECT, ORG)),
+        page.replace("contract-signatures", "projects"),
+        page.replace(".scw.eu/", ".invalid/"),
+    ] {
+        read.rejects_body(&list, &listing, &mismatched);
+    }
+    let _ = read.exchange(list, Method::Get, &listing, None, &page);
     let create = CreateContractSignature::request("global", "terms", false, ORG)?;
     read.rejects(&create, ContractError::Intent);
     let _=approved.exchange(create,Method::Post,base,

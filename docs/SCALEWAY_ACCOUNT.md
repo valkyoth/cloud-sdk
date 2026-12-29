@@ -55,6 +55,9 @@ Confirm applicable terms and cost exposure independently. The
 signature, including creation with `validated: false`. It does not replace
 approval. A validated-but-never-created response is invalid. Inspect
 protected outputs via callbacks and keep downloaded bytes confidential.
+An optional signature SRN has the global form
+`srn://account.scw.eu/contract-signatures/{id}`; its ID must agree with the
+signature, including on list responses. It is not a project or a contract ID.
 Responses lacking an echoed identity rely on the authenticated exchange;
 they are not independent ownership evidence.
 

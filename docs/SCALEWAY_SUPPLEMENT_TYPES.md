@@ -1,6 +1,6 @@
 # Scaleway Control Schema Supplements
 
-Review of the 2026-12-28 pinned sources. This is a **generator-only**
+Review of the 2026-12-29 pinned sources. This is a **generator-only**
 projection. Do not feed it into source inventory, risk, drift or coverage
 fingerprints. No resource requests, SDK execution, credential access, new
 archive, support decision or lockfile change is involved.
@@ -107,7 +107,7 @@ Check these two markers **before** generic `Object` and `List` lowering:
   The [TypeScript decoder](https://github.com/scaleway/scaleway-sdk-js/blob/9656ffc7c4dc9633a9fe9f5c4a768028a1201535/packages/client/src/scw/custom-marshalling.ts#L74)
   supplies order; official schemas declare an array with a non-nullable
   timestamp-or-number element choice. The
-  [Python bridge](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-core/scaleway_core/bridge/timeseries.py)
+  [Python bridge](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-core/scaleway_core/bridge/timeseries.py)
   instead expects an object. Do not silently admit that second shape.
   Affected: Bare Metal server, RDB instance, Redis cluster and IoT device
   and hub metrics.
@@ -169,20 +169,20 @@ name, filename, certificate type, or a `content` property alone.
   declared file response. `SetServerUserData` returns
   `{"request": "raw-text/plain"}`: send bytes with that content type;
   the documented response is 204. Both
-  [handwritten Python](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway/scaleway/instance/v1/custom_api.py#L28)
+  [handwritten Python](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway/scaleway/instance/v1/custom_api.py#L28)
   and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/blob/9656ffc7c4dc9633a9fe9f5c4a768028a1201535/packages_generated/instance/src/v1/api.utils.ts#L296)
   agree. Instance v2 user data and cloud-init instead carry base64
   `content` in JSON. No assumption of UTF-8 for opaque response bytes.
 - For the other 20 file responses, `200` or the SDK projection's `2XX`
-  maps to `json-file`: [name, content_type and base64 content](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-core/scaleway_core/bridge/scwfile.py)
+  maps to `json-file`: [name, content_type and base64 content](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-core/scaleway_core/bridge/scwfile.py)
   in a JSON object. The Python SDK reads JSON. The TypeScript SDK requests
   binary with an additional `dl=1`. That alternate option is **not**
   admitted here. This includes kubeconfig, Kubernetes user data, certificates,
   invoices, refunds, contracts, a DNS zone export and the footprint report.
 
 Source provenance: official OpenAPI URLs are in each original entry;
-[Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5/api),
-[Python](https://github.com/scaleway/scaleway-sdk-python/tree/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async)
+[Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402/api),
+[Python](https://github.com/scaleway/scaleway-sdk-python/tree/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-async/scaleway_async)
 and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/tree/9656ffc7c4dc9633a9fe9f5c4a768028a1201535/packages_generated)
 are pinned. Handwritten bridge and utility files were inspected in the
 matching hash-verified SDK tarballs, not added to the generated archive.

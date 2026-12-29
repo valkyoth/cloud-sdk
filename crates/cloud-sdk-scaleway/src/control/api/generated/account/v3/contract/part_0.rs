@@ -9,7 +9,7 @@ sdk::define::model! { ListContractSignatures, "List contract signatures for an O
 }
 sdk::define::constructor! { ListContractSignatures, request; organization_id: sdk::Text = ORGANIZATION_ID }
 
-// account/v3/ContractApi/ListContractSignatures 1b7e4afc26b3151321f4e204b108022a90fb09fc86f6b2039210e434b2c1e16d
+// account/v3/ContractApi/ListContractSignatures 1c617ef09253aff3e8632e662ab5cccae87bfe49573cb686b842bfc03ba4bb57
 sdk::define::operation! { ListContractSignatures => super::ListContractSignaturesResponse, sdk::schema::Spec {
     key: "account/v3/ContractApi/ListContractSignatures", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_list_contract_signatures"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
@@ -33,6 +33,7 @@ sdk::define::model! { ContractSignature, "scaleway.account.v3.ContractSignature"
     SIGNED_AT: sdk::Text = ("signed_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body signed_at. The signing date of the contract signature. (RFC 3339 format)");
     EXPIRES_AT: sdk::Text = ("expires_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body expires_at. The expiration date of the contract signature. (RFC 3339 format)");
     CONTRACT: sdk::Object<super::Contract> = ("contract", Body, false, sdk::Rule::new(sdk::schema::Kind::Object(<super::Contract as sdk::schema::Sealed>::definition)), "Body contract. The contract signed.");
+    SRN: sdk::Text = ("srn", Body, false, sdk::Rule { pattern: Some(include_bytes!("../../../patterns/a32c19f3ce175951039f70f9527c45aebc241d3b8572d0b21518be590b803366.dfa")), ..sdk::Rule::new(sdk::schema::Kind::Srn) }, "Body srn. The SRN of the contract signature.");
 }
 
 sdk::define::model! { Contract, "scaleway.account.v3.Contract", &[], &[], false;
@@ -53,7 +54,7 @@ sdk::define::model! { CreateContractSignature, "Create a signature for your Orga
 }
 sdk::define::constructor! { CreateContractSignature, request; contract_type: sdk::Text = CONTRACT_TYPE, contract_name: sdk::Text = CONTRACT_NAME, validated: bool = VALIDATED, organization_id: sdk::Text = ORGANIZATION_ID }
 
-// account/v3/ContractApi/CreateContractSignature 146ac59fac77b015761f8a30a56a73d13ab1111e4b90eea198c482a5c7b89e59
+// account/v3/ContractApi/CreateContractSignature 84c66c60cbd26f93fc681bfb7cf4489e81043f9a0acd4190001bdf2edf5b7f0a
 sdk::define::operation! { CreateContractSignature => super::ContractSignature, sdk::schema::Spec {
     key: "account/v3/ContractApi/CreateContractSignature", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_create_contract_signature"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,
@@ -118,7 +119,7 @@ sdk::define::model! { ValidateContractSignature, "Sign a contract for your Organ
 }
 sdk::define::constructor! { ValidateContractSignature, request; contract_signature_id: sdk::Text = CONTRACT_SIGNATURE_ID }
 
-// account/v3/ContractApi/ValidateContractSignature 0e1eb39507153c3e3a2d8eb605e27bf56d77430d2a6dcf8748a4dd7da8735232
+// account/v3/ContractApi/ValidateContractSignature c603efbbe033495eb0e829269e10e5a053007be21cb5e40c48394d4d26604a41
 sdk::define::operation! { ValidateContractSignature => super::ContractSignature, sdk::schema::Spec {
     key: "account/v3/ContractApi/ValidateContractSignature", owner: 14, operation: cloud_sdk::operation_id!("account_v3_contract_api_validate_contract_signature"),
     service: cloud_sdk::service_id!("account"), version: sdk::ApiVersion::V3,

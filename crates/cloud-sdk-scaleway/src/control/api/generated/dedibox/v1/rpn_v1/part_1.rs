@@ -7,7 +7,7 @@ sdk::define::model! { UpdateRpnGroupName, "dedibox/v1/RpnV1Api/UpdateRpnGroupNam
 }
 sdk::define::constructor! { UpdateRpnGroupName, request; group_id: u64 = GROUP_ID, name: sdk::Text = NAME }
 
-// dedibox/v1/RpnV1Api/UpdateRpnGroupName 6a7d8cb1c292d071a6df6a193996a8d739ed343d639da00a475f6384f96733d2
+// dedibox/v1/RpnV1Api/UpdateRpnGroupName 2e778d90344e7375cef6919ce0ef254edabc7dc59d3c97322f3f3e788101eda7
 sdk::define::operation! { UpdateRpnGroupName => super::RpnGroup, sdk::schema::Spec {
     key: "dedibox/v1/RpnV1Api/UpdateRpnGroupName", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v1_api_update_rpn_group_name"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -26,7 +26,7 @@ sdk::define::model! { RpnGroupInvite, "dedibox/v1/RpnV1Api/RpnGroupInvite (Mutat
 }
 sdk::define::constructor! { RpnGroupInvite, request; group_id: u64 = GROUP_ID, server_ids: sdk::Array<u64> = SERVER_IDS, project_id: sdk::Text = PROJECT_ID }
 
-// dedibox/v1/RpnV1Api/RpnGroupInvite efd71994e5619d3650ed5406d3de85fba1e70fbaff59c039f5f22e587dffb1d2
+// dedibox/v1/RpnV1Api/RpnGroupInvite d64c6a12b08203016986325e5abd8b19d09aaa15996ced0ebd5c1333400260a2
 sdk::define::operation! { RpnGroupInvite => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/RpnV1Api/RpnGroupInvite", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v1_api_rpn_group_invite"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -44,7 +44,7 @@ sdk::define::model! { LeaveRpnGroup, "dedibox/v1/RpnV1Api/LeaveRpnGroup (Destruc
 }
 sdk::define::constructor! { LeaveRpnGroup, request; group_id: u64 = GROUP_ID, member_ids: sdk::Array<u64> = MEMBER_IDS }
 
-// dedibox/v1/RpnV1Api/LeaveRpnGroup a07d8e76c03bc41b7817738214b173a760867e1fa7d486bcadb5a4562dc86103
+// dedibox/v1/RpnV1Api/LeaveRpnGroup 2e58a77f9b6600edd8b07b76e693b35619deb892274e64b9c85021a54b4aaf14
 sdk::define::operation! { LeaveRpnGroup => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/RpnV1Api/LeaveRpnGroup", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v1_api_leave_rpn_group"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -62,7 +62,7 @@ sdk::define::model! { DeleteRpnGroupMembers, "dedibox/v1/RpnV1Api/DeleteRpnGroup
 }
 sdk::define::constructor! { DeleteRpnGroupMembers, request; group_id: u64 = GROUP_ID, member_ids: sdk::Array<u64> = MEMBER_IDS }
 
-// dedibox/v1/RpnV1Api/DeleteRpnGroupMembers a64d48a877d292a3ce691315fcec27c21cff5b4456257ada66b269ded6c21db7
+// dedibox/v1/RpnV1Api/DeleteRpnGroupMembers b28f1f8d8dfaf18a83e6fdac3598a730fdd261c97b76e9dbcdcb741f60341e7b
 sdk::define::operation! { DeleteRpnGroupMembers => super::RpnGroup, sdk::schema::Spec {
     key: "dedibox/v1/RpnV1Api/DeleteRpnGroupMembers", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v1_api_delete_rpn_group_members"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -81,7 +81,7 @@ sdk::define::model! { AddRpnGroupMembers, "dedibox/v1/RpnV1Api/AddRpnGroupMember
 }
 sdk::define::constructor! { AddRpnGroupMembers, request; group_id: u64 = GROUP_ID, server_ids: sdk::Array<u64> = SERVER_IDS, san_server_ids: sdk::Array<u64> = SAN_SERVER_IDS }
 
-// dedibox/v1/RpnV1Api/AddRpnGroupMembers d0dac0cb3a80aab3caa9227aa71663aa6fb821eb61b293f3e0fd49e3f1c37309
+// dedibox/v1/RpnV1Api/AddRpnGroupMembers 89e628f46f1c634397e9234425d49de703947975a87724d13d16392b8247eff7
 sdk::define::operation! { AddRpnGroupMembers => super::RpnGroup, sdk::schema::Spec {
     key: "dedibox/v1/RpnV1Api/AddRpnGroupMembers", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v1_api_add_rpn_group_members"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -98,7 +98,7 @@ sdk::define::model! { AcceptRpnInvite, "dedibox/v1/RpnV1Api/AcceptRpnInvite (Mut
 }
 sdk::define::constructor! { AcceptRpnInvite, request; member_id: u64 = MEMBER_ID }
 
-// dedibox/v1/RpnV1Api/AcceptRpnInvite a4339191962560459cf44595170a3c2a1dbfbb254fd5c711404f9cfbeadb9541
+// dedibox/v1/RpnV1Api/AcceptRpnInvite 59acf8050204cbf618e8694b7820f57360ba408762422a2f1a87ed65f59a91f5
 sdk::define::operation! { AcceptRpnInvite => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/RpnV1Api/AcceptRpnInvite", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v1_api_accept_rpn_invite"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -115,7 +115,7 @@ sdk::define::model! { RefuseRpnInvite, "dedibox/v1/RpnV1Api/RefuseRpnInvite (Des
 }
 sdk::define::constructor! { RefuseRpnInvite, request; member_id: u64 = MEMBER_ID }
 
-// dedibox/v1/RpnV1Api/RefuseRpnInvite 93a540ada2bc8e9e299330cfe228913e692b91ca805369da9fe772daa56c7c2e
+// dedibox/v1/RpnV1Api/RefuseRpnInvite a18a82af727bf4b3f8811b69c953843dd7314e366cd17f64cd4d9212b69ebbb4
 sdk::define::operation! { RefuseRpnInvite => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/RpnV1Api/RefuseRpnInvite", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_v1_api_refuse_rpn_invite"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,

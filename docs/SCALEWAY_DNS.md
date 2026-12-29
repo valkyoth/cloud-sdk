@@ -11,17 +11,17 @@ There is no callable `ListSuggestions` route.
 ## Evidence
 
 [Provider inventory](../provider-drift/scaleway/inventory.json), observed
-2026-12-28, documentation build `v1.9503.0`. References below to operations,
+2026-12-29, documentation build `v1.9516.0`. References below to operations,
 component names and quickstart steps identify the pinned public documents:
 
 - [DNS zones and records, Api](https://www.scaleway.com/en/developers/api/domains-and-dns/v2beta1/schema.yml)
   SHA-256 `1d79cf49a39c30e82bf688f0aa6839eb28915d09529d015d7fb11798bfb57fd7`.
 - [Domain names, RegistrarApi](https://www.scaleway.com/en/developers/api/domains-and-dns/registrar/v2beta1/schema.yml)
   SHA-256 `be5eaf5b8c4fbca4cdefc01ee17d5166ac50e9b591789687b93c27081c04342d`.
-- [Go domain SDK, 12bf62ae](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/domain/v2beta1/domain_sdk.go)
+- [Go domain SDK, 5b23725a](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/domain/v2beta1/domain_sdk.go)
   corroborates the service paths, generated request models, repeated filters
   and map values such as `Tld.Offers` and `Tld.Specifications`. See also
-  [Python v2beta1 types, 39bcd444](https://github.com/scaleway/scaleway-sdk-python/blob/39bcd4445c87f6c4d66e0f9f293434580f2269de/scaleway-async/scaleway_async/domain/v2beta1/types.py).
+  [Python v2beta1 types, 39bcd444](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-async/scaleway_async/domain/v2beta1/types.py).
   These are offline evidence, not alternate transports. The versioned operation
   schemas take precedence over older prose or examples.
 

@@ -121,6 +121,27 @@ fn wire_codes_are_closed_and_round_trip() -> Result<(), IdentityError> {
 }
 
 #[test]
+fn contract_signature_has_its_own_global_account_identity() -> Result<(), IdentityError> {
+    let value = "srn://account.scw.eu/contract-signatures/25f6c309-a2c6-4fb2-8d16-57960c3fb9df";
+    let name = Srn::parse(value)?;
+    name.verify_scope(
+        service_id!("account"),
+        Locality::Global,
+        None,
+        "contract-signatures",
+    )?;
+    assert_eq!(name.resource_id(), ID);
+    for rejected in [
+        "srn://account.invalid/contract-signatures/25f6c309-a2c6-4fb2-8d16-57960c3fb9df",
+        "srn://account.scw.eu/regions/fr-par/contract-signatures/25f6c309-a2c6-4fb2-8d16-57960c3fb9df",
+        "srn://account.scw.eu/contract-signature/25f6c309-a2c6-4fb2-8d16-57960c3fb9df",
+    ] {
+        assert!(Srn::parse(rejected).is_err());
+    }
+    Ok(())
+}
+
+#[test]
 fn srns_retain_partition_locality_parents_and_aliases() -> Result<(), IdentityError> {
     let secret = Srn::parse(
         "srn://secret-manager.scw.eu/regions/fr-par/secrets/25f6c309-a2c6-4fb2-8d16-57960c3fb9df/versions/5",

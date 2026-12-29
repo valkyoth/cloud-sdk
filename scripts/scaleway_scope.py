@@ -8,7 +8,7 @@ from scaleway_clients import read_routes, require
 
 # Discovery always retains the original visibility and unresolved discrepancies.
 # A subsequent refresh must re-review eligibility, not inherit by product name.
-CONTROL = "f40d93cc003fa63ab92d45a9614e6a3ab034c58b45c56b0b3d064f1e6e77332f"
+CONTROL = "e28b784f2f27d12859d8f8a624474de536c0b4c75ad90cf1261eb724e7939acb"
 VPC = ("GET", "/vpc/v2/regions/{}/routes-with-nexthop")
 PANEL = ("GET", "/webhosting/v1/regions/{}/control-panels")
 REVIEWED_READS = {VPC: "ListRoutesWithNexthop", PANEL: "ListControlPanels"}

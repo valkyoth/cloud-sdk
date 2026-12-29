@@ -4,7 +4,7 @@ Enable `cloud-sdk-scaleway/control` for the 28 public TEM HTTP operations
 under `control::transactional_email::v1alpha1::api`. The reviewed authority
 is `api.scaleway.com` and the only admitted region is Paris (`fr-par`).
 The [locked schema](https://www.scaleway.com/en/developers/api/transactional-email/v1alpha1/schema.yml)
-and [pinned Go models](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/tem/v1alpha1/tem_sdk.go)
+and [pinned Go models](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/tem/v1alpha1/tem_sdk.go)
 describe this alpha track. There is no separate template route in the lock.
 No SMTP client, DNS writer, SNS publisher, external renderer or automatic
 delivery is part of this binding. TEM is for event-triggered transactional

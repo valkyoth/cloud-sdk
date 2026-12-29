@@ -9,7 +9,7 @@ sdk::define::model! { ListRpnSans, "dedibox/v1/RpnSanApi/ListRpnSans (Read). Exp
 }
 sdk::define::constructor! { ListRpnSans, request;  }
 
-// dedibox/v1/RpnSanApi/ListRpnSans 6b6cb0d9adfccdd15fcc97664f0567fab8a6b7d519b8277e09f584ffb6524ff4
+// dedibox/v1/RpnSanApi/ListRpnSans ca780cb8ae5f04092d26d7ca54d0ab99fb5104fbc2ea95ec73a1774632f34f1b
 sdk::define::operation! { ListRpnSans => super::ListRpnSansResponse, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/ListRpnSans", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_list_rpn_sans"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -50,7 +50,7 @@ sdk::define::model! { GetRpnSan, "dedibox/v1/RpnSanApi/GetRpnSan (Read). Experim
 }
 sdk::define::constructor! { GetRpnSan, request; rpn_san_id: u64 = RPN_SAN_ID }
 
-// dedibox/v1/RpnSanApi/GetRpnSan 092fdeff8b4f7d0f1f67a469af28cec30161c5dd0360542d7f59724e03f8c8e7
+// dedibox/v1/RpnSanApi/GetRpnSan b349d8bca5d571c97939350e3b63b38cef0c6708b50e29bc7916088980eaaa9e
 sdk::define::operation! { GetRpnSan => super::RpnSan, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/GetRpnSan", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_get_rpn_san"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -260,7 +260,7 @@ sdk::define::model! { ListAvailableIPs, "dedibox/v1/RpnSanApi/ListAvailableIPs (
 }
 sdk::define::constructor! { ListAvailableIPs, request; rpn_san_id: u64 = RPN_SAN_ID }
 
-// dedibox/v1/RpnSanApi/ListAvailableIPs 6646752733108b56cc7324dac858e72273257097a035516f113d297329e3af72
+// dedibox/v1/RpnSanApi/ListAvailableIPs faa6048b4087f8633150a0406c8a6595016d9d1182ee164b97d942ba41ba8bbe
 sdk::define::operation! { ListAvailableIPs => super::ListIPsResponse, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/ListAvailableIPs", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_list_available_i_ps"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -313,7 +313,7 @@ sdk::define::model! { ListIPs, "dedibox/v1/RpnSanApi/ListIPs (Read). Experimenta
 }
 sdk::define::constructor! { ListIPs, request; rpn_san_id: u64 = RPN_SAN_ID }
 
-// dedibox/v1/RpnSanApi/ListIPs 465a2bb6f49c65be37083116a069fee5051c6f79bc4d24affec8cfbc1ffea5d3
+// dedibox/v1/RpnSanApi/ListIPs 194c9655a9bac4f4903fdf90ad3cf9a539964b48e425a421d69f0a641ef48f5f
 sdk::define::operation! { ListIPs => super::ListIPsResponse, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/ListIPs", owner: 39, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_list_i_ps"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -331,7 +331,7 @@ sdk::define::model! { CreateRpnSan, "dedibox/v1/RpnSanApi/CreateRpnSan (Billable
 }
 sdk::define::constructor! { CreateRpnSan, request; offer_id: u64 = OFFER_ID, project_id: sdk::Text = PROJECT_ID }
 
-// dedibox/v1/RpnSanApi/CreateRpnSan f11e05b622e3f48f4591297f41c1fcbc4b2ce2a4c7bc3e9dd667342818c0ef4e
+// dedibox/v1/RpnSanApi/CreateRpnSan 53736b5ff73e3d261799e3312cbd0fa393f665e07d260e4ff41160b8aeb1455a
 sdk::define::operation! { CreateRpnSan => super::Service, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/CreateRpnSan", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_create_rpn_san"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -360,7 +360,7 @@ sdk::define::model! { DeleteRpnSan, "dedibox/v1/RpnSanApi/DeleteRpnSan (Destruct
 }
 sdk::define::constructor! { DeleteRpnSan, request; rpn_san_id: u64 = RPN_SAN_ID }
 
-// dedibox/v1/RpnSanApi/DeleteRpnSan 893b04ead6baa76e872e70d90138f58e6360c335cb614fd007be437098a13013
+// dedibox/v1/RpnSanApi/DeleteRpnSan c98438e36c1520e815949d5afaa425c883c0833d6024318e665d65bf9377f870
 sdk::define::operation! { DeleteRpnSan => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/DeleteRpnSan", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_delete_rpn_san"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -381,7 +381,7 @@ sdk::define::model! { RemoveIP, "dedibox/v1/RpnSanApi/RemoveIP (Destructive). Ex
 }
 sdk::define::constructor! { RemoveIP, request; rpn_san_id: u64 = RPN_SAN_ID, ip_ids: sdk::Array<u64> = IP_IDS }
 
-// dedibox/v1/RpnSanApi/RemoveIP ed50b7c2faa25efff408263453be5b620af7a301ea010c6ffc1f2affad42aea7
+// dedibox/v1/RpnSanApi/RemoveIP 92e5eb620a8f89259633e63c5766bddd35e03bfb46ea721e12f72046169330e6
 sdk::define::operation! { RemoveIP => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/RemoveIP", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_remove_ip"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,
@@ -399,7 +399,7 @@ sdk::define::model! { AddIP, "dedibox/v1/RpnSanApi/AddIP (Mutation). Experimenta
 }
 sdk::define::constructor! { AddIP, request; rpn_san_id: u64 = RPN_SAN_ID, ip_ids: sdk::Array<u64> = IP_IDS }
 
-// dedibox/v1/RpnSanApi/AddIP b9907d8206bd62a940da37f37c7c11cea2c5396bc9b969ec19e8ac63f6bc6e3d
+// dedibox/v1/RpnSanApi/AddIP cf7dd5ee2e368151dd25458a4d25f29f7ea0db74356d431e1ddf60dafe7a8a26
 sdk::define::operation! { AddIP => super::Empty, sdk::schema::Spec {
     key: "dedibox/v1/RpnSanApi/AddIP", owner: 40, operation: cloud_sdk::operation_id!("dedibox_v1_rpn_san_api_add_ip"),
     service: cloud_sdk::service_id!("dedibox"), version: sdk::ApiVersion::V1,

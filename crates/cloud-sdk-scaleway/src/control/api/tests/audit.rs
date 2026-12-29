@@ -82,6 +82,25 @@ fn three_views_of_tenant_events_have_distinct_paths_and_cursors() -> Result<()> 
 }
 
 #[test]
+fn contract_signature_events_use_the_account_resource_filter() -> Result<()> {
+    use adt::ListEvents as List;
+    let kind = "account_contract_signature";
+    let request = List::request(ORG)?.with(List::RESOURCE_TYPE, kind)?;
+    let data = format!(
+        r#"{{"events":[{{{},"resources":[{{"id":"{PROJECT}","resource_type":"{kind}"}}]}}],"next_page_token":null}}"#,
+        base()
+    );
+    let _ = scoped().exchange(
+        request,
+        Method::Get,
+        &format!("{}&resource_type={kind}", list_path("events")),
+        None,
+        &data,
+    );
+    Ok(())
+}
+
+#[test]
 fn selected_project_and_utc_interval_are_bound_to_actual_events() -> Result<()> {
     use adt::ListEvents as List;
     let case = Case {

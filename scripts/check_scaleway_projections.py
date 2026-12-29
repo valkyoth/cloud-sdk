@@ -14,7 +14,7 @@ from scaleway_catalog.decisions import REQUIRED
 from scaleway_catalog.schema import snake
 from scaleway_compatibility import require
 from scaleway_field_graph import canonical, fingerprint
-from scaleway_inventory import load_json
+from scaleway_inventory import ROOT, load_json
 from scaleway_ownership import operation_key
 from scaleway_projection_fields import Fields
 from scaleway_projection_graph import bind
@@ -162,6 +162,46 @@ def verify(show: str | None = None) -> dict:
     return result
 
 
+BASELINE = {
+    "Supported control operations / source schemas / Rust interfaces":
+        "operations schemas interfaces",
+    "Experimental / deprecated / paginated operations":
+        "experimental deprecated paginated",
+    "Original wire positions":
+        "graph.positions",
+    "Parameters / properties / collection element positions":
+        "graph.parameters graph.properties graph.elements",
+    "Generated models / field declarations (including one raw input)":
+        "models declarations",
+    "Logical member uses (excluding locality and raw bytes)":
+        "members",
+    "Typed path / query / JSON input / JSON output members":
+        "members.request.Path members.request.Query members.request.Body members.response.Body",
+    "Region / zone substitutions via locality policy":
+        "locality.region locality.zone",
+    "Collection element uses / recursive back edges":
+        "elements back_edges",
+    "Nullable member / nullable element uses":
+        "nullable_members nullable_elements",
+    "Exactly-one / at-most-one group uses":
+        "choices.mandatory choices.exclusive",
+    "Repeated / CSV query fields":
+        "repeated_queries kind.Csv",
+}
+
+
+def check_baseline(text: str, counts: dict) -> None:
+    """Keep the published totals tied to the same walk as the release gate."""
+    header = "| Measure | Count |\n| --- | ---: |\n"
+    require(text.count(header) == 1, "expected one Scaleway projection baseline")
+    rows = text.split(header)[1].split("\n\n", 1)[0].splitlines()
+    require(len(rows) == len(BASELINE), "incomplete or additional projection measures")
+    for label, keys in BASELINE.items():
+        numbers = " / ".join(f"{counts[key]:,}" for key in keys.split())
+        require(f"| {label} | {numbers} |" in rows,
+                f"stale SCALEWAY_PROJECTIONS.md: {label} should report {numbers}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     output = parser.add_mutually_exclusive_group()
@@ -180,6 +220,8 @@ def main() -> int:
             key = "detail" if args.show else args.output
             sys.stdout.buffer.write(canonical(report[key]) + b"\n")
         else:
+            baseline = ROOT / "docs/SCALEWAY_PROJECTIONS.md"
+            check_baseline(baseline.read_text(encoding="utf-8"), counts)
             print(f"Scaleway control: {counts['operations']} operations, {counts['graph.positions']} "
                   f"source positions, {counts['models']} models, "
                   f"{counts['declarations']} field declarations, {counts['members']} member uses, "

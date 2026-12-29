@@ -29,7 +29,10 @@ silently broaden a query. Combined results require exactly one non-null event
 kind. Treat identifiers, source IPs, principals, payloads, rule text, cursors
 and export locations as sensitive. Do not execute returned text, trust links
 or use audit data as authorization. The current and deprecated resource-type
-vocabularies are not interchangeable. The SDK cannot prove an event stream is
+vocabularies are not interchangeable. To filter contract-signature events,
+use `ListEvents::RESOURCE_TYPE` with `"account_contract_signature"`. This
+does not attest that any particular terms were accepted.
+The SDK cannot prove an event stream is
 complete or that every supported service appears in the audit log; check
 [provider coverage](https://www.scaleway.com/en/docs/audit-trail/reference-content/adt-supported-endpoints/).
 

@@ -92,7 +92,7 @@ assert_eq!(format!("{first:?}"), "Record([redacted])");
 
 The public inventory does not supply a Billing v2 HTTP schema. The 16
 [reviewed SDK operations](SCALEWAY_SDK_EXPERIMENTAL.md) come from the
-[pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/billing/v2/billing_sdk.go)
+[pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/billing/v2/billing_sdk.go)
 and corroborating Python declarations. Their status contract is 2xx with
 typed JSON, or empty 2xx for deletes. They require `experimental()`;
 this is not a promotion to GA or evidence of account eligibility.
@@ -150,7 +150,7 @@ identities must differ. Verify the relationship outside this client.
 After calling `partner_access`, all Partner writes also require `accept_commercial_terms()`. Review access grants,
 lock impact, eligibility to unlock, and customer ID changes affecting future
 invoices. Lock and unlock send `{}`. The
-[Partner SDK request](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/partner/v1/partner_sdk.go)
+[Partner SDK request](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/partner/v1/partner_sdk.go)
 and both schema examples supply username, email and password on
 `RequestAdminRole`. The constructor requires all three despite missing
 schema flags. Protect the caller's buffers and expect empty HTTP 204.
@@ -187,6 +187,6 @@ The response must fit caller storage and the 8 MiB control limit; the
 protected JSON reader caps each string at 1 MiB, at most 768 KiB of decoded
 file data. A limit error is not a partial file.
 
-The pinned source inventory is documentation build `v1.9503.0`.
+The pinned source inventory is documentation build `v1.9516.0`.
 Run `cargo test -p cloud-sdk-scaleway --features control --lib control::api::tests::commercial`
 for offline fixtures. No operation in these examples performs a request.

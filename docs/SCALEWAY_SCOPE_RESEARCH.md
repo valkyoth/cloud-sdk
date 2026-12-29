@@ -1,6 +1,6 @@
 # Scaleway Public Scope Research
 
-**Evidence reviewed 2026-12-28.** The [maintainer's decision](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision)
+**Evidence reviewed 2026-12-29.** The [maintainer's decision](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision)
 admits reviewed customer SDK operations as experimental. The sections below
 distinguish that SDK decision from the evidence for direct HTTP support.
 No resource requests, credentials, support contacts or customer tests.
@@ -52,9 +52,9 @@ candidates. A changed digest requires a new comparison, not this allowance.
 ## Baseline And Method
 
 - Read-only [snapshot](../provider-drift/scaleway/inventory.json), observed
-  2026-12-28 14:07:10 UTC, SHA-256
-  `1fc02da4af6f5a39baa81c6c49a3357aa8ce80f0a407811f05ecf7626cf187f8`.
-  [API index](https://www.scaleway.com/en/developers/api) build `v1.9503.0`: 95 sources, 92 catalog entries,
+  2026-12-29 20:05:32 UTC, SHA-256
+  `6bacadc79f49a08e4f7fc5ae7cd2e93418a7ff9c9d8017d770e6bd96b2b0b8f4`.
+  [API index](https://www.scaleway.com/en/developers/api) build `v1.9516.0`: 95 sources, 92 catalog entries,
   91 schemas, 1,544 operation entries. Of these, 76 operations belong to the
   12 unlisted schemas. Counts are discovery, not SDK coverage.
 - Compared with the [September inventory](https://github.com/valkyoth/cloud-sdk/blob/6a2d5a9f080edc2ad71cada5f341ebbca91c59f6/provider-drift/scaleway/inventory.json)
@@ -63,7 +63,7 @@ candidates. A changed digest requires a new comparison, not this allowance.
   [Generative consumption limits v1](https://www.scaleway.com/en/developers/api/generative-apis-consumption-limits/v1/schema.yml)
   moved from unlisted to listed. Reseller disappeared. These are catalog
   observations, not a transfer of the September approval to the new digest.
-- Compared the [official Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/12bf62aead45535f1a6f537530fa84e81b78a2e5/api)
+- Compared the [official Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402/api)
   at the snapshot revision with the schemas. Checked the
   [official documentation sources](https://github.com/scaleway/docs-content/tree/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05)
   (3,068 Markdown/MDX files, including changelogs) for relevant names and
@@ -102,7 +102,7 @@ view. Do not infer equivalence by joining other APIs.
 `ListRoutesWithNexthop`. The [documented CLI](https://www.scaleway.com/en/developers/cli/vpc) exposes `scw vpc route list`
 with next-hop filters. Its [implementation](https://github.com/scaleway/scaleway-cli/blob/2aa90573dab3eab0794f8ade84a37b69f83857fe/internal/namespaces/vpc/v2/vpc_cli.go#L1893)
 and the [Terraform routes data source](https://github.com/scaleway/terraform-provider-scaleway/blob/0bbe1e9edb3cb91b2d9c9658cc2303619b38fecb/internal/services/vpc/routes_data_source.go#L160)
-both use the [exact Go operation](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/vpc/v2/vpc_sdk.go#L3053).
+both use the [exact Go operation](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/vpc/v2/vpc_sdk.go#L3053).
 The listed VPC route CRUD methods do not include an equivalent list.
 The tooling evidence does not establish a separate direct HTTP guarantee.
 Do not invent a list on the regular routes collection.
@@ -133,7 +133,7 @@ alternatives. The excluded SDK console search is not this endpoint.
 [CLI reference](https://www.scaleway.com/en/developers/cli/webhosting)
 documents `scw webhosting control-panel list`. Its
 [implementation](https://github.com/scaleway/scaleway-cli/blob/2aa90573dab3eab0794f8ade84a37b69f83857fe/internal/namespaces/webhosting/v1/webhosting_cli.go#L550) calls the
-[Go operation](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/webhosting/v1/webhosting_sdk.go#L3516) matching the
+[Go operation](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/webhosting/v1/webhosting_sdk.go#L3516) matching the
 [unlisted list schema](https://www.scaleway.com/en/developers/api/webhosting/control-panel/v1/schema.yml).
 The similarly named [SDK change 2808](https://github.com/scaleway/scaleway-sdk-go/pull/2808/files)
 added a field to the **public offer** object, not public status for the
@@ -223,7 +223,7 @@ places the product under **Private Beta**, with selected enrollment; the
 [Containers FAQ](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/pages/serverless-containers/faq.mdx#L195) also points there.
 Public interface visibility and customer eligibility answer different questions.
 
-The [pinned code](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/artifactregistry/v1alpha1/artifactregistry_sdk.go#L925)
+The [pinned code](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/artifactregistry/v1alpha1/artifactregistry_sdk.go#L925)
 contains 18 regional requests under `/artifact-registry/v1alpha1`: 5 registry,
 5 namespace, 3 repository and 5 artifact/tag operations. This is a genuine
 catalog omission, not an alias for Container Registry v1. The
@@ -240,11 +240,11 @@ distribution adapter covers it.
   [Terraform budget resource](https://github.com/scaleway/terraform-provider-scaleway/blob/0bbe1e9edb3cb91b2d9c9658cc2303619b38fecb/docs/resources/billing_budget.md),
   [BillingManager permission](https://www.scaleway.com/en/docs/iam/policies-permissions/permission-sets/)
   and [alert guide](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/pages/billing/finops/use-billing-alerts.mdx) support customer
-  budget management. The [Go client](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/billing/v2/billing_sdk.go#L454)
+  budget management. The [Go client](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/billing/v2/billing_sdk.go#L454)
   uses `/billing/v2`. This is strong evidence for the capability, not a
   published direct HTTP specification for all 11 methods.
 - **5 electronic-address operations.** [Change 3266](https://github.com/scaleway/scaleway-sdk-go/pull/3266)
-  and the [pinned electronic billing client](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/billing/v2/billing_sdk.go#L719)
+  and the [pinned electronic billing client](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/billing/v2/billing_sdk.go#L719)
   establish a distinct `electronic-address` collection. Do not extend
   permissions or support claims for alerts to these operations.
 
@@ -260,7 +260,7 @@ provides separate contracts for both groups, not a public v2 schema.
 (2026-11-23) introduces managed Grafana deployments and a provisioning
 example; [v1.41.0](https://github.com/scaleway/scaleway-sdk-go/releases/tag/v1.41.0)
 (2026-11-30) adds certificate deletion. [CLI v2.66.0](https://github.com/scaleway/scaleway-cli/releases/tag/v2.66.0)
-also enables DataViz. The [pinned client](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/dataviz/v1alpha1/dataviz_sdk.go#L1027)
+also enables DataViz. The [pinned client](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/dataviz/v1alpha1/dataviz_sdk.go#L1027)
 has 19 regional requests for deployments, versions, node types, endpoints,
 users and certificates. This is not just access to a Cockpit dashboard.
 Keep this SDK projection separate from the 42 listed Cockpit v1 control
@@ -270,10 +270,10 @@ does not establish eligibility for the other.
 ### 16. Resource v1
 
 **Shared model, not an omitted service at this revision.** The entire
-[generated file](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/resource/v1/resource_sdk.go#L41) defines
+[generated file](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/resource/v1/resource_sdk.go#L41) defines
 `ResourceType`, its values and conversion helpers. No request path, service
-client or HTTP method is defined. The [Audit Trail import](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/audit_trail/v1alpha1/audit_trail_sdk.go#L17)
-and [typed resource field](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/audit_trail/v1alpha1/audit_trail_sdk.go#L1784)
+client or HTTP method is defined. The [Audit Trail import](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/audit_trail/v1alpha1/audit_trail_sdk.go#L17)
+and [typed resource field](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/audit_trail/v1alpha1/audit_trail_sdk.go#L1784)
 identify the consumer. Associate enum review with Audit Trail v1alpha1.
 [Search v1alpha1](https://www.scaleway.com/en/developers/api/search/v1alpha1/schema.yml) is the separately
 cataloged resource search interface. This is evidence about the package,
@@ -284,7 +284,7 @@ not proof that no resource service can exist in the future.
 **Experimental, 12 global requests.**
 [Go SDK v1.40.0](https://github.com/scaleway/scaleway-sdk-go/releases/tag/v1.40.0)
 introduces VPS management and shows server listing. The
-[pinned client](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/vps/v1/vps_sdk.go#L505) contains 12 global requests under
+[pinned client](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/vps/v1/vps_sdk.go#L505) contains 12 global requests under
 `/vps/v1` for servers, lifecycle, offers, OS and locations.
 The [Dedibox VPS FAQ](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/pages/dedibox-vps/faq.mdx#L112) documents management
 through the Dedibox console. A commercial VPS product and an SDK example
@@ -324,17 +324,17 @@ The 208 comprise the 65 requests above and **143 more in cataloged families**:
 
 | Family and source | Count | Reviewed disposition |
 | --- | ---: | --- |
-| [Load Balancer v1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/lb/v1/lb_sdk.go#L7119) | 54 | 53 regional methods are superseded: the [2023-05-22 notice](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/changelog/may2023/2023-05-22-load-balancers-deprecated-regional-api-is-deprecated.mdx) directs clients to the zoned API. The separate [zoned IPAM transfer](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/lb/v1/lb_sdk.go#L5394) is experimental (C36), not a regional fallback. |
-| [Dedibox v1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/dedibox/v1/dedibox_sdk.go#L7787) | 53 | Experimental (C39-40): 38 RPN, RPN-SAN and RPN-group requests, 8 IPv6, 6 invoice/refund and 1 order-eligibility check. Check linked-account eligibility; the [listed server API](https://www.scaleway.com/en/developers/api/dedibox/v1/schema.yml) does not cover these groups. |
-| [Edge Services v1beta1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/edge_services/v1beta1/edge_services_sdk.go#L3269) | 12 | Experimental (C34): stage lookups, VPC endpoints and validation helpers. |
-| [IAM v1alpha1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/iam/v1alpha1/iam_sdk.go#L4721) | 7 | Experimental SAML parsing (C16); exclude JWT issuance and five WebAuthn methods. These seven are distinct from the 14 unlisted IAM operations. |
-| [Instance v1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v1/instance_sdk.go#L4708) and [v2alpha1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/instance/v2alpha1/instance_sdk.go#L4806) | 3 + 1 | Unexported server setter and two block migration requests ([documentation hidden](https://github.com/scaleway/scaleway-sdk-go/pull/2058)); separately, Spot start is explicitly documented in [CLI v2.69.0](https://github.com/scaleway/scaleway-cli/releases/tag/v2.69.0). Exclude the setter; migration (C19) and Spot start (C20) are experimental. |
-| [Jobs v1alpha1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/jobs/v1alpha1/jobs_sdk.go#L1191) and [v1alpha2](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/jobs/v1alpha2/jobs_sdk.go#L1732) | 2 + 2 | Exclude resource and limit discovery in both versions: console-only methods. |
-| [Secret Manager v1beta1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/secret/v1beta1/secret_sdk.go#L1315) | 3 | Experimental browse, tag and type listings; distinct from ordinary secret listing. |
-| [Domain v2beta1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/domain/v2beta1/domain_sdk.go#L5773) | 2 | Exclude `GetServiceInfo` and `SearchAvailableDomainsConsole`. Neither is the listed registrar search or the unlisted suggestions path. |
-| [Kubernetes v1](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/k8s/v1/k8s_sdk.go#L3488) | 2 | Exclude both node-installer methods: metadata and external-node authentication. |
-| [Autoscaling v1alpha2](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/autoscaling/v1alpha2/autoscaling_sdk.go#L1215) | 1 | `ListLogs` is experimental (C20) and deprecated in Go. Deprecation alone does not establish removal. |
-| [VPC v2](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/vpc/v2/vpc_sdk.go#L2219) | 1 | Experimental legacy custom route propagation (C31). [Terraform's VPC reference](https://github.com/scaleway/terraform-provider-scaleway/blob/0bbe1e9edb3cb91b2d9c9658cc2303619b38fecb/docs/resources/vpc.md#L29) deprecates the setting for new VPCs. The [routing guide](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/pages/vpc/reference-content/understanding-routing.mdx#L77) distinguishes VPCs already using routing before 2025-07-01. |
+| [Load Balancer v1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/lb/v1/lb_sdk.go#L7128) | 54 | 53 regional methods are superseded: the [2023-05-22 notice](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/changelog/may2023/2023-05-22-load-balancers-deprecated-regional-api-is-deprecated.mdx) directs clients to the zoned API. The separate [zoned IPAM transfer](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/lb/v1/lb_sdk.go#L5403) is experimental (C36), not a regional fallback. |
+| [Dedibox v1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/dedibox/v1/dedibox_sdk.go#L7787) | 53 | Experimental (C39-40): 38 RPN, RPN-SAN and RPN-group requests, 8 IPv6, 6 invoice/refund and 1 order-eligibility check. Check linked-account eligibility; the [listed server API](https://www.scaleway.com/en/developers/api/dedibox/v1/schema.yml) does not cover these groups. |
+| [Edge Services v1beta1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/edge_services/v1beta1/edge_services_sdk.go#L3269) | 12 | Experimental (C34): stage lookups, VPC endpoints and validation helpers. |
+| [IAM v1alpha1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/iam/v1alpha1/iam_sdk.go#L4721) | 7 | Experimental SAML parsing (C16); exclude JWT issuance and five WebAuthn methods. These seven are distinct from the 14 unlisted IAM operations. |
+| [Instance v1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v1/instance_sdk.go#L4708) and [v2alpha1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/instance/v2alpha1/instance_sdk.go#L4874) | 3 + 1 | Unexported server setter and two block migration requests ([documentation hidden](https://github.com/scaleway/scaleway-sdk-go/pull/2058)); separately, Spot start is explicitly documented in [CLI v2.69.0](https://github.com/scaleway/scaleway-cli/releases/tag/v2.69.0). Exclude the setter; migration (C19) and Spot start (C20) are experimental. |
+| [Jobs v1alpha1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/jobs/v1alpha1/jobs_sdk.go#L1191) and [v1alpha2](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/jobs/v1alpha2/jobs_sdk.go#L1732) | 2 + 2 | Exclude resource and limit discovery in both versions: console-only methods. |
+| [Secret Manager v1beta1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/secret/v1beta1/secret_sdk.go#L1315) | 3 | Experimental browse, tag and type listings; distinct from ordinary secret listing. |
+| [Domain v2beta1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/domain/v2beta1/domain_sdk.go#L5773) | 2 | Exclude `GetServiceInfo` and `SearchAvailableDomainsConsole`. Neither is the listed registrar search or the unlisted suggestions path. |
+| [Kubernetes v1](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/k8s/v1/k8s_sdk.go#L3488) | 2 | Exclude both node-installer methods: metadata and external-node authentication. |
+| [Autoscaling v1alpha2](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/autoscaling/v1alpha2/autoscaling_sdk.go#L1215) | 1 | `ListLogs` is experimental (C20) and deprecated in Go. Deprecation alone does not establish removal. |
+| [VPC v2](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/vpc/v2/vpc_sdk.go#L2219) | 1 | Experimental legacy custom route propagation (C31). [Terraform's VPC reference](https://github.com/scaleway/terraform-provider-scaleway/blob/0bbe1e9edb3cb91b2d9c9658cc2303619b38fecb/docs/resources/vpc.md#L29) deprecates the setting for new VPCs. The [routing guide](https://github.com/scaleway/docs-content/blob/b5c6a0d6b28a29e6566eed11a6d0ac1f0e9e4f05/pages/vpc/reference-content/understanding-routing.mdx#L77) distinguishes VPCs already using routing before 2025-07-01. |
 
 Of the 143, exclude 53 regional methods. The [route review](../provider-drift/scaleway/experimental/review.md)
 admits 75 of the remaining 90 as experimental and excludes 15. The other
@@ -378,7 +378,7 @@ distinct HTTP operations:
 The [pinned IAM v1alpha1 schema](https://www.scaleway.com/en/developers/api/iam/v1alpha1/schema.yml)
 (SHA-256 `6d680cf8cccad34dd869519db0855ce4c8ac5e993771b1132285522fb75f28d6`,
 lines 208-213, 473-484, 1771-1825, 3621-3670 and 4713-4864) and
-[Go management client](https://github.com/scaleway/scaleway-sdk-go/blob/12bf62aead45535f1a6f537530fa84e81b78a2e5/api/iam/v1alpha1/iam_sdk.go#L5227)
+[Go management client](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/iam/v1alpha1/iam_sdk.go#L5227)
 support a different set of seven operations, already in [C16](SCALEWAY_IAM_SECURITY.md):
 `GetOrganizationScim`, `EnableOrganizationScim`, `DeleteScim`,
 `ListScimTokens`, `GetScimToken`, `CreateScimToken` and `DeleteScimToken`.

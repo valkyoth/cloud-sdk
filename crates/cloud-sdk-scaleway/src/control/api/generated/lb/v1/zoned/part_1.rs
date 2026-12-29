@@ -44,7 +44,7 @@ sdk::define::model! { ListBackends, "List the backends of a given Load Balancer 
 }
 sdk::define::constructor! { ListBackends, request; lb_id: sdk::Text = LB_ID }
 
-// lb/v1/ZonedApi/ListBackends 7902f15191d62381db334231a856a7be85856d010ea3603f246be11c8fb7742f
+// lb/v1/ZonedApi/ListBackends 6455bffd4e5abab14ca2f4020634ff42d28dbb456612907d9f333e4ec972f60a
 sdk::define::operation! { ListBackends => super::ListBackendsResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/ListBackends", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_list_backends"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -70,7 +70,7 @@ sdk::define::model! { ListCertificates, "List all SSL/TLS certificates on a give
 }
 sdk::define::constructor! { ListCertificates, request; lb_id: sdk::Text = LB_ID }
 
-// lb/v1/ZonedApi/ListCertificates 02a7a43b7a22fda35bb2d41b93d9798668237d4430a70ae1a853d911b6175ed4
+// lb/v1/ZonedApi/ListCertificates 94e972cd5200d7b666072a2f8d1265d96763851048e4f333423ffb7cef14ccb7
 sdk::define::operation! { ListCertificates => super::ListCertificatesResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/ListCertificates", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_list_certificates"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -96,7 +96,7 @@ sdk::define::model! { ListFrontends, "List frontends of a given Load Balancer (R
 }
 sdk::define::constructor! { ListFrontends, request; lb_id: sdk::Text = LB_ID }
 
-// lb/v1/ZonedApi/ListFrontends 869fd4e70c2eaf1d23f04b5dda7fe8d65f6fab95043e58ab12f72037a7091b82
+// lb/v1/ZonedApi/ListFrontends 165e3b4ab3a7149a0069b81cbe54c8eef4d1410831299a1d52f9cdcac986793b
 sdk::define::operation! { ListFrontends => super::ListFrontendsResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/ListFrontends", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_list_frontends"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -121,7 +121,7 @@ sdk::define::model! { ListLbPrivateNetworks, "List Private Networks attached to 
 }
 sdk::define::constructor! { ListLbPrivateNetworks, request; lb_id: sdk::Text = LB_ID }
 
-// lb/v1/ZonedApi/ListLbPrivateNetworks d9bc1d89725cdcb86929d62913a6927eb3dbfdce4e0a2804518ff7ea5ec54c1d
+// lb/v1/ZonedApi/ListLbPrivateNetworks 2c5e874082d9c31da41000da55f6193a16304376f573531c55bd7a8085539ee2
 sdk::define::operation! { ListLbPrivateNetworks => super::ListLbPrivateNetworksResponse, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/ListLbPrivateNetworks", owner: 35, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_list_lb_private_networks"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -144,6 +144,7 @@ sdk::define::model! { PrivateNetwork, "scaleway.lb.v1.PrivateNetwork", &[], &[&[
     STATIC_CONFIG: sdk::Object<super::PrivateNetworkStaticConfig> = ("static_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::PrivateNetworkStaticConfig as sdk::schema::Sealed>::definition)) }, "Body static_config. Object containing an array of a local IP address for the Load Balancer on this Private Network.");
     DHCP_CONFIG: sdk::Object<super::PrivateNetworkDHCPConfig> = ("dhcp_config", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Object(<super::PrivateNetworkDHCPConfig as sdk::schema::Sealed>::definition)) }, "Body dhcp_config. Object containing DHCP-assigned IP addresses.");
     PRIVATE_NETWORK_ID: sdk::Text = ("private_network_id", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body private_network_id. Private Network ID.");
+    PRIVATE_NETWORK_SRN: sdk::Text = ("private_network_srn", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body private_network_srn. The SRN of the Private Network.");
     STATUS: sdk::Text = ("status", Body, false, sdk::Rule { choices: &["unknown","ready","pending","error"], ..sdk::Rule::new(sdk::schema::Kind::String) }, "Body status. Status of Private Network connection.");
     CREATED_AT: sdk::Text = ("created_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body created_at. Date on which the Private Network was created. (RFC 3339 format)");
     UPDATED_AT: sdk::Text = ("updated_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body updated_at. Date on which the PN was last updated. (RFC 3339 format)");
@@ -336,7 +337,7 @@ sdk::define::model! { UpdateAcl, "Update an ACL (Destructive).", &[], &[], false
 }
 sdk::define::constructor! { UpdateAcl, request; acl_id: sdk::Text = ACL_ID, name: sdk::Text = NAME, action: sdk::Object<super::AclActionInput> = ACTION, match_: sdk::Object<super::AclMatchInput> = MATCH_, index: i32 = INDEX }
 
-// lb/v1/ZonedApi/UpdateAcl aff3a94476a395e673d38c7b288fbf88b3ac9feb8f1af6d01d205a974eaef419
+// lb/v1/ZonedApi/UpdateAcl 79c9a504ee2e8fa1a39c576e143f61386160ff32e383b3921fa1357fc96b8841
 sdk::define::operation! { UpdateAcl => super::Acl, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/UpdateAcl", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_acl"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
@@ -390,7 +391,7 @@ sdk::define::model! { UpdateBackend, "Update a backend of a given Load Balancer 
 }
 sdk::define::constructor! { UpdateBackend, request; backend_id: sdk::Text = BACKEND_ID, name: sdk::Text = NAME, forward_protocol: sdk::Text = FORWARD_PROTOCOL, forward_port: i32 = FORWARD_PORT, forward_port_algorithm: sdk::Text = FORWARD_PORT_ALGORITHM, sticky_sessions: sdk::Text = STICKY_SESSIONS }
 
-// lb/v1/ZonedApi/UpdateBackend c21a3458986915cde5c7427217a478d8eec3debae65bc839d2d55fa6b5b295aa
+// lb/v1/ZonedApi/UpdateBackend 45c46e3723f6d26f496f4804243f9cf228e9b303e3a1d8c8e6657585193410fd
 sdk::define::operation! { UpdateBackend => super::Backend, sdk::schema::Spec {
     key: "lb/v1/ZonedApi/UpdateBackend", owner: 36, operation: cloud_sdk::operation_id!("lb_v1_zoned_api_update_backend"),
     service: cloud_sdk::service_id!("lb"), version: sdk::ApiVersion::V1,
