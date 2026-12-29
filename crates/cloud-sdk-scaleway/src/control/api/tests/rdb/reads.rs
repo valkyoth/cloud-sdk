@@ -111,6 +111,31 @@ fn public_catalog() -> Case<'static> {
     }
 }
 
+#[test]
+fn optional_page_is_omitted_not_sent_as_json_null() -> Result<()> {
+    let cx = Case {
+        locality: Locality::Regional(Region::NlAms),
+        ..public_catalog()
+    };
+    let client = cx.client::<ListNodeTypes>(&[]);
+    let request = ListNodeTypes::request(false)?;
+    client
+        .prepare(&request, cx.intent)?
+        .inspect(|_, target, body| {
+            assert_eq!(
+                target,
+                "/rdb/v1/regions/nl-ams/node-types?include_disabled_types=false"
+            );
+            assert!(body.is_none());
+        })?;
+    assert_eq!(
+        request.with_null(ListNodeTypes::PAGE).err(),
+        Some(ContractError::Value)
+    );
+    assert!(!ListNodeTypes::PAGE.nullable());
+    Ok(())
+}
+
 fn public_node_constraints() -> Result<()> {
     let response = public_catalog().exchange(
         ListNodeTypes::request(false)?.with(ListNodeTypes::PAGE_SIZE, 3)?,

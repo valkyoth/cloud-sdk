@@ -74,6 +74,16 @@ fn catalogs_use_header_counts_even_for_dynamic_maps() -> Result<()> {
         &format!("{path}/servers?page=1"),
         r#"{"servers":{"DEV1-S":{"ncpus":2,"ram":"2147483648","gpu":null,"hourly_price":0.012}}}"#,
     )?;
+    let availability = cx.header_page(
+        GetServerTypesAvailability::request()?,
+        &format!("{path}/servers/availability"),
+        r#"{"servers":{"DEV1-S":{"availability":"available"}}}"#,
+    )?;
+    let by_name = availability
+        .data()?
+        .get(GetServerTypesAvailabilityResponse::SERVERS)?
+        .required()?;
+    assert!(matches!(by_name.get("dev1-s")?, Presence::Absent));
     types
         .data()?
         .get(ListServersTypesResponse::SERVERS)?
@@ -81,13 +91,15 @@ fn catalogs_use_header_counts_even_for_dynamic_maps() -> Result<()> {
         .visit(|label, typ| {
             assert_eq!(label, "DEV1-S");
             assert_eq!(typ.get(ServerType::NCPUS)?.required()?, 2);
+            let stock = by_name.get(label)?.required()?;
+            assert!(
+                stock
+                    .get(GetServerTypesAvailabilityResponseAvailability::AVAILABILITY)?
+                    .required()?
+                    .inspect(|value| value == "available")?
+            );
             Ok(())
         })?;
-    let _ = cx.header_page(
-        GetServerTypesAvailability::request()?,
-        &format!("{path}/servers/availability"),
-        r#"{"servers":{"DEV1-S":{"availability":"available"}}}"#,
-    )?;
     let _ = cx.header_page(
         ListVolumesTypes::request()?,
         &format!("{path}/volumes"),

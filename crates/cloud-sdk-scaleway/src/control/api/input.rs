@@ -87,7 +87,7 @@ impl<'a, M: Model> Record<'a, M> {
 
     /// Write an explicit JSON null, not an empty string, zero, false or absent field.
     pub fn with_null<T: DataType>(self, field: Field<M, T>) -> Result<Self> {
-        if field.member.location != schema::Location::Body || !field.member.rule.nullable {
+        if !field.nullable() {
             return Err(ContractError::Value);
         }
         self.assign(field.member, Part::Null)

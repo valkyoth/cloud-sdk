@@ -38,6 +38,15 @@ pub struct Field<M: Model, T: DataType> {
     marker: PhantomData<fn() -> (M, T)>,
 }
 
+// Only the schema reference is copied, not the model or its field value.
+impl<M: Model, T: DataType> Copy for Field<M, T> {}
+
+impl<M: Model, T: DataType> Clone for Field<M, T> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
 impl<M: Model, T: DataType> Field<M, T> {
     pub(super) const fn new(member: &'static Member) -> Self {
         Self {
@@ -52,16 +61,21 @@ impl<M: Model, T: DataType> Field<M, T> {
         self.member.name
     }
 
-    /// True if the operation accepts an explicit null at this position.
+    /// True for a nullable JSON member. Omit an unset query parameter instead.
     #[must_use]
     pub const fn nullable(&self) -> bool {
-        self.member.rule.nullable
+        matches!(self.member.location, schema::Location::Body) && self.member.rule.nullable
     }
 
-    /// Enumerated request spellings; an empty slice means no enum restriction.
+    /// Enumerated spellings for a scalar, array item or dictionary value.
+    /// An empty slice means the schema specifies no enum restriction.
     #[must_use]
     pub const fn choices(&self) -> &'static [&'static str] {
-        self.member.rule.choices
+        let mut rule = &self.member.rule;
+        while let schema::Kind::List(item) | schema::Kind::Map(item) = rule.kind {
+            rule = item;
+        }
+        rule.choices
     }
 }
 

@@ -1,6 +1,6 @@
 use super::super::account::v3::{contract::*, project::*};
 use super::super::annotations::v1::api::*;
-use super::super::search::v1alpha1::api::SearchResources;
+use super::super::search::v1alpha1::api::{Resource, SearchResources, SearchResourcesResponse};
 use super::*;
 use alloc::format;
 
@@ -280,13 +280,57 @@ fn annotations_bind_keys_values_and_target_resource() -> Result<()> {
     Ok(())
 }
 
+fn resource_text(
+    response: &ControlResponse<SearchResources>,
+    field: Field<Resource, Text>,
+) -> Result<impl ExactSizeIterator<Item = Result<Observed<'_>>>> {
+    Ok(response
+        .data()?
+        .get(SearchResourcesResponse::RESOURCES)?
+        .required()?
+        .iter()
+        .map(move |item| item?.get(field)?.required()))
+}
+
 #[test]
 fn search_escapes_filters_and_binds_the_page() -> Result<()> {
-    let result=project_case().exchange(
-        SearchResources::request("q &%?",ORG)?.with(SearchResources::PROJECT_IDS,&[PROJECT])?,
-        Method::Get,&format!("/search/v1alpha1/resources?query=q%20%26%25%3F&organization_id={ORG}&project_ids={PROJECT}"),
-        None,&format!(r#"{{"resources":[{{"id":"{PROJECT}","organization_id":"{ORG}","project_id":"{PROJECT}"}}],"next_page_token":"next"}}"#));
-    assert_eq!(result.page().map(Page::count), Some(1));
+    let selected = ["sbs_volume", "k8s_cluster"];
+    let request = SearchResources::request("q &%?", ORG)?
+        .with(SearchResources::PROJECT_IDS, &[PROJECT])?
+        .with(SearchResources::TYPES, &selected)?
+        .with(SearchResources::LOCALITIES, &["nl-ams-1", "nl-ams"])?;
+    let path = format!(
+        "/search/v1alpha1/resources?query=q%20%26%25%3F&organization_id={ORG}&project_ids={PROJECT}\
+         &types=sbs_volume&types=k8s_cluster&localities=nl-ams-1&localities=nl-ams"
+    );
+    let payload = format!(
+        r#"{{"resources":[
+            {{"id":"33333333-3333-4333-8333-333333333333","name":"disk","organization_id":"{ORG}",
+              "project_id":"{PROJECT}","type":"sbs_volume","zone":"nl-ams-1",
+              "created_at":"2026-10-09T11:54:21.593179Z","updated_at":"2026-10-09T11:54:22.438089Z"}},
+            {{"id":"44444444-4444-4444-8444-444444444444","name":"cluster","organization_id":"{ORG}",
+              "project_id":"{PROJECT}","type":"k8s_cluster","region":"nl-ams"}}
+        ],"next_page_token":""}}"#
+    );
+    let result = project_case().exchange(request, Method::Get, &path, None, &payload);
+    assert_eq!(result.page().map(Page::count), Some(2));
+    let types = resource_text(&result, Resource::TYPE_)?;
+    assert_eq!(types.len(), selected.len());
+    for (kind, expected) in types.zip(selected) {
+        assert!(kind?.inspect(|value| value == expected)?);
+    }
+    Ok(())
+}
+
+#[test]
+fn search_filter_choices_describe_each_item() -> Result<()> {
+    let types = SearchResources::TYPES.choices();
+    assert_eq!(types, Resource::TYPE_.choices());
+    assert!(types.contains(&"sbs_volume"));
+    assert!(SearchResources::LOCALITIES.choices().is_empty());
+    let invalid = SearchResources::request("node", ORG)?
+        .with(SearchResources::TYPES, &["sbs_volume", "not_a_type"])?;
+    account_case().rejects(&invalid, ContractError::Value);
     Ok(())
 }
 

@@ -75,11 +75,15 @@ impl<'a, M: Model> View<'a, M> {
 
     /// Access one typed field, preserving missing and null as distinct states.
     pub fn get<T: DataType>(&self, field: Field<M, T>) -> Result<Presence<T::Output<'a>>> {
-        match self.data.get(field.name())? {
-            None => Ok(Presence::Absent),
-            Some(v) if v.kind() == Kind::Null => Ok(Presence::Null),
-            Some(v) => T::observe(fields::Checked(()), v).map(Presence::Value),
-        }
+        lookup::<T>(self.data, field.name())
+    }
+}
+
+fn lookup<'a, T: DataType>(data: &'a Value, key: &str) -> Result<Presence<T::Output<'a>>> {
+    match data.get(key)? {
+        None => Ok(Presence::Absent),
+        Some(v) if v.kind() == Kind::Null => Ok(Presence::Null),
+        Some(v) => T::observe(fields::Checked(()), v).map(Presence::Value),
     }
 }
 
@@ -104,7 +108,7 @@ impl<'a, T: DataType> List<'a, T> {
     }
 
     /// Iterate over the checked values without allocating a second copy.
-    pub fn iter(&self) -> impl ExactSizeIterator<Item = Result<T::Output<'a>>> {
+    pub fn iter(&self) -> impl ExactSizeIterator<Item = Result<T::Output<'a>>> + use<'a, T> {
         self.0
             .iter()
             .map(|item| T::observe(fields::Checked(()), item))
@@ -121,6 +125,13 @@ impl<'a, T: DataType> Entries<'a, T> {
         }
         Ok(Self(data, PhantomData))
     }
+
+    /// Look up an exact key without copying it or the value. As with
+    /// [`View::get`], a missing key is distinct from an explicit null.
+    pub fn get(&self, key: &str) -> Result<Presence<T::Output<'a>>> {
+        lookup::<T>(self.0, key)
+    }
+
     /// Visit every key and value in order, preserving scoped key access and errors.
     pub fn visit(&self, mut read: impl FnMut(&str, T::Output<'a>) -> Result<()>) -> Result<()> {
         visit(self.0, |name, value| {
