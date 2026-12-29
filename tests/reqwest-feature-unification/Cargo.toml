@@ -10,6 +10,6 @@ publish = false
 [dependencies]
 cloud-sdk = { path = "../../crates/cloud-sdk", version = "=1.2.0" }
 cloud-sdk-reqwest = { path = "../../crates/cloud-sdk-reqwest", version = "=1.2.0", features = ["async-rustls", "blocking-rustls", "blocking-rustls-webpki-roots"] }
-reqwest = { version = "=0.13.5", default-features = false, features = ["hickory-dns", "http2"] }
+reqwest = { version = "=0.13.6", default-features = false, features = ["hickory-dns", "http2"] }
 rustls = { version = "=0.23.49", default-features = false, features = ["std"] }
 tokio = { version = "=1.55.1", default-features = false, features = ["rt"] }

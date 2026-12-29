@@ -12,6 +12,7 @@ import tomllib
 from check_release_provenance import PACKAGE_PATCHES
 
 ROOT = Path(__file__).resolve().parents[1]
+LICENSES = ("LICENSE-MIT", "LICENSE-APACHE")
 
 
 def inspect(path, prefix):
@@ -25,8 +26,15 @@ def inspect(path, prefix):
             if any(part in {".git", ".env", "PENTEST.md", "target"}
                    or part.endswith((".token", ".secret", ".key")) for part in parts):
                 raise ValueError("private or generated package member")
+            if len(parts) == 2 and parts[1] in LICENSES:
+                expected = (ROOT / parts[1]).read_bytes()
+                if member.size != len(expected):
+                    raise ValueError(f"incorrect license size: {parts[1]}")
+                with archive.extractfile(member) as content:
+                    if content.read(len(expected)) != expected:
+                        raise ValueError(f"incorrect license text: {parts[1]}")
             names.add(member.name)
-    for required in ("Cargo.toml", "Cargo.lock", "README.md", "src/lib.rs"):
+    for required in ("Cargo.toml", "Cargo.lock", "README.md", "src/lib.rs", *LICENSES):
         if f"{prefix}/{required}" not in names:
             raise ValueError(f"missing package member: {required}")
     return names

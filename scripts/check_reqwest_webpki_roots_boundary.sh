@@ -9,7 +9,7 @@ roots_tree="$(
 )"
 
 for dependency in \
-    'reqwest v0.13.5' \
+    'reqwest v0.13.6' \
     'rustls v0.23.49' \
     'aws-lc-rs v1.20.0' \
     'aws-lc-sys v0.48.0' \

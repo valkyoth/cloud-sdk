@@ -1,6 +1,8 @@
 [package]
 name = "cloud-sdk-hetzner"
-description = "no_std-first Hetzner provider crate for cloud-sdk."
+description = "Typed Hetzner Cloud, DNS and Robot APIs for Rust, with opt-in blocking and async clients."
+keywords = ["hetzner", "robot", "dns", "cloud", "sdk"]
+categories = ["api-bindings", "no-std"]
 version = "1.2.0"
 edition.workspace = true
 rust-version.workspace = true

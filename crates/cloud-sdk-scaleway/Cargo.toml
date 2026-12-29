@@ -1,7 +1,9 @@
 [package]
 name = "cloud-sdk-scaleway"
 version = "1.2.0"
-description = "Typed, no_std-first Scaleway APIs for cloud-sdk."
+description = "Typed Scaleway APIs for Rust, including compute, storage, messaging, observability and AI."
+keywords = ["scaleway", "cloud", "object-storage", "compute", "sdk"]
+categories = ["api-bindings", "no-std"]
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

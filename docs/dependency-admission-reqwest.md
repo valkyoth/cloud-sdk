@@ -6,20 +6,20 @@ and `cloud-sdk-reqwest/async-rustls`,
 with reqwest default features disabled. The internal `fuzzing` feature aliases
 `blocking-rustls` only for the isolated fuzz workspace.
 
-Checked: 2026-12-28 for maintenance pins; prior admissions below retain their review dates.
+Checked: 2026-12-29 for maintenance pins; prior admissions below retain their review dates.
 
 ## Decision
 
 | Crate | Version | Role | Default features |
 | --- | --- | --- | --- |
-| `reqwest` | `0.13.5` | blocking/async HTTP client and URL/header types | disabled |
+| `reqwest` | `0.13.6` | URL and HTTP header types used by the transport | disabled |
 | `base64-ng` | `2.1.4` | bounded RFC 4648 Basic authorization encoding | disabled |
 | `bytes` | `1.12.2` | sanitized owned async request-body handoff | disabled |
 | `http` | `1.6.0` | raw request and response-head representation | disabled |
 | `http-body-util` | `0.1.5` | raw body ownership and response-frame access | disabled |
 | `hyper` | `1.13.1` | bounded raw HTTP/1 implementation | disabled |
 | `hyper-rustls` | `0.27.11` | raw rustls HTTPS connector | disabled |
-| `hyper-util` | `0.1.22` | raw client, connector, and Tokio adapters | disabled |
+| `hyper-util` | `0.1.23` | raw client, connector, and Tokio adapters | disabled |
 | `tokio` | `1.55.1` | opt-in reqwest and raw executor runtime | disabled |
 | `url` | `2.5.9` | authority-preserving endpoint parsing | transitive |
 | `rustls` | `0.23.49` | TLS implementation | transitive |
@@ -62,7 +62,16 @@ trees. The original v0.24 admission is recorded in
 archive checksums and update evidence are recorded in
 [`DEPENDENCY_REVIEW.md#v111`](DEPENDENCY_REVIEW.md#v111).
 
-The version review used the reqwest 0.13.5 crate metadata, feature list, API
+The [reqwest 0.13.6](https://github.com/seanmonstar/reqwest/releases/tag/v0.13.6)
+and [hyper-util 0.1.23](https://docs.rs/crate/hyper-util/0.1.23/source/CHANGELOG.md)
+patches require Rust 1.85 and retain their previous licenses and SDK feature
+selections. The three affected lockfiles also move to tower-http 0.7.1 (MIT,
+Rust 1.65), reusing the existing percent-encoding package. The SDK sends
+requests through its own Hyper HTTP/1 engine; reqwest's transitive
+follow-redirect middleware does not handle these requests. No new defaults,
+redirects, proxy settings or automatic retries are enabled.
+
+The earlier 0.13.5 review used the crate metadata, feature list, API
 documentation, and upstream source:
 
 - <https://crates.io/crates/reqwest/0.13.5>

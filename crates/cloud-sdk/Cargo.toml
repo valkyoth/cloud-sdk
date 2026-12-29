@@ -1,6 +1,8 @@
 [package]
 name = "cloud-sdk"
-description = "no_std-first provider-neutral cloud SDK foundations."
+description = "Provider-neutral Rust SDK foundations for bounded requests, transports, pagination and retries."
+keywords = ["cloud", "sdk", "no-std", "transport", "pagination"]
+categories = ["no-std", "no-std::no-alloc"]
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

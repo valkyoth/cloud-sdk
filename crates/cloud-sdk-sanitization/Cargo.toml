@@ -1,6 +1,8 @@
 [package]
 name = "cloud-sdk-sanitization"
-description = "Provider-neutral mandatory cleanup and secret-sanitization boundary for cloud-sdk."
+description = "Secret buffers, scoped access and cleanup for cloud-sdk, with no_std support."
+keywords = ["cloud", "sanitization", "secrets", "buffers", "no-std"]
+categories = ["no-std", "no-std::no-alloc"]
 version = "1.2.0"
 edition.workspace = true
 rust-version.workspace = true

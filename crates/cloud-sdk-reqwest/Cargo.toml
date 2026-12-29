@@ -1,6 +1,8 @@
 [package]
 name = "cloud-sdk-reqwest"
-description = "Optional provider-neutral reqwest transport boundary for cloud-sdk."
+description = "Opt-in blocking and async HTTP transports for cloud-sdk using Hyper, Tokio, rustls and reqwest types."
+keywords = ["cloud", "http", "rustls", "reqwest", "transport"]
+categories = ["web-programming::http-client", "asynchronous"]
 version = "1.2.0"
 edition.workspace = true
 rust-version.workspace = true

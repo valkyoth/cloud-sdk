@@ -1,6 +1,8 @@
 [package]
 name = "cloud-sdk-cratesio"
-description = "no_std-first crates.io provider crate for cloud-sdk."
+description = "Typed crates.io and Cargo registry APIs for Rust, from crate discovery to publishing."
+keywords = ["crates-io", "cargo", "registry", "publishing", "sdk"]
+categories = ["api-bindings", "development-tools", "no-std"]
 version = "1.2.0"
 build = false
 autolib = false

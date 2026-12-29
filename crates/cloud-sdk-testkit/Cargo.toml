@@ -1,6 +1,8 @@
 [package]
 name = "cloud-sdk-testkit"
-description = "Provider-neutral mock transport and fixture boundary for cloud-sdk."
+description = "Offline mock transports, request recording and streaming fixtures for testing cloud-sdk clients."
+keywords = ["cloud", "testing", "mock", "fixtures", "no-std"]
+categories = ["development-tools::testing", "no-std"]
 version = "1.2.0"
 edition.workspace = true
 rust-version.workspace = true

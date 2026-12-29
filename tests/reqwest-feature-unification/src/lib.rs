@@ -1,5 +1,16 @@
 #![forbid(unsafe_code)]
 
+// Check the downstream traits even when Cargo only builds this fixture.
+const _: fn() = || {
+    use cloud_sdk::transport::{AsyncRawHttpExecutor, BlockingRawHttpExecutor};
+    use cloud_sdk_reqwest::{asynchronous::RawAsyncClient, blocking::RawBlockingClient};
+
+    fn blocking<T: BlockingRawHttpExecutor + Clone + Send + Sync>() {}
+    fn asynchronous<T: AsyncRawHttpExecutor + Clone + Send + Sync>() {}
+    blocking::<RawBlockingClient>();
+    asynchronous::<RawAsyncClient>();
+};
+
 #[cfg(test)]
 mod tests {
     use std::time::Duration;

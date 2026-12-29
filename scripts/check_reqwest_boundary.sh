@@ -47,8 +47,8 @@ for dependency in \
     'http-body-util v0.1.5' \
     'hyper v1.13.1' \
     'hyper-rustls v0.27.11' \
-    'hyper-util v0.1.22' \
-    'reqwest v0.13.5' \
+    'hyper-util v0.1.23' \
+    'reqwest v0.13.6' \
     'cloud-sdk-sanitization v1.2.0' \
     'sanitization v2.2.2' \
     'rustls v0.23.49'; do
@@ -72,8 +72,8 @@ for dependency in \
     'http-body-util v0.1.5' \
     'hyper v1.13.1' \
     'hyper-rustls v0.27.11' \
-    'hyper-util v0.1.22' \
-    'reqwest v0.13.5' \
+    'hyper-util v0.1.23' \
+    'reqwest v0.13.6' \
     'tokio v1.55.1' \
     'cloud-sdk-sanitization v1.2.0' \
     'sanitization v2.2.2' \

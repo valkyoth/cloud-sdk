@@ -1,21 +1,21 @@
 {
   "SPDXID": "SPDXRef-DOCUMENT",
   "creationInfo": {
-    "created": "2026-12-29T20:32:45Z",
+    "created": "2026-12-29T20:40:12Z",
     "creators": [
       "Tool: cargo-sbom-v0.10.0",
       "Tool: cloud-sdk-complete-spdx-v1"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-72c4570d-b395-4cce-aa5b-33d830ac8d19",
+  "documentNamespace": "https://spdx.org/spdxdocs/cloud-sdk-d86205e2-385a-47d0-ad36-53386d638c88",
   "files": [
     {
       "SPDXID": "SPDXRef-File-cloud_sdk",
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -29,7 +29,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -43,7 +43,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -57,7 +57,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -71,7 +71,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -85,7 +85,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -99,7 +99,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -113,7 +113,7 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "0ca89ae0ea15643c486d6149703111e6699fcdfb"
+          "checksumValue": "7e2ebb06f1e011f55baa5d6b7f46e2a91a0c017f"
         }
       ],
       "fileName": "./Cargo.lock",
@@ -355,7 +355,7 @@
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-1.2.0",
-      "description": "no_std-first provider-neutral cloud SDK foundations.",
+      "description": "Provider-neutral Rust SDK foundations for bounded requests, transports, pagination and retries.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -364,7 +364,7 @@
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-cratesio-1.2.0",
-      "description": "no_std-first crates.io provider crate for cloud-sdk.",
+      "description": "Typed crates.io and Cargo registry APIs for Rust, from crate discovery to publishing.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -373,7 +373,7 @@
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-hetzner-1.2.0",
-      "description": "no_std-first Hetzner provider crate for cloud-sdk.",
+      "description": "Typed Hetzner Cloud, DNS and Robot APIs for Rust, with opt-in blocking and async clients.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -382,7 +382,7 @@
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
-      "description": "Optional provider-neutral reqwest transport boundary for cloud-sdk.",
+      "description": "Opt-in blocking and async HTTP transports for cloud-sdk using Hyper, Tokio, rustls and reqwest types.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -391,7 +391,7 @@
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-sanitization-1.2.0",
-      "description": "Provider-neutral mandatory cleanup and secret-sanitization boundary for cloud-sdk.",
+      "description": "Secret buffers, scoped access and cleanup for cloud-sdk, with no_std support.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -400,7 +400,7 @@
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-scaleway-1.2.0",
-      "description": "Typed, no_std-first Scaleway APIs for cloud-sdk.",
+      "description": "Typed Scaleway APIs for Rust, including compute, storage, messaging, observability and AI.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -409,7 +409,7 @@
     },
     {
       "SPDXID": "SPDXRef-Package-cloud-sdk-testkit-1.2.0",
-      "description": "Provider-neutral mock transport and fixture boundary for cloud-sdk.",
+      "description": "Offline mock transports, request recording and streaming fixtures for testing cloud-sdk clients.",
       "downloadLocation": "NONE",
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -892,13 +892,13 @@
       "versionInfo": "0.27.11"
     },
     {
-      "SPDXID": "SPDXRef-Package-hyper-util-0.1.22",
+      "SPDXID": "SPDXRef-Package-hyper-util-0.1.23",
       "description": "hyper utilities",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/hyper-util@0.1.22",
+          "referenceLocator": "pkg:cargo/hyper-util@0.1.23",
           "referenceType": "purl"
         }
       ],
@@ -906,7 +906,7 @@
       "licenseConcluded": "MIT",
       "licenseDeclared": "MIT",
       "name": "hyper-util",
-      "versionInfo": "0.1.22"
+      "versionInfo": "0.1.23"
     },
     {
       "SPDXID": "SPDXRef-Package-icu--collections-2.4.0",
@@ -1608,20 +1608,20 @@
       "versionInfo": "0.10.5"
     },
     {
-      "SPDXID": "SPDXRef-Package-reqwest-0.13.5",
+      "SPDXID": "SPDXRef-Package-reqwest-0.13.6",
       "description": "higher level HTTP client library",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/reqwest@0.13.5",
+          "referenceLocator": "pkg:cargo/reqwest@0.13.6",
           "referenceType": "purl"
         }
       ],
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
       "name": "reqwest",
-      "versionInfo": "0.13.5"
+      "versionInfo": "0.13.6"
     },
     {
       "SPDXID": "SPDXRef-Package-ring-0.17.14",
@@ -2296,13 +2296,13 @@
       "versionInfo": "0.5.3"
     },
     {
-      "SPDXID": "SPDXRef-Package-tower-http-0.6.11",
+      "SPDXID": "SPDXRef-Package-tower-http-0.7.1",
       "description": "Tower middleware and utilities for HTTP clients and servers",
       "downloadLocation": "registry+https://github.com/rust-lang/crates.io-index",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:cargo/tower-http@0.6.11",
+          "referenceLocator": "pkg:cargo/tower-http@0.7.1",
           "referenceType": "purl"
         }
       ],
@@ -2310,7 +2310,7 @@
       "licenseConcluded": "MIT",
       "licenseDeclared": "MIT",
       "name": "tower-http",
-      "versionInfo": "0.6.11"
+      "versionInfo": "0.7.1"
     },
     {
       "SPDXID": "SPDXRef-Package-tower-layer-0.3.3",
@@ -3436,12 +3436,12 @@
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.22"
+      "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.23"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-reqwest-0.13.5"
+      "relatedSpdxElement": "SPDXRef-Package-reqwest-0.13.6"
     },
     {
       "spdxElementId": "SPDXRef-Package-cloud-sdk-reqwest-1.2.0",
@@ -3861,7 +3861,7 @@
     {
       "spdxElementId": "SPDXRef-Package-hyper-rustls-0.27.11",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.22"
+      "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.23"
     },
     {
       "spdxElementId": "SPDXRef-Package-hyper-rustls-0.27.11",
@@ -3889,87 +3889,87 @@
       "relatedSpdxElement": "SPDXRef-Package-tower-service-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-base64-0.23.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-bytes-1.12.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-futures-channel-0.3.34"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-futures-util-0.3.34"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-1.6.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-body-1.1.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-httparse-1.10.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-1.13.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-ipnet-2.12.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-libc-0.2.192"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-percent-encoding-2.3.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-pin-project-lite-0.2.19"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-socket2-0.6.7"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sync--wrapper-1.0.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-service-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.22",
+      "spdxElementId": "SPDXRef-Package-hyper-util-0.1.23",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tracing-0.1.45"
     },
@@ -4519,147 +4519,147 @@
       "relatedSpdxElement": "SPDXRef-Package-rand--core-0.10.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-base64-0.23.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-bytes-1.12.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-futures-channel-0.3.34"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-futures-core-0.3.34"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-futures-util-0.3.34"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-1.6.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-body-1.1.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-body-util-0.1.5"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-1.13.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-hyper-rustls-0.27.11"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.22"
+      "relatedSpdxElement": "SPDXRef-Package-hyper-util-0.1.23"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-js-sys-0.3.108"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-log-0.4.35"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-percent-encoding-2.3.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-pin-project-lite-0.2.19"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-quinn-0.11.12"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustls-0.23.49"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustls-pki-types-1.16.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-rustls-platform-verifier-0.7.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-sync--wrapper-1.0.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tokio-1.55.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tokio-rustls-0.26.6"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-0.5.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
-      "relatedSpdxElement": "SPDXRef-Package-tower-http-0.6.11"
+      "relatedSpdxElement": "SPDXRef-Package-tower-http-0.7.1"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-service-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-url-2.5.9"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-wasm-bindgen-0.2.131"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-wasm-bindgen-futures-0.4.81"
     },
     {
-      "spdxElementId": "SPDXRef-Package-reqwest-0.13.5",
+      "spdxElementId": "SPDXRef-Package-reqwest-0.13.6",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-web-sys-0.3.108"
     },
@@ -5159,52 +5159,57 @@
       "relatedSpdxElement": "SPDXRef-Package-tower-service-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-bitflags-2.13.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-bytes-1.12.2"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-futures-util-0.3.34"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-1.6.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-http-body-1.1.0"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-percent-encoding-2.3.2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-pin-project-lite-0.2.19"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-0.5.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-layer-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-tower-service-0.3.3"
     },
     {
-      "spdxElementId": "SPDXRef-Package-tower-http-0.6.11",
+      "spdxElementId": "SPDXRef-Package-tower-http-0.7.1",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-url-2.5.9"
     },
