@@ -80,7 +80,8 @@ async requests clear response body and header buffers before the first poll.
 See the [migration notes](../docs/MIGRATION.md#v120) for stricter validation.
 
 All seven archives include both license texts. The license expression remains
-`MIT OR Apache-2.0`.
+`MIT OR Apache-2.0`. The packaged Hetzner Robot tests now include their
+fixtures. CI tests the unpacked crates outside the repository.
 
 See the [qualification record](../docs/SCALEWAY_QUALIFICATION.md),
 [package matrix](../docs/CRATE_VERSION_MATRIX.md) and

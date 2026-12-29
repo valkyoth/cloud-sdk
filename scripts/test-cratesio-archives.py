@@ -1,13 +1,55 @@
 #!/usr/bin/env python3
-"""Archive inspector rejects malformed members without extracting them."""
+"""Validate archive contents and the isolated package test commands."""
 
 import io
 from pathlib import Path
+import subprocess
 import tarfile
 import tempfile
+from unittest.mock import patch
 
+import check_packaged_tests as packaged
 from check_cratesio_archives import LICENSES, ROOT, inspect
 from check_candidate_reproduction import PACKAGES
+from check_release_provenance import PACKAGE_PATCHES
+
+
+def test_isolated_packages():
+    with tempfile.TemporaryDirectory() as temporary:
+        destination = Path(temporary)
+        try:
+            packaged.unpack(destination, destination)
+        except FileNotFoundError:
+            pass
+        else:
+            raise AssertionError("missing package archive accepted")
+
+        with patch.object(packaged.subprocess, "run") as run:
+            packaged.run_tests(destination)
+        calls = run.call_args_list
+        assert len(calls) == len(PACKAGES) + 1
+        for item in calls:
+            assert item.kwargs["cwd"] == destination and item.kwargs["check"] is True
+            assert item.kwargs["env"]["AWS_LC_SYS_USE_SYSTEM"] == "0"
+        manifests = [call.args[0] for call in calls if "--all-features" in call.args[0]]
+        assert len(manifests) == len(PACKAGES)
+        for package, command in zip(PACKAGES, manifests, strict=True):
+            patches = [arg for value in PACKAGE_PATCHES[package] for arg in ("--config", value)]
+            assert command == [
+                "cargo", "test", "--locked", "--manifest-path", f"crates/{package}/Cargo.toml",
+                *patches, "--all-features",
+            ]
+        roots = [call.args[0] for call in calls if "--no-run" in call.args[0]]
+        assert len(roots) == 1 and roots[0][-2:] == ["--features", "blocking-rustls-webpki-roots"]
+
+        failure = subprocess.CalledProcessError(101, "cargo test")
+        with patch.object(packaged.subprocess, "run", side_effect=failure) as run:
+            try:
+                packaged.run_tests(destination)
+            except subprocess.CalledProcessError as error:
+                assert error is failure and run.call_count == 1
+            else:
+                raise AssertionError("packaged test failure ignored")
 
 
 def main():
@@ -52,7 +94,8 @@ def main():
                 assert not valid
             else:
                 assert valid, extra
-    print(f"{len(cases)} archive member cases and {len(PACKAGES)} license pairs passed.")
+    test_isolated_packages()
+    print(f"{len(cases)} archive member cases, {len(PACKAGES)} license pairs and package test gate passed.")
 
 
 if __name__ == "__main__":

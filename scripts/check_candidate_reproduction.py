@@ -37,16 +37,20 @@ def package_command(name):
     return command
 
 
+def package_prefix(root, name):
+    package = tomllib.loads((root / "crates" / name / "Cargo.toml").read_text("utf-8"))
+    version = package["package"]["version"]
+    if isinstance(version, dict):
+        manifest = tomllib.loads((root / "Cargo.toml").read_text("utf-8"))
+        version = manifest["workspace"]["package"]["version"]
+    return f"{name}-{version}"
+
+
 def packages(root, target):
-    manifest = tomllib.loads((root / "Cargo.toml").read_text("utf-8"))
     results = {}
     environment = dict(os.environ, CARGO_TARGET_DIR=str(target), AWS_LC_SYS_USE_SYSTEM="0")
     for name in PACKAGES:
-        package = tomllib.loads((root / "crates" / name / "Cargo.toml").read_text("utf-8"))
-        version = package["package"]["version"]
-        if isinstance(version, dict):
-            version = manifest["workspace"]["package"]["version"]
-        prefix = f"{name}-{version}"
+        prefix = package_prefix(root, name)
         subprocess.run(package_command(name), cwd=root, env=environment, check=True)
         archive = target / "package" / f"{prefix}.crate"
         members = inspect(archive, prefix)

@@ -98,6 +98,13 @@ and verifies the required owner before proceeding.
 
 ### Additional package checks
 
+`scripts/check_packaged_feature_graphs.sh` now builds all seven archives,
+checks their contents and runs their locked all-feature tests outside the
+workspace. The temporary checkout resolves first-party dependencies from
+the other unpacked archives. This checks test fixtures and examples, not just
+whether each library builds. The separate reqwest deterministic-root feature
+also has a compile check.
+
 On 2026-12-28 at `baafbf6f`, we extracted the `cloud-sdk-scaleway` archive
 outside the workspace and used offline Cargo patches for its four unpublished
 first-party dependencies. This tests the packaged files, not installation

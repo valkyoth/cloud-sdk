@@ -289,9 +289,12 @@ def test_packaged_candidate_uses_both_local_dependency_patches() -> None:
         scripts = root / "scripts"
         scripts.mkdir()
         shutil.copyfile(ROOT / "scripts/enforce_bundled_aws_lc.sh", scripts / "enforce_bundled_aws_lc.sh")
-        reqwest = scripts / "check_packaged_reqwest_tests.sh"
-        reqwest.write_text("#!/bin/sh\nexit 0\n", encoding="ascii")
-        reqwest.chmod(0o700)
+        verifier = scripts / "check_packaged_tests.py"
+        verifier.write_text(
+            "import os, sys\n"
+            "assert sys.argv[1] == os.environ['CARGO_TARGET_DIR'] + '/package'\n"
+            "print('archive checks invoked')\n", encoding="ascii"
+        )
         binary = root / "bin"
         binary.mkdir()
         log = root / "cargo.jsonl"
@@ -310,6 +313,7 @@ def test_packaged_candidate_uses_both_local_dependency_patches() -> None:
             cwd=root, env=environment, text=True, capture_output=True, check=False,
         )
         assert result.returncode == 0, result
+        assert "archive checks invoked" in result.stdout, result
         calls = [json.loads(line) for line in log.read_text(encoding="ascii").splitlines()]
         provider_calls = [call for call in calls if "cloud-sdk-cratesio" in call]
         assert provider_calls == [[
