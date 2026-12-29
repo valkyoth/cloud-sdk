@@ -155,6 +155,10 @@ and [Scaleway project list](https://github.com/valkyoth/cloud-sdk/blob/main/crat
 for the complete programs. The [guides](#guides) cover authentication, retries
 and deployment choices.
 
+[Core quickstart](#provider-neutral-quickstart) | [Blocking](#optional-blocking-transport) |
+[Async](#optional-async-transport) | [Streaming](#streaming-transport) |
+[Pagination](#numbered-pagination-example) | [Polling](#action-polling-example)
+
 ## cloud-sdk Features
 
 | Feature | Default | Effect |

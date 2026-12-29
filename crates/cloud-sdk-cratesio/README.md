@@ -29,6 +29,10 @@ stable Cargo Registry Web API. Other public routes follow crates.io's
 experimental API policy. Private routes, browser sessions, archive creation
 and registry hosting are outside this provider's scope.
 
+[Blocking client](#official-blocking-client) | [Async client](#official-async-client) |
+[Versions](#version-example) | [Publishing](#publish-intent) |
+[Owners](#ownership-intent) | [API coverage](#current-boundary)
+
 ## Install
 
 Use `cargo add` to select the provider and optional bundled transport:

@@ -1,4 +1,16 @@
 # cloud-sdk-scaleway
+
+The Scaleway provider for [cloud-sdk](https://crates.io/crates/cloud-sdk)
+supports control APIs, Object Storage, messaging, registries, observability
+and AI. The default build is `no_std` and makes no network requests.
+
+This crate is not yet published. Check the [service index](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SERVICES.md)
+for API versions, experimental operations and protocol limits. Coverage
+counts refer to offline fixtures, not live access to every service.
+
+[Install](#install) | [List projects](#list-projects) |
+[Read Edge Services nodes](#read-edge-services-nodes) | [Features](#features)
+
 ## Try Offline
 
 Run the [list_projects example](https://github.com/valkyoth/cloud-sdk/blob/main/crates/cloud-sdk-scaleway/examples/list_projects.rs) from the repository root.
@@ -12,14 +24,6 @@ The mock verifies the request path and headers. The real client below uses
 the same typed `ListProjects` request and response.
 
 ## Install
-Scaleway provider for [cloud-sdk](https://github.com/valkyoth/cloud-sdk).
-This crate is not yet published. See the [service index](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SERVICES.md)
-for the supported versions, protocol features and limits. Execution counts
-refer to offline fixtures, not live access to every service.
-
-The remote SDK manages Instance user data and IAM SCIM configuration and
-tokens. In-VM metadata access and identity-provider synchronization are
-[separate integrations](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
 
 From a checkout of the repository, replace `/path/to/cloud-sdk`
 with its absolute path. The identity example imports the core traits
@@ -149,6 +153,10 @@ With `async-rustls` and a running Tokio runtime, use
 `Credentials` owner cannot revoke that token. Neither client retries.
 
 ## Features
+
+The remote SDK manages Instance user data and IAM SCIM configuration and
+tokens. In-VM metadata access and identity-provider synchronization are
+[separate integrations](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SCOPE_RESEARCH.md#additional-http-surfaces).
 
 The default build uses `no_std` and has no allocator, runtime or network
 client requirement. `alloc` enables allocation-backed SDK facilities. `serde`

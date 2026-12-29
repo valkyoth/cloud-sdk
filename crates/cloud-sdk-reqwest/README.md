@@ -39,6 +39,10 @@ Android, iOS, WASM, and bare-metal builds fail with an explicit diagnostic;
 use a target-native implementation of the `cloud-sdk` transport traits there.
 The default and `std`-only graphs remain portable and transport-free.
 
+[Blocking](#blocking-example) | [Async](#async-example) |
+[Credential rotation](#shared-clients-and-credential-rotation) |
+[Transport policy](#enforced-policy) | [Features](#features)
+
 ## Install
 
 Use `cargo add` in your application to select published dependencies and write

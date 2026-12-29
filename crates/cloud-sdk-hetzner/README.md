@@ -25,14 +25,14 @@
 
 # cloud-sdk-hetzner
 
-Hetzner provider crate for the main GitHub
-[`cloud-sdk`](https://github.com/valkyoth/cloud-sdk) workspace and the
-[`cloud-sdk`](https://crates.io/crates/cloud-sdk) crate on crates.io.
+The Hetzner provider for [`cloud-sdk`](https://crates.io/crates/cloud-sdk)
+provides typed clients and validated requests for Hetzner Cloud, DNS,
+Security, Console Storage Box, Console Inference management, Server Metadata
+and Robot.
 
-This is the main documentation surface for stable Hetzner support in
-`cloud-sdk`. It covers the complete claimed non-deprecated Hetzner Cloud, DNS,
-Security, Console Storage Box, Console Inference management, Server Metadata, and Robot APIs with validated
-request models, typed clients, and reviewed response and workflow boundaries.
+[Workflows](#workflow-examples) | [API coverage](#request-operation-coverage) |
+[Servers](#server-request-example) | [Networks](#firewall-and-network-examples) |
+[DNS](#dns-zone-request-example) | [Security](#security-and-operations)
 
 ## Install
 
@@ -85,8 +85,7 @@ Prepared Cloud and Console operations bind the appropriate marker and
 official endpoint automatically. Callers comparing metadata can use
 `HETZNER_PROVIDER_ID`, `CLOUD_SERVICE_ID`, `DNS_SERVICE_ID`,
 `SECURITY_SERVICE_ID`, `STORAGE_SERVICE_ID`, `INFERENCE_SERVICE_ID`, and `ROBOT_SERVICE_ID`. These IDs
-are routing
-metadata; exact endpoint verification remains a separate mandatory credential
+are routing metadata; exact endpoint verification remains a separate mandatory credential
 boundary.
 
 ## Workflow Examples
