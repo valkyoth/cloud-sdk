@@ -68,6 +68,10 @@ fn rejected(error: &PreparedExecutionError<Failure>) -> Failure {
         PreparedExecutionError::UnexpectedStatus(s) => {
             Failure::response_started_with_status(*s, Error::Response)
         }
+        // Core checks the sole admitted status before applying media and body policy.
+        PreparedExecutionError::ResponsePolicy(_) => {
+            Failure::response_started_with_status(StatusCode::OK, Error::Response)
+        }
         PreparedExecutionError::AuthorizationInvalid(e) => Failure::not_sent(Error::Permit(*e)),
         PreparedExecutionError::EndpointIdentity(_) | PreparedExecutionError::EndpointMismatch => {
             Failure::not_sent(Error::Binding)

@@ -134,6 +134,33 @@ fn redirected_rejected_and_throttled_responses_never_replay() {
 }
 
 #[test]
+fn empty_model_reply_retains_the_observed_success_status() {
+    let mut assignment = [0; 512];
+    let owner = owner(destination(), &mut assignment);
+    let held = snapshot(&owner, destination());
+    let mut work = Workspace::default();
+    let prepared = ok(Request::ListModels.prepare(
+        project(),
+        GenerativePath::DefaultProject,
+        LIMITS,
+        &mut work,
+        &mut [],
+    ));
+    let client = Wire::new(Method::Get, "/v1/models", &[]);
+    let mut rate = gate();
+    for mode in 0..3 {
+        let Err(failure) = execute(ok(prepared.read()), &client, &held, &mut rate, mode) else {
+            unreachable!("model listing requires a body")
+        };
+        assert_eq!(failure.phase(), DeliveryPhase::ResponseStarted);
+        assert_eq!(failure.observed_status(), Some(StatusCode::OK));
+        assert_eq!(*failure.error(), Error::Response);
+        assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
+    }
+    assert_eq!(client.count(), 3);
+}
+
+#[test]
 fn quota_success_malformed_metadata_and_origin_fail_closed() {
     let mut assignment = [0; 512];
     let held = snapshot(&owner(destination(), &mut assignment), destination());

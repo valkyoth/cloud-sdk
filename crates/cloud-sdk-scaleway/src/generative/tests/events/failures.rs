@@ -68,6 +68,53 @@ fn eof_is_not_completion_and_late_errors_are_not_success() {
 }
 
 #[test]
+fn response_progress_survives_chunks_without_a_response_status() {
+    let started = "event: response.in_progress\ndata: {\"id\":\"r\",\"model\":\"gpt-oss-120b\",\"status\":\"in_progress\",\"output\":[]}\n\n";
+    let message = "data: {\"id\":\"r\",\"model\":\"gpt-oss-120b\",\"output\":[{\"type\":\"message\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"private-text\"}]}]}\n\n";
+    let completed = "event: response.completed\ndata: {\"id\":\"r\",\"model\":\"gpt-oss-120b\",\"status\":\"completed\",\"output\":[]}\n\n";
+    let request = responses();
+    let stream = Request::ResponseStream(&request);
+    let unfinished = alloc::format!("{started}{message}{DONE}");
+    fails(
+        stream,
+        Fixture::new(RESPONSES, unfinished.as_bytes()),
+        Error::Incomplete,
+        2,
+    );
+    for (bytes, count) in [
+        (alloc::format!("{message}{DONE}"), 1),
+        (alloc::format!("{started}{message}{completed}{DONE}"), 3),
+    ] {
+        exercise_stream(
+            stream,
+            Fixture::new(RESPONSES, bytes.as_bytes()),
+            |mode, mut events, _| {
+                for _ in 0..count {
+                    assert!(matches!(data(mode, &mut events), EventData::Response(_)));
+                }
+                end(mode, &mut events, count, bytes.len());
+                assert!(events.progress().full_output());
+            },
+        );
+    }
+}
+
+#[test]
+fn accounting_alone_cannot_finish_an_output_item() {
+    let bytes = concat!(
+        "data: {\"id\":\"r\",\"model\":\"gpt-oss-120b\",\"output\":[{\"type\":\"reasoning\",\"id\":\"i\",\"status\":\"in_progress\"}]}\n\n",
+        "data: {\"id\":\"r\",\"model\":\"gpt-oss-120b\",\"output\":[],\"usage\":{\"input_tokens\":1,\"output_tokens\":2,\"total_tokens\":3}}\n\n",
+        "data: [DONE]\n\n"
+    );
+    fails(
+        Request::ResponseStream(&responses()),
+        Fixture::new(RESPONSES, bytes.as_bytes()),
+        Error::Incomplete,
+        2,
+    );
+}
+
+#[test]
 fn usage_required_exactly_once_and_progress_is_preserved_on_interruption() {
     let input = with_usage();
     let req = Request::ChatStream(&input);
@@ -154,6 +201,29 @@ fn fail_closed_on_all_independent_framing_budgets() {
         );
         assert!(scratch.iter().chain(&bytes).all(|b| *b == 0));
     }
+}
+
+#[test]
+fn progress_counts_bytes_read_even_when_the_last_chunk_crosses_the_limit() {
+    let bytes = alloc::format!("{CHAT_ONE}{DONE}");
+    let mut fixture = Fixture::new(CHAT, bytes.as_bytes());
+    fixture.chunk = CHAT_ONE.len();
+    fixture.framing.max_line_bytes = CHAT_ONE.len();
+    fixture.framing.max_event_bytes = CHAT_ONE.len();
+    fixture.framing.max_stream_bytes = CHAT_ONE.len();
+    exercise_stream(
+        Request::ChatStream(&chat()),
+        fixture,
+        |mode, mut events, trace| {
+            assert!(matches!(data(mode, &mut events), EventData::Chat(_)));
+            assert!(matches!(next(mode, &mut events), Err(Error::Limit)));
+            assert_eq!(trace.reads(), 2);
+            assert_eq!(events.progress().bytes, bytes.len());
+            assert_eq!(events.progress().events, 1);
+            assert_eq!(events.progress().status, StreamStatus::Interrupted);
+            assert!(!events.progress().full_output());
+        },
+    );
 }
 
 #[test]

@@ -122,13 +122,16 @@ retains a single deadline including backpressure.
   It never asserts semantic correctness or successful tool execution.
 - Chat accepts message records and indexed deltas. A requested usage-only
   chunk is checked once, not added repeatedly. Responses use the documented
-  `id`, `model` and `output` records, not arbitrary event envelopes.
+  `id`, `model` and `output` records, not arbitrary event envelopes. Once
+  the response is marked in progress, an item finishing on its own does
+  not finish the response. Usage alone does not finish an open item.
   Transcription accepts `transcript.text.delta` and `transcript.text.done`
   with protected text and optional token probabilities. Unknown event
   shapes are not considered successful. Review and validate assembled tool
   arguments independently before any action.
-- After `Err`, inspect `events.progress()` for admitted events, bytes and
-  optional usage. Missing usage is unknown, not zero. Dropping a polled read
+- After `Err`, inspect `events.progress()` for admitted events, bytes read
+  (including a chunk that exceeded the stream limit) and optional usage.
+  Missing usage is unknown, not zero. Dropping a polled read
   closes the source and clears the decoder and chunk; subsequent reads fail
   with `Error::Closed`. `events.cancel()` returns the final progress and also
   clears storage. Dropping the whole sequence likewise abandons the stream.

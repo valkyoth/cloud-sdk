@@ -75,7 +75,8 @@ pub(in crate::generative) struct Protocol {
     tools: u128,
     has_output: bool,
     sealed: bool,
-    in_progress: bool,
+    response_in_progress: bool,
+    item_in_progress: bool,
     pub(super) done: bool,
 }
 
@@ -122,7 +123,8 @@ impl Protocol {
             tools: 0,
             has_output: false,
             sealed: false,
-            in_progress: false,
+            response_in_progress: false,
+            item_in_progress: false,
             done: false,
         })
     }
@@ -201,12 +203,18 @@ impl Protocol {
                     ItemKind::FunctionCall => item.name.is_some() || item.arguments.is_some(),
                     ItemKind::Reasoning => item.id.is_some() || item.content.is_some(),
                 });
-                self.sealed = result.status == Some(GenerationStatus::Completed);
-                self.in_progress = result.status == Some(GenerationStatus::InProgress)
-                    || result
+                // A chunk may finish an item without updating the response status.
+                if let Some(status) = result.status {
+                    self.sealed = status == GenerationStatus::Completed;
+                    self.response_in_progress = status == GenerationStatus::InProgress;
+                }
+                // Accounting-only chunks carry no new item completion evidence.
+                if self.sealed || result.output.iter().any(|item| item.status.is_some()) {
+                    self.item_in_progress = result
                         .output
                         .iter()
                         .any(|item| item.status == Some(GenerationStatus::InProgress));
+                }
                 if let Some(usage) = &result.usage {
                     progress.usage = Some(self.accounting(
                         usage.input_tokens,
@@ -325,7 +333,8 @@ impl Protocol {
 
     pub(super) fn terminal(&self, progress: &StreamProgress) -> Result<(), Error> {
         if !self.has_output
-            || self.in_progress
+            || self.response_in_progress
+            || self.item_in_progress
             || (self.require_usage && progress.usage.is_none())
             || (self.operation == Operation::CreateChatCompletionSse
                 && self.finished.count_ones() != u32::from(self.count))

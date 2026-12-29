@@ -129,11 +129,10 @@ impl<'a> Input<'a> {
                 if n == 0 || n > self.chunk.as_slice().len() {
                     return Err(Error::Transport);
                 }
-                progress.bytes = progress
-                    .bytes
-                    .checked_add(n)
-                    .filter(|total| *total <= self.framing.max_stream_bytes)
-                    .ok_or(Error::Limit)?;
+                progress.bytes = progress.bytes.checked_add(n).ok_or(Error::Limit)?;
+                if progress.bytes > self.framing.max_stream_bytes {
+                    return Err(Error::Limit);
+                }
                 self.waits = 0;
                 self.start = 0;
                 self.end = n;
