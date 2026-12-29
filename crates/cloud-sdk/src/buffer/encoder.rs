@@ -7,6 +7,7 @@ use cloud_sdk_sanitization::sanitize_bytes;
 /// Instances are created only by [`encode_snapshot`] and
 /// [`encode_snapshot_bounded`]. The first pass measures with checked
 /// arithmetic; the second pass receives an exactly sized destination.
+/// An append that exceeds the aggregate byte cap does not advance the encoder.
 pub struct SnapshotEncoder<'output, E> {
     destination: Destination<'output>,
     len: usize,
@@ -130,8 +131,31 @@ impl<'output, E: Copy> SnapshotEncoder<'output, E> {
         self.bytes(digits.get(cursor..).ok_or(self.error)?)
     }
 
+    // Measure with the same escaping rules only when the worst case might not fit.
+    fn component(
+        &mut self,
+        bound: Option<usize>,
+        append: impl Fn(&mut Self) -> Result<(), E>,
+    ) -> Result<(), E> {
+        if bound.is_some_and(|size| self.checked_end(size).is_ok()) {
+            return append(self);
+        }
+        let mut probe = Self::measuring(self.max_len, self.error);
+        probe.len = self.len;
+        append(&mut probe)?;
+        if matches!(self.destination, Destination::Measure) {
+            self.len = probe.len;
+            return Ok(());
+        }
+        append(self)
+    }
+
     /// Appends one RFC 3986 percent-encoded component.
     pub fn percent_encoded(&mut self, value: &str) -> Result<(), E> {
+        self.component(value.len().checked_mul(3), |out| out.write_percent(value))
+    }
+
+    fn write_percent(&mut self, value: &str) -> Result<(), E> {
         for byte in value.bytes() {
             if super::is_unreserved(byte) {
                 self.byte(byte)?;
@@ -151,6 +175,10 @@ impl<'output, E: Copy> SnapshotEncoder<'output, E> {
     /// encoding. Separators such as `&` and `=` are always encoded when they
     /// occur inside a component.
     pub fn form_component(&mut self, value: &str) -> Result<(), E> {
+        self.component(value.len().checked_mul(3), |out| out.write_form(value))
+    }
+
+    fn write_form(&mut self, value: &str) -> Result<(), E> {
         for byte in value.bytes() {
             match byte {
                 b' ' => self.byte(b'+')?,
@@ -169,6 +197,10 @@ impl<'output, E: Copy> SnapshotEncoder<'output, E> {
 
     /// Appends JSON string contents without surrounding quotes.
     pub fn json_string_escaped(&mut self, value: &str) -> Result<(), E> {
+        self.component(value.len().checked_mul(6), |out| out.write_escaped(value))
+    }
+
+    fn write_escaped(&mut self, value: &str) -> Result<(), E> {
         for byte in value.bytes() {
             match byte {
                 b'"' => self.string("\\\"")?,
@@ -189,24 +221,33 @@ impl<'output, E: Copy> SnapshotEncoder<'output, E> {
 
     /// Appends a complete JSON string.
     pub fn json_string(&mut self, value: &str) -> Result<(), E> {
-        self.byte(b'"')?;
-        self.json_string_escaped(value)?;
-        self.byte(b'"')
+        let bound = value.len().checked_mul(6).and_then(|n| n.checked_add(2));
+        self.component(bound, |out| {
+            out.byte(b'"')?;
+            out.write_escaped(value)?;
+            out.byte(b'"')
+        })
+    }
+
+    fn query_prefix(&mut self, first: &mut bool, key: &str, value_len: usize) -> Result<(), E> {
+        self.checked_end(super::query_pair_len(*first, key, value_len, self.error)?)?;
+        self.query_separator(first)?;
+        self.write_percent(key)?;
+        self.byte(b'=')
     }
 
     /// Appends a percent-encoded query pair.
+    /// Exceeding the byte cap leaves the length and separator state unchanged.
     pub fn query_pair(&mut self, first: &mut bool, key: &str, value: &str) -> Result<(), E> {
-        self.query_separator(first)?;
-        self.percent_encoded(key)?;
-        self.byte(b'=')?;
-        self.percent_encoded(value)
+        let value_len = super::percent_encoded_len(value, self.error)?;
+        self.query_prefix(first, key, value_len)?;
+        self.write_percent(value)
     }
 
     /// Appends a percent-encoded query key and base-10 integer.
+    /// Exceeding the byte cap leaves the length and separator state unchanged.
     pub fn query_u64(&mut self, first: &mut bool, key: &str, value: u64) -> Result<(), E> {
-        self.query_separator(first)?;
-        self.percent_encoded(key)?;
-        self.byte(b'=')?;
+        self.query_prefix(first, key, super::u64_encoded_len(value))?;
         self.u64(value)
     }
 

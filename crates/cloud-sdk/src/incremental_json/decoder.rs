@@ -209,7 +209,6 @@ impl IncrementalJsonDecoder {
         byte: u8,
         visitor: &mut V,
     ) -> Result<bool, IncrementalJsonError<V::Error>> {
-        self.mark_value_started()?;
         match byte {
             b'{' => {
                 self.open_container(Frame::Object(ObjectFrame {
@@ -224,6 +223,7 @@ impl IncrementalJsonDecoder {
                 self.emit(IncrementalJsonEvent::StartArray, visitor)?;
             }
             b'"' => {
+                self.mark_value_started()?;
                 self.lexical = Some(Lexical::String(JsonString {
                     kind: StringKind::Value,
                     mode: StringMode::Normal,
@@ -235,24 +235,31 @@ impl IncrementalJsonDecoder {
                 }));
                 self.emit(IncrementalJsonEvent::StringStart, visitor)?;
             }
-            b'n' => self.start_literal(b"null", LiteralValue::Null),
-            b't' => self.start_literal(b"true", LiteralValue::Bool(true)),
-            b'f' => self.start_literal(b"false", LiteralValue::Bool(false)),
+            b'n' => self.start_literal(b"null", LiteralValue::Null)?,
+            b't' => self.start_literal(b"true", LiteralValue::Bool(true))?,
+            b'f' => self.start_literal(b"false", LiteralValue::Bool(false))?,
             b'-' | b'0'..=b'9' => self.start_number(byte)?,
             _ => return Err(IncrementalJsonError::InvalidSyntax),
         }
         Ok(true)
     }
 
-    fn start_literal(&mut self, expected: &'static [u8], value: LiteralValue) {
+    fn start_literal<E>(
+        &mut self,
+        expected: &'static [u8],
+        value: LiteralValue,
+    ) -> Result<(), IncrementalJsonError<E>> {
+        self.mark_value_started()?;
         self.lexical = Some(Lexical::Literal(Literal {
             expected,
             position: 1,
             value,
         }));
+        Ok(())
     }
 
     fn start_number<E>(&mut self, byte: u8) -> Result<(), IncrementalJsonError<E>> {
+        self.mark_value_started()?;
         let mut text = SecretString::try_with_capacity(self.limits.number_bytes.min(32))
             .map_err(|_| IncrementalJsonError::Allocation)?;
         cloud_sdk_sanitization::try_append_secret_string(
@@ -304,6 +311,7 @@ impl IncrementalJsonDecoder {
     }
 
     fn open_container<E>(&mut self, frame: Frame) -> Result<(), IncrementalJsonError<E>> {
+        self.mark_value_started()?;
         if self.frames.len() >= self.limits.depth {
             return Err(IncrementalJsonError::DepthLimit);
         }

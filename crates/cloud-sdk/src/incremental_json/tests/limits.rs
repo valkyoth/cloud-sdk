@@ -1,7 +1,7 @@
 use alloc::format;
 
-use super::super::{IncrementalJsonError, IncrementalJsonLimits};
-use super::support::decode_with_limits;
+use super::super::{IncrementalJsonDecoder, IncrementalJsonError, IncrementalJsonLimits};
+use super::support::{Collector, decode_with_limits};
 
 fn valid_limits(
     result: Result<IncrementalJsonLimits, super::super::IncrementalJsonLimitsError>,
@@ -120,6 +120,55 @@ fn limit_builders_reject_zero_or_above_hard_maxima() {
             .with_object_fields(4_097)
             .is_err()
     );
+}
+
+#[test]
+fn repeated_builders_cannot_raise_a_lowered_ceiling() {
+    let limits = IncrementalJsonLimits::DEFAULT;
+    for lower in [
+        IncrementalJsonLimits::with_input_bytes,
+        IncrementalJsonLimits::with_depth,
+        IncrementalJsonLimits::with_tokens,
+        IncrementalJsonLimits::with_fields,
+        IncrementalJsonLimits::with_object_fields,
+        IncrementalJsonLimits::with_string_bytes,
+        IncrementalJsonLimits::with_number_bytes,
+        IncrementalJsonLimits::with_exponent_digits,
+    ] {
+        let lowered = valid_limits(lower(limits, 2));
+        assert_eq!(lower(lowered, 2), Ok(lowered));
+        assert!(lower(lowered, 1).is_ok());
+        assert!(lower(lowered, 3).is_err());
+    }
+    let scalars = valid_limits(limits.with_depth(0));
+    assert!(scalars.with_depth(1).is_err());
+}
+
+#[test]
+fn only_value_starts_spend_the_next_token_at_every_split() {
+    let limits = valid_limits(IncrementalJsonLimits::DEFAULT.with_tokens(2));
+    assert!(decode_with_limits(b"[1]", limits).is_ok());
+    for next in ["", "2", "-1", "[]", "{}", "true", "false", "null", r#""a""#] {
+        let input = format!("[1,{next}]");
+        for split in 0..=input.len() {
+            let (left, right) = input.as_bytes().split_at(split);
+            let mut decoder = IncrementalJsonDecoder::with_limits(limits);
+            let mut collector = Collector::default();
+            let result = decoder
+                .push(left, &mut collector)
+                .and_then(|_| decoder.push(right, &mut collector));
+            let expected = if next.is_empty() {
+                IncrementalJsonError::InvalidSyntax
+            } else {
+                IncrementalJsonError::TokenLimit
+            };
+            assert_eq!(result, Err(expected), "{input} at {split}");
+            assert_eq!(
+                decoder.finish(&mut collector),
+                Err(IncrementalJsonError::TerminalState)
+            );
+        }
+    }
 }
 
 #[test]

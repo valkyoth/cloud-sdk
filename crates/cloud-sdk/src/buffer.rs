@@ -1,6 +1,8 @@
 //! no_std fixed-buffer writing helpers for provider crates.
 
 mod encoder;
+#[cfg(test)]
+mod retry_tests;
 
 pub use cloud_sdk_sanitization::sanitize_bytes;
 pub use encoder::{
@@ -197,7 +199,31 @@ pub fn write_query_separator<E: Copy>(
     write_byte(output, len, b'&', error)
 }
 
+fn query_pair_len<E: Copy>(first: bool, key: &str, value_len: usize, error: E) -> Result<usize, E> {
+    // Include '=' and any leading '&' in the reservation.
+    percent_encoded_len(key, error)?
+        .checked_add(if first { 1 } else { 2 })
+        .and_then(|prefix| prefix.checked_add(value_len))
+        .ok_or(error)
+}
+
+fn write_query_prefix<E: Copy>(
+    output: &mut [u8],
+    len: &mut usize,
+    first: &mut bool,
+    key: &str,
+    value_len: usize,
+    error: E,
+) -> Result<(), E> {
+    let required = query_pair_len(*first, key, value_len, error)?;
+    ensure_capacity(output, *len, required, error)?;
+    write_query_separator(output, len, first, error)?;
+    write_percent_encoded(output, len, key, error)?;
+    write_byte(output, len, b'=', error)
+}
+
 /// Writes a percent-encoded query key/value pair.
+/// Insufficient capacity leaves the output, length and separator state unchanged.
 pub fn write_query_pair<E: Copy>(
     output: &mut [u8],
     len: &mut usize,
@@ -206,13 +232,13 @@ pub fn write_query_pair<E: Copy>(
     value: &str,
     error: E,
 ) -> Result<(), E> {
-    write_query_separator(output, len, first, error)?;
-    write_percent_encoded(output, len, key, error)?;
-    write_byte(output, len, b'=', error)?;
+    let value_len = percent_encoded_len(value, error)?;
+    write_query_prefix(output, len, first, key, value_len, error)?;
     write_percent_encoded(output, len, value, error)
 }
 
 /// Writes a percent-encoded query key and base-10 integer value.
+/// Insufficient capacity leaves the output, length and separator state unchanged.
 pub fn write_query_u64<E: Copy>(
     output: &mut [u8],
     len: &mut usize,
@@ -221,9 +247,7 @@ pub fn write_query_u64<E: Copy>(
     value: u64,
     error: E,
 ) -> Result<(), E> {
-    write_query_separator(output, len, first, error)?;
-    write_percent_encoded(output, len, key, error)?;
-    write_byte(output, len, b'=', error)?;
+    write_query_prefix(output, len, first, key, u64_encoded_len(value), error)?;
     write_u64(output, len, value, error)
 }
 
