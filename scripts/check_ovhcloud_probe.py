@@ -118,6 +118,11 @@ def ensure_no_probe_packages(
             raise ValueError(f"OVHcloud probe entered the {source}")
 
 
+def check_test_dependencies(harness: dict) -> None:
+    if any(entry["kind"] != "dev" for entry in harness["dependencies"]):
+        raise ValueError("the OVHcloud test harness must have only development dependencies")
+
+
 def check_no_publish(root: Path = ROOT) -> None:
     manifests = set((root / "provider-probes").rglob("Cargo.toml"))
     expected_manifest = root / HARNESS.relative_to(ROOT)
@@ -135,6 +140,7 @@ def check_no_publish(root: Path = ROOT) -> None:
         raise ValueError("OVHcloud harness is not uniquely nonpublishable")
     if harnesses[0]["id"] not in set(metadata["workspace_members"]):
         raise ValueError("OVHcloud harness is not covered by workspace checks")
+    check_test_dependencies(harnesses[0])
     plan = release_crates.release_plan(root / "release-crates.toml")
     ensure_no_probe_packages(
         package_names, set(plan["crates"]), release_crates.PUBLISH_ORDER

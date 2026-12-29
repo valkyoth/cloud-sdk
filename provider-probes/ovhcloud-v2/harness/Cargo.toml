@@ -10,15 +10,17 @@ publish = false
 
 [features]
 default = []
-live-smoke = ["dep:cloud-sdk-reqwest", "dep:cloud-sdk-sanitization"]
-
-[dependencies]
-cloud-sdk.workspace = true
-cloud-sdk-reqwest = { workspace = true, optional = true, features = ["blocking-rustls"] }
-cloud-sdk-sanitization = { workspace = true, optional = true }
+live-smoke = ["cloud-sdk-reqwest/blocking-rustls"]
 
 [dev-dependencies]
+cloud-sdk.workspace = true
+cloud-sdk-reqwest.workspace = true
+cloud-sdk-sanitization.workspace = true
 cloud-sdk-testkit.workspace = true
+
+[[test]]
+name = "live_smoke"
+required-features = ["live-smoke"]
 
 [lints]
 workspace = true

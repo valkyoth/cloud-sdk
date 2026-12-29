@@ -78,9 +78,10 @@ uses nightly-2026-12-28; the provider MSRV remains 1.92.0.
 
 The integration review moves the optional transport to reqwest 0.13.6,
 hyper-util 0.1.23 and transitive tower-http 0.7.1. It removes an unused
-crates.io Serde dependency and keeps Hetzner's serde_json and the OVHcloud
-probe's testkit as development dependencies only. No provider default gains
-a transport, runtime or serializer.
+crates.io Serde dependency. Hetzner's serde_json and all dependencies of the
+unpublished OVHcloud harness are development dependencies only.
+The harness selects the blocking adapter for its opt-in smoke test.
+No provider default gains a transport, runtime or serializer.
 
 | Lockfile | Package | Previous record digest | Current record digest |
 | --- | --- | --- | --- |

@@ -145,6 +145,8 @@ read-only, no-known-cost, and ineligible for automatic retry. Collection calls
 send the exact bounded `X-Pagination-Size` header, and all calls retain only
 the reviewed content-type and optional next-cursor response metadata.
 
+The harness library has no normal dependencies. Only tests depend on SDK
+crates, and only the `live-smoke` feature selects the blocking adapter.
 Credential-free fixtures run in normal CI:
 
 ```sh

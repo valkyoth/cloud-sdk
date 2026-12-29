@@ -10,6 +10,7 @@ import string
 from check_ovhcloud_probe import (
     ROOT,
     check_evidence,
+    check_test_dependencies,
     ensure_no_probe_packages,
     read_inventory,
 )
@@ -312,6 +313,17 @@ def test_task_property_contract_requires_type_nullability_and_optionality() -> N
         assert_rejected(changed)
 
 
+def test_probe_has_no_normal_or_build_dependencies() -> None:
+    check_test_dependencies({"dependencies": [{"kind": "dev"}]})
+    for kind in (None, "build", "other"):
+        try:
+            check_test_dependencies({"dependencies": [{"kind": "dev"}, {"kind": kind}]})
+        except ValueError as error:
+            assert "only development dependencies" in str(error)
+        else:
+            raise AssertionError(f"probe accepted dependency kind {kind!r}")
+
+
 def test_probe_package_is_rejected_from_every_publication_boundary() -> None:
     ensure_no_probe_packages(
         {"cloud-sdk", "ovhcloud-v2-probe"},
@@ -383,6 +395,7 @@ def main() -> None:
         test_public_source_integrity_uses_exact_sha256,
         test_json_sources_require_utf8_finite_standard_values,
         test_task_property_contract_requires_type_nullability_and_optionality,
+        test_probe_has_no_normal_or_build_dependencies,
         test_probe_package_is_rejected_from_every_publication_boundary,
         test_every_remote_source_has_one_exact_reviewed_endpoint,
     )
