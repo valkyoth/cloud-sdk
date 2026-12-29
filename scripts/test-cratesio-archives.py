@@ -64,6 +64,8 @@ def main():
                 ("Cargo.toml", "Cargo.lock", "README.md", "src/lib.rs")]
     cases = [(extra, licenses) for extra in (
         None, f"{prefix}/../escape", f"{prefix}/.env", f"{prefix}/token.key",
+        f"{prefix}/tests/fixtures/robot-api/client_methods.tsv",
+        f"{prefix}/tests/fixtures/robot-wire/v0.42.0.json",
         required[0], "/absolute", "symlink",
     )]
     for name, content in licenses.items():

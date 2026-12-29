@@ -23,7 +23,7 @@ def inspect(path, prefix):
             if (not parts or parts[0] != prefix or ".." in parts
                     or not member.isfile() or member.name in names):
                 raise ValueError("invalid package member")
-            if any(part in {".git", ".env", "PENTEST.md", "target"}
+            if any(part in {".git", ".env", "PENTEST.md", "target", "robot-api", "robot-wire"}
                    or part.endswith((".token", ".secret", ".key")) for part in parts):
                 raise ValueError("private or generated package member")
             if len(parts) == 2 and parts[1] in LICENSES:

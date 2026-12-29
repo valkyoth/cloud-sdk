@@ -19,7 +19,7 @@ from typing import Any, Iterator
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = ROOT / "tests" / "fixtures" / "robot-api" / "v0.74.0.json"
-CLIENT_FIXTURE = ROOT / "crates/cloud-sdk-hetzner/tests/fixtures/robot-api/client_methods.tsv"
+CLIENT_DIGEST = ROOT / "crates/cloud-sdk-hetzner/tests/fixtures/client_methods.sha256"
 SOURCE_URL = "https://robot.hetzner.com/doc/webservice/en.html"
 SOURCE_SHA256 = "9f19edaa1a90d5987fe8e58d0cb3868fc64cbed8177aa0fdcbbe012dbc058018"
 MAX_LOCK_BYTES = 256 * 1024
@@ -268,12 +268,16 @@ def client_methods(lock: dict[str, Any]) -> str:
     return "".join(rows)
 
 
-def validate_client_fixture(lock: dict[str, Any], path: Path) -> None:
+def client_digest(lock: dict[str, Any]) -> str:
+    return hashlib.sha256(client_methods(lock).encode("ascii")).hexdigest()
+
+
+def validate_client_digest(lock: dict[str, Any], path: Path) -> None:
     try:
         actual = path.read_text(encoding="ascii")
     except (OSError, UnicodeError) as error:
-        fail(f"cannot read client fixture: {error}")
-    require(actual == client_methods(lock), "packaged Robot client fixture differs from lock")
+        fail(f"cannot read client digest: {error}")
+    require(actual == client_digest(lock) + "\n", "packaged Robot client digest differs from lock")
 
 
 def extract_headings(payload: bytes) -> list[str]:
@@ -364,16 +368,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--fetch", action="store_true")
-    mode.add_argument("--print-client-fixture", action="store_true")
+    mode.add_argument("--print-client-digest", action="store_true")
     args = parser.parse_args()
     lock = read_lock()
     validate_metadata(lock)
     validate_operations(lock)
     require(LOCK.is_relative_to(ROOT / "tests" / "fixtures"), "lock entered a publishable crate")
-    if args.print_client_fixture:
-        print(client_methods(lock), end="")
+    if args.print_client_digest:
+        print(client_digest(lock))
         return 0
-    validate_client_fixture(lock, CLIENT_FIXTURE)
+    validate_client_digest(lock, CLIENT_DIGEST)
     if args.fetch:
         validate_source(lock, fetch_source())
     print("Robot API lock: 87 active and 18 deprecated operations passed.")

@@ -39,21 +39,28 @@ impl PermitClock for FixedClock {
 }
 
 #[test]
-fn public_client_inventory_matches_active_and_supported_retiring_operations() {
-    let expected = include_str!("fixtures/robot-api/client_methods.tsv");
+fn public_client_inventory_matches_active_and_supported_retiring_operations()
+-> Result<(), core::fmt::Error> {
+    use core::fmt::Write;
+    use sha2::{Digest, Sha256};
+
+    let expected = include_str!("fixtures/client_methods.sha256");
     assert_eq!(ROBOT_CLIENT_METHODS.len(), 89);
-    assert_eq!(expected.lines().count(), ROBOT_CLIENT_METHODS.len());
-    for (row, client) in expected.lines().zip(ROBOT_CLIENT_METHODS) {
-        assert_eq!(
-            row,
-            format!(
-                "{}\t{}\t{}",
-                client.id(),
-                client.method().as_str(),
-                client.path()
-            )
-        );
+    let mut digest = Sha256::new();
+    for client in ROBOT_CLIENT_METHODS {
+        digest.update(client.id().as_bytes());
+        digest.update(b"\t");
+        digest.update(client.method().as_str().as_bytes());
+        digest.update(b"\t");
+        digest.update(client.path().as_bytes());
+        digest.update(b"\n");
     }
+    let mut actual = String::new();
+    for byte in digest.finalize() {
+        write!(&mut actual, "{byte:02x}")?;
+    }
+    assert_eq!(actual, expected.trim_end());
+    Ok(())
 }
 
 #[test]
