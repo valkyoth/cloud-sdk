@@ -736,7 +736,7 @@ documented in the [crates.io endpoint policy](https://github.com/valkyoth/cloud-
 | --- | --- | --- |
 | `default` | yes | Empty; keeps the provider allocation-free and `no_std`. |
 | `alloc` | no | Enables protected credentials, checked JSON admission and discovery/catalog models; still `no_std`. |
-| `serde` | no | Enables the Serde boundary for later serialization; discovery decoding reuses core JSON events. |
+| `serde` | no | Compatibility alias for `alloc`. Decoding uses core JSON events and does not require Serde. |
 | `std` | no | Enables `alloc` and the shared monotonic API gate. |
 | `blocking` | no | Enables checked blocking clients and unified read/permit execution; no transport dependency is added. |
 | `artifact-sha256` | no | Adds the reviewed no_std SHA-256 implementation for archive integrity. |

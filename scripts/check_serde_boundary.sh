@@ -3,14 +3,14 @@ set -eu
 
 . scripts/enforce_bundled_aws_lc.sh
 
-default_tree=$(cargo tree -p cloud-sdk-hetzner --no-default-features --edges normal,build)
+default_tree=$(cargo tree --locked -p cloud-sdk-hetzner --no-default-features --edges normal,build)
 if printf '%s\n' "$default_tree" | grep -Eq '(^|[[:space:]])serde(_json)? v'; then
     echo "serde boundary: serde entered the default normal graph" >&2
     exit 1
 fi
 
 feature_tree=$(
-    cargo tree -p cloud-sdk-hetzner --no-default-features --features serde \
+    cargo tree --locked -p cloud-sdk-hetzner --no-default-features --features serde \
         --edges no-dev,features
 )
 if ! printf '%s\n' "$feature_tree" | grep -Fq 'serde feature "alloc"'; then
@@ -21,16 +21,21 @@ if printf '%s\n' "$feature_tree" | grep -Fq 'serde feature "std"'; then
     echo "serde boundary: serde std must not enter the optional graph" >&2
     exit 1
 fi
-if ! printf '%s\n' "$feature_tree" | grep -Fq 'serde_json feature "alloc"'; then
-    echo "serde boundary: checked decoder is missing serde_json alloc" >&2
+if printf '%s\n' "$feature_tree" | grep -Eq '(^|[[:space:]])serde_json[[:space:]]'; then
+    echo "serde boundary: serde_json must remain a development dependency" >&2
     exit 1
 fi
-if printf '%s\n' "$feature_tree" | grep -Fq 'serde_json feature "std"'; then
-    echo "serde boundary: serde_json std must not enter the optional graph" >&2
+test_tree=$(
+    cargo tree --locked -p cloud-sdk-hetzner --no-default-features --features serde \
+        --edges dev,features
+)
+if ! printf '%s\n' "$test_tree" | grep -Fq 'serde_json feature "alloc"' ||
+    printf '%s\n' "$test_tree" | grep -Fq 'serde_json feature "std"'; then
+    echo "serde boundary: examples and tests require alloc-only serde_json" >&2
     exit 1
 fi
 sanitization_features=$(
-    cargo tree -p cloud-sdk-hetzner --no-default-features --features serde \
+    cargo tree --locked -p cloud-sdk-hetzner --no-default-features --features serde \
         --edges no-dev,features --invert cloud-sdk-sanitization
 )
 if ! printf '%s\n' "$sanitization_features" |
@@ -44,6 +49,6 @@ if printf '%s\n' "$sanitization_features" |
     exit 1
 fi
 
-cargo check -p cloud-sdk-hetzner --no-default-features
-cargo check -p cloud-sdk-hetzner --no-default-features --features serde
-cargo test -p cloud-sdk-hetzner --all-features serde
+cargo check --locked -p cloud-sdk-hetzner --no-default-features
+cargo check --locked -p cloud-sdk-hetzner --no-default-features --features serde
+cargo test --locked -p cloud-sdk-hetzner --all-features serde

@@ -86,17 +86,17 @@ def test_feature_or_dependency_widening_is_rejected() -> None:
     assert_rejected(root, "feature inventory")
     shutil.rmtree(root)
 
-    root = fixture()
-    manifest = root / checker.CRATE / "Cargo.toml"
-    manifest.write_text(
-        manifest.read_text(encoding="ascii").replace(
-            "serde = { workspace = true, optional = true }",
-            "serde = { workspace = true, optional = true }\nreqwest.workspace = true",
-        ),
-        encoding="ascii",
-    )
-    assert_rejected(root, "dependency specifications")
-    shutil.rmtree(root)
+    for dependency in ("reqwest.workspace = true", "serde.workspace = true"):
+        root = fixture()
+        manifest = root / checker.CRATE / "Cargo.toml"
+        manifest.write_text(
+            manifest.read_text(encoding="ascii").replace(
+                "[dependencies]", f"[dependencies]\n{dependency}"
+            ),
+            encoding="ascii",
+        )
+        assert_rejected(root, "dependency specifications")
+        shutil.rmtree(root)
 
 
 def test_automatic_targets_and_build_scripts_are_rejected() -> None:

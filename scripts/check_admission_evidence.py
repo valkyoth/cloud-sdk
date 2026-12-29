@@ -14,6 +14,8 @@ VERSION_TABLES = (
      "cloud-sdk-sanitization sanitization"),
     ("serde", "## Packages", "| Package | Version | Scope | License | Default features |",
      "serde serde_json cloud-sdk-sanitization sanitization"),
+    ("ssh-public-key", "## Packages", "| Package | Version | Direct features | License |",
+     "base64-ng md-5 sha2"),
 )
 
 
@@ -121,7 +123,7 @@ def main():
     except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:
         print(f"admission evidence: {error}", file=sys.stderr)
         return 1
-    print("Reqwest and Serde admission versions match Cargo.lock; Tokio, rustix and checker pins, features and checksums match.")
+    print("Reqwest, Serde and SSH key admissions match Cargo.lock; Tokio, rustix and checker pins, features and checksums match.")
     return 0
 
 

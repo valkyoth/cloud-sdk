@@ -11,6 +11,7 @@ FILES = (
     "docs/dependency-admission-reqwest.md", "docs/dependency-admission-serde.md",
     "tests/reqwest-feature-unification/Cargo.toml",
     "tests/reqwest-feature-unification/Cargo.lock", "fuzz/Cargo.lock",
+    "docs/dependency-admission-ssh-public-key.md",
 )
 
 
@@ -44,6 +45,8 @@ def main():
         (FILES[7], "| `serde_json`", "| `serde` | `1.0.230` | duplicate | MIT | disabled |\n| `serde_json`"),
         (FILES[7], "| `serde` | `1.0.230` | optional normal dependency | MIT OR Apache-2.0 | disabled |\n", ""),
         (FILES[6], "| Crate | Version | Role | Default features |", "| Crate | Role |"),
+        (FILES[11], "| `base64-ng` | `2.1.4`", "| `base64-ng` | `2.0.3`"),
+        (FILES[11], "| `sha2`", "| `md-5`"),
         (FILES[1], 'name = "url"\nversion = "2.5.9"', 'name = "url"\nversion = "2.5.10"'),
         (FILES[1], 'name = "url"\nversion = "2.5.9"',
          'name = "url"\nversion = "2.5.8"\n\n[[package]]\nname = "url"\nversion = "2.5.9"'),

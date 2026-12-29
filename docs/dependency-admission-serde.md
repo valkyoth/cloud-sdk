@@ -1,15 +1,15 @@
 # Serde Dependency Admission
 
-Status: admitted only behind the non-default `cloud-sdk-hetzner/serde` feature.
+Status: Serde is optional for Hetzner. The JSON adapter is development-only.
 
-Checked: 2026-12-01.
+Checked: 2026-12-29.
 
 ## Packages
 
 | Package | Version | Scope | License | Default features |
 | --- | --- | --- | --- | --- |
 | `serde` | `1.0.230` | optional normal dependency | MIT OR Apache-2.0 | disabled |
-| `serde_json` | `1.0.157` | optional request/envelope Serde implementation and test parser | MIT OR Apache-2.0 | disabled; `alloc` only |
+| `serde_json` | `1.0.157` | example and test parser only | MIT OR Apache-2.0 | disabled; `alloc` only |
 | `cloud-sdk-sanitization` | `1.2.0` | mandatory cleanup plus bounded fallible protected-string growth | MIT OR Apache-2.0 | disabled; `alloc` only |
 | `sanitization` | `2.2.2` | transitive volatile byte cleanup | MIT OR Apache-2.0 | disabled |
 
@@ -20,8 +20,8 @@ project at <https://github.com/serde-rs/serde> and
 ## Feature Policy
 
 The provider's `serde` feature enables its existing `alloc` boundary, Serde's
-`alloc` and `derive` features, serde_json's `alloc` implementation for public
-request/envelope APIs, and the first-party sanitization crate's `alloc` storage.
+`alloc` and `derive` features, and the first-party sanitization crate's `alloc`
+storage. Applications choose their own serializer for request/envelope APIs.
 None enables `std`. The provider's default graph contains the provider, core,
 first-party cleanup boundary, and admitted `sanitization` primitive only.
 
@@ -43,7 +43,7 @@ allocation failure is a payload-free decoder error.
 ## Transitive Surface
 
 The derive feature adds build-time proc-macro dependencies `serde_derive`,
-`proc-macro2`, `quote`, `syn 3`, and `unicode-ident`. serde_json adds `itoa`,
+`proc-macro2`, `quote`, `syn 3`, and `unicode-ident`. For tests, serde_json adds `itoa`,
 `memchr`, and `zmij`. The private parser tree uses `alloc::collections` and
 introduces no additional dependency. The sanitization boundary reuses the
 already admitted `sanitization` crate. `cargo deny`, `cargo audit`, locked
@@ -94,8 +94,9 @@ direct parser scratch storage.
 
 ## Automated Enforcement
 
-`scripts/check_serde_boundary.sh` verifies the empty default graph, optional
-no_std feature graph, absence of Serde, serde_json, and sanitization `std`, and
-focused fixtures. It runs from `scripts/checks.sh` and the current release
+`scripts/check_serde_boundary.sh` verifies that the default graph stays free of
+Serde, the optional graph uses no Serde or sanitization `std`, and serde_json
+is present only as an alloc-only development dependency. It also runs focused
+fixtures. It runs from `scripts/checks.sh` and the current release
 gate. Provider package verification also compiles the packaged tarball with
 `serde` enabled.

@@ -965,10 +965,12 @@ Enable Serde explicitly; it is never part of the default graph:
 
 ```sh
 cargo add cloud-sdk-hetzner --features serde
+# For the examples below that call serde_json directly:
+cargo add serde_json --no-default-features --features alloc
 ```
 
-The feature admits serde_json with `default-features = false` and `alloc` only
-for the public Serde request/envelope APIs. Checked SSH-key responses reuse
+Use your own serializer for the public Serde request and envelope types.
+The SDK uses `serde_json` only in examples and tests. Checked SSH-key responses reuse
 exact `base64-ng` and admit exact `md-5` plus `sha2`, all without defaults;
 none enters the default provider graph. A private bounded parser validates the
 exact supported algorithm set and RFC 4253 structure directly inside one

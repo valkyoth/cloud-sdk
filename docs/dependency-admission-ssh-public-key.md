@@ -2,7 +2,7 @@
 
 Status: admitted only behind the non-default `cloud-sdk-hetzner/serde` feature.
 
-Checked: 2026-09-04.
+Checked: 2026-12-29.
 
 ## Decision
 
@@ -12,9 +12,11 @@ they are valid. A small first-party parser performs this validation directly
 inside cleanup-owned storage. It shares one exact algorithm identity enum with
 the request model and creates no second owned public-key representation.
 
+## Packages
+
 | Package | Version | Direct features | License |
 | --- | --- | --- | --- |
-| `base64-ng` | `2.0.3` | defaults disabled | MIT OR Apache-2.0 |
+| `base64-ng` | `2.1.4` | defaults disabled | MIT OR Apache-2.0 |
 | `md-5` | `0.11.0` | defaults disabled | MIT OR Apache-2.0 |
 | `sha2` | `0.11.3` | defaults disabled | MIT OR Apache-2.0 |
 
@@ -28,9 +30,8 @@ number, native-code, or operating-system capability.
 The packages enter only the provider Serde graph. The default provider graph
 remains allocation-free, transport-free, and independent of them.
 
-`sha2 0.11.0` and `md-5 0.11.0` share RustCrypto digest 0.11. The v0.70 update
-therefore removes the old digest 0.10 duplicate graph and its Cargo Deny
-exceptions without changing runtime capability.
+`sha2` and `md-5` share RustCrypto digest 0.11. The v0.70 update removed the
+old digest 0.10 duplicate graph and its Cargo Deny exceptions.
 
 `scripts/check_security_response_models.sh` proves exact graph membership,
 default-graph isolation, complete algorithm fixtures, and the absence of

@@ -132,7 +132,6 @@ dependencies = [
  "cloud-sdk-reqwest",
  "cloud-sdk-sanitization",
  "semver",
- "serde",
  "serde_json",
  "sha2",
  "spdx",

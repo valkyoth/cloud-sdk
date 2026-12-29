@@ -15,7 +15,7 @@ CRATE = Path("crates/cloud-sdk-cratesio")
 EXPECTED_FEATURES = {
     "default": [],
     "alloc": ["cloud-sdk/alloc", "dep:cloud-sdk-sanitization", "cloud-sdk-sanitization/alloc", "dep:semver", "dep:spdx", "dep:base64-ng"],
-    "serde": ["alloc", "dep:serde"],
+    "serde": ["alloc"],
     "std": ["alloc", "cloud-sdk/std"],
     "blocking": ["serde", "std"],
     "async": ["serde", "std"],
@@ -34,7 +34,6 @@ EXPECTED_AUTO_TARGETS = {
 EXPECTED_DEPENDENCIES = {
     "cloud-sdk": {"workspace": True},
     "cloud-sdk-sanitization": {"workspace": True, "optional": True},
-    "serde": {"workspace": True, "optional": True},
     "semver": {"workspace": True, "optional": True},
     "spdx": {"workspace": True, "optional": True},
     "base64-ng": {"workspace": True, "optional": True},
