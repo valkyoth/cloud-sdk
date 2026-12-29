@@ -228,6 +228,7 @@ pub struct StreamFixtureSink<'storage> {
     output: &'storage mut [u8],
     initialized_len: usize,
     max_write_bytes: usize,
+    write_attempts: usize,
     writes: usize,
     committed: bool,
     aborted: Option<StreamPartialState>,
@@ -248,6 +249,7 @@ impl<'storage> StreamFixtureSink<'storage> {
             output,
             initialized_len: 0,
             max_write_bytes,
+            write_attempts: 0,
             writes: 0,
             committed: false,
             aborted: None,
@@ -270,7 +272,7 @@ impl<'storage> StreamFixtureSink<'storage> {
         self.output.get(..self.initialized_len).unwrap_or_default()
     }
 
-    /// Returns deterministic sink write count.
+    /// Returns the number of successful sink writes, excluding failed attempts.
     #[must_use]
     pub const fn writes(&self) -> usize {
         self.writes
@@ -289,8 +291,9 @@ impl<'storage> StreamFixtureSink<'storage> {
     }
 
     fn write(&mut self, input: &[u8]) -> Result<usize, StreamFixtureError> {
-        let next_write = self.writes.saturating_add(1);
-        if self.fault_at_write == Some(next_write) {
+        self.write_attempts = self.write_attempts.saturating_add(1);
+        if self.fault_at_write == Some(self.write_attempts) {
+            self.fault_at_write = None;
             return Err(StreamFixtureError::InjectedSinkFault);
         }
         let accepted = core::cmp::min(input.len(), self.max_write_bytes);

@@ -1,8 +1,11 @@
 use cloud_sdk::transport::{
-    BlockingStreamSource, StreamExecutionError, StreamFraming, StreamKind, StreamLimits,
-    StreamOutcome, StreamPolicy, StreamProgressError, StreamRead, StreamSinkMode,
-    drive_blocking_stream,
+    BlockingStreamSink, BlockingStreamSource, StreamExecutionError, StreamFraming, StreamKind,
+    StreamLimits, StreamOutcome, StreamPartialState, StreamPolicy, StreamProgressError, StreamRead,
+    StreamReplayability, StreamSinkMode, StreamSourceId, StreamState, drive_async_stream,
+    drive_blocking_stream, validate_stream_replay,
 };
+use core::future::Future;
+use core::task::{Context, Poll, Waker};
 
 use crate::{
     StreamFixtureError, StreamFixtureSink, StreamFixtureSource, StreamPattern, StreamPatternSource,
@@ -134,13 +137,98 @@ fn source_and_sink_faults_are_injected_at_exact_one_based_attempts() {
     else {
         unreachable!("testkit security fixture construction failed");
     };
+    assert_eq!(sink.write_chunk(b"a"), Ok(1));
     assert_eq!(
-        cloud_sdk::transport::BlockingStreamSink::write_chunk(&mut sink, b"a"),
-        Ok(1)
-    );
-    assert_eq!(
-        cloud_sdk::transport::BlockingStreamSink::write_chunk(&mut sink, b"b"),
+        sink.write_chunk(b"b"),
         Err(StreamFixtureError::InjectedSinkFault)
     );
     assert_eq!(sink.bytes(), b"a");
+    assert_eq!(sink.writes(), 1);
+    assert_eq!(sink.write_chunk(b"b"), Ok(1));
+    assert_eq!(sink.bytes(), b"ab");
+    assert_eq!(sink.writes(), 2);
+}
+
+#[test]
+fn storage_errors_count_toward_the_configured_sink_fault_attempt() {
+    let mut output = [0; 1];
+    let Ok(mut sink) =
+        StreamFixtureSink::new(&mut output, 2).and_then(|sink| sink.with_fault_at_write(2))
+    else {
+        unreachable!("invalid sink fixture");
+    };
+    assert_eq!(
+        sink.write_chunk(b"ab"),
+        Err(StreamFixtureError::SinkStorageTooSmall)
+    );
+    assert_eq!(
+        sink.write_chunk(b"a"),
+        Err(StreamFixtureError::InjectedSinkFault)
+    );
+    assert!(sink.bytes().is_empty());
+    assert_eq!(sink.write_chunk(b"a"), Ok(1));
+}
+
+#[test]
+fn replay_after_short_write_fault_restarts_progress_and_commits_exact_length() {
+    let chunks: &[&[u8]] = &[b"abc"];
+    let mut output = [0; 3];
+    let (Ok(id), Ok(limits), Ok(mut sink)) = (
+        StreamSourceId::new(b"v1"),
+        StreamLimits::new(3, 3, 1, 4, 0),
+        StreamFixtureSink::new(&mut output, 2).and_then(|sink| sink.with_fault_at_write(2)),
+    ) else {
+        unreachable!("invalid replay fixture");
+    };
+    let version = StreamReplayability::Replayable(id);
+    let (Ok(policy), Ok(mut source), Ok(mut replay)) = (
+        StreamPolicy::new(
+            StreamKind::FiniteUpload,
+            StreamFraming::Declared(3),
+            StreamSinkMode::Transactional,
+            limits,
+        ),
+        StreamFixtureSource::with_replayability(chunks, version),
+        StreamFixtureSource::with_replayability(chunks, version),
+    ) else {
+        unreachable!("invalid replay policy or source");
+    };
+    let mut scratch = [0; 3];
+    let mut outcome = StreamOutcome::new();
+    assert_eq!(
+        drive_blocking_stream(policy, &mut source, &mut sink, &mut scratch, &mut outcome),
+        Err(StreamExecutionError::Sink(
+            StreamFixtureError::InjectedSinkFault
+        ))
+    );
+    assert_eq!(outcome.state(), StreamState::Failed);
+    assert_eq!(outcome.progress().bytes(), 2);
+    assert_eq!(outcome.progress().pending_bytes(), 1);
+    assert_eq!(outcome.progress().observations(), 3);
+    assert_eq!(
+        sink.aborted_with(),
+        Some(StreamPartialState::RollbackRequired)
+    );
+    assert!(sink.bytes().is_empty());
+    assert!(!sink.is_committed());
+
+    assert_eq!(
+        validate_stream_replay(source.replayability(), replay.replayability()),
+        Ok(())
+    );
+    let result = {
+        let future = drive_async_stream(policy, &mut replay, &mut sink, &mut scratch, &mut outcome);
+        core::pin::pin!(future).poll(&mut Context::from_waker(Waker::noop()))
+    };
+    assert_eq!(
+        result.map_ok(|completion| completion.progress()),
+        Poll::Ready(Ok(outcome.progress()))
+    );
+    assert_eq!(outcome.state(), StreamState::Complete);
+    assert_eq!(outcome.progress().bytes(), 3);
+    assert_eq!(outcome.progress().pending_bytes(), 0);
+    assert_eq!(outcome.progress().observations(), 4);
+    assert_eq!(sink.writes(), 3);
+    assert_eq!(sink.bytes(), b"abc");
+    assert!(sink.is_committed());
 }

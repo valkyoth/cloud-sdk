@@ -15,18 +15,30 @@ use core::{
 const MAX_CALLBACKS_BEFORE_YIELD: u16 = 64;
 
 /// Drives one local asynchronous transfer without owning an executor.
-pub async fn drive_local_stream<S, D>(
+///
+/// Resets the outcome immediately. I/O starts on the first poll.
+pub fn drive_local_stream<S, D>(
     policy: StreamPolicy,
     source: &mut S,
     sink: &mut D,
     scratch: &mut [u8],
     outcome: &mut StreamOutcome,
-) -> Result<StreamCompletion, StreamExecutionError<S::Error, D::Error>>
+) -> impl Future<Output = Result<StreamCompletion, StreamExecutionError<S::Error, D::Error>>>
 where
     S: LocalAsyncStreamSource,
     D: LocalAsyncStreamSink,
 {
     *outcome = StreamOutcome::new();
+    run_local_stream(policy, source, sink, scratch, outcome)
+}
+
+async fn run_local_stream<S: LocalAsyncStreamSource, D: LocalAsyncStreamSink>(
+    policy: StreamPolicy,
+    source: &mut S,
+    sink: &mut D,
+    scratch: &mut [u8],
+    outcome: &mut StreamOutcome,
+) -> Result<StreamCompletion, StreamExecutionError<S::Error, D::Error>> {
     if scratch.is_empty() {
         return Err(StreamExecutionError::EmptyScratch);
     }
@@ -103,18 +115,30 @@ where
 }
 
 /// Drives one cross-thread asynchronous transfer without owning an executor.
-pub async fn drive_async_stream<S, D>(
+///
+/// Resets the outcome immediately. I/O starts on the first poll.
+pub fn drive_async_stream<S, D>(
     policy: StreamPolicy,
     source: &mut S,
     sink: &mut D,
     scratch: &mut [u8],
     outcome: &mut StreamOutcome,
-) -> Result<StreamCompletion, StreamExecutionError<S::Error, D::Error>>
+) -> impl Future<Output = Result<StreamCompletion, StreamExecutionError<S::Error, D::Error>>> + Send
 where
     S: AsyncStreamSource + Send,
     D: AsyncStreamSink + Send,
 {
     *outcome = StreamOutcome::new();
+    run_async_stream(policy, source, sink, scratch, outcome)
+}
+
+async fn run_async_stream<S: AsyncStreamSource, D: AsyncStreamSink>(
+    policy: StreamPolicy,
+    source: &mut S,
+    sink: &mut D,
+    scratch: &mut [u8],
+    outcome: &mut StreamOutcome,
+) -> Result<StreamCompletion, StreamExecutionError<S::Error, D::Error>> {
     if scratch.is_empty() {
         return Err(StreamExecutionError::EmptyScratch);
     }

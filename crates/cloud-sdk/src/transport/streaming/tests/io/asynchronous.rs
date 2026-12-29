@@ -126,6 +126,66 @@ fn require_send<T: Send>(value: T) -> T {
     value
 }
 
+#[test]
+fn unpolled_drivers_do_not_leave_a_previous_completion_in_the_outcome() {
+    let policy = policy(
+        StreamFraming::Declared(2),
+        StreamSinkMode::Direct,
+        limits(2, 2, 1, 3, 0),
+    );
+    let empty_sink = || SendSink {
+        output: [0; 2],
+        len: 0,
+        committed: false,
+        aborted: None,
+    };
+    let mut scratch = [0; 2];
+    let mut completed = StreamOutcome::new();
+    {
+        let mut source = SendSource { done: false };
+        let mut sink = empty_sink();
+        let future =
+            drive_async_stream(policy, &mut source, &mut sink, &mut scratch, &mut completed);
+        let mut context = Context::from_waker(Waker::noop());
+        assert!(matches!(
+            core::pin::pin!(future).poll(&mut context),
+            Poll::Ready(Ok(_))
+        ));
+    }
+    assert_eq!(completed.state(), StreamState::Complete);
+    assert_eq!(completed.progress().bytes(), 2);
+
+    scratch.fill(0xa5);
+    for local in [false, true] {
+        let mut source = SendSource { done: false };
+        let mut sink = empty_sink();
+        let mut outcome = completed;
+        if local {
+            drop(drive_local_stream(
+                policy,
+                &mut source,
+                &mut sink,
+                &mut scratch,
+                &mut outcome,
+            ));
+        } else {
+            drop(drive_async_stream(
+                policy,
+                &mut source,
+                &mut sink,
+                &mut scratch,
+                &mut outcome,
+            ));
+        }
+        assert_eq!(outcome, StreamOutcome::new());
+        assert_eq!(scratch, [0xa5; 2]);
+        assert!(!source.done);
+        assert_eq!(sink.len, 0);
+        assert!(!sink.committed);
+        assert_eq!(sink.aborted, None);
+    }
+}
+
 struct PendingLocalSource {
     emitted: bool,
     _not_send: PhantomData<*const ()>,
