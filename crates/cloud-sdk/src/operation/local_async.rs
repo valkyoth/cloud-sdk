@@ -1,5 +1,7 @@
 //! Local asynchronous prepared-request execution.
 
+use core::future::Future;
+
 use super::{CheckedResponseGuard, PreparedExecutionError, PreparedRequest};
 use crate::authentication::{LocalAsyncAuthenticatedTransport, drive_local_authenticated};
 use crate::transport::{AsyncExecutionError, BoundTransport, EndpointIdentity, ResponseBuffer};
@@ -10,22 +12,27 @@ impl<'request> PreparedRequest<'request> {
     /// and validates the response.
     ///
     /// This method owns no executor and does not require the returned future
-    /// to be `Send`. Dropping it clears the response buffer while request
-    /// delivery remains conservatively possibly sent.
-    pub async fn execute_local_async<'transport, 'buffer, T>(
+    /// to be `Send`. Both response buffers are cleared even if the future is
+    /// dropped before its first poll. Once polled, cancellation leaves
+    /// request delivery conservatively possibly sent.
+    pub fn execute_local_async<'transport, 'buffer, T>(
         &'transport self,
         transport: &'transport T,
         response_storage: &'buffer mut [u8],
         response_header_storage: &'buffer mut [u8],
-    ) -> Result<CheckedResponseGuard<'buffer>, PreparedExecutionError<T::Error>>
+    ) -> impl Future<Output = Result<CheckedResponseGuard<'buffer>, PreparedExecutionError<T::Error>>>
     where
         T: LocalAsyncAuthenticatedTransport + BoundTransport,
         'request: 'transport,
     {
-        let response = self
-            .send_local_async(transport, response_storage, response_header_storage)
-            .await?;
-        self.validate_executed_response(response)
+        sanitize_bytes(response_storage);
+        sanitize_bytes(response_header_storage);
+        async move {
+            let response = self
+                .send_local_async(transport, response_storage, response_header_storage)
+                .await?;
+            self.validate_executed_response(response)
+        }
     }
 
     pub(crate) async fn send_local_async<'transport, 'buffer, T>(

@@ -322,7 +322,7 @@ impl ActionPoller {
         backoff: &mut B,
     ) -> Result<ActionPollStep<E>, ActionObserveError<B::Error>>
     where
-        B: PollBackoff,
+        B: PollBackoff + ?Sized,
     {
         if self.phase != PollPhase::AwaitingResponse {
             return Err(ActionObserveError::Driver(if self.is_terminal() {
@@ -368,7 +368,7 @@ impl ActionPoller {
         backoff: &mut B,
     ) -> Result<ActionPollStep<E>, ActionObserveError<B::Error>>
     where
-        B: PollBackoff,
+        B: PollBackoff + ?Sized,
     {
         if observations >= self.limits.max_observations {
             self.phase = PollPhase::Terminal;

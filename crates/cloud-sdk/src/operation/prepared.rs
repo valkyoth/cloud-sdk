@@ -1,6 +1,6 @@
 //! Prepared operation storage, endpoint binding, and execution.
 
-use core::fmt;
+use core::{fmt, future::Future};
 
 use cloud_sdk_sanitization::sanitize_bytes;
 
@@ -316,20 +316,27 @@ impl<'request> PreparedRequest<'request> {
     }
 
     /// Async equivalent of [`Self::execute_blocking`] without owning an executor.
-    pub async fn execute_async<'transport, 'buffer, T>(
+    ///
+    /// Both response buffers are cleared even if the future is dropped before
+    /// its first poll. Transport work starts only when polled.
+    pub fn execute_async<'transport, 'buffer, T>(
         &'transport self,
         transport: &'transport T,
         response_storage: &'buffer mut [u8],
         response_header_storage: &'buffer mut [u8],
-    ) -> Result<CheckedResponseGuard<'buffer>, PreparedExecutionError<T::Error>>
+    ) -> impl Future<Output = Result<CheckedResponseGuard<'buffer>, PreparedExecutionError<T::Error>>>
     where
         T: AsyncAuthenticatedTransport + BoundTransport,
         'request: 'transport,
     {
-        let response = self
-            .send_async(transport, response_storage, response_header_storage)
-            .await?;
-        self.validate_executed_response(response)
+        sanitize_bytes(response_storage);
+        sanitize_bytes(response_header_storage);
+        async move {
+            let response = self
+                .send_async(transport, response_storage, response_header_storage)
+                .await?;
+            self.validate_executed_response(response)
+        }
     }
 
     pub(crate) async fn send_async<'transport, 'buffer, T>(

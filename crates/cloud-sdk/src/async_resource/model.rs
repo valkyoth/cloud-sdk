@@ -1,4 +1,4 @@
-use core::{cmp::Ordering, fmt};
+use core::fmt;
 
 use crate::action_polling::ActionUpdate;
 
@@ -147,21 +147,15 @@ impl<'a> AsyncTask<'a> {
         if parts.errors.len() > MAX_ASYNC_ERRORS {
             return Err(AsyncResourceValidationError::TooManyErrors);
         }
-        if parts.updated_at.compare(parts.created_at) == Ordering::Less
+        if parts.updated_at < parts.created_at
             || parts
                 .started_at
-                .is_some_and(|value| value.compare(parts.created_at) == Ordering::Less)
-            || parts
-                .started_at
-                .is_some_and(|value| value.compare(parts.updated_at) == Ordering::Greater)
+                .is_some_and(|value| value < parts.created_at || value > parts.updated_at)
             || parts
                 .finished_at
-                .is_some_and(|value| value.compare(parts.created_at) == Ordering::Less)
-            || parts
-                .finished_at
-                .is_some_and(|value| value.compare(parts.updated_at) == Ordering::Greater)
+                .is_some_and(|value| value < parts.created_at || value > parts.updated_at)
             || matches!((parts.started_at, parts.finished_at), (Some(started), Some(finished))
-                if finished.compare(started) == Ordering::Less)
+                if finished < started)
         {
             return Err(AsyncResourceValidationError::TimestampOrder);
         }

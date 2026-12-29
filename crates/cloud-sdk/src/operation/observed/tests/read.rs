@@ -187,6 +187,34 @@ fn observed_reads_cannot_bypass_authorization_in_any_mode() {
 }
 
 #[test]
+fn unpolled_direct_reads_clear_both_buffers_without_dispatch() {
+    let request = prepared(READ);
+    for local in [false, true] {
+        let mut wire = Wire::new(204);
+        wire.fields = &[];
+        wire.body = b"";
+        let mut body = [1; 128];
+        let mut headers = [2; 512];
+        if local {
+            drop(request.execute_local_async(&wire, &mut body, &mut headers));
+        } else {
+            drop(request.execute_async(&wire, &mut body, &mut headers));
+        }
+        assert_eq!(wire.calls(), 0);
+        assert!(body.iter().chain(&headers).all(|b| *b == 0));
+
+        let result = if local {
+            ready(request.execute_local_async(&wire, &mut body, &mut headers))
+        } else {
+            send(request.execute_async(&wire, &mut body, &mut headers))
+        };
+        assert!(result.is_ok_and(|response| response.status() == StatusCode::NO_CONTENT));
+        assert_eq!(wire.calls(), 1);
+        assert!(body.iter().chain(&headers).all(|b| *b == 0));
+    }
+}
+
+#[test]
 fn read_cancellation_clears_queued_and_staged_data_without_observing_it() {
     let request = prepared(READ);
     for local in [false, true] {

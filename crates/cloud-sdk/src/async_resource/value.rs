@@ -153,6 +153,8 @@ struct TimestampParts {
 }
 
 /// Strict UTC nanosecond RFC 3339 timestamp retained as borrowed sensitive text.
+///
+/// Equality and ordering use the instant, independent of fractional precision.
 #[derive(Clone, Copy)]
 pub struct AsyncResourceTimestamp<'a> {
     value: &'a str,
@@ -166,6 +168,18 @@ impl PartialEq for AsyncResourceTimestamp<'_> {
 }
 
 impl Eq for AsyncResourceTimestamp<'_> {}
+
+impl PartialOrd for AsyncResourceTimestamp<'_> {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for AsyncResourceTimestamp<'_> {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.parts.cmp(&other.parts)
+    }
+}
 
 impl<'a> AsyncResourceTimestamp<'a> {
     /// Parses `YYYY-MM-DDTHH:MM:SS[.1-9 digits]Z` with calendar validation.
@@ -223,10 +237,6 @@ impl<'a> AsyncResourceTimestamp<'a> {
     /// Runs a closure with the exact validated source spelling.
     pub fn with_str<R>(self, inspect: impl FnOnce(&str) -> R) -> R {
         inspect(self.value)
-    }
-
-    pub(super) fn compare(self, other: Self) -> Ordering {
-        self.parts.cmp(&other.parts)
     }
 }
 

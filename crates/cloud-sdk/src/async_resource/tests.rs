@@ -91,10 +91,7 @@ fn utc_timestamps_validate_calendar_fraction_and_order() {
             "{value}"
         );
     }
-    assert_eq!(
-        timestamp("2026-01-01T00:00:00.9Z").compare(timestamp("2026-01-01T00:00:01Z")),
-        core::cmp::Ordering::Less
-    );
+    assert!(timestamp("2026-01-01T00:00:00.9Z") < timestamp("2026-01-01T00:00:01Z"));
     assert_eq!(
         timestamp("2026-01-01T00:00:00.1Z"),
         timestamp("2026-01-01T00:00:00.100Z")
@@ -102,6 +99,33 @@ fn utc_timestamps_validate_calendar_fraction_and_order() {
     assert_eq!(
         timestamp("2026-01-01T00:00:00Z"),
         timestamp("2026-01-01T00:00:00.0Z")
+    );
+}
+
+#[test]
+fn event_order_uses_instants_instead_of_fraction_spelling() {
+    let event = |time| {
+        AsyncEvent::new(AsyncEventParts {
+            id: id("event"),
+            kind: text("resource.changed"),
+            observed_at: timestamp(time),
+            link: None,
+            message: None,
+        })
+    };
+    let whole = event("2026-08-07T08:00:00Z");
+    let later = event("2026-08-07T08:00:00.1Z");
+    let events = [later, whole];
+    let latest = events.into_iter().max_by_key(AsyncEvent::observed_at);
+    assert_eq!(
+        latest.as_ref().map(AsyncEvent::observed_at),
+        Some(later.observed_at())
+    );
+    assert_eq!(
+        later
+            .observed_at()
+            .cmp(&timestamp("2026-08-07T08:00:00.100Z")),
+        core::cmp::Ordering::Equal
     );
 }
 

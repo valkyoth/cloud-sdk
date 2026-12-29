@@ -125,7 +125,7 @@ impl<'storage> PreparationStorageGuard<'storage> {
         operation: &O,
     ) -> Result<PreparedRequest<'guard>, O::Error>
     where
-        O: PrepareOperation,
+        O: PrepareOperation + ?Sized,
     {
         sanitize_bytes(self.target.as_mut_slice());
         sanitize_bytes(self.body.as_mut_slice());
@@ -304,7 +304,8 @@ mod tests {
         let mut guard = PreparationStorageGuard::new(&mut target, &mut body);
 
         assert!(matches!(guard.prepare(&ContaminateStorage), Err(())));
-        assert!(matches!(guard.prepare(&AssertCleared), Err(())));
+        let operation: &dyn PrepareOperation<Error = ()> = &AssertCleared;
+        assert!(matches!(guard.prepare(operation), Err(())));
     }
 
     #[test]

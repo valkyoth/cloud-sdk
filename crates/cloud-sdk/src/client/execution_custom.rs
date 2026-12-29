@@ -18,6 +18,7 @@ where
         decode: G,
     ) -> Result<R, ClientExecutionError<P, T::Error, D>>
     where
+        O: ?Sized,
         F: for<'guard> FnOnce(
             &'operation O,
             &'guard mut PreparationStorageGuard<'_>,
@@ -51,7 +52,7 @@ where
         decode: G,
     ) -> impl core::future::Future<Output = Result<R, ClientExecutionError<P, T::Error, D>>> + Send
     where
-        O: Sync,
+        O: Sync + ?Sized,
         P: Send,
         R: Send,
         D: Send,
@@ -92,6 +93,7 @@ where
         decode: G,
     ) -> Result<R, ClientExecutionError<P, T::Error, D>>
     where
+        O: ?Sized,
         F: for<'guard> FnOnce(
             &'operation O,
             &'guard mut PreparationStorageGuard<'_>,

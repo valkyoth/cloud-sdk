@@ -35,6 +35,8 @@ macro_rules! require_some {
     }};
 }
 
+mod custom;
+
 #[test]
 fn workspace_pool_rejects_invalid_bounds_and_reuses_released_slots() {
     assert!(matches!(
@@ -90,19 +92,19 @@ fn every_execution_mode_uses_the_same_error_decoder_and_cleanup() {
     let official = require_some!(endpoint());
     let kernel = ClientKernel::new(FakeTransport::provider_error(official));
     let pool = require_ok!(ClientWorkspacePool::<1>::new());
+    let operation: &(dyn super::ClientOperation<Error = _, Output = _, DecodeError = _> + Sync) =
+        &ExampleOperation::read_only();
 
     let mut blocking = [[0xa5_u8; 128]; 4];
     let blocking_lease = require_ok!(pool.try_acquire(workspace(&mut blocking)));
-    let value =
-        require_ok!(kernel.execute_blocking(&ExampleOperation::read_only(), blocking_lease));
+    let value = require_ok!(kernel.execute_blocking(operation, blocking_lease));
     assert_eq!(value.status, 429);
     assert!(value.provider_error);
     assert_cleared(&blocking);
 
     let mut send_async = [[0xa5_u8; 128]; 4];
-    let send_operation = ExampleOperation::read_only();
     let send_lease = require_ok!(pool.try_acquire(workspace(&mut send_async)));
-    let future = kernel.execute_async(&send_operation, send_lease);
+    let future = kernel.execute_async(operation, send_lease);
     assert_send(&future);
     let value = require_some!(ready(future));
     let value = require_ok!(value);
@@ -112,9 +114,7 @@ fn every_execution_mode_uses_the_same_error_decoder_and_cleanup() {
 
     let mut local_async = [[0xa5_u8; 128]; 4];
     let local_lease = require_ok!(pool.try_acquire(workspace(&mut local_async)));
-    let value = require_some!(ready(
-        kernel.execute_local_async(&ExampleOperation::read_only(), local_lease,)
-    ));
+    let value = require_some!(ready(kernel.execute_local_async(operation, local_lease)));
     let value = require_ok!(value);
     assert_eq!(value.status, 429);
     assert!(value.provider_error);

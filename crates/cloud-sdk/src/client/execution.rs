@@ -25,7 +25,7 @@ where
         lease: ClientWorkspaceLease<'_, '_, N>,
     ) -> ClientResult<O::Output, O::Error, T::Error, O::DecodeError>
     where
-        O: ClientOperation,
+        O: ClientOperation + ?Sized,
     {
         self.execute_blocking_observed(operation, lease, &NOOP_OBSERVER)
     }
@@ -38,7 +38,7 @@ where
         observer: &V,
     ) -> ClientResult<O::Output, O::Error, T::Error, O::DecodeError>
     where
-        O: ClientOperation,
+        O: ClientOperation + ?Sized,
         V: DiagnosticObserver + ?Sized,
     {
         let mut parts = lease.parts_mut();
@@ -86,7 +86,7 @@ where
         Output = ClientResult<O::Output, O::Error, T::Error, O::DecodeError>,
     > + Send
     where
-        O: ClientOperation + Sync,
+        O: ClientOperation + Sync + ?Sized,
         O::Output: Send,
         O::Error: Send,
         O::DecodeError: Send,
@@ -106,7 +106,7 @@ where
         Output = ClientResult<O::Output, O::Error, T::Error, O::DecodeError>,
     > + Send
     where
-        O: ClientOperation + Sync,
+        O: ClientOperation + Sync + ?Sized,
         O::Output: Send,
         O::Error: Send,
         O::DecodeError: Send,
@@ -155,7 +155,7 @@ where
         lease: ClientWorkspaceLease<'_, '_, N>,
     ) -> ClientResult<O::Output, O::Error, T::Error, O::DecodeError>
     where
-        O: ClientOperation,
+        O: ClientOperation + ?Sized,
     {
         self.execute_local_async_observed(operation, lease, &NOOP_OBSERVER)
             .await
@@ -169,7 +169,7 @@ where
         observer: &V,
     ) -> ClientResult<O::Output, O::Error, T::Error, O::DecodeError>
     where
-        O: ClientOperation,
+        O: ClientOperation + ?Sized,
         V: DiagnosticObserver + ?Sized,
     {
         let mut parts = lease.parts_mut();
@@ -209,7 +209,7 @@ fn decode_observed<O, V, T>(
     observer: &V,
 ) -> ClientResult<O::Output, O::Error, T, O::DecodeError>
 where
-    O: ClientOperation,
+    O: ClientOperation + ?Sized,
     V: DiagnosticObserver + ?Sized,
 {
     let response = ClientResponse::new(prepared, response);

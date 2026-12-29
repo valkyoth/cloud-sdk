@@ -56,7 +56,7 @@ impl Write for DebugBuffer {
 #[test]
 fn request_delay_and_terminal_steps_are_explicit() {
     let mut poller = ActionPoller::new(limits(4), ProgressPolicy::Nondecreasing, instant(10));
-    let mut backoff = make_backoff();
+    let backoff: &mut dyn PollBackoff<Error = core::convert::Infallible> = &mut make_backoff();
     assert_eq!(
         poller.next_request(PollControl::Continue, instant(10)),
         Ok(PollRequestStep::Request)
@@ -72,7 +72,7 @@ fn request_delay_and_terminal_steps_are_explicit() {
             None,
             ProviderTimeObservation::default(),
             instant(11),
-            &mut backoff,
+            backoff,
         ),
         Ok(ActionPollStep::Delay(duration(2)))
     );
@@ -91,7 +91,7 @@ fn request_delay_and_terminal_steps_are_explicit() {
             None,
             ProviderTimeObservation::default(),
             instant(14),
-            &mut backoff,
+            backoff,
         ),
         Ok(ActionPollStep::Complete)
     );
