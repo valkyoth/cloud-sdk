@@ -10,9 +10,9 @@ public plan select the following versions in this dependency order.
 | `cloud-sdk-sanitization` | `1.1.4` | `1.2.0` | `metadata` |
 | `cloud-sdk` | `1.1.4` | `1.2.0` | `code` |
 | `cloud-sdk-reqwest` | `1.1.4` | `1.2.0` | `code` |
-| `cloud-sdk-testkit` | `1.1.4` | `1.2.0` | `metadata` |
+| `cloud-sdk-testkit` | `1.1.4` | `1.2.0` | `code` |
 | `cloud-sdk-hetzner` | `1.1.4` | `1.2.0` | `code` |
-| `cloud-sdk-cratesio` | `1.1.4` | `1.2.0` | `metadata` |
+| `cloud-sdk-cratesio` | `1.1.4` | `1.2.0` | `code` |
 | `cloud-sdk-scaleway` | none | `1.2.0` | `code` |
 
 `cloud-sdk` is the provider-neutral entry point. Provider crates such as

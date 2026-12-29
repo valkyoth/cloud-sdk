@@ -18,6 +18,19 @@ from one network, pass `cloud::servers::actions::ClearAliasIps::new(network)`
 to the same action. This matches the [CLI clear option](https://github.com/hetznercloud/cli/blob/main/docs/reference/manual/hcloud_server_change-alias-ips.md)
 and the [empty array sent by the Go SDK](https://github.com/hetznercloud/hcloud-go/blob/main/hcloud/server.go#L913-L927).
 
+Check the following when upgrading from `1.1.4`:
+
+- **Hetzner:** use a sort key supported by the selected catalog. Do not mix
+  conflicting image-type filters. Catalog, server and security IDs now use the
+  same maximum as other Cloud resources.
+- **crates.io:** budget the complete continuation target, including the path,
+  even for query-only links. The `serde` feature still enables `alloc`; users
+  importing a serializer must declare it in their own manifest.
+- **Shared clients:** totals must agree with page boundaries and continuation
+  metadata. Equivalent timestamp spellings with trailing fractional zeros
+  now compare equal. With the longest-delay policy, diagnostics identify the
+  governing delay source, not simply the presence of two headers.
+
 ## v0.27.0
 
 **Topics:** Required Request Inputs; Action Intent; Custom Credential Endpoints; Errors  

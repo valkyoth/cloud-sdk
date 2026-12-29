@@ -47,6 +47,24 @@ class SelectionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 selection.check_readmes(stage, root, core, text)
 
+    def test_matrix_checks_current_order_versions_and_change_kinds(self):
+        header = "| Package | Baseline | Candidate | Change |\n| --- | --- | --- | --- |\n"
+        rows = [f"| `{name}` | `1.1.4` | `1.2.0` | `metadata` |" for name in selection.EXPECTED[:-1]]
+        rows.append("| `cloud-sdk-scaleway` | none | `1.2.0` | `code` |")
+        table = header + "\n".join(rows)
+        history = "\n\n## History\n" + table
+        selection.check_version_matrix(self.plan, table + history)
+        for invalid in (
+            table.replace("`metadata`", "`code`", 1),
+            table.replace("1.2.0", "1.1.5", 1),
+            table.replace("none", "`1.1.4`"),
+            header + "\n".join(reversed(rows)),
+            header + "\n".join(rows[1:]),
+            table + "\n" + rows[0],
+        ):
+            with self.assertRaisesRegex(ValueError, "version matrix"):
+                selection.check_version_matrix(self.plan, invalid + history)
+
     def test_preview_never_selects_in_place(self):
         for stage in ("candidate", "public"):
             self.plan["stage"] = stage

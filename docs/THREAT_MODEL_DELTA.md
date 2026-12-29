@@ -8,6 +8,14 @@ destinations; user-controlled input and returned URLs do not authorize a new
 target. Trusted transports, clocks, revoked keys, service cost and ambiguous
 delivery remain explicit caller boundaries.
 
+Preparing a Hetzner alias replacement with an empty list is rejected. Clearing
+all aliases requires a distinct body under the same server mutation permit.
+Crates.io version checksums do not independently authenticate the bytes or
+publisher. The transport preserves observed status on body failures, which
+does not make a partial response a successful operation. Blocking stream
+sources must still return control; deadlines cannot preempt arbitrary caller
+code.
+
 ## crates.io Commit 11
 
 The static archive path cannot inherit API credentials or an arbitrary response

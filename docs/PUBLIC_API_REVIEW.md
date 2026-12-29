@@ -11,6 +11,13 @@ extend the neutral contracts. Compare both default and all-feature public APIs o
 the six existing packages against v1.1.4; Scaleway has no previous crate
 baseline.
 
+The existing providers remain independent. Hetzner adds an explicit
+`ClearAliasIps` request body without extending the public server action enum.
+Crates.io version metadata can feed the archive workflow without a second
+JSON parser. The shared client supports borrowed policies, and mock transport
+errors implement delivery classification. See [migration notes](MIGRATION.md#v120)
+for behavior changes not covered by a compile-time compatibility comparison.
+
 ## v0.27.0
 **Topics:** Scope; Findings And Decisions; Feature Review; Deferred Work  
 **Full snapshot:** [signed-tag source](https://github.com/valkyoth/cloud-sdk/blob/v0.27.0/docs/PUBLIC_API_REVIEW_0.27.0.md)

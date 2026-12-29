@@ -14,28 +14,28 @@ previous_version = "1.1.4"
 version = "1.2.0"
 change = "code"
 publish = false
-reason = "Support observed response headers and explicitly authorized transfers."
+reason = "Support observed headers and approved transfers, validate page totals and keep bounded writers retryable."
 
 [crates."cloud-sdk-cratesio"]
 previous_version = "1.1.4"
 version = "1.2.0"
-change = "metadata"
+change = "code"
 publish = false
-reason = "Align documented dependency versions with the 1.2.0 workspace."
+reason = "Expose version identity, archive size, checksum and yank status and account for complete continuation targets."
 
 [crates."cloud-sdk-hetzner"]
 previous_version = "1.1.4"
 version = "1.2.0"
 change = "code"
 publish = false
-reason = "Keep the Storage Box model compatible with the supported compiler and lints."
+reason = "Preserve image filters, handle exact-size request buffers and support explicit clearing of server aliases."
 
 [crates."cloud-sdk-reqwest"]
 previous_version = "1.1.4"
 version = "1.2.0"
 change = "code"
 publish = false
-reason = "Provide bounded prepared uploads, downloads and streaming responses."
+reason = "Provide bounded uploads, downloads and streaming responses and retain HTTP status on body failures."
 
 [crates."cloud-sdk-sanitization"]
 previous_version = "1.1.4"
@@ -47,9 +47,9 @@ reason = "Align package documentation with the 1.2.0 workspace."
 [crates."cloud-sdk-testkit"]
 previous_version = "1.1.4"
 version = "1.2.0"
-change = "metadata"
+change = "code"
 publish = false
-reason = "Align dev tooling and documentation with the 1.2.0 workspace."
+reason = "Classify mock delivery errors and count stream write attempts accurately."
 
 [crates."cloud-sdk-scaleway"]
 previous_version = "none"

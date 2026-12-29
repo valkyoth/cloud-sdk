@@ -39,6 +39,22 @@ def check_readmes(stage, root, core, provider):
         raise ValueError("candidate-only Scaleway text in a public README")
 
 
+def check_version_matrix(plan, document):
+    """Compare only the current package table, not historical checkpoints."""
+    overview = document.split("\n## ", 1)[0]
+    rows = [line for line in overview.splitlines() if line.startswith("|")][2:]
+    expected = []
+    for package in EXPECTED:
+        entry = plan["crates"][package]
+        previous = entry["previous_version"]
+        baseline = "none" if previous == "none" else f"`{previous}`"
+        expected.append(
+            f"| `{package}` | {baseline} | `{entry['version']}` | `{entry['change']}` |"
+        )
+    if rows != expected:
+        raise ValueError("current crate version matrix differs from the release plan or order")
+
+
 def preview(plan, packages):
     if (plan["version"] != "1.2.0" or plan["baseline"] != "1.1.4"
             or plan["stage"] not in ("candidate", "public")):
@@ -70,6 +86,7 @@ if __name__ == "__main__":
     try:
         actual = release.release_plan(release.DEFAULT_PLAN)
         root = Path(__file__).resolve().parents[1]
+        check_version_matrix(actual, (root / "docs/CRATE_VERSION_MATRIX.md").read_text(encoding="utf-8"))
         check_readmes(actual["stage"], *((root / path).read_text(encoding="utf-8")
                                         for path in ("README.md", "crates/cloud-sdk/README.md",
                                                      "crates/cloud-sdk-scaleway/README.md")))

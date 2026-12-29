@@ -7,6 +7,10 @@
   for supported API versions, experimental interfaces and protocol limits.
 - Support checked response headers, scoped uploads, transactional downloads
   and streaming event exchanges in the shared client and HTTP adapter.
+- Preserve Hetzner public-image filters, validate catalog sorting and add an
+  explicit server alias-IP clear request.
+- Expose crates.io version identity, checksum, archive size and yank status.
+  Add [offline examples](README.md#try-offline) for all three providers.
 - Align all seven packages to `1.2.0` without enabling publication. See
   the [release notes](release-notes/RELEASE_NOTES_1.2.0.md) and
   [qualification evidence](docs/SCALEWAY_QUALIFICATION.md).
