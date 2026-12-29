@@ -8,9 +8,9 @@ use cloud_sdk::authentication::{
     AsyncAuthenticatedTransport, AuthenticatedRequest, BlockingAuthenticatedTransport,
 };
 use cloud_sdk::transport::{
-    AsyncResponseStaging, AsyncTransport, BlockingTransport, BoundTransport, EndpointIdentity,
-    EndpointIdentityError, RequestHeaders, RequestTarget, ResponseCompletion, ResponseWriter,
-    TransportRequest,
+    AsyncResponseStaging, AsyncTransport, BlockingTransport, BoundTransport, DeliveryClassified,
+    DeliveryPhase, EndpointIdentity, EndpointIdentityError, RequestHeaders, RequestTarget,
+    ResponseCompletion, ResponseWriter, TransportRequest,
 };
 
 use crate::mock::{MockResponseSink, stage_response};
@@ -167,6 +167,13 @@ impl<E> fmt::Display for DynamicMockError<E> {
 }
 
 impl<E> core::error::Error for DynamicMockError<E> {}
+
+impl<E> DeliveryClassified for DynamicMockError<E> {
+    fn delivery_phase(&self) -> DeliveryPhase {
+        // Selection and staging are fixture-only, just like a static mock exchange.
+        DeliveryPhase::NotSent
+    }
+}
 
 /// Bounded allocation-free dynamic mock transport.
 pub struct DynamicMockTransport<'fixture, 'records, B> {

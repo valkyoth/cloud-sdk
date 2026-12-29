@@ -21,8 +21,8 @@ use super::RawAsyncClient;
 
 /// Hardened provider-neutral reqwest asynchronous bearer transport.
 ///
-/// The adapter uses reqwest's Tokio-based execution internally but does not
-/// install or own a runtime. Callers must poll it from a compatible executor.
+/// Poll requests on a caller-owned Tokio runtime with I/O and time enabled.
+/// Building the client does not require a running executor.
 #[derive(Clone)]
 pub struct AsyncClient {
     client: RawAsyncClient,

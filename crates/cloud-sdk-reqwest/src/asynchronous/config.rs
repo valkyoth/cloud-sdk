@@ -49,8 +49,7 @@ impl AsyncClientBuilder {
 
     /// Builds a hardened HTTPS-only client.
     ///
-    /// Sending requests requires an active Tokio executor because reqwest uses
-    /// Tokio internally. The core
+    /// Sending requests requires Tokio with I/O and time enabled. The core
     /// [`cloud_sdk::authentication::AsyncAuthenticatedTransport`] contract
     /// remains executor-neutral.
     pub fn build(self) -> Result<AsyncClient, BuildError> {

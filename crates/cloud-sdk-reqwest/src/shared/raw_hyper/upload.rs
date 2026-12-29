@@ -1,16 +1,20 @@
 use super::*;
 use cloud_sdk::transport::{
-    AsyncStreamSink, EndpointIdentity, LocalAsyncStreamSource, PreparedTransfer, StreamFraming,
-    StreamKind, StreamOutcome, StreamPartialState, StreamPolicy, StreamSinkMode,
-    TransferAuthorization, drive_local_stream,
+    AsyncStreamSink, EndpointIdentity, PreparedTransfer, StreamFraming, StreamKind, StreamOutcome,
+    StreamPartialState, StreamPolicy, StreamSinkMode, TransferAuthorization,
 };
 #[cfg(feature = "async-rustls")]
-use cloud_sdk::transport::{AsyncStreamSource, drive_async_stream};
+use cloud_sdk::transport::{
+    AsyncStreamSource, LocalAsyncStreamSource, drive_async_stream, drive_local_stream,
+};
 use cloud_sdk_sanitization::SecretBuffer;
 use core::{pin::Pin, task::Context};
 use hyper::body::{Body, Frame, SizeHint};
 use tokio::sync::mpsc;
 use tokio::time::{Instant, timeout_at};
+
+#[cfg(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots"))]
+mod blocking;
 
 /// One-shot, destination-bound upload over caller-owned source and scratch.
 /// Construction immediately arms scratch cleanup, including unpolled drops.
@@ -195,103 +199,177 @@ impl Drop for UploadSink {
     }
 }
 
+struct UploadSetup {
+    request: http::Request<RequestBody>,
+    sink: UploadSink,
+    state: Arc<ResponseState>,
+}
+
+// Both drivers poll the same HTTP exchange. A source may fail before its
+// first poll, and a final response may arrive before the producer finishes.
+struct Exchange<'a, F> {
+    future: Pin<&'a mut F>,
+    state: &'a ResponseState,
+    upload_state: Arc<AtomicU8>,
+    deadline: Instant,
+    dispatched: bool,
+}
+
+impl<'a, F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Exchange<'a, F> {
+    fn new(future: Pin<&'a mut F>, state: &'a ResponseState, sink: &UploadSink) -> Self {
+        Self {
+            future,
+            state,
+            upload_state: Arc::clone(&sink.state),
+            deadline: sink.deadline,
+            dispatched: false,
+        }
+    }
+
+    fn failure(&self, error: RawHttpError) -> RawTransportFailure {
+        if self.state.prepared_transfer && !self.dispatched {
+            TransportFailure::not_sent(error)
+        } else {
+            self.state.after_dispatch(error)
+        }
+    }
+
+    fn check_deadline(&self) -> Result<(), RawTransportFailure> {
+        if Instant::now() >= self.deadline {
+            return Err(self.failure(RawHttpError::TimedOut));
+        }
+        Ok(())
+    }
+
+    fn poll(
+        &mut self,
+        cx: &mut Context<'_>,
+        uploaded: bool,
+    ) -> Poll<Result<ResponseCompletion, RawTransportFailure>> {
+        // A synchronous callback may have consumed the budget.
+        self.check_deadline()?;
+        self.dispatched = true;
+        let result = self.future.as_mut().poll(cx);
+        let received = self.state.final_status.load(Ordering::Acquire) != 0;
+        // A completed producer may still have the final prepared chunk queued.
+        if self.state.prepared_transfer
+            && received
+            && (!uploaded || self.upload_state.load(Ordering::Acquire) & BODY_DRAINED == 0)
+        {
+            return Poll::Ready(Err(self.failure(RawHttpError::RequestFailed)));
+        }
+        if !uploaded && (received || matches!(result, Poll::Ready(Ok(_)))) {
+            return Poll::Ready(Err(TransportFailure::response_started(
+                RawHttpError::RequestFailed,
+            )));
+        }
+        result
+    }
+}
+
+#[cfg(feature = "async-rustls")]
 macro_rules! execute_upload {
     ($name:ident, $source:path, $driver:path $(, $send:ident)?) => {
         pub(crate) async fn $name<'buffer, S: $source $(+ $send)?>(
             &self, request: TransportRequest<'_>, policy: RawResponsePolicy<'_>,
             mut upload: RawUpload<'_, S>, response: &mut impl RawResponseSink<'buffer>,
         ) -> Result<ResponseCompletion, RawTransportFailure> {
-            let deadline = Instant::now().checked_add(self.timeouts.total())
-                .ok_or_else(|| TransportFailure::not_sent(RawHttpError::TimedOut))?;
-            let length = self.validate_upload(&request, &upload).map_err(TransportFailure::not_sent)?;
             let method = request.method();
-            let prepared_transfer = matches!(upload.authorization, UploadAuthorization::Prepared(_));
-            let mut request = match upload.authorization {
-                UploadAuthorization::Explicit(value) => {
-                    let authorization = super::super::sensitive_header_value(value.as_str().as_bytes())
-                        .map_err(|_| TransportFailure::not_sent(RawHttpError::HeaderRejected))?;
-                    self.prepare_request(request, Some(authorization))?
-                }
-                UploadAuthorization::Prepared(value) => self.prepare_transfer(request, value)?,
-            };
-            let (sender, receiver) = mpsc::channel(1);
-            let upload_state = Arc::new(AtomicU8::new(0));
-            *request.body_mut() = RequestBody::Upload(UploadBody {
-                receiver, state: Arc::clone(&upload_state), remaining: length, deadline,
-            });
-            request.headers_mut().insert(http::header::CONTENT_LENGTH, HeaderValue::from(length));
-            let state = Arc::new(ResponseState {
-                prepared_transfer,
-                ..ResponseState::new(policy.informational_limit())
-            });
-            let observer = Arc::clone(&state);
-            hyper::ext::on_informational(&mut request, move |head| observer.observe_informational(head.status().as_u16()));
-            let operation = async {
-                let mut sink = UploadSink {
-                    sender: Some(sender),
-                    state: Arc::clone(&upload_state),
-                    remaining: prepared_transfer.then_some(length),
-                    last: None,
-                    deadline,
-                };
-                let mut outcome = StreamOutcome::new();
-                let mut producer = core::pin::pin!($driver(upload.policy, upload.source, &mut sink, upload.scratch.as_mut_slice(), &mut outcome));
-                let mut exchange = core::pin::pin!(self.execute_timed(method, request, policy, response, &state));
-                let mut uploaded = false;
-                let mut dispatched = false;
-                poll_fn(|cx| {
-                    let failed = |error| if prepared_transfer && !dispatched {
-                        TransportFailure::not_sent(error)
-                    } else {
-                        upload_failure(&state, error)
-                    };
-                    if Instant::now() >= deadline {
-                        return Poll::Ready(Err(failed(RawHttpError::TimedOut)));
-                    }
-                    if !uploaded {
-                        match producer.as_mut().poll(cx) {
-                            Poll::Ready(Ok(_)) => uploaded = true,
-                            Poll::Ready(Err(error)) => {
-                                let error = match error {
-                                    cloud_sdk::transport::StreamExecutionError::Sink(error) => error,
-                                    _ => RawHttpError::RequestFailed,
-                                };
-                                return Poll::Ready(Err(failed(error)));
-                            }
-                            Poll::Pending => {}
+            let UploadSetup { request, mut sink, state } =
+                self.prepare_upload(request, policy, &upload)?;
+            let future = core::pin::pin!(self.execute_timed(
+                method, request, policy, response, &state,
+            ));
+            let mut exchange = Exchange::new(future, &state, &sink);
+            let mut outcome = StreamOutcome::new();
+            let mut producer = core::pin::pin!($driver(
+                upload.policy, upload.source, &mut sink, upload.scratch.as_mut_slice(), &mut outcome,
+            ));
+            let mut uploaded = false;
+            let deadline = exchange.deadline;
+            let operation = poll_fn(|cx| {
+                if !uploaded {
+                    exchange.check_deadline()?;
+                    match producer.as_mut().poll(cx) {
+                        Poll::Ready(Ok(_)) => uploaded = true,
+                        Poll::Ready(Err(error)) => {
+                            let error = match error {
+                                cloud_sdk::transport::StreamExecutionError::Sink(error) => error,
+                                _ => RawHttpError::RequestFailed,
+                            };
+                            return Poll::Ready(Err(exchange.failure(error)));
                         }
+                        Poll::Pending => {}
                     }
-                    // A synchronous callback may have consumed the budget.
-                    if Instant::now() >= deadline {
-                        return Poll::Ready(Err(failed(RawHttpError::TimedOut)));
-                    }
-                    dispatched = true;
-                    let result = exchange.as_mut().poll(cx);
-                    // A completed producer may still have the final chunk queued.
-                    if state.final_status.load(Ordering::Acquire) != 0
-                        && (!uploaded || prepared_transfer && upload_state.load(Ordering::Acquire) & BODY_DRAINED == 0)
-                    {
-                        return Poll::Ready(Err(upload_failure(&state, RawHttpError::RequestFailed)));
-                    }
-                    match result {
-                        Poll::Ready(Ok(_)) if !uploaded => Poll::Ready(Err(TransportFailure::response_started(RawHttpError::RequestFailed))),
-                        other => other,
-                    }
-                }).await
-            };
+                }
+                exchange.poll(cx, uploaded)
+            });
             timeout_at(deadline, operation).await
-                .unwrap_or_else(|_| Err(upload_failure(&state, RawHttpError::TimedOut)))
+                .unwrap_or_else(|_| Err(exchange.failure(RawHttpError::TimedOut)))
         }
     }
 }
 impl RawHyperClient {
     #[cfg(feature = "async-rustls")]
     execute_upload!(execute_upload, AsyncStreamSource, drive_async_stream, Send);
+    #[cfg(feature = "async-rustls")]
     execute_upload!(
         execute_upload_local,
         LocalAsyncStreamSource,
         drive_local_stream
     );
+
+    fn prepare_upload<S>(
+        &self,
+        request: TransportRequest<'_>,
+        policy: RawResponsePolicy<'_>,
+        upload: &RawUpload<'_, S>,
+    ) -> Result<UploadSetup, RawTransportFailure> {
+        let deadline = self.stream_deadline()?;
+        let length = self
+            .validate_upload(&request, upload)
+            .map_err(TransportFailure::not_sent)?;
+        let prepared_transfer = matches!(upload.authorization, UploadAuthorization::Prepared(_));
+        let mut request = match upload.authorization {
+            UploadAuthorization::Explicit(value) => {
+                let authorization = super::super::sensitive_header_value(value.as_str().as_bytes())
+                    .map_err(|_| TransportFailure::not_sent(RawHttpError::HeaderRejected))?;
+                self.prepare_request(request, Some(authorization))?
+            }
+            UploadAuthorization::Prepared(value) => self.prepare_transfer(request, value)?,
+        };
+        let (sender, receiver) = mpsc::channel(1);
+        let upload_state = Arc::new(AtomicU8::new(0));
+        *request.body_mut() = RequestBody::Upload(UploadBody {
+            receiver,
+            state: Arc::clone(&upload_state),
+            remaining: length,
+            deadline,
+        });
+        request
+            .headers_mut()
+            .insert(http::header::CONTENT_LENGTH, HeaderValue::from(length));
+        let state = Arc::new(ResponseState {
+            prepared_transfer,
+            ..ResponseState::new(policy.informational_limit())
+        });
+        let observer = Arc::clone(&state);
+        hyper::ext::on_informational(&mut request, move |head| {
+            observer.observe_informational(head.status().as_u16());
+        });
+        let sink = UploadSink {
+            sender: Some(sender),
+            state: upload_state,
+            remaining: prepared_transfer.then_some(length),
+            last: None,
+            deadline,
+        };
+        Ok(UploadSetup {
+            request,
+            sink,
+            state,
+        })
+    }
 
     fn validate_upload<S>(
         &self,
@@ -317,67 +395,6 @@ impl RawHyperClient {
             StreamFraming::Declared(length) if length > 0 => Ok(length),
             _ => Err(RawHttpError::RequestFailed),
         }
-    }
-}
-
-#[cfg(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots"))]
-impl RawHyperClient {
-    pub(crate) async fn execute_upload_blocking<
-        'buffer,
-        S: cloud_sdk::transport::BlockingStreamSource,
-    >(
-        &self,
-        request: TransportRequest<'_>,
-        policy: RawResponsePolicy<'_>,
-        upload: RawUpload<'_, S>,
-        response: &mut impl RawResponseSink<'buffer>,
-    ) -> Result<ResponseCompletion, RawTransportFailure> {
-        struct Source<'a, S>(&'a mut S);
-        impl<S: cloud_sdk::transport::BlockingStreamSource> LocalAsyncStreamSource for Source<'_, S> {
-            type Error = S::Error;
-            fn replayability(&self) -> cloud_sdk::transport::StreamReplayability<'_> {
-                self.0.replayability()
-            }
-            async fn read_chunk_local<'a>(
-                &'a mut self,
-                output: &'a mut [u8],
-            ) -> Result<cloud_sdk::transport::StreamRead, Self::Error> {
-                self.0.read_chunk(output)
-            }
-        }
-        let RawUpload {
-            expected,
-            authorization,
-            source,
-            policy: stream_policy,
-            scratch,
-        } = upload;
-        let mut source = Source(source);
-        self.execute_upload_local(
-            request,
-            policy,
-            RawUpload {
-                expected,
-                authorization,
-                source: &mut source,
-                policy: stream_policy,
-                scratch,
-            },
-            response,
-        )
-        .await
-    }
-}
-fn upload_failure(state: &ResponseState, error: RawHttpError) -> RawTransportFailure {
-    if state.prepared_transfer
-        && let Some(status) = StatusCode::new(state.final_status.load(Ordering::Acquire))
-    {
-        return TransportFailure::response_started_with_status(status, error);
-    }
-    if state.response_started() {
-        TransportFailure::response_started(error)
-    } else {
-        TransportFailure::possibly_sent(error)
     }
 }
 

@@ -2,8 +2,12 @@ use alloc::format;
 use core::sync::atomic::{AtomicUsize, Ordering};
 
 use cloud_sdk::Method;
+use cloud_sdk::authentication::{
+    AsyncAuthenticatedTransport, BlockingAuthenticatedTransport, LocalAsyncAuthenticatedTransport,
+};
 use cloud_sdk::transport::{
-    BlockingTransport, RequestTarget, ResponseBuffer, StatusCode, TransportRequest, drive_async,
+    BlockingTransport, BoundTransport, DeliveryClassified, DeliveryPhase, RequestTarget,
+    ResponseBuffer, StatusCode, TransportRequest, drive_async,
 };
 
 use crate::{
@@ -24,6 +28,16 @@ fn fixture(body: &'static [u8]) -> ResponseFixture<'static> {
 
 #[test]
 fn rejection_and_small_response_storage_do_not_consume_or_record() {
+    fn supports_dispatch<T>(_: &T)
+    where
+        T: BoundTransport
+            + Sync
+            + BlockingAuthenticatedTransport<Error: DeliveryClassified>
+            + AsyncAuthenticatedTransport<Error: DeliveryClassified>
+            + LocalAsyncAuthenticatedTransport<Error: DeliveryClassified>,
+    {
+    }
+
     let fixture = fixture(b"hello");
     let Ok(expected) = RequestTarget::new("/expected") else {
         unreachable!("testkit security fixture construction failed");
@@ -39,6 +53,7 @@ fn rejection_and_small_response_storage_do_not_consume_or_record() {
     let Ok(transport) = DynamicMockTransport::new(responder, &slots) else {
         unreachable!("testkit security fixture construction failed");
     };
+    supports_dispatch(&transport);
 
     let Ok(wrong) = RequestTarget::new("/wrong") else {
         unreachable!("testkit security fixture construction failed");
@@ -48,7 +63,8 @@ fn rejection_and_small_response_storage_do_not_consume_or_record() {
     let mut response = ResponseBuffer::new(&mut body, 5, &mut headers);
     assert!(matches!(
         transport.send(TransportRequest::new(Method::Get, wrong), response.writer()),
-        Err(DynamicMockError::Builder(Rejected))
+        Err(error @ DynamicMockError::Builder(Rejected))
+            if error.delivery_phase() == DeliveryPhase::NotSent && error.observed_status().is_none()
     ));
     assert_eq!(transport.recorded(), 0);
     assert_eq!(transport.record(0), None);
@@ -61,7 +77,7 @@ fn rejection_and_small_response_storage_do_not_consume_or_record() {
             TransportRequest::new(Method::Get, expected),
             small_response.writer()
         ),
-        Err(DynamicMockError::Fixture(_))
+        Err(error @ DynamicMockError::Fixture(_)) if error.delivery_phase() == DeliveryPhase::NotSent
     ));
     assert_eq!(transport.recorded(), 0);
 

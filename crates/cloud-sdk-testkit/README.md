@@ -223,8 +223,7 @@ content metadata.
 
 Core clears the complete caller buffer independently of the mock, so prepared
 tests can assert cleanup even when endpoint or fixture validation fails before
-a response is returned. The mock's sanitizer implementation remains available
-only for tests that deliberately exercise the additive hook.
+a response is returned. No mock-specific sanitizer is required.
 
 `PreparedRequestRecord::capture` records method, redacted target/body lengths,
 provider service and endpoint policy, complete operation metadata, checked
@@ -246,11 +245,14 @@ buffers unchanged.
 
 ## Dynamic Scenarios
 
-`DynamicMockTransport` invokes a borrowed `ProviderFixtureBuilder` for each
+`DynamicMockTransport` invokes a `ProviderFixtureBuilder` for each
 request and records only successful steps. `DynamicResponder` adapts a closure;
 provider crates can implement the trait directly for reusable fixture builders.
-Selection failures, undersized response storage, and cancellation do not
-consume a sequence number or create a record.
+Selection failures, undersized response storage and dropping an unpolled
+future do not consume a sequence number or create a record. Selection and
+staging run synchronously on the first poll. Like `MockError`,
+`DynamicMockError<E>` implements `DeliveryClassified` and reports `NotSent`
+without requiring a delivery trait on the fixture builder's error.
 
 ```rust
 use cloud_sdk::Method;
@@ -298,7 +300,8 @@ page size and totals. `ActionScript` requires nondecreasing progress, running
 intermediate steps, and exactly one final success or error. Both are finite,
 bounded to `MAX_DYNAMIC_RECORDS`, and implement `ProviderFixtureBuilder`.
 
-`RequestRecordSlot` uses caller-owned atomic storage. Its public observation
+`RequestRecordSlot` uses caller-owned atomic storage. Supply a fresh array
+for each independent scenario. Its public observation
 contains a finite method class, encoded target length, body length, header
 count, response status, and sequence number. It never retains target bytes,
 header names or values, request bodies, response bodies, or extension-method
@@ -324,8 +327,8 @@ on `cloud-sdk-hetzner`.
 | Feature | Default | Effect |
 | --- | --- | --- |
 | `default` | yes | Empty; keeps the testkit allocation-free, runtime-free, and `no_std`. |
-| `alloc` | no | Enables allocation-bearing test helpers and `cloud-sdk/alloc`. |
-| `std` | no | Enables `alloc` and standard-library integration without selecting a runtime. |
+| `alloc` | no | Forwards `cloud-sdk/alloc`; mock storage remains caller-owned. |
+| `std` | no | Enables `alloc` and `cloud-sdk/std` without selecting a runtime. |
 
 Docs.rs builds with all features. The mock transport remains network-free in
 every configuration.

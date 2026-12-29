@@ -172,25 +172,37 @@ fn redirect_and_bearer_challenge_are_terminal_and_never_switch_schemes() {
 #[test]
 fn partial_response_timeout_remains_response_started_and_clears_storage() {
     run(async {
-        let server = ok(test_server::spawn_raw_split(
-            b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 8\r\n\r\npart",
-            b"more",
-            Duration::from_secs(1),
-        ));
-        let drops = Arc::new(AtomicUsize::new(0));
-        let client = client(
-            &server,
-            observed(ORIGINAL, &drops),
-            Duration::from_millis(250),
-        );
-        assert_eq!(
-            send(client).await,
-            Err(Failure::Transport(TransportFailure::response_started(
-                TransportError::RawHttp(RawHttpError::TimedOut)
-            )))
-        );
-        assert_wire(&server, ORIGINAL);
-        assert_eq!(drops.load(Ordering::SeqCst), 1);
+        for (first, status) in [
+            ("HTTP/1.1 103 Early Hints\r\n\r\n", None),
+            (
+                "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 8\r\n\r\npart",
+                Some(StatusCode::OK),
+            ),
+            (
+                "HTTP/1.1 429 Too Many Requests\r\nContent-Length: 8\r\n\r\npart",
+                Some(StatusCode::TOO_MANY_REQUESTS),
+            ),
+        ] {
+            let server = ok(test_server::spawn_raw_split(
+                first.as_bytes(),
+                b"more",
+                Duration::from_secs(1),
+            ));
+            let drops = Arc::new(AtomicUsize::new(0));
+            let client = client(
+                &server,
+                observed(ORIGINAL, &drops),
+                Duration::from_millis(250),
+            );
+            let cause = TransportError::RawHttp(RawHttpError::TimedOut);
+            let expected = match status {
+                Some(status) => TransportFailure::response_started_with_status(status, cause),
+                None => TransportFailure::response_started(cause),
+            };
+            assert_eq!(send(client).await, Err(Failure::Transport(expected)));
+            assert_wire(&server, ORIGINAL);
+            assert_eq!(drops.load(Ordering::SeqCst), 1);
+        }
     });
 }
 

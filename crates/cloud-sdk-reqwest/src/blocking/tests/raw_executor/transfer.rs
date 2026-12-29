@@ -1,5 +1,8 @@
 use super::{build_raw_loopback, json_policy};
-use crate::blocking::{RawBlockingClient, RawHttpError};
+use crate::blocking::{
+    HttpsEndpoint, RawBlockingClient, RawBlockingClientBuilder, RawHttpError, RequestTimeouts,
+    UserAgent,
+};
 use crate::shared::transfer_tests::*;
 use crate::test_server::{spawn, spawn_raw_response};
 use cloud_sdk::{Method, transport::*};
@@ -11,6 +14,129 @@ fn client(endpoint: &str) -> RawBlockingClient {
 
 fn response_policy() -> RawResponsePolicy<'static> {
     json_policy(&[]).unwrap_or_else(|| unreachable!())
+}
+
+#[test]
+fn live_blocking_download_can_supply_a_prepared_upload() {
+    let download = ok(spawn_raw_response(
+        b"HTTP/1.1 200 OK\r\nTransfer-Encoding: Chunked\r\nContent-Encoding: Identity\r\n\r\n\
+          3\r\nabc\r\n3\r\ndef\r\n0\r\n\r\n",
+    ));
+    let mut source = ok(client(&download.endpoint).open_stream(empty_entity(Method::Get), 6));
+    let server = ok(spawn(
+        "200 OK",
+        &[("Content-Type", "application/json")],
+        b"{}",
+        Duration::ZERO,
+    ));
+    let upload = client(&server.endpoint);
+    let fields = fields("named-fixture");
+    let prepared = transfer(
+        origin(&upload),
+        &fields,
+        "named-fixture",
+        Method::Put,
+        StreamFraming::Declared(6),
+    );
+    let mut scratch = [0xa5; 2];
+    let mut body = [0; 16];
+    let mut response = ResponseBuffer::new(&mut body, 16, &mut []);
+    ok(upload.upload_prepared(
+        prepared,
+        response_policy(),
+        &mut source,
+        &mut scratch,
+        response.writer(),
+    ));
+    assert_eq!(scratch, [0; 2]);
+    ok(response.with_response(|value| assert_eq!(value.body(), b"{}")));
+    verify_wire(&server, Method::Put, "named-fixture");
+}
+
+#[test]
+fn rejected_or_expired_blocking_sources_never_dispatch_a_prepared_upload() {
+    struct DelayedSource;
+    impl BlockingStreamSource for DelayedSource {
+        type Error = ();
+
+        fn replayability(&self) -> StreamReplayability<'_> {
+            StreamReplayability::NotReplayable
+        }
+
+        fn read_chunk(&mut self, output: &mut [u8]) -> Result<StreamRead, ()> {
+            assert!(tokio::runtime::Handle::try_current().is_err());
+            std::thread::sleep(Duration::from_millis(150));
+            output.fill(1);
+            Ok(StreamRead::Chunk(output.len()))
+        }
+    }
+
+    let listener = ok(TcpListener::bind("127.0.0.1:0"));
+    ok(listener.set_nonblocking(true));
+    let endpoint = format!("http://{}/v1", ok(listener.local_addr()));
+    let timeout = Duration::from_millis(100);
+    let client = ok(RawBlockingClientBuilder::new(
+        ok(HttpsEndpoint::local_http(&endpoint)),
+        ok(UserAgent::new("upload-test/1")),
+        ok(RequestTimeouts::new(timeout, timeout)),
+    )
+    .build_for_loopback());
+    let fields = fields("named-fixture");
+    let prepared = || {
+        transfer(
+            origin(&client),
+            &fields,
+            "named-fixture",
+            Method::Put,
+            StreamFraming::Declared(6),
+        )
+    };
+    let mut scratch = [0xa5; 2];
+    let mut response = ResponseBuffer::new(&mut [], 0, &mut []);
+    let mut short = Source {
+        bytes: b"ab",
+        reads: 0,
+    };
+    let mut send = || {
+        client.upload_prepared(
+            prepared(),
+            response_policy(),
+            &mut short,
+            &mut scratch,
+            response.writer(),
+        )
+    };
+    let runtime = ok(tokio::runtime::Builder::new_current_thread().build());
+    assert_eq!(
+        runtime.block_on(async { send() }),
+        Err(TransportFailure::not_sent(
+            RawHttpError::BlockingRuntimeContext
+        ))
+    );
+    assert_eq!(
+        send(),
+        Err(TransportFailure::not_sent(RawHttpError::RequestFailed))
+    );
+    assert_eq!(short.reads, 2);
+    assert_eq!(scratch, [0; 2]);
+    scratch.fill(0xa5);
+    assert_eq!(
+        client.upload_prepared(
+            prepared(),
+            response_policy(),
+            &mut DelayedSource,
+            &mut scratch,
+            response.writer(),
+        ),
+        Err(TransportFailure::not_sent(RawHttpError::TimedOut))
+    );
+    assert_eq!(scratch, [0; 2]);
+    assert!(!response.writer().is_committed());
+    assert!(
+        listener
+            .accept()
+            .is_err_and(|e| e.kind() == std::io::ErrorKind::WouldBlock)
+    );
 }
 
 #[test]

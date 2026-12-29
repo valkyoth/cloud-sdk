@@ -161,6 +161,16 @@ impl ResponseState {
             || self.informational_count.load(Ordering::Acquire) != 0
             || self.informational_rejection.load(Ordering::Acquire) != 0
     }
+
+    fn after_dispatch(&self, error: RawHttpError) -> RawTransportFailure {
+        if let Some(status) = StatusCode::new(self.final_status.load(Ordering::Acquire)) {
+            TransportFailure::response_started_with_status(status, error)
+        } else if self.response_started() {
+            TransportFailure::response_started(error)
+        } else {
+            TransportFailure::possibly_sent(error)
+        }
+    }
 }
 
 /// Shared bounded HTTP/1 engine used by raw blocking and async adapters.
@@ -262,13 +272,9 @@ impl RawHyperClient {
             observer.observe_informational(head.status().as_u16());
         });
         let operation = self.execute_timed(method, request, policy, response, state.as_ref());
-        match tokio::time::timeout(self.timeouts.total(), operation).await {
-            Ok(result) => result,
-            Err(_) if state.response_started() => {
-                Err(TransportFailure::response_started(RawHttpError::TimedOut))
-            }
-            Err(_) => Err(TransportFailure::possibly_sent(RawHttpError::TimedOut)),
-        }
+        tokio::time::timeout(self.timeouts.total(), operation)
+            .await
+            .unwrap_or_else(|_| Err(state.after_dispatch(RawHttpError::TimedOut)))
     }
 
     fn prepare_request(

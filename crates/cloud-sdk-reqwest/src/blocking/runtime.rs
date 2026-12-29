@@ -23,12 +23,14 @@ impl Runtime {
         Ok(Self { inner: Some(inner) })
     }
 
-    pub(super) fn block_on<F: Future>(&self, future: F) -> Result<F::Output, RawTransportFailure> {
-        let runtime = self
-            .inner
+    pub(super) fn executor(&self) -> Result<&tokio::runtime::Runtime, RawTransportFailure> {
+        self.inner
             .as_ref()
-            .ok_or_else(|| TransportFailure::not_sent(RawHttpError::RuntimeInitializationFailed))?;
-        Ok(runtime.block_on(future))
+            .ok_or_else(|| TransportFailure::not_sent(RawHttpError::RuntimeInitializationFailed))
+    }
+
+    pub(super) fn block_on<F: Future>(&self, future: F) -> Result<F::Output, RawTransportFailure> {
+        Ok(self.executor()?.block_on(future))
     }
 }
 

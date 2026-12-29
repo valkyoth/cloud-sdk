@@ -88,14 +88,14 @@ impl RawHyperClient {
 pub(super) fn identity_framing(headers: &http::HeaderMap) -> Result<Option<u64>, RawHttpError> {
     if headers
         .get(CONTENT_ENCODING)
-        .is_some_and(|v| v.as_bytes() != b"identity")
+        .is_some_and(|v| !v.as_bytes().eq_ignore_ascii_case(b"identity"))
     {
         return Err(RawHttpError::InvalidResponseHeader);
     }
     let length = super::super::raw::declared_content_length(headers)?;
     if headers
         .get(TRANSFER_ENCODING)
-        .is_some_and(|v| v.as_bytes() != b"chunked" || length.is_some())
+        .is_some_and(|v| !v.as_bytes().eq_ignore_ascii_case(b"chunked") || length.is_some())
     {
         return Err(RawHttpError::InvalidNoBodyFraming);
     }
@@ -127,6 +127,26 @@ mod tests {
     use crate::shared::{LinkLocalHttpEndpoint, transfer_tests::*};
     use cloud_sdk::transport::{EndpointPolicy, StreamFraming};
     use std::{format, time::Duration};
+
+    #[test]
+    fn response_coding_names_are_case_insensitive_single_tokens() {
+        let mut fields = http::HeaderMap::new();
+        fields.insert(CONTENT_ENCODING, HeaderValue::from_static("IDENTITY"));
+        assert_eq!(identity_framing(&fields), Ok(None));
+        fields.insert(TRANSFER_ENCODING, HeaderValue::from_static("Chunked"));
+        assert_eq!(identity_framing(&fields), Ok(None));
+        fields.insert(TRANSFER_ENCODING, HeaderValue::from_static("gzip, chunked"));
+        assert_eq!(
+            identity_framing(&fields),
+            Err(RawHttpError::InvalidNoBodyFraming)
+        );
+        fields.remove(TRANSFER_ENCODING);
+        fields.insert(CONTENT_ENCODING, HeaderValue::from_static("identity, gzip"));
+        assert_eq!(
+            identity_framing(&fields),
+            Err(RawHttpError::InvalidResponseHeader)
+        );
+    }
 
     #[test]
     fn prepared_upload_needs_an_unambiguous_end_of_response() {

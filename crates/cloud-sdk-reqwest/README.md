@@ -54,7 +54,32 @@ cargo add cloud-sdk-reqwest --features blocking-rustls
 
 The examples use Hetzner as a concrete endpoint, but the adapter contains no
 provider-specific routing, authentication, or response logic.
-Response metadata changes from the previous release are listed in the
+
+## Runtime Ownership
+
+Building or cloning a client does not require a Tokio runtime or send a
+request. Raw, bearer, Basic and named-header clients use the same unpooled
+Hyper HTTP/1 engine.
+
+- **Blocking:** issue requests and read live sources on a thread outside
+  Tokio. Each call creates a private current-thread runtime; a live response
+  keeps it until drop. An entered Tokio handle, including on a Tokio
+  `spawn_blocking` worker, causes `RawHttpError::BlockingRuntimeContext`.
+  Use the async client in Tokio, or use a separate ordinary thread.
+- **Async:** poll requests and read live sources on a caller-owned Tokio
+  runtime with I/O and time enabled (`Builder::enable_all()`). Keep it
+  running through the last read. Local async relaxes `Send` requirements on
+  caller code, not the runtime requirement. Polling without the necessary
+  runtime drivers can panic.
+
+For raw async calls, use `cloud_sdk::transport::drive_async_raw` or
+`drive_local_raw` with `response.writer()`. The driver stages the response
+in caller storage and commits it only on success. Dropping a pending attempt
+clears partial output; it cannot undo a request already sent.
+
+## Migration Notes
+
+Historical response metadata changes are listed in the
 [v0.29 migration guide](https://github.com/valkyoth/cloud-sdk/blob/main/docs/MIGRATION.md#v0290).
 The adapters transmit every method admitted by `cloud-sdk 0.33`, including
 bounded provider extensions. Method validation and migration details are in
@@ -107,7 +132,7 @@ have no credential parameter, use the direct Hyper connector, follow no
 redirects, consult no proxy environment, and perform one attempt:
 
 ```rust,no_run
-# #[cfg(feature = "blocking-rustls")]
+# #[cfg(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots"))]
 # fn main() -> Result<(), Box<dyn std::error::Error>> {
 use std::time::Duration;
 use cloud_sdk::transport::{EndpointIdentity, EndpointPolicy, EndpointScheme};
@@ -138,7 +163,7 @@ let _client = RawLinkLocalBlockingClientBuilder::new(
 ).build()?;
 # Ok(())
 # }
-# #[cfg(not(feature = "blocking-rustls"))]
+# #[cfg(not(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots")))]
 # fn main() {}
 ```
 
@@ -197,7 +222,7 @@ sends no bearer token or JSON `Accept`, performs no retry, and retains only
 response headers admitted by `RawResponsePolicy`:
 
 ```rust,no_run
-# #[cfg(feature = "blocking-rustls")]
+# #[cfg(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots"))]
 # fn main() {
 use std::time::Duration;
 
@@ -248,11 +273,11 @@ if client.execute(
     return;
 }
 # }
-# #[cfg(not(feature = "blocking-rustls"))]
+# #[cfg(not(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots")))]
 # fn main() {}
 ```
 
-`RawAsyncClientBuilder` implements the same policy through
+`RawAsyncClient` implements the same policy through
 `AsyncRawHttpExecutor`. Blocking, async, and deterministic-root raw clients
 share one bounded HTTP/1 engine. See the complete
 [wire and allocation contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/RAW_HTTP_EXECUTOR.md).
@@ -260,7 +285,7 @@ share one bounded HTTP/1 engine. See the complete
 ## Blocking Example
 
 ```rust,no_run
-# #[cfg(feature = "blocking-rustls")]
+# #[cfg(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots"))]
 # fn main() {
 use std::time::Duration;
 
@@ -359,7 +384,7 @@ let Ok(response) = request.execute_blocking(
 ) else { return };
 assert!(response.status().is_success());
 # }
-# #[cfg(not(feature = "blocking-rustls"))]
+# #[cfg(not(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots")))]
 # fn main() {}
 ```
 
@@ -376,7 +401,7 @@ different credential lifecycle before mutation dispatch without exposing
 credential bytes.
 
 ```rust,no_run
-# #[cfg(feature = "blocking-rustls")]
+# #[cfg(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots"))]
 # fn main() {
 use std::time::Duration;
 
@@ -413,7 +438,7 @@ let Ok(_client) =
         .build()
 else { return };
 # }
-# #[cfg(not(feature = "blocking-rustls"))]
+# #[cfg(not(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots")))]
 # fn main() {}
 ```
 
@@ -423,18 +448,17 @@ after repeated failed logins; this example constructs a client but performs no
 request. Stable Robot operation clients and lockout-aware credential attempts
 live in `cloud-sdk-hetzner`; this adapter remains provider-neutral.
 
-Responses retain complete bounded header metadata plus one validated
-`Content-Type` value for prepared response policy. Duplicate names, controls,
-and per-value, count, or aggregate overflow fail closed before body bytes are
-returned. Incoming sensitivity already marked by reqwest is preserved. Unknown
-fields default to sensitive; only Content-Type, Content-Length, Date, and the
-three typed rate-limit fields are classified as reviewed public metadata.
+Only response headers admitted by `RawResponsePolicy` enter caller storage.
+Include `content-type` when the prepared response policy needs it. Duplicate
+names and over-limit retained headers fail before body bytes are returned.
+Only Content-Type, Content-Length and Date are classified as public; retained
+quota fields and other headers are sensitive. Providers interpret their values.
 
 Core volatile-clears the complete caller buffer before endpoint checks and
 before lending the smaller operation-admitted response window. Both adapters
 also implement `ResponseStorageSanitizer` through `cloud-sdk-sanitization` as
 an optional additive hook. Direct transport sends retain the mandatory cleanup
-owner in `ResponseBuffer` while lending only its sealed writer to `send`.
+owner in `ResponseBuffer` while lending only its sealed writer to the executor.
 
 ## Deterministic Root Snapshot
 
@@ -447,7 +471,9 @@ cargo add cloud-sdk
 cargo add cloud-sdk-reqwest --features blocking-rustls-webpki-roots
 ```
 
-The blocking API is identical to the example above. The custom rustls client
+The blocking API is identical to the example above. If Cargo unifies both
+blocking features, the snapshot takes precedence for all blocking clients.
+Async clients still use the platform verifier. The custom blocking rustls client
 configuration receives only the compiled snapshot, even though reqwest still
 compiles its platform-verifier dependency. Host and enterprise roots are not
 consulted by this client. Root changes require a reviewed dependency update.
@@ -466,8 +492,7 @@ policy.
 
 ## Async Example
 
-The async adapter uses reqwest's Tokio-based execution internally but does not
-create or own a runtime. Call it from an active Tokio executor:
+Enable `async-rustls` and call this example from Tokio with I/O and time enabled:
 
 ```rust,no_run
 # #[cfg(feature = "async-rustls")]
@@ -596,24 +621,25 @@ assert!(request.headers().get("content-type").is_some());
 
 ## Shared Clients And Credential Rotation
 
-Blocking and async clients are `Clone + Send + Sync`. Clones share one
-credential state and one immutable endpoint identity, while every request body
-and response buffer remains caller-owned. The SDK does not create tasks,
-queues, semaphores, retries, sleeps, or an executor; callers must bound their
-own blocking threads or async task sets.
+Blocking and async clients are `Clone + Send + Sync`. Authenticated clones
+share credential state and one immutable endpoint identity. Callers own the
+request body and response buffers and must bound concurrent calls. Internal
+connection tasks and the bounded upload queue do not schedule application
+work or retry requests.
 
 Both authenticated transport traits send through `&self` and require a complete
 provider or operation-owned authentication policy plus raw response policy.
 Scope validation completes before header construction. A successful request
-then takes a short-lived token snapshot, releases the credential lock before
-network work or `.await`, and executes through the shared bounded raw Hyper
-engine. Failures retain their conservative delivery phase.
+using a bearer or named-header credential takes a token snapshot and releases
+the credential lock before network work or `.await`. For async sends the
+snapshot is taken during polling, not when constructing the future.
+Failures retain their conservative delivery phase.
 Rotation changes the token for newly started requests atomically; an in-flight
 request keeps its previous snapshot, and retired adapter-owned token and header
 storage is sanitized after its last owner is dropped.
 
 ```rust,no_run
-# #[cfg(feature = "blocking-rustls")]
+# #[cfg(any(feature = "blocking-rustls", feature = "blocking-rustls-webpki-roots"))]
 # fn example(client: &cloud_sdk_reqwest::blocking::BlockingClient) {
 use cloud_sdk::transport::{BoundTransport, EndpointScheme};
 
@@ -679,8 +705,8 @@ own those boundaries and pass only validated lifetimes, tokens, and handoffs.
   their slots until the OS call returns, and saturation rejects new DNS work.
   This bounds lingering resolver work rather than forcibly terminating it.
   Caller-provided blocking sources and OS scheduling are not preemptible.
-- Explicit validated user agent and bounded, type-separated bearer or Basic
-  credential.
+- Explicit validated user agent and bounded, type-separated bearer, Basic
+  or named-header credential for authenticated clients.
 - HTTP/1 and the system resolver are forced even under downstream reqwest
   HTTP/2 or Hickory DNS feature unification.
 - No runtime redirects, automatic retries, proxy discovery/use, referer
@@ -704,8 +730,8 @@ own those boundaries and pass only validated lifetimes, tokens, and handoffs.
   this adapter-local ceiling on third-party implementations.
 - Bounded retention of provider-admitted quota and `Retry-After` headers;
   duplicates fail closed and provider crates own semantic decoding.
-- Async responses are buffered within the caller's capacity and copied only
-  after complete success; cancellation leaves the caller buffer cleared.
+- Buffered responses stage directly into caller storage. If a body read times
+  out after a final head, the failure retains the status, not the partial body.
 - Payload-free errors and redacted client, token, target, and body diagnostics.
 
 Bearer and Basic adapter-owned authorization bytes clear through
@@ -720,9 +746,9 @@ use mutable or guarded ingestion whenever the source can be cleared.
 | --- | --- | --- |
 | `default` | yes | Empty; keeps the crate transport-free and `no_std`. |
 | `std` | no | Enables adapter-local std support and std support in the optional sanitization boundary; it does not force `cloud-sdk/std`. |
-| `blocking-rustls` | no | Enables hardened blocking bearer/Basic reqwest/rustls adapters, Base64 encoding, and sanitization. |
-| `blocking-rustls-webpki-roots` | no | Enables blocking bearer/Basic adapters with a deterministic reviewed Mozilla root snapshot. |
-| `async-rustls` | no | Enables hardened async bearer/Basic reqwest/rustls adapters; callers provide an active Tokio runtime. |
+| `blocking-rustls` | no | Enables blocking raw, bearer, Basic and named-header clients with platform verification. |
+| `blocking-rustls-webpki-roots` | no | Enables the same blocking clients with a deterministic Mozilla root snapshot. |
+| `async-rustls` | no | Enables async raw, bearer, Basic and named-header clients with platform verification and caller-owned Tokio. |
 | `fuzzing` | no | Internal post-parse validator and Hyper HTTP/1 wire fuzz adapters; not intended for applications. |
 
 Reqwest's default features are disabled. The complete dependency and security

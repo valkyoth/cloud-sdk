@@ -54,7 +54,7 @@ fn server(mode: u8, gate: Arc<Notify>) -> (std::string::String, thread::JoinHand
             .unwrap_or_else(|e| unreachable!("first chunk: {e}"));
         assert_eq!(&first, b"ab");
         match mode {
-            0 => {
+            0 | 4 => {
                 // A preloading implementation deadlocks before this notification.
                 gate.notify_one();
                 let mut rest = [0; 3];
@@ -62,6 +62,13 @@ fn server(mode: u8, gate: Arc<Notify>) -> (std::string::String, thread::JoinHand
                     .read_exact(&mut rest)
                     .unwrap_or_else(|e| unreachable!("rest: {e}"));
                 assert_eq!(&rest, b"cde");
+                if mode == 4 {
+                    stream
+                        .write_all(b"HTTP/1.1 429 Too Many Requests\r\nContent-Length: 2\r\n\r\n{")
+                        .unwrap_or_else(|e| unreachable!("partial reply: {e}"));
+                    thread::sleep(Duration::from_millis(750));
+                    return;
+                }
                 stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}").unwrap_or_else(|e| unreachable!("reply: {e}"));
             }
             1 => {
@@ -154,7 +161,7 @@ fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
 #[test]
 fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
     run_async_test(async {
-        for mode in 0..3 {
+        for mode in [0, 1, 2, 4] {
             let gate = Arc::new(Notify::new());
             let (endpoint, worker) = server(mode, Arc::clone(&gate));
             let client = RawAsyncClientBuilder::new(
@@ -211,6 +218,15 @@ fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
                         RawHttpError::RequestFailed
                     ))
                 ),
+                4 => assert_eq!(
+                    result,
+                    Err(
+                        cloud_sdk::transport::TransportFailure::response_started_with_status(
+                            StatusCode::TOO_MANY_REQUESTS,
+                            RawHttpError::TimedOut
+                        )
+                    )
+                ),
                 _ => assert_eq!(
                     result,
                     Err(cloud_sdk::transport::TransportFailure::possibly_sent(
@@ -218,7 +234,10 @@ fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
                     ))
                 ),
             }
-            assert_eq!(source.source.reads, if mode == 0 { 4 } else { 1 });
+            assert_eq!(
+                source.source.reads,
+                if matches!(mode, 0 | 4) { 4 } else { 1 }
+            );
             assert_eq!(scratch, [0; 2]);
             drop(response);
             assert_eq!(body, [0; 16]);
