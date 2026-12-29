@@ -259,6 +259,60 @@ fn observed(s: &Session, c: Storage<'_>, mode: u8, match_id: bool) -> ListingRes
 }
 
 #[test]
+fn upload_pages_require_a_new_key_or_another_upload_on_the_marked_key() {
+    let mut scratch = EndpointStorage::new();
+    let c = storage(&mut scratch);
+    let page = UploadPage {
+        key_marker: Some("item"),
+        upload_marker: Some("z"),
+        ..Default::default()
+    };
+    let wire = "<ListMultipartUploadsResult><Bucket>fixture-bucket</Bucket>
+        <KeyMarker>item</KeyMarker><UploadIdMarker>z</UploadIdMarker>
+        <MaxUploads>1000</MaxUploads><IsTruncated>true</IsTruncated>
+        <NextKeyMarker>item</NextKeyMarker><NextUploadIdMarker>a</NextUploadIdMarker>
+        <Upload><Key>item</Key><UploadId>a</UploadId>
+        <Initiated>2020-03-26T11:27:33Z</Initiated></Upload></ListMultipartUploadsResult>";
+    let list = |page, wire: &str| {
+        exchange(
+            || c.list_multipart_uploads(page),
+            Action::ListMultipartUploads,
+            Intent::Read,
+            200,
+            XML,
+            wire.as_bytes(),
+        )
+    };
+    assert!(matches!(
+        ok(list(page, wire)).value.next,
+        Some((k, Some(id))) if k.as_str() == "item" && id.as_str() == "a"
+    ));
+    for (from, to) in [
+        ("<NextKeyMarker>item", "<NextKeyMarker>earlier"),
+        ("<Key>item", "<Key>earlier"),
+        ("<Key>item", "<Key>later"),
+        ("<UploadId>a", "<UploadId>z"),
+    ] {
+        assert_eq!(
+            list(page, &wire.replace(from, to)).err(),
+            Some(Error::Response)
+        );
+    }
+    let key_only = UploadPage {
+        upload_marker: None,
+        ..page
+    };
+    assert_eq!(
+        list(
+            key_only,
+            &wire.replace("<UploadIdMarker>z</UploadIdMarker>", "")
+        )
+        .err(),
+        Some(Error::Response)
+    );
+}
+
+#[test]
 fn uncertain_completion_and_explicit_abort() {
     let mut scratch = EndpointStorage::new();
     let c = storage(&mut scratch);

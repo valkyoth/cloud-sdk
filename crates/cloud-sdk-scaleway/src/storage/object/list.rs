@@ -54,6 +54,57 @@ pub enum Page<'a> {
     },
 }
 
+pub(in crate::storage) struct KeyMarker<'a> {
+    pub key: Option<&'a str>,
+    pub id: Option<&'a str>,
+}
+
+impl KeyMarker<'_> {
+    pub fn check(&self, key: &str, id: Option<&str>) -> Result<()> {
+        // Only keys are ordered. Version and upload IDs are opaque positions
+        // within one key; a key-only marker skips that entire key.
+        if let Some(after) = self.key
+            && (key < after || key == after && (self.id.is_none() || self.id == id))
+        {
+            return Err(Error::Response);
+        }
+        Ok(())
+    }
+
+    pub fn check_next<'a>(
+        &self,
+        key: &Text,
+        id: Option<&Text>,
+        mut returned: impl Iterator<Item = &'a Text>,
+    ) -> Result<()> {
+        bounded(key.as_str(), 1024).map_err(|_| Error::Response)?;
+        self.check(key.as_str(), id.map(Text::as_str))?;
+        if returned.any(|item| item.as_str() > key.as_str()) {
+            return Err(Error::Response);
+        }
+        Ok(())
+    }
+}
+
+impl<'a> Page<'a> {
+    fn marker(self) -> KeyMarker<'a> {
+        match self {
+            Self::V1 { marker }
+            | Self::V2 {
+                start_after: marker,
+                ..
+            } => KeyMarker {
+                key: marker,
+                id: None,
+            },
+            Self::Versions { key, version } => KeyMarker {
+                key,
+                id: version.map(Version::as_str),
+            },
+        }
+    }
+}
+
 /// Explicit continuation, not a URL and never followed automatically.
 #[derive(Debug)]
 pub enum Resume {
@@ -198,6 +249,28 @@ fn bind_page(d: &mut Data<'_>, page: Page<'_>) -> Result<()> {
 }
 
 impl Listing<'_> {
+    pub(in crate::storage) fn prefixes(
+        self,
+        root: Node<'_, '_>,
+        remaining: usize,
+        marker: Option<&str>,
+    ) -> Result<Vec<Text>> {
+        xml::many(root, "CommonPrefixes", remaining, |n| {
+            let prefix = xml::required(n, "Prefix")?;
+            if !prefix.as_str().starts_with(self.prefix.unwrap_or_default())
+                || !prefix
+                    .as_str()
+                    .ends_with(self.delimiter.ok_or(Error::Scope)?)
+            {
+                return Err(Error::Scope);
+            }
+            if marker.is_some_and(|after| prefix.as_str() <= after) {
+                return Err(Error::Response);
+            }
+            Ok(prefix)
+        })
+    }
+
     pub(in crate::storage) fn apply(self, d: &mut Data<'_>, max_name: &'static str) -> Result<()> {
         if let Some(n) = self.max {
             if !(1..=1000).contains(&n) {

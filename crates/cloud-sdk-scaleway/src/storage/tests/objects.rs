@@ -94,6 +94,27 @@ fn download_version_range_metadata_and_digest() {
 }
 
 #[test]
+fn not_modified_is_a_precondition_not_a_region_redirect() {
+    let mut scratch = EndpointStorage::new();
+    let c = storage(&mut scratch);
+    let id = ok(Object::current("object"));
+    let read = Read {
+        condition: Some(Condition::NotMatch(ok(ETag::new("cached")))),
+        ..Default::default()
+    };
+    let get = || c.get_object(id, read, 3);
+    let head = || c.head_object(id, read);
+    assert_eq!(ok(get()).header("if-none-match"), Some("\"cached\""));
+    for (status, code) in [(304, Code::Precondition), (307, Code::Region)] {
+        let expected = Some(Error::Service { status, code });
+        let fetch = exchange(get, Action::GetObject, Intent::Read, status, &[], b"");
+        let probe = exchange(head, Action::HeadObject, Intent::Read, status, &[], b"");
+        assert_eq!(fetch.err(), expected);
+        assert_eq!(probe.err(), expected);
+    }
+}
+
+#[test]
 fn head_and_matching_full_read() {
     let mut scratch = EndpointStorage::new();
     let c = storage(&mut scratch);
@@ -101,9 +122,11 @@ fn head_and_matching_full_read() {
     let checksum = Checksum::of(b"abc");
     let read = Read {
         expected: Some(&checksum),
+        total: Some(3),
         condition: Some(Condition::UnmodifiedSince("Thu, 11 Apr 2019 08:15:33 GMT")),
         ..Default::default()
     };
+    assert_eq!(c.get_object(id, read, 2).err(), Some(Error::Input));
     let h = [
         ("etag", "abc"),
         ("content-type", "application/octet-stream"),

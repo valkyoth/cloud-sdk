@@ -107,15 +107,19 @@ or a substitute for SigV4. The codec generates escaped request documents.
 The feature includes the multipart codec. See the [object operations](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/api-clients/object-operations.mdx)
 and [conditional writes](https://github.com/scaleway/docs-content/blob/df311cdabe774a10d7d621c132aaf8df4dee892c/pages/object-storage/objects/conditional-writes.mdx).
 
-- `list_objects` selects V1, V2 or versions through `Page`. Truncated
-  pages must advance. Treat keys as data and validate them with `ObjectKey`
+- `list_objects` selects V1, V2 or versions through `Page`. Truncated pages
+  must advance. A key-only marker skips that key. A version or multipart
+  upload marker may continue within the key, but must not repeat the same
+  position. Treat keys as data and validate them with `ObjectKey`
   before dispatch. Unsupported URL-encoding dialects and unknown fields
   fail closed. No auto-pagination or key re-interpretation.
 - GET and HEAD take an `Object` and `Read`. Select explicit media types
   (default application/octet-stream), permitted metadata names, strong ETag
   or IMF-fixdate condition and optional exact inclusive range. Check
   Content-Length, range, total, version, ETag, checksum and 200 vs 206.
-  An unsatisfied condition is never treated as fresh data. No decompression.
+  An HTTP 304 or 412 reports a precondition result, not fresh data or a
+  region redirect. For GET, the selected range or known full size must fit
+  the response budget. HEAD does not download the object. No decompression.
 - PUT and copy default to `CreateOnly`. `Match` requires one strong ETag;
   `Overwrite` requires `Destroy`. Copy requires a version or matching source
   ETag on a same-region, same-project client. A 200 Error is a failure.

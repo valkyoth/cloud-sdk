@@ -297,7 +297,9 @@ an empty body. The adapter owns Content-Length and must send zero explicitly
 for an empty POST or closing PUT; the provider cannot set framing headers.
 Each buffered chunk is capped at `MAX_UPLOAD_CHUNK_BYTES` (8 MiB), and the
 whole upload at the neutral `MAX_STREAM_BYTES`. Non-final PATCH bodies must
-meet the server's minimum chunk size. Content-Range uses inclusive decimal
+meet the server's minimum chunk size. The returned `Upload` retains the
+highest minimum advertised at creation or by later acknowledgements, even
+when the next reply omits it. Content-Range uses inclusive decimal
 offsets. The next offset advances only on a matching 202 and exact Range.
 A final PATCH can exhaust the blob, in which case `final_bytes` is empty.
 A final nonempty PUT may instead supply the remaining bytes.

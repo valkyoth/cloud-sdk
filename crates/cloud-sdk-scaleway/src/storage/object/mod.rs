@@ -9,6 +9,7 @@ pub(super) mod write;
 
 pub use batch::{BatchResult, Deletion, Outcome};
 pub use form::{Form, Preflight, PreflightResult};
+pub(super) use list::KeyMarker;
 pub use list::{Listing, ObjectEntry, ObjectPage, Page, Resume};
 pub use mutate::{Delete, Deleted, Restore};
 pub use read::{Downloaded, Metadata, Range, Read};

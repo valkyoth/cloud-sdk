@@ -147,11 +147,12 @@ impl Progress {
     }
 
     pub fn acknowledge<'a>(
-        self,
+        mut self,
         repo: Repository<'a>,
         previous: &Target,
         location: &str,
         range: &str,
+        minimum: Option<u64>,
     ) -> Result<Upload<'a>, Error> {
         let end = range.strip_prefix("0-").ok_or(Error::Range)?;
         if end.is_empty()
@@ -162,6 +163,12 @@ impl Progress {
             return Err(Error::Range);
         }
         let target = Target::session(repo, location, Some(previous))?;
+        if let Some(minimum) = minimum {
+            if minimum == 0 {
+                return Err(Error::Range);
+            }
+            self.minimum = self.minimum.max(minimum);
+        }
         Ok(Upload {
             repository: repo,
             target,

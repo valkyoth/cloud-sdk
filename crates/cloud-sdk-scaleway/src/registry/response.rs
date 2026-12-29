@@ -241,7 +241,13 @@ pub(super) fn upload<'a>(plan: Plan<'a>, facts: Facts, _: &[u8]) -> Result<Uploa
         Action::Start(blob) => Upload::start(plan.repo, blob, location, facts.minimum),
         Action::Append(progress) => {
             let range = facts.range.as_ref().ok_or(Error::Range)?;
-            progress.acknowledge(plan.repo, &plan.target, location, range.as_str())
+            progress.acknowledge(
+                plan.repo,
+                &plan.target,
+                location,
+                range.as_str(),
+                facts.minimum,
+            )
         }
         _ => Err(Error::Policy),
     }

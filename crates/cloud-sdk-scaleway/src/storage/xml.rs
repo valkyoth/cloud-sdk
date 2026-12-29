@@ -70,11 +70,11 @@ pub(super) fn required(parent: Node<'_, '_>, name: &str) -> Result<Text> {
 pub(super) fn failure(status: u16, body: &[u8]) -> Result<Error> {
     let code = if body.is_empty() {
         match status {
-            301..=399 => Code::Region,
+            304 | 412 => Code::Precondition,
+            301..=303 | 305..=399 => Code::Region,
             401 | 403 => Code::Denied,
             404 => Code::Missing,
             409 => Code::Conflict,
-            412 => Code::Precondition,
             429 => Code::Throttled,
             _ => Code::Other,
         }

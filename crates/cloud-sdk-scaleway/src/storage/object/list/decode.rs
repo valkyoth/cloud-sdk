@@ -17,6 +17,8 @@ fn entry(node: Node<'_, '_>, page: Page<'_>, prefix: &str) -> Result<ObjectEntry
     if let Some(v) = &version {
         Version::new(v.as_str()).map_err(|_| Error::Response)?;
     }
+    page.marker()
+        .check(key.as_str(), version.as_ref().map(Text::as_str))?;
     let deleted = node.name() == "DeleteMarker";
     let etag = xml::optional(node, "ETag")?
         .map(|e| Text::copy(ETag::new(e.as_str()).map_err(|_| Error::Response)?.as_str()))
@@ -91,8 +93,9 @@ fn resume(
     page: Page<'_>,
     truncated: bool,
     entries: &[ObjectEntry],
-    count: usize,
+    prefixes: &[Text],
 ) -> Result<Option<Resume>> {
+    let returned = entries.iter().map(|item| &item.key).chain(prefixes);
     let cursor = match page {
         Page::V1 { marker } => {
             absent(
@@ -112,10 +115,7 @@ fn resume(
                 )?);
             }
             if let Some(k) = &next {
-                bounded(k.as_str(), 1024).map_err(|_| Error::Response)?;
-                if marker.is_some_and(|m| k.as_str() <= m) {
-                    return Err(Error::Response);
-                }
+                page.marker().check_next(k, None, returned)?;
             }
             next.map(Resume::Marker)
         }
@@ -125,6 +125,7 @@ fn resume(
             absent(root, &["Marker", "NextMarker"])?;
             same(root, "ContinuationToken", token)?;
             same(root, "StartAfter", start_after)?;
+            let count = entries.len().saturating_add(prefixes.len());
             if xml::number::<usize>(xml::child(root, "KeyCount")?)? != count {
                 return Err(Error::Response);
             }
@@ -149,12 +150,7 @@ fn resume(
                 }
             }
             if let Some(k) = &next {
-                bounded(k.as_str(), 1024).map_err(|_| Error::Response)?;
-                if Some(k.as_str()) == key
-                    && v.as_ref().map(Text::as_str) == version.map(Version::as_str)
-                {
-                    return Err(Error::Response);
-                }
+                page.marker().check_next(k, v.as_ref(), returned)?;
             }
             next.map(|key| Resume::Versions { key, version: v })
         }
@@ -200,27 +196,12 @@ pub(super) fn decode(
         }
         entries.push(item);
     }
-    let prefixes = xml::many(
+    let prefixes = filter.prefixes(
         root,
-        "CommonPrefixes",
         usize::from(max).saturating_sub(entries.len()),
-        |n| {
-            let p = xml::required(n, "Prefix")?;
-            if !p.as_str().starts_with(prefix)
-                || !p.as_str().ends_with(filter.delimiter.ok_or(Error::Scope)?)
-            {
-                return Err(Error::Scope);
-            }
-            Ok(p)
-        },
+        page.marker().key,
     )?;
-    let next = resume(
-        root,
-        page,
-        truncated,
-        &entries,
-        entries.len().saturating_add(prefixes.len()),
-    )?;
+    let next = resume(root, page, truncated, &entries, &prefixes)?;
     Ok(ObjectPage {
         entries,
         prefixes,

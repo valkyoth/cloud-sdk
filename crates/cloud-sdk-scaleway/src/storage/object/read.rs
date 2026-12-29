@@ -122,6 +122,12 @@ impl<'a> Storage<'a> {
         if limit > MAX_RAW_RESPONSE_BODY_BYTES || read.media.len() > 8 || read.metadata.len() > 8 {
             return Err(Error::Limit);
         }
+        if action == Action::GetObject
+            && let Some(bytes) = read.range.map(Range::length).transpose()?.or(read.total)
+            && bytes > u64::try_from(limit).map_err(|_| Error::Limit)?
+        {
+            return Err(Error::Input);
+        }
         let statuses = if read.range.is_some() && action == Action::GetObject {
             &[PARTIAL][..]
         } else {
@@ -146,11 +152,7 @@ impl<'a> Storage<'a> {
         }
         d.retain(read.metadata)?;
         if let Some(range) = read.range {
-            if read.checksum_mode
-                || read.total.is_some_and(|size| range.last >= size)
-                || action == Action::GetObject
-                    && range.length()? > u64::try_from(limit).map_err(|_| Error::Limit)?
-            {
+            if read.checksum_mode || read.total.is_some_and(|size| range.last >= size) {
                 return Err(Error::Input);
             }
             d.header("range", range.encode()?.as_str())?;

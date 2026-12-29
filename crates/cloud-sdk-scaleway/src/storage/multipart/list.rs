@@ -140,6 +140,10 @@ fn decode(data: &Data<'_>, root: xml::Node<'_, '_>) -> Result<ListingResult> {
         return Err(Error::Response);
     }
     let prefix = p.filter.prefix.unwrap_or_default();
+    let marker = object::KeyMarker {
+        key: p.key_marker,
+        id: p.upload_marker,
+    };
     let mut matched = None;
     let uploads = xml::many(root, "Upload", usize::from(limit), |n| {
         let key = xml::required(n, "Key")?;
@@ -149,6 +153,7 @@ fn decode(data: &Data<'_>, root: xml::Node<'_, '_>) -> Result<ListingResult> {
         if !key.as_str().starts_with(prefix) {
             return Err(Error::Scope);
         }
+        marker.check(key.as_str(), Some(id.as_str()))?;
         let algorithm = xml::optional(n, "ChecksumAlgorithm")?;
         let checksum_type = xml::optional(n, "ChecksumType")?;
         if let Some(s) = data.session
@@ -190,21 +195,10 @@ fn decode(data: &Data<'_>, root: xml::Node<'_, '_>) -> Result<ListingResult> {
     if seen.windows(2).any(|p| p.first() == p.last()) {
         return Err(Error::Response);
     }
-    let prefixes = xml::many(
+    let prefixes = p.filter.prefixes(
         root,
-        "CommonPrefixes",
         usize::from(limit).saturating_sub(uploads.len()),
-        |n| {
-            let value = xml::required(n, "Prefix")?;
-            if !value.as_str().starts_with(prefix)
-                || !value
-                    .as_str()
-                    .ends_with(p.filter.delimiter.ok_or(Error::Scope)?)
-            {
-                return Err(Error::Scope);
-            }
-            Ok(value)
-        },
+        p.key_marker,
     )?;
     let key = xml::optional(root, "NextKeyMarker")?;
     let id = xml::optional(root, "NextUploadIdMarker")?;
@@ -213,10 +207,8 @@ fn decode(data: &Data<'_>, root: xml::Node<'_, '_>) -> Result<ListingResult> {
         return Err(Error::Response);
     }
     if let Some(k) = &key {
-        bounded(k.as_str(), 1024).map_err(|_| Error::Response)?;
-        if Some(k.as_str()) == p.key_marker && id.as_ref().map(Text::as_str) == p.upload_marker {
-            return Err(Error::Response);
-        }
+        let returned = uploads.iter().map(|item| &item.key).chain(&prefixes);
+        marker.check_next(k, id.as_ref(), returned)?;
     }
     if let Some(v) = &id {
         upload_id(v.as_str()).map_err(|_| Error::Response)?;
