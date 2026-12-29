@@ -1,3 +1,5 @@
+mod alias_ips;
+
 use super::actions::{
     DnsPtrIntent, ServerActionEndpoint, ServerActionKind, ServerActionRequest, ServerImageType,
 };
@@ -390,41 +392,6 @@ fn server_actions_validate_body_requirements_and_dns_ptr_intent() {
     );
 
     assert_eq!(ServerImageType::Snapshot, ServerImageType::Snapshot);
-}
-
-#[test]
-fn prepared_alias_ip_replacements_require_a_nonempty_list() {
-    use cloud_sdk::operation::{PreparationStorage, PrepareOperation};
-
-    use crate::prepared::{HetznerPreparationError, HetznerPreparedOperation};
-
-    let server = ServerId::new(42).unwrap_or_else(|| unreachable!());
-    let network = ServerResourceId::new(7).unwrap_or_else(|| unreachable!());
-    let endpoint = ServerActionEndpoint::Start(server, ServerActionKind::ChangeAliasIps);
-    let mut target = [0xa5; 64];
-    let mut body = [0xa5; 64];
-    let empty = ServerActionRequest::ChangeAliasIps {
-        network,
-        alias_ips: &[],
-    };
-    assert!(matches!(
-        HetznerPreparedOperation::json(endpoint, empty)
-            .prepare(PreparationStorage::new(&mut target, &mut body)),
-        Err(HetznerPreparationError::Body)
-    ));
-    assert_eq!(target, [0; 64]);
-    assert_eq!(body, [0; 64]);
-
-    let ips = [TextValue::new("10.0.0.2").unwrap_or_else(|_| unreachable!())];
-    let request =
-        ServerActionRequest::change_alias_ips(network, &ips).unwrap_or_else(|_| unreachable!());
-    let prepared = HetznerPreparedOperation::json(endpoint, request)
-        .prepare(PreparationStorage::new(&mut target, &mut body))
-        .unwrap_or_else(|_| unreachable!());
-    assert_eq!(
-        prepared.transport_request().body(),
-        br#"{"alias_ips":["10.0.0.2"],"network":7}"#
-    );
 }
 
 struct DebugBuffer {

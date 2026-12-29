@@ -2,13 +2,15 @@
 
 use crate::cloud::images::{ImageProtectionRequest, ImageUpdateRequest};
 use crate::cloud::servers::actions::{
-    DnsPtrIntent, RescueType, ServerActionKind as Kind, ServerActionRequest, ServerImageType,
+    ClearAliasIps, DnsPtrIntent, RescueType, ServerActionKind as Kind, ServerActionRequest,
+    ServerImageType,
 };
 use crate::cloud::servers::placement_groups::{
     PlacementGroupCreateRequest, PlacementGroupType, PlacementGroupUpdateRequest,
 };
 use crate::cloud::servers::{
-    PrimaryIpSelection, ServerCreateRequest, ServerPublicNet, ServerUpdateRequest,
+    PrimaryIpSelection, ServerCreateRequest, ServerPublicNet, ServerResourceId,
+    ServerUpdateRequest, TextValue,
 };
 use crate::cloud::volumes::{
     VolumeAttachRequest, VolumeCreatePlacement, VolumeCreateRequest, VolumeProtectionRequest,
@@ -18,6 +20,12 @@ use crate::prepared::{HetznerPreparationError, JsonWriter};
 
 body_wire!(ServerCreateRequest<'_>, request => request.endpoint(), "create_server", write_server_create, server_create_sensitivity);
 body_wire!(ServerUpdateRequest<'_>, request => request.endpoint(), "update_server", write_server_update, public);
+body_component!(
+    ClearAliasIps,
+    "change_server_alias_ips",
+    write_clear_alias_ips,
+    public
+);
 body_wire!(ImageUpdateRequest<'_>, request => request.endpoint(), "update_image", write_image_update, public);
 body_component!(
     ImageProtectionRequest,
@@ -163,6 +171,32 @@ fn write_server_update(
     })
 }
 
+fn write_clear_alias_ips(
+    request: ClearAliasIps,
+    output: &mut [u8],
+) -> Result<usize, HetznerPreparationError> {
+    object(output, |writer, first| {
+        write_alias_ips(writer, first, request.0, &[])
+    })
+}
+
+fn write_alias_ips(
+    writer: &mut JsonWriter<'_, '_>,
+    first: &mut bool,
+    network: ServerResourceId,
+    alias_ips: &[TextValue<'_>],
+) -> Result<(), HetznerPreparationError> {
+    writer.field(first, "alias_ips")?;
+    writer.begin_array()?;
+    let mut item = true;
+    for ip in alias_ips {
+        writer.value(&mut item)?;
+        writer.string(ip.as_str())?;
+    }
+    writer.end_array()?;
+    writer.field_u64(first, "network", network.get())
+}
+
 fn write_server_action(
     request: ServerActionRequest<'_>,
     output: &mut [u8],
@@ -182,15 +216,7 @@ fn write_server_action(
             if alias_ips.is_empty() {
                 return Err(HetznerPreparationError::Body);
             }
-            writer.field(first, "alias_ips")?;
-            writer.begin_array()?;
-            let mut item = true;
-            for ip in alias_ips {
-                writer.value(&mut item)?;
-                writer.string(ip.as_str())?;
-            }
-            writer.end_array()?;
-            writer.field_u64(first, "network", network.get())
+            write_alias_ips(writer, first, network, alias_ips)
         }
         ServerActionRequest::ChangeDnsPtr { ip, dns_ptr } => {
             match dns_ptr {

@@ -22,6 +22,8 @@ CHECKER_MANIFEST = ROOT / "tools" / "prepared-coverage-check" / "Cargo.toml"
 EXPECTED_ACTIVE = 219
 EXPECTED_BODIES = 93
 ENDPOINT_ALIASES = {"get_image": 2, "list_images": 2}
+# Nonempty replacement and explicit clear share one network action.
+BODY_ALIASES = {"change_server_alias_ips": 2}
 
 
 def valid_operation(value: str) -> bool:
@@ -224,7 +226,7 @@ def main() -> int:
         endpoint_evidence = validate_registry(
             "endpoint", endpoint_registry, admitted, ENDPOINT_ALIASES
         )
-        body_evidence = validate_registry("body", body_registry, admitted)
+        body_evidence = validate_registry("body", body_registry, admitted, BODY_ALIASES)
     except (OSError, UnicodeError, ValueError) as error:
         raise SystemExit(f"prepared operation coverage: {error}") from error
 

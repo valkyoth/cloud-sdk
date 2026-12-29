@@ -1432,6 +1432,36 @@ assert_eq!(
 # }
 ```
 
+### Clearing Server Alias IPs
+
+`ServerActionRequest::change_alias_ips` requires a nonempty replacement list.
+To remove all aliases on one attached network, use the explicit body below.
+This only prepares the request. Sending it still requires a mutation permit.
+
+```rust
+use cloud_sdk::operation::PreparationStorage;
+use cloud_sdk_hetzner::association::{AssociatedOperation, operations::ChangeServerAliasIps};
+use cloud_sdk_hetzner::cloud::servers::{ServerId, ServerResourceId};
+use cloud_sdk_hetzner::cloud::servers::actions::{
+    ClearAliasIps, ServerActionEndpoint, ServerActionKind,
+};
+
+# fn main() -> Result<(), &'static str> {
+let server = ServerId::new(42).ok_or("invalid server ID")?;
+let network = ServerResourceId::new(7).ok_or("invalid network ID")?;
+let action = ServerActionEndpoint::Start(server, ServerActionKind::ChangeAliasIps);
+let clear = AssociatedOperation::<ChangeServerAliasIps, _, _, _>::json(
+    action, ClearAliasIps::new(network),
+).map_err(|_| "wrong operation")?;
+let mut target = [0; 64];
+let mut body = [0; 64];
+let prepared = clear.prepare_typed(PreparationStorage::new(&mut target, &mut body))
+    .map_err(|_| "preparation failed")?;
+assert_eq!(prepared.as_untyped().transport_request().body(), br#"{"alias_ips":[],"network":7}"#);
+# Ok(())
+# }
+```
+
 ## Firewall And Network Examples
 
 ### Firewall Rule

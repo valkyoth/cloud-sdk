@@ -150,6 +150,21 @@ pub enum DnsPtrIntent<'a> {
     Reset,
 }
 
+/// Explicitly remove every alias IP from a server on one attached network.
+///
+/// Use this body with [`ServerActionKind::ChangeAliasIps`]. An empty replacement
+/// slice is not a substitute for explicitly choosing to clear the addresses.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct ClearAliasIps(pub(crate) ServerResourceId);
+
+impl ClearAliasIps {
+    /// Selects the network whose aliases should be removed.
+    #[must_use]
+    pub const fn new(network: ServerResourceId) -> Self {
+        Self(network)
+    }
+}
+
 /// Server action request body marker.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ServerActionRequest<'a> {
@@ -174,7 +189,7 @@ pub enum ServerActionRequest<'a> {
     ChangeAliasIps {
         /// Attached network ID.
         network: ServerResourceId,
-        /// Replacement alias IP list.
+        /// Nonempty replacement list. Use [`ClearAliasIps`] to remove all aliases.
         alias_ips: &'a [TextValue<'a>],
     },
     /// Change reverse DNS pointer with explicit set/reset intent.
@@ -229,7 +244,7 @@ pub enum ServerActionRequest<'a> {
 }
 
 impl<'a> ServerActionRequest<'a> {
-    /// Creates a change-alias-IPs request.
+    /// Replaces aliases with a nonempty list. Use [`ClearAliasIps`] to remove them all.
     pub fn change_alias_ips(
         network: ServerResourceId,
         alias_ips: &'a [TextValue<'a>],

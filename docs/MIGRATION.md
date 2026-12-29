@@ -12,6 +12,12 @@ the [client guide](SCALEWAY_CLIENT.md); check upstream API version, account,
 locality and operation effect rather than inferring them from the package
 version.
 
+For Hetzner, `ServerActionRequest::ChangeAliasIps` now rejects an empty slice
+during preparation as well as construction. To intentionally remove all aliases
+from one network, pass `cloud::servers::actions::ClearAliasIps::new(network)`
+to the same action. This matches the [CLI clear option](https://github.com/hetznercloud/cli/blob/main/docs/reference/manual/hcloud_server_change-alias-ips.md)
+and the [empty array sent by the Go SDK](https://github.com/hetznercloud/hcloud-go/blob/main/hcloud/server.go#L913-L927).
+
 ## v0.27.0
 
 **Topics:** Required Request Inputs; Action Intent; Custom Credential Endpoints; Errors  

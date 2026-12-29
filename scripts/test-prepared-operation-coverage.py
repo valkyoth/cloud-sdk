@@ -16,12 +16,14 @@ from prepared_coverage_test_support import (
     ENDPOINTS,
     ROOT,
     assert_accepts_operation_mutations_rejected,
+    assert_body_alias_counts,
     assert_endpoint_group_definition_rejected,
     run,
 )
 
 
 def main() -> None:
+    assert_body_alias_counts()
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
         complete = run(directory)
