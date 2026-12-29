@@ -98,6 +98,11 @@ impl<'a> VersionRequest<'a> {
     pub const fn operation(self) -> VersionOperation {
         self.operation
     }
+    /// Exact spelling used in the request path, including for continuation links.
+    #[must_use]
+    pub const fn crate_name(self) -> CrateName<'a> {
+        self.name
+    }
     /// Validated list query, absent for exact-version routes.
     pub const fn query(self) -> Option<Query<'a>> {
         self.query

@@ -128,8 +128,10 @@ impl<'a> Query<'a> {
     pub const fn operation(self) -> QueryOperation {
         self.operation
     }
-    #[cfg(feature = "alloc")]
-    pub(crate) const fn parameters(self) -> &'a [Parameter<'a>] {
+    /// Original validated groups in caller order, including any page or seek.
+    /// Preserve the other groups when applying a validated continuation cursor.
+    #[must_use]
+    pub const fn parameters(self) -> &'a [Parameter<'a>] {
         self.parameters
     }
     /// Returns a numbered starting page, or none for seek/unset pagination.

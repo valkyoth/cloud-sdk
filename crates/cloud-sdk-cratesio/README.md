@@ -538,6 +538,45 @@ deprecated empty compatibility response. Requirement and target strings are
 bounded metadata, not a dependency resolver or executable configuration.
 See the [version contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_VERSION_POLICY.md).
 
+With `alloc`, a checked `VersionRecord` can prepare an archive target without
+reparsing JSON or copying the crate name and version. This example skips
+yanked versions and bounds the download at 16 MiB. It makes no network call.
+
+```rust
+# #[cfg(feature = "alloc")]
+# {
+use cloud_sdk::transport::StreamLimits;
+use cloud_sdk_cratesio::{
+    downloads::ArtifactDownload, endpoint::StaticDownloadTarget, versions::VersionRecord,
+};
+
+let limits = StreamLimits::new(16 * 1024 * 1024, 8192, 4096, 16_384, 2)?;
+assert_eq!(limits.max_bytes(), 16 * 1024 * 1024);
+
+fn archive_target<'a>(
+    record: &VersionRecord,
+    limits: StreamLimits,
+    output: &'a mut [u8],
+) -> Result<Option<StaticDownloadTarget<'a>>, Box<dyn std::error::Error>> {
+    if record.yanked()? {
+        return Ok(None);
+    }
+    let size = record.crate_size()?;
+    let checksum = record.checksum()?;
+    let target = record.with_identity(|name, version| {
+        ArtifactDownload::new(name, version, size, checksum, limits)?.write_target(output)
+    })??;
+    Ok(Some(target))
+}
+# }
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+Only use metadata from a trusted source. The target is not a verified archive.
+For a transfer, verify the bytes against the checksum before committing them
+to storage. To continue a list, retain `request.crate_name()` and the original
+`query.parameters()` filters and replace only the seek cursor.
+
 ## Catalog Example
 
 Use the API for interactive discovery, not dependency resolution or bulk crawling.
@@ -705,9 +744,8 @@ documented in the [crates.io endpoint policy](https://github.com/valkyoth/cloud-
 | `async-rustls` | no | Adds official Tokio-backed async constructors, live artifact reads and SHA-256. |
 | `async` | no | Enables unified checked local/Send async reads and permits; no runtime or transport dependency is added. |
 
-Networking and TLS remain opt-in provider-neutral concerns. This crate does
-not depend on `cloud-sdk-reqwest`, an async runtime, a TLS implementation, a
-filesystem, or an external clock package. The explicit `std` gate reads a
+Only the two `*-rustls` features pull in `cloud-sdk-reqwest` and its runtime
+and TLS dependencies. The explicit `std` gate reads a
 monotonic clock; discovery execution also reads wall time for HTTP-date delays.
 
 ## Identity Example
@@ -779,7 +817,7 @@ Do not log raw target text: confirmation/invitation targets contain secrets.
 
 No network calls, automatic retries, OIDC acquisition, cryptographic JWT
 verification, expiry enforcement or server-side permission checks are added
-here. Async authenticated execution is part of later client checkpoints.
+by preparation. Use the operation-bound clients for blocking or async execution.
 Process abort, deliberately leaked objects, adapter/OS copies and external
 storage are outside drop-cleanup guarantees. Full policy and admission evidence
 are in the [credential contract](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_CREDENTIAL_POLICY.md).
@@ -805,8 +843,8 @@ fn admit<'a>(response: ResponseBuffer<'a>) -> Result<JsonSuccess<'a>, CratesIoWi
 ```
 
 Apply `policy.maximum_bytes()` to the response writer before transport starts.
-Discovery success decoders consume this checked boundary; other resource
-clients come in later checkpoints. `JsonSuccess::visit` exposes checked events.
+The resource clients apply this boundary before decoding typed responses.
+`JsonSuccess::visit` exposes checked events for lower-level consumers.
 
 ```rust
 use core::time::Duration;
@@ -885,8 +923,8 @@ assert!(target_storage.iter().all(|byte| *byte == 0));
 # }
 ```
 
-This example starts from a decoded meta link and item count. Resource-specific
-response decoders and complete operation drivers follow in later checkpoints.
+This example starts from a decoded meta link and item count. Size the state
+budget for the entire path, question mark and query, even for query-only links.
 The transferred core link checks endpoint, method and operation at dispatch;
 callers must still apply the rate gate to every attempt. `MetaLinks` validates
 both next and previous fields, and `Traversal::admit_legacy` supports Cargo's
@@ -899,11 +937,9 @@ for exact input limits and source-verification commands.
 The provider will not support browser-session cookies or undocumented private
 routes. Operation-bound clients, consumed mutation permits, scheduling and
 bounded response admission are implemented. Bundled streaming publication is
-implemented, including secret-path execution. Local integration qualification
-is recorded in the Commit 20 ledger above; ongoing qualification is tracked in
-[Commit 21](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_QUALIFICATION.md).
-Final scope freeze and release qualification are tracked in the
-[release qualification](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_CANDIDATE.md).
+implemented, including secret-path execution. See the
+[integration evidence](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_QUALIFICATION.md)
+and [original release review](https://github.com/valkyoth/cloud-sdk/blob/main/docs/CRATESIO_CANDIDATE.md).
 Custom adapters must
 not log targets or retain unprotected secret URI copies. Bundled raw adapters
 clear owned URI staging; upstream HTTP/TLS buffers and server/proxy logs remain

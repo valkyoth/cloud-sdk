@@ -89,7 +89,7 @@ impl<'a> YankAcknowledgement<'a> {
         else {
             return Err(Error::Binding);
         };
-        let observed = record.fields().required("yanked")?.boolean()?;
+        let observed = record.yanked()?;
         Ok(YankObservation {
             requested: self.requested_yanked(),
             observed,

@@ -201,6 +201,63 @@ fn traversal_enforces_budgets_for_meta_and_legacy_responses() {
 }
 
 #[test]
+fn traversal_budgets_the_same_origin_form_bytes_as_transfer() {
+    let endpoint = OfficialCratesIoEndpoint::production_api();
+    let path = valid(ApiPath::new(PARTS));
+    let params = [Parameter::Search(valid(SearchQuery::new("a b+c")))];
+    let query = valid(Query::new(QueryOperation::Crates, &params));
+    let target = "/api/v1/crates?q=a+b%2Bc&seek=abc";
+    let short = valid(PaginationLimits::new(2, 10, target.len().saturating_sub(1)));
+    let exact = valid(PaginationLimits::new(2, 10, target.len()));
+    for source in [
+        "?q=a+b%2Bc&seek=abc",
+        target,
+        "https://crates.io/api/v1/crates?q=a+b%2Bc&seek=abc",
+    ] {
+        let next = valid(PageLink::new(
+            endpoint,
+            path,
+            query,
+            source,
+            Direction::Next,
+        ));
+        let mut path_storage = [0; 32];
+        let mut output = [0xa5; 64];
+        let mut traversal = Traversal::new(short, PerPage::DEFAULT);
+        assert_eq!(
+            traversal.admit(10, Some(&next)),
+            Err(PaginationError::Limit)
+        );
+        // Failed admission must not charge the same response twice.
+        assert_eq!(traversal.admit(10, None), Ok(()));
+        assert!(matches!(
+            next.transfer_to(&mut path_storage, &mut output, short),
+            Err(PaginationError::Limit)
+        ));
+        assert_eq!(output, [0; 64]);
+        assert!(matches!(
+            next.transfer_to(&mut [], &mut output, exact),
+            Err(PaginationError::Limit)
+        ));
+        let mut too_small = [0xa5; 8];
+        assert!(matches!(
+            next.transfer_to(&mut path_storage, &mut too_small, exact),
+            Err(PaginationError::Limit)
+        ));
+        assert_eq!(too_small, [0; 8]);
+
+        let mut traversal = Traversal::new(exact, PerPage::DEFAULT);
+        assert_eq!(traversal.admit(10, Some(&next)), Ok(()));
+        drop(valid(next.transfer_to(
+            &mut path_storage,
+            &mut output,
+            exact,
+        )));
+        assert_eq!(traversal.admit(0, None), Ok(()));
+    }
+}
+
+#[test]
 fn malformed_links_and_encoded_control_properties_fail_closed() {
     let endpoint = OfficialCratesIoEndpoint::production_api();
     let path = valid(ApiPath::new(PARTS));

@@ -6,7 +6,9 @@ use crate::{
 use cloud_sdk::{
     buffer::encode_snapshot_bounded,
     operation::OperationId,
-    pagination::{PaginationLimits, ProviderLinkBinding, ValidatedProviderLink},
+    pagination::{
+        PaginationError as CoreError, PaginationLimits, ProviderLinkBinding, ValidatedProviderLink,
+    },
     transport::BoundTransport,
 };
 use core::fmt;
@@ -17,6 +19,7 @@ pub struct PageLink<'a> {
     endpoint: OfficialCratesIoEndpoint,
     path: ApiPath<'a>,
     query: &'a str,
+    target_len: usize,
     cursor: Cursor<'a>,
     operation: OperationId,
 }
@@ -97,10 +100,18 @@ impl<'a> PageLink<'a> {
                 false,
             )
         };
+        // Core transfer budgets the origin-form target, even for query-only links.
+        let target_len = expected_path
+            .as_str()
+            .len()
+            .checked_add(1)
+            .and_then(|len| len.checked_add(query.len()))
+            .ok_or(PaginationError::Limit)?;
         let result = Self {
             endpoint,
             path,
             query,
+            target_len,
             cursor,
             operation: operation_id(current.operation())?,
         };
@@ -145,7 +156,10 @@ impl<'a> PageLink<'a> {
         output: &'o mut [u8],
         limits: PaginationLimits,
     ) -> Result<ValidatedProviderLink<'o, 'p>, PaginationError> {
-        let path = self.path.write(path_storage)?;
+        let path = self
+            .path
+            .write(path_storage)
+            .map_err(|_| PaginationError::Limit)?;
         let binding = ProviderLinkBinding::new(
             self.endpoint
                 .identity()
@@ -161,7 +175,10 @@ impl<'a> PageLink<'a> {
             binding,
             limits,
         )
-        .map_err(|_| PaginationError::Invalid)
+        .map_err(|error| match error {
+            CoreError::StateTooLong | CoreError::OutputTooSmall => PaginationError::Limit,
+            _ => PaginationError::Invalid,
+        })
     }
     pub(super) fn encode_target(&self, output: &mut [u8]) -> Result<usize, PaginationError> {
         let mut path = [0; MAX_TARGET_BYTES];
@@ -180,7 +197,7 @@ impl<'a> PageLink<'a> {
         Ok(len)
     }
     pub(super) fn state_bytes(&self) -> usize {
-        self.query.len()
+        self.target_len
     }
 }
 impl fmt::Debug for PageLink<'_> {

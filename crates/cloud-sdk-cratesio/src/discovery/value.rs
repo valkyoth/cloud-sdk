@@ -72,7 +72,9 @@ impl DiscoveryValue {
         }
         Ok(None)
     }
-    pub(crate) fn required(&self, name: &str) -> Result<&Self, Error> {
+    /// Looks up a required object field. A missing field is a schema error;
+    /// an explicit null remains available to [`Self::is_null`].
+    pub fn required(&self, name: &str) -> Result<&Self, Error> {
         self.get(name)?.ok_or(Error::Schema)
     }
     /// Visits object fields without copying protected names.
@@ -112,7 +114,9 @@ impl DiscoveryValue {
             Ok(out)
         })?
     }
-    pub(crate) fn count(&self, maximum: u64) -> Result<u64, Error> {
+    /// Reads an unsigned decimal count up to the inclusive maximum.
+    /// Strings, signs, fractions and exponents are never coerced to integers.
+    pub fn count(&self, maximum: u64) -> Result<u64, Error> {
         self.with_number(|text| {
             if text.is_empty() || !text.bytes().all(|b| b.is_ascii_digit()) {
                 return Err(Error::Value);
