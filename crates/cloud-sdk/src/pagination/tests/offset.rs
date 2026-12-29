@@ -29,6 +29,27 @@ fn walks_offsets_and_binds_exact_progression() {
 }
 
 #[test]
+fn empty_continuation_is_distinct_from_skipped_offsets() {
+    let mut traversal = traversal(2, 21);
+    for total in [None, Some(21)] {
+        let first =
+            OffsetPageMetadata::new(0, 20, Some(20), total).unwrap_or_else(|_| unreachable!());
+        assert_eq!(
+            traversal.observe(first, 0, None, None),
+            Err(PaginationError::EmptyPageWithContinuation)
+        );
+        assert_eq!(traversal.next_offset(), Ok(0));
+        assert_eq!(traversal.progress().requests(), 0);
+    }
+    let terminal = OffsetPageMetadata::new(0, 20, None, Some(0)).unwrap_or_else(|_| unreachable!());
+    assert!(
+        traversal
+            .observe(terminal, 0, None, None)
+            .is_ok_and(|boundary| boundary.is_terminal())
+    );
+}
+
+#[test]
 fn rejects_offset_skips_total_drift_and_budget_overrun_transactionally() {
     let mut offset_traversal = traversal(3, 50);
     let skipped = OffsetPageMetadata::new(0, 20, Some(21), None).unwrap_or_else(|_| unreachable!());

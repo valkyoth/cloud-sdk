@@ -120,8 +120,10 @@ pub fn decide_delay(
         (None, Some(delay)) => (delay, DelaySource::ProviderQuota),
         (Some(retry), Some(quota)) if retry == quota => (retry, DelaySource::Both),
         (Some(retry), Some(quota)) => match policy.conflict {
-            DelayConflictPolicy::RetryAfterPrecedence => (retry, DelaySource::RetryAfter),
-            DelayConflictPolicy::Longest => (core::cmp::max(retry, quota), DelaySource::Both),
+            DelayConflictPolicy::Longest if quota > retry => (quota, DelaySource::ProviderQuota),
+            DelayConflictPolicy::RetryAfterPrecedence | DelayConflictPolicy::Longest => {
+                (retry, DelaySource::RetryAfter)
+            }
             DelayConflictPolicy::RejectMismatch => {
                 return Err(DelayDecisionError::ConflictingMetadata);
             }

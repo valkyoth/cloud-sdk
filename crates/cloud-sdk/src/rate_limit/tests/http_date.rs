@@ -63,6 +63,41 @@ fn rfc850_year_uses_the_required_fifty_year_window() {
 }
 
 #[test]
+fn rfc850_year_window_can_cross_a_century() {
+    let before_2000 = WallClockTimestamp::new(946_684_799);
+    assert_eq!(
+        RetryAfter::parse(b"Saturday, 01-Jan-00 00:00:00 GMT", before_2000),
+        Ok(RetryAfter::HttpDate(HttpDate::new(946_684_800)))
+    );
+    let start_2050 = WallClockTimestamp::new(2_524_608_000);
+    assert_eq!(
+        RetryAfter::parse(b"Friday, 01-Jan-00 00:00:00 GMT", start_2050),
+        Ok(RetryAfter::HttpDate(HttpDate::new(4_102_444_800)))
+    );
+    assert_eq!(
+        RetryAfter::parse(b"Saturday, 01-Jan-00 00:00:01 GMT", start_2050),
+        Ok(RetryAfter::HttpDate(HttpDate::new(946_684_801)))
+    );
+    assert_eq!(
+        RetryAfter::parse(b"Friday, 01-Jan-00 00:00:01 GMT", start_2050),
+        Err(RetryAfterError::WeekdayMismatch)
+    );
+}
+
+#[test]
+fn rfc850_requires_space_after_weekday_comma() {
+    for value in [
+        b"Sunday,\t06-Nov-94 08:49:37 GMT",
+        b"Sunday,X06-Nov-94 08:49:37 GMT",
+    ] {
+        assert_eq!(
+            RetryAfter::parse(value, NOW_2026),
+            Err(RetryAfterError::InvalidSyntax)
+        );
+    }
+}
+
+#[test]
 fn rfc850_year_uses_the_complete_fifty_year_timestamp_boundary() {
     assert_eq!(
         RetryAfter::parse(b"Tuesday, 31-Dec-75 23:59:59 GMT", NOW_2026),

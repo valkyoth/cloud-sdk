@@ -254,11 +254,11 @@ impl NumberedPagination {
         {
             return Err(PaginationError::TraversalChanged);
         }
-        validate_entry_count(metadata, entries)?;
         let has_continuation = metadata.next_page.is_some();
         if entries == 0 && has_continuation {
             return Err(PaginationError::EmptyPageWithContinuation);
         }
+        validate_entry_count(metadata, entries)?;
         let progress = self.budget.admit(entries, has_continuation, snapshot)?;
         self.next_page = metadata.next_page;
         if !self.metadata_initialized {
@@ -297,6 +297,12 @@ fn validate_entry_count(
                 .ok_or(PaginationError::InvalidEntryCount)?;
         if entry_count != expected || continuation != metadata.next_page.is_some() {
             return Err(PaginationError::InvalidEntryCount);
+        }
+        // Both totals are locked on admission. An empty result ends on page one.
+        if let Some(last) = metadata.last_page
+            && last.get() != total.div_ceil(metadata.page_size).max(1)
+        {
+            return Err(PaginationError::InvalidLastPage);
         }
     }
     Ok(())

@@ -172,6 +172,66 @@ fn validates_navigation_counts_and_locked_metadata() {
 }
 
 #[test]
+fn contradictory_last_page_does_not_lock_the_traversal() {
+    let mut traversal = NumberedPagination::new(
+        page(1),
+        25,
+        PaginationBudget::new(limits(4, 100), SnapshotPolicy::Required),
+    )
+    .unwrap_or_else(|_| unreachable!());
+    let first = |last| {
+        NumberedPageMetadata::new(
+            page(1),
+            25,
+            None,
+            Some(page(2)),
+            Some(page(last)),
+            Some(100),
+        )
+        .unwrap_or_else(|_| unreachable!())
+    };
+    for last in [3, 5] {
+        assert_eq!(
+            traversal.observe(first(last), 25, None, SnapshotId::new(b"stale").ok()),
+            Err(PaginationError::InvalidLastPage)
+        );
+        assert_eq!(traversal.next_page(), Ok(page(1)));
+        assert_eq!(traversal.progress().requests(), 0);
+        assert_eq!(traversal.progress().items(), 0);
+    }
+    assert!(
+        traversal
+            .observe(first(4), 25, None, SnapshotId::new(b"current").ok())
+            .is_ok()
+    );
+    assert_eq!(traversal.next_page(), Ok(page(2)));
+}
+
+#[test]
+fn coherent_terminal_pages_allow_empty_partial_and_maximum_totals() {
+    for (last, size, total, entries) in [
+        (1, 25, 0, 0),
+        (5, 25, 101, 1),
+        (1_u64 << 63, 2, u64::MAX, 1),
+    ] {
+        let mut traversal = NumberedPagination::new(
+            page(last),
+            size,
+            PaginationBudget::new(limits(1, 1), SnapshotPolicy::Forbidden),
+        )
+        .unwrap_or_else(|_| unreachable!());
+        let terminal =
+            NumberedPageMetadata::new(page(last), size, None, None, Some(page(last)), Some(total))
+                .unwrap_or_else(|_| unreachable!());
+        assert!(
+            traversal
+                .observe(terminal, entries, None, None)
+                .is_ok_and(|boundary| boundary.is_terminal())
+        );
+    }
+}
+
+#[test]
 fn accepts_empty_terminal_and_rejects_empty_continuation() {
     let mut terminal = traversal(1, 1);
     assert!(
@@ -185,4 +245,13 @@ fn accepts_empty_terminal_and_rejects_empty_continuation() {
         nonterminal.observe(metadata(1, Some(2)), 0, None, None),
         Err(PaginationError::EmptyPageWithContinuation)
     );
+    let known =
+        NumberedPageMetadata::new(page(1), 25, None, Some(page(2)), Some(page(2)), Some(26))
+            .unwrap_or_else(|_| unreachable!());
+    assert_eq!(
+        nonterminal.observe(known, 0, None, None),
+        Err(PaginationError::EmptyPageWithContinuation)
+    );
+    assert_eq!(nonterminal.progress().requests(), 0);
+    assert_eq!(nonterminal.next_page(), Ok(page(1)));
 }

@@ -92,7 +92,8 @@ fn parse_rfc850(value: &[u8], now: WallClockTimestamp) -> Result<DateParts, Retr
         .ok_or(RetryAfterError::InvalidSyntax)?;
     let weekday = long_weekday(slice(value, 0, comma)?)?;
     let rest = value
-        .get(comma.checked_add(2).ok_or(RetryAfterError::Overflow)?..)
+        .get(comma..)
+        .and_then(|suffix| suffix.strip_prefix(b", "))
         .ok_or(RetryAfterError::InvalidSyntax)?;
     if rest.len() != 22
         || rest.get(2) != Some(&b'-')
@@ -111,15 +112,15 @@ fn parse_rfc850(value: &[u8], now: WallClockTimestamp) -> Result<DateParts, Retr
     let minute = number_u8(slice(rest, 13, 15)?)?;
     let second = number_u8(slice(rest, 16, 18)?)?;
     let current = civil_time_at(now)?;
-    let mut year = current
-        .year
-        .checked_div(100)
-        .and_then(|century| century.checked_mul(100))
-        .and_then(|century| century.checked_add(short_year))
-        .ok_or(RetryAfterError::Overflow)?;
     let cutoff_year = current
         .year
         .checked_add(50)
+        .ok_or(RetryAfterError::Overflow)?;
+    // The latest matching year at or before the cutoff can be in the next century.
+    let mut year = cutoff_year
+        .checked_div(100)
+        .and_then(|century| century.checked_mul(100))
+        .and_then(|century| century.checked_add(short_year))
         .ok_or(RetryAfterError::Overflow)?;
     if (year, month, day, hour, minute, second)
         > (

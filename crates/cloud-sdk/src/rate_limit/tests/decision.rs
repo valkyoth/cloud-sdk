@@ -89,6 +89,32 @@ fn applies_conflict_and_maximum_policies_deterministically() {
 }
 
 #[test]
+fn longest_reports_the_winning_source_before_clamping() {
+    let quotas = buckets(&[
+        (0, QuotaReset::After(DelaySeconds::new(25))),
+        (0, QuotaReset::At(WallClockTimestamp::new(1_100))),
+    ]);
+    for (seconds, source, clamped) in [
+        (25, DelaySource::ProviderQuota, false),
+        (100, DelaySource::Both, false),
+        (120, DelaySource::RetryAfter, true),
+    ] {
+        let Ok(Some(decision)) = decide_delay(
+            &quotas,
+            Some(RetryAfter::Delay(DelaySeconds::new(seconds))),
+            WallClockTimestamp::new(1_000),
+            None,
+            policy(DelayConflictPolicy::Longest, ExcessDelayPolicy::Clamp),
+        ) else {
+            unreachable!("expected a delay");
+        };
+        assert_eq!(decision.delay().get(), 100);
+        assert_eq!(decision.was_clamped(), clamped);
+        assert_eq!(decision.source(), source);
+    }
+}
+
+#[test]
 fn agreeing_sources_are_reported_together() {
     let quotas = buckets(&[(0, QuotaReset::After(DelaySeconds::new(25)))]);
     let decision = decide_delay(

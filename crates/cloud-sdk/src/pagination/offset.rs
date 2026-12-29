@@ -190,6 +190,10 @@ impl OffsetPagination {
         if self.metadata_initialized && metadata.total_entries != self.expected_total_entries {
             return Err(PaginationError::TraversalChanged);
         }
+        let has_continuation = metadata.next_offset.is_some();
+        if entries == 0 && has_continuation {
+            return Err(PaginationError::EmptyPageWithContinuation);
+        }
         let entry_count = u64::try_from(entries).map_err(|_| PaginationError::InvalidEntryCount)?;
         if entry_count > metadata.page_size {
             return Err(PaginationError::InvalidEntryCount);
@@ -199,19 +203,15 @@ impl OffsetPagination {
             .checked_add(entry_count)
             .ok_or(PaginationError::InvalidEntryCount)?;
         if let Some(next) = metadata.next_offset
-            && (entries == 0 || next != expected_next)
+            && next != expected_next
         {
             return Err(PaginationError::InvalidNextPage);
         }
         if let Some(total) = metadata.total_entries {
             let continuation = total > expected_next;
-            if expected_next > total || continuation != metadata.next_offset.is_some() {
+            if expected_next > total || continuation != has_continuation {
                 return Err(PaginationError::InvalidEntryCount);
             }
-        }
-        let has_continuation = metadata.next_offset.is_some();
-        if entries == 0 && has_continuation {
-            return Err(PaginationError::EmptyPageWithContinuation);
         }
         let progress = self.budget.admit(entries, has_continuation, snapshot)?;
         self.next_offset = metadata.next_offset;
