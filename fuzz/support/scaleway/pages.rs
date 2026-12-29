@@ -128,6 +128,8 @@ fn numbered(total: u8, counts: &[u8], drift: bool) -> bool {
         if changed || count != expected {
             let reason = if changed {
                 PaginationError::TraversalChanged
+            } else if count == 0 && number < pages {
+                PaginationError::EmptyPageWithContinuation
             } else {
                 PaginationError::InvalidEntryCount
             };
@@ -288,13 +290,19 @@ fn numbered_outcomes_and_progress_are_exact() {
             assert_eq!(numbered(total, &[entries], false), entries == total.min(2));
         }
         if total > 2 {
-            assert!(!numbered(total, &[2], true));
             for entries in 0..=4 {
+                assert!(!numbered(total, &[2, entries], true));
                 assert_eq!(
                     numbered(total, &[2, entries], false),
                     entries == (total - 2).min(2)
                 );
             }
+        }
+        if total > 4 {
+            assert!(!numbered(total, &[2, 2, 0], false));
+        }
+        if total > 6 {
+            assert!(!numbered(total, &[2, 2, 2, 0], false));
         }
     }
 }

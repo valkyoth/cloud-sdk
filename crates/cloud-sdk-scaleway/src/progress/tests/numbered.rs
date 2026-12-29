@@ -208,6 +208,28 @@ fn response_mismatches_and_cancellation_stop_without_advancing() -> Result<(), P
 }
 
 #[test]
+fn empty_numbered_pages_distinguish_remaining_pages_from_missing_final_rows()
+-> Result<(), ProgressError> {
+    for (total, error) in [
+        (3, PaginationError::InvalidEntryCount),
+        (4, PaginationError::InvalidEntryCount),
+        (5, PaginationError::EmptyPageWithContinuation),
+        (6, PaginationError::EmptyPageWithContinuation),
+    ] {
+        let mut pager = numbered(TotalSource::Body, limits(4, 8, 1000));
+        let before = pending(pager.next_request(scope())?).accept(page(2, 10, Some(total)))?;
+        let second = pending(pager.next_request(scope())?);
+        assert_eq!(second.accept(page(0, 9, Some(total))), Err(core(error)));
+        assert_eq!(pager.progress(), before);
+        assert!(matches!(
+            pager.next_request(scope()),
+            Err(ProgressError::Cancelled)
+        ));
+    }
+    Ok(())
+}
+
+#[test]
 fn every_budget_rejects_transactionally() -> Result<(), ProgressError> {
     for (policy, count, error) in [
         (

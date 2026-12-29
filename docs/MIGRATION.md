@@ -27,7 +27,10 @@ Check the following when upgrading from `1.1.4`:
   even for query-only links. The `serde` feature still enables `alloc`; users
   importing a serializer must declare it in their own manifest.
 - **Shared clients:** totals must agree with page boundaries and continuation
-  metadata. Equivalent timestamp spellings with trailing fractional zeros
+  metadata. An empty numbered page with a continuation now reports
+  `EmptyPageWithContinuation` even with a known total; missing entries on a
+  final page still report `InvalidEntryCount`.
+  Equivalent timestamp spellings with trailing fractional zeros
   now compare equal. With the longest-delay policy, diagnostics identify the
   governing delay source, not simply the presence of two headers.
 
