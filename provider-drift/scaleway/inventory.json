@@ -1,16 +1,16 @@
 {
   "format": 1,
-  "documentation_build": "v1.9516.0",
+  "documentation_build": "v1.9523.0",
   "sdk_revision": "5b23725addde5feee4fea5c961c1191f08f79402",
   "sources": [
     {
       "url": "https://www.scaleway.com/en/developers/api",
-      "sha256": "54af191ffba473afba7afaa71bf0525ae5e1acb114412a07595a968c059cb1e2",
+      "sha256": "5777d2ac24bf1321412ec108a91bf9a984e5c58d8dfdb8f3b85baa1292229ece",
       "size_bytes": 242312
     },
     {
-      "url": "https://www.scaleway.com/en/developers/assets/entry.client-B5rrctwx.js",
-      "sha256": "3231457ae68808f52abba1407504120a0cedafc78be47b0aca54912c755d2fcd",
+      "url": "https://www.scaleway.com/en/developers/assets/entry.client-C4Pu8xhZ.js",
+      "sha256": "6c3c52ee5c6d4290e20cd436a37b49638c1d975b1af1d161eff03bdad482245b",
       "size_bytes": 2015643
     },
     {
@@ -350,8 +350,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/audit-trail/v1alpha1/schema.yml",
-      "sha256": "10c9f2d00acbbeed4b0b1ec90109256db949b82f1d39a0a914445387d4a2edcc",
-      "size_bytes": 293092
+      "sha256": "311ff44fb4b594d2082f54fc0137024b578981e5c0ad718d353b1a5a145d3fb1",
+      "size_bytes": 297083
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/cockpit/global/v1/schema.yml",
@@ -360,8 +360,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/cockpit/regional/v1/schema.yml",
-      "sha256": "c8a8058de4ac680890e4cab26197196084991e6b44a6c1adc9a5701a0b53c360",
-      "size_bytes": 106736
+      "sha256": "2536effcf391fb8a9537c7c5b7cc5a3c5b9bc3e3b8be4f44a2dd1093cadab9c2",
+      "size_bytes": 106717
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/environmental-footprint/v1alpha1/schema.yml",
@@ -405,8 +405,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/organization/v3/schema.yml",
-      "sha256": "bd548c1db71997a51a8e3031f8d18eb839b67259fbeb778dfe27e63325776c9b",
-      "size_bytes": 41522
+      "sha256": "8a35882d81e888d079cca16637ffab44b68e67567ac3b850a120423f1bcbe36e",
+      "size_bytes": 41601
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/project/v3/schema.yml",
@@ -420,8 +420,8 @@
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/unauthenticated-user/v3/schema.yml",
-      "sha256": "8e78bf081b27504a6ee89fca490ebd092f3749bf0b0eb7676df4b01c53682366",
-      "size_bytes": 56611
+      "sha256": "321d6da9bbbda5a0ea0edaa2625846a7b96f0fe14f903ffbd95fed74c39d9b4c",
+      "size_bytes": 56634
     },
     {
       "url": "https://www.scaleway.com/en/developers/api/account/user/v3/schema.yml",
@@ -15618,7 +15618,7 @@
           "method": "POST",
           "path": "/account/v3/accounts/{email}/notify",
           "operation_id": "NotifyAccount",
-          "deprecated": false,
+          "deprecated": true,
           "owner_candidates": [
             14
           ]
@@ -16651,5 +16651,5 @@
       "reason": "SDK version absent from documentation catalog; public support needs evidence"
     }
   ],
-  "observed_at": "2026-12-29T20:05:32.744657+00:00"
+  "observed_at": "2026-12-30T13:51:32.867935+00:00"
 }

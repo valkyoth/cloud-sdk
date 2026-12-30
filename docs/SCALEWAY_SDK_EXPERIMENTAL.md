@@ -1,6 +1,6 @@
 # Experimental customer control methods
 
-**Review date: 2026-12-29.** This is a supplemental source denominator,
+**Review date: 2026-12-30.** This is a supplemental source denominator,
 not a claim that Scaleway officially supports direct HTTP calls, that
 any account can use them, or that cloud-sdk implements them. The 2026-12-28
 review includes corroborated customer operations as explicitly experimental.
@@ -15,7 +15,7 @@ schema hashes (sorted compact JSON before the final newline).
 
 ## Source boundary
 
-Start with the unmodified C1 inventory (documentation build `v1.9516.0`)
+Start with the unmodified C1 inventory (documentation build `v1.9523.0`)
 and [Go comparison](SCALEWAY_SDK_SUPPLEMENT.md). The 1,657 generated Go
 requests contain 1,449 catalog matches, 18 separately reviewed Artifact
 Registry operations and 53 deprecated regional LB operations. This leaves

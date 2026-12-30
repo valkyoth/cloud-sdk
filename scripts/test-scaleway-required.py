@@ -82,7 +82,7 @@ class Coverage(unittest.TestCase):
         self.assertEqual(summary["python_candidates"], 339)
         self.assertEqual(summary["sdk_only"], 12)
         self.assertEqual(sum(bool(x.get("go_model")) for x in rows), 612)
-        self.assertEqual(sum(bool(x.get("ts_model")) for x in rows), 611)
+        self.assertEqual(sum(bool(x.get("ts_model")) for x in rows), 612)
         self.assertFalse(any(x["additional"] for x in rows if x["experimental"]))
         self.assertEqual(sum(len(x["declared"]) for x in rows if x["experimental"]), 70)
         self.assertEqual(sum(len(x["declared"]) for x in rows if not x["experimental"]), 335)

@@ -8,7 +8,7 @@ native client is started and no returned URL becomes a trusted endpoint.
 The [pinned inventory](../provider-drift/scaleway/inventory.json) covers 34
 operations on `https://api.scaleway.com/k8s/v1/regions/{region}`. The
 [official v1 schema](https://www.scaleway.com/en/developers/api/kubernetes/v1/schema.yml)
-(snapshot `v1.9516.0`, SHA-256 `0b4aa5f607e8de24563d028688efd893473fb195e6add15c1be735b8e951347f`)
+(snapshot `v1.9523.0`, SHA-256 `0b4aa5f607e8de24563d028688efd893473fb195e6add15c1be735b8e951347f`)
 defines the routes and models. The [pinned SDK source](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/k8s/v1/k8s_sdk.go)
 supplements field shapes, including binary pool user data. It is not a transport.
 Use an explicit `Region` (Paris, Amsterdam, Warsaw or Milan per the operations,

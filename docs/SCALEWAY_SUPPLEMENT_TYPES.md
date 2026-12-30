@@ -1,6 +1,6 @@
 # Scaleway Control Schema Supplements
 
-Review of the 2026-12-29 pinned sources. This is a **generator-only**
+Review of the 2026-12-30 pinned sources. This is a **generator-only**
 projection. Do not feed it into source inventory, risk, drift or coverage
 fingerprints. No resource requests, SDK execution, credential access, new
 archive, support decision or lockfile change is involved.
@@ -58,7 +58,7 @@ from reachable uses prevents a shared field from looking like multiple gaps.
 | `scalar` protobuf wrappers | 5 | 25 | 25 |
 | Time-series `point` | 4 | 5 | 5 |
 | Total changes | 274 | 492 | 308 (union) |
-| Verified empty objects, unchanged | 178 | 439 | 249 |
+| Verified empty objects, unchanged | 179 | 444 | 249 |
 
 Each changed node carries `x-scaleway-type-evidence` with the exact
 `original` declaration, change category, source, declaration and basis.
@@ -83,8 +83,12 @@ and provenance, including the intentional empty messages.
   string-to-uint32, optional lists of strings, maps of nested models and
   nullable map wrappers are distinct. Kubernetes `user_data` values are
   base64 strings (Go `map[string][]byte`).
+- The Audit Trail `AccountFolderInfo` response marker is empty in the
+  [pinned TypeScript definitions](https://github.com/scaleway/scaleway-sdk-js/blob/bdcf7d6b598465431a728b81a165c58b21ffa861/packages_generated/audit_trail/src/v1alpha1/types.gen.ts#L305)
+  and the schema, but missing from the older Go lock. The generator checks
+  that exact response type and field against the archived declaration.
 - 100 empty request bodies have only non-JSON members or no fields in the
-  Go request type; the SDK sets the body. The other 78 empty components
+  Go request type; the SDK sets the body. The other 79 empty components
   are genuine empty structs including marker alternatives. Preserve `{}`
   where required. Do not treat either category as arbitrary JSON.
 
@@ -104,7 +108,7 @@ Check these two markers **before** generic `Object` and `List` lowering:
   arrays, including in v1beta1. They are **not** dynamic JSON.
 - `x-time-series-point: true` marks `scaleway.std.TimeSeries.Point`.
   Decode an exact two-item tuple [RFC 3339 timestamp, finite number].
-  The [TypeScript decoder](https://github.com/scaleway/scaleway-sdk-js/blob/9656ffc7c4dc9633a9fe9f5c4a768028a1201535/packages/client/src/scw/custom-marshalling.ts#L74)
+  The [TypeScript decoder](https://github.com/scaleway/scaleway-sdk-js/blob/bdcf7d6b598465431a728b81a165c58b21ffa861/packages/client/src/scw/custom-marshalling.ts#L74)
   supplies order; official schemas declare an array with a non-nullable
   timestamp-or-number element choice. The
   [Python bridge](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-core/scaleway_core/bridge/timeseries.py)
@@ -170,7 +174,7 @@ name, filename, certificate type, or a `content` property alone.
   `{"request": "raw-text/plain"}`: send bytes with that content type;
   the documented response is 204. Both
   [handwritten Python](https://github.com/scaleway/scaleway-sdk-python/blob/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway/scaleway/instance/v1/custom_api.py#L28)
-  and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/blob/9656ffc7c4dc9633a9fe9f5c4a768028a1201535/packages_generated/instance/src/v1/api.utils.ts#L296)
+  and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/blob/bdcf7d6b598465431a728b81a165c58b21ffa861/packages_generated/instance/src/v1/api.utils.ts#L296)
   agree. Instance v2 user data and cloud-init instead carry base64
   `content` in JSON. No assumption of UTF-8 for opaque response bytes.
 - For the other 20 file responses, `200` or the SDK projection's `2XX`
@@ -183,7 +187,7 @@ name, filename, certificate type, or a `content` property alone.
 Source provenance: official OpenAPI URLs are in each original entry;
 [Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402/api),
 [Python](https://github.com/scaleway/scaleway-sdk-python/tree/50a9355af28be8ff96c49e2db36ecbe334da2436/scaleway-async/scaleway_async)
-and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/tree/9656ffc7c4dc9633a9fe9f5c4a768028a1201535/packages_generated)
+and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/tree/bdcf7d6b598465431a728b81a165c58b21ffa861/packages_generated)
 are pinned. Handwritten bridge and utility files were inspected in the
 matching hash-verified SDK tarballs, not added to the generated archive.
 The offline tests bind the existing generated declarations and serializers;

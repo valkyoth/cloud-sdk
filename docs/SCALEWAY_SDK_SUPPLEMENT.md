@@ -1,7 +1,7 @@
 # Scaleway Go SDK control-plane supplement
 
-**2026-12-29, source evidence only.** Against the C1 documentation build
-`v1.9516.0`, the [pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402)
+**2026-12-30, source evidence only.** Against the C1 documentation build
+`v1.9523.0`, the [pinned Go SDK](https://github.com/scaleway/scaleway-sdk-go/tree/5b23725addde5feee4fea5c961c1191f08f79402)
 adds 18 public experimental Artifact Registry requests. This is not a
 runtime implementation, a change to the catalog, an eligibility decision
 for a customer, or a release waiver.

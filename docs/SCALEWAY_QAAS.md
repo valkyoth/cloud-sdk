@@ -10,7 +10,7 @@ interpret their contents, follow result links, or authenticate to another servic
 ## Evidence
 
 - [Public v1alpha1 schema](https://www.scaleway.com/en/developers/api/qaas/v1alpha1/schema.yml):
-  inventory observed 2026-12-29 20:05:32 UTC, documentation build `v1.9516.0`,
+  inventory observed 2026-12-30 13:51:32 UTC, documentation build `v1.9523.0`,
   91,972 bytes, SHA-256
   `262b2a821df8aaaf2c8848d68b756fb432baf2760b843741c4372e6e8a68a966`.
   Use the locked copy for reproducibility. `info.description` covers locality and

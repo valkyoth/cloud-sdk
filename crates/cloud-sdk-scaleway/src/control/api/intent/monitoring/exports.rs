@@ -113,7 +113,8 @@ fn row(s: Subject<'_>, v: &Value, a: Action<'_>) -> Result<()> {
     key.with_text(|x| {
         uuid(x)?;
         same(!id.with_text(|i| i == x)?)?;
-        srn(s, v, "exporters", id, Some(("data-sources", x)))?;
+        // The regional exporter SRN has no parent. Bind datasource_id separately.
+        srn(s, v, "exporters", id, None)?;
         let verify = |source: &View<'_, D>| observed(source.get(D::ID)?, x);
         match a {
             Action::Exports(list) => same(list.iter().any(|e| verify(e).is_ok())),

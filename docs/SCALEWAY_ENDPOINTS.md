@@ -53,7 +53,7 @@ All control bases are exactly `https://api.scaleway.com`, effective port 443,
 base path `/`. Paths begin with `/{service}/{version}`, optionally followed by
 `/regions/{region}` or `/zones/{zone}`. No host is derived from a control
 locality. Versions include pre-GA suffixes. The route ceiling is the union of
-supported path parameter enums in the [December v1.9516.0 inventory](SCALEWAY_SOURCE_INVENTORY.md)
+supported path parameter enums in the [December v1.9523.0 inventory](SCALEWAY_SOURCE_INVENTORY.md)
 and reviewed experimental supplements. The VPC next-hop list is bounded
 to the four VPC v2 regions; Artifact Registry alpha is Milan-only.
 This excludes the separate AI server, unlisted-only, private and superseded rows.

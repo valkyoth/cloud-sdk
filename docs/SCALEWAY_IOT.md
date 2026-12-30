@@ -8,7 +8,7 @@ from `control::iot::v1::api` and the independent review types from
 ## Reviewed scope
 
 The [December inventory](../provider-drift/scaleway/inventory.json) (build
-`v1.9516.0`) and [control ledger](../provider-drift/scaleway/contracts.jsonl)
+`v1.9523.0`) and [control ledger](../provider-drift/scaleway/contracts.jsonl)
 assign exactly 36 IoT Hub v1 requests to C58, under
 `https://api.scaleway.com/iot/v1/regions/fr-par`. The pinned
 [public schema](https://www.scaleway.com/en/developers/api/iot/v1/schema.yml)

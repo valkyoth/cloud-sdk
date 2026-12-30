@@ -223,10 +223,12 @@ fn cross_region_origins_and_tainted_links_are_data_not_authorities() -> Result<(
         row.replace(SOURCE, OTHER),
         row.replace("X-Custom", "X-Auth-Token"),
         row.replace("redacted", r#"redacted","x-custom":"fixture-only"#),
+        row.replace("regions/fr-par", "regions/nl-ams"),
         row.replace(
-            &format!("data-sources/{SOURCE}"),
-            &format!("data-sources/{OTHER}"),
+            &format!("exporters/{EXPORT}"),
+            &format!("exporters/{OTHER}"),
         ),
+        row.replace("/exporters/", &format!("/data-sources/{SOURCE}/exporters/")),
     ] {
         check(
             cx(&e),

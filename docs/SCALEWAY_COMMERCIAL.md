@@ -187,6 +187,6 @@ The response must fit caller storage and the 8 MiB control limit; the
 protected JSON reader caps each string at 1 MiB, at most 768 KiB of decoded
 file data. A limit error is not a partial file.
 
-The pinned source inventory is documentation build `v1.9516.0`.
+The pinned source inventory is documentation build `v1.9523.0`.
 Run `cargo test -p cloud-sdk-scaleway --features control --lib control::api::tests::commercial`
 for offline fixtures. No operation in these examples performs a request.

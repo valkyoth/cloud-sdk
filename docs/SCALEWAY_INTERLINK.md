@@ -9,7 +9,7 @@ control operations, not an IPsec implementation or tunnel data transport.
 ## Sources and scope
 
 The December 29, 2026 [inventory](../provider-drift/scaleway/inventory.json)
-pins documentation build `v1.9516.0` and these public schema snapshots:
+pins documentation build `v1.9523.0` and these public schema snapshots:
 
 - [InterLink v1beta1](https://www.scaleway.com/en/developers/api/interlink/v1beta1/schema.yml)
   (`789b72b4af6b58c4ecafaff2b8703ead1b3e27762e0a026d68a69bfbe4800def`).

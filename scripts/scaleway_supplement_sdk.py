@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 import re
 
-from scaleway_clients import PINS
+from scaleway_clients import AUDIT_TYPES, PINS, read_source
 from scaleway_compatibility import require
 from scaleway_inventory import load_json
 import scaleway_sdk_surface as go
@@ -107,6 +107,15 @@ class Types:
         self.shapes = schema["components"]["schemas"]
 
     def empty(self, parent: str, request: bool) -> None:
+        # This response marker predates its inclusion in the pinned Go client.
+        if not request and self.family == "audit_trail" and parent == "scaleway.audit_trail.v1alpha1.AccountFolderInfo":
+            types = read_source(AUDIT_TYPES)
+            require(self.shapes[parent] == {"type": "object"}
+                    and types.count("export interface AccountFolderInfo ") == 1
+                    and "\nexport interface AccountFolderInfo {\n}\n" in types
+                    and "\n  accountFolderInfo?: AccountFolderInfo | null\n" in types,
+                    "unreviewed Audit Trail account folder marker")
+            return
         model = self.package.request(self.rows[parent]) if request else parent
         require(not self.package.fields(model), f"nonempty SDK model: {parent}")
 

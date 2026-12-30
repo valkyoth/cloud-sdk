@@ -8,12 +8,11 @@ from scaleway_clients import read_routes, require
 
 # Discovery always retains the original visibility and unresolved discrepancies.
 # A subsequent refresh must re-review eligibility, not inherit by product name.
-CONTROL = "e28b784f2f27d12859d8f8a624474de536c0b4c75ad90cf1261eb724e7939acb"
+CONTROL = "e34bfb29c35409bd23dcb72768951dc45dd541186863db17aa4828bd57dd78e9"
 VPC = ("GET", "/vpc/v2/regions/{}/routes-with-nexthop")
 PANEL = ("GET", "/webhosting/v1/regions/{}/control-panels")
 REVIEWED_READS = {VPC: "ListRoutesWithNexthop", PANEL: "ListControlPanels"}
 MOVE = ("POST", "/lb/v1/zones/{}/lbs/{}/move-regional-ipam-ip")
-OLDER_MOVE = ("POST", "/lb/v1/zones/{}/lbs/{}/move-ipam")
 SDK_VERSIONS = {("artifactregistry", "v1alpha1"): 28, ("billing", "v2"): 17,
                 ("dataviz", "v1alpha1"): 64, ("resource", "v1"): 67, ("vps", "v1"): 39}
 
@@ -24,11 +23,9 @@ def compare_clients(control: dict, report: dict, clients: dict) -> None:
     require(len(go) == 1657 and report["control_sha256"] == CONTROL
             and canonical_sha256(control) == CONTROL, "review the new SDK/control source set")
     # Path parameter spellings are normalized; method, version, locality and
-    # every literal segment are retained. The JS-only spelling is not an alias.
-    require(go.keys() - clients["python"] == {VPC} and not clients["python"] - go.keys(),
-            "Python/Go API coverage changed")
-    require(go.keys() - clients["js"] == {VPC, MOVE} and clients["js"] - go.keys() == {OLDER_MOVE},
-            "JavaScript/Go API coverage changed")
+    # every literal segment are retained. Neither client exposes the next-hop list.
+    for client in ("python", "js"):
+        require(clients[client] == go.keys() - {VPC}, f"{client}/Go API coverage changed")
     require(go[MOVE]["scope"] == "catalog-supported", "load balancer migration source changed")
     require({k: o["operation_id"] for k, o in go.items()
              if o["scope"] == "catalog-unresolved"} == REVIEWED_READS, "unlisted SDK scope changed")

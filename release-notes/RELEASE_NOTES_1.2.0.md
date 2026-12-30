@@ -31,6 +31,10 @@ transport for typed control requests, or choose individual protocol features.
   includes the Instance CD-ROM option, Load Balancer IPAM and private-network
   references, Account signature references and the Audit Trail signature filter.
   These changed fields, not the number of operations.
+- The [December 30 refresh](../docs/SCALEWAY_SOURCE_INVENTORY.md#december-30-source-refresh)
+  adds Audit Trail account-folder events and updates the Cockpit exporter
+  SRN format. The exporter still requires an independently approved data
+  source. This source refresh followed the independent review.
 - 171 additional contracts: 57 Object Storage, 27 messaging, nine registry,
   64 Cockpit and 14 generative APIs including three streaming variants.
   These are Scaleway's supported subsets, not the complete upstream APIs.

@@ -24,7 +24,7 @@ SDK_TREE = f"https://api.github.com/repos/scaleway/scaleway-sdk-go/git/trees/{SD
 PUBLIC_REFS = frozenset({
     "https://api.github.com/repos/scaleway/scaleway-sdk-js/git/ref/heads/main",
     "https://api.github.com/repos/scaleway/scaleway-sdk-python/git/ref/heads/main",
-    "https://codeload.github.com/scaleway/scaleway-sdk-js/tar.gz/9656ffc7c4dc9633a9fe9f5c4a768028a1201535",
+    "https://codeload.github.com/scaleway/scaleway-sdk-js/tar.gz/bdcf7d6b598465431a728b81a165c58b21ffa861",
     "https://codeload.github.com/scaleway/scaleway-sdk-python/tar.gz/50a9355af28be8ff96c49e2db36ecbe334da2436",
     "https://api.github.com/repos/scaleway/scaleway-sdk-go/git/ref/heads/main",
     "https://api.github.com/repos/scaleway/scaleway-sdk-go/releases",

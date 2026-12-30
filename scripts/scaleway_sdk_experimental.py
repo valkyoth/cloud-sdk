@@ -25,7 +25,7 @@ from scaleway_source_fetch import InventoryError
 
 DIRECTORY = Path(__file__).resolve().parents[1] / "provider-drift/scaleway"
 EVIDENCE = DIRECTORY / "experimental"
-CONTROL = "e28b784f2f27d12859d8f8a624474de536c0b4c75ad90cf1261eb724e7939acb"
+CONTROL = "e34bfb29c35409bd23dcb72768951dc45dd541186863db17aa4828bd57dd78e9"
 GO_LINK = f"https://github.com/scaleway/scaleway-sdk-go/blob/{go.REVISION}/"
 PY_LINK = f"https://github.com/scaleway/scaleway-sdk-python/blob/{py.PYTHON}/"
 # These runtime bridge files were reviewed separately in the pinned Python tarball.

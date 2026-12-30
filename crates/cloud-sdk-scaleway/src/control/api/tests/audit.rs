@@ -97,6 +97,18 @@ fn contract_signature_events_use_the_account_resource_filter() -> Result<()> {
         None,
         &data,
     );
+    let folder = || List::request(ORG)?.with(List::RESOURCE_TYPE, "account_folder");
+    let path = format!("{}&resource_type=account_folder", list_path("events"));
+    let data = format!(
+        r#"{{"events":[{{{},"resources":[{{"id":"{PROJECT}","resource_type":"account_folder","account_folder_info":{{}}}}]}}],"next_page_token":null}}"#,
+        base()
+    );
+    let _ = scoped().exchange(folder()?, Method::Get, &path, None, &data);
+    let mixed = data.replace(
+        r#""account_folder_info":{}"#,
+        r#""account_folder_info":{},"account_project_info":{}"#,
+    );
+    scoped().rejects_body(&folder()?, &path, &mixed);
     Ok(())
 }
 

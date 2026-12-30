@@ -14,7 +14,7 @@ public contracts:
 | Rust module under `control` | Operations | Locality and evidence |
 | --- | ---: | --- |
 | `cockpit::v1::global` | 11 | Global [Cockpit schema](https://www.scaleway.com/en/developers/api/cockpit/global/v1/schema.yml), SHA-256 `8bcf201f896b11a8e693aeb339905915716ebd28f78f4e2231092eb3c1fffbfc` |
-| `cockpit::v1::regional` | 31 | Paris, Amsterdam, Warsaw, Milan [Cockpit schema](https://www.scaleway.com/en/developers/api/cockpit/regional/v1/schema.yml), SHA-256 `c8a8058de4ac680890e4cab26197196084991e6b44a6c1adc9a5701a0b53c360` |
+| `cockpit::v1::regional` | 31 | Paris, Amsterdam, Warsaw, Milan [Cockpit schema](https://www.scaleway.com/en/developers/api/cockpit/regional/v1/schema.yml), SHA-256 `2536effcf391fb8a9537c7c5b7cc5a3c5b9bc3e3b8be4f44a2dd1093cadab9c2` |
 | `dataviz::v1alpha1::api` | 19 | Paris only, experimental [pinned SDK model](https://github.com/scaleway/scaleway-sdk-go/blob/5b23725addde5feee4fea5c961c1191f08f79402/api/dataviz/v1alpha1/dataviz_sdk.go#L1027), SHA-256 `11ff94257246b50b453104a4247bc31dff3ff274d753fe049479718f631dc53d` |
 
 The [experimental contract](SCALEWAY_SDK_EXPERIMENTAL.md) does not assert
@@ -226,6 +226,9 @@ expression and 512 source counts. Rule text is data, never executed.
 [Exports](https://www.scaleway.com/en/docs/cockpit/how-to/manage-data-exports/)
 send Scaleway-managed metrics or logs to **external systems** and can incur
 ongoing charges. Verify eligibility and recipient ownership independently.
+Regional exporter SRNs use `regions/{region}/exporters/{exporter_id}`,
+without a data-source parent. The SDK checks the region and exporter ID
+and binds the separate `datasource_id` to an approved source.
 Exporters identify their source but not their project. Pass the approved
 source views even to ListExporters. `ExportPlan` compares the complete
 final selection. `Products::Only` permits up to 128 distinct names;

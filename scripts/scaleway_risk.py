@@ -55,7 +55,7 @@ def evidence(entry: dict, schema: dict, row: dict, op: dict) -> dict:
 # Independent pins: a manifest edit is a review, not a side effect of refreshing C3.
 PINS = {
     "account-containers.jsonl": (290,
-        "0c6c20f61a994a021fe2d817966a0c2a37cbf11c88d4f608355c452832b07990"),
+        "d99c40ff78d3eafd1b1c6e04df554ad8f5ca79f4c03bede75bc6e5fd2ff1b7a6"),
     "data_orchestrator-functions.jsonl": (332,
         "16f3b1b27280d00d65edb7b6f04fec898a9ea88913ce0d2a9a4e176b2536e3ad"),
     "generative_apis-instance.jsonl": (263,

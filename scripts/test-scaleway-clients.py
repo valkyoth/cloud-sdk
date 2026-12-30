@@ -8,7 +8,7 @@ from unittest.mock import patch
 from check_scaleway_inventory import LOCK, build_parser, unresolved
 import scaleway_clients as clients
 from scaleway_inventory import load_json
-from scaleway_scope import MOVE, OLDER_MOVE, PANEL, VPC, classify, reviewed
+from scaleway_scope import MOVE, PANEL, VPC, classify, reviewed
 from scaleway_sdk_surface import SDK, key
 from scaleway_source_fetch import InventoryError, approved_url
 
@@ -75,6 +75,9 @@ class Scope(unittest.TestCase):
         unlisted = [op for e in effective["entries"] if e["disposition"] == "unlisted-only"
                     for op in e["operations"]]
         self.assertEqual(len(unlisted), 74)
+        notify, = [op for op in unlisted if op["operation_id"] == "NotifyAccount"]
+        self.assertTrue(notify["deprecated"])
+        self.assertIn("GetOrganization", {op["operation_id"] for op in unlisted})
         self.assertTrue(all(key(op) not in self.routes["python"] | self.routes["js"] for op in unlisted))
 
     def test_cannot_inherit_review(self):
@@ -84,7 +87,15 @@ class Scope(unittest.TestCase):
                 reviewed(self.control | altered)
 
     def test_independent_sdk_disagreement(self):
-        for client, route in [("python", PANEL), ("python", VPC), ("js", OLDER_MOVE),
+        old_move = ("POST", "/lb/v1/zones/{}/lbs/{}/move-ipam")
+        self.assertIn(MOVE, self.routes["js"])
+        self.assertNotIn(old_move, self.routes["js"])
+        reverted = deepcopy(self.routes)
+        reverted["js"].remove(MOVE)
+        reverted["js"].add(old_move)
+        with self.assertRaises(InventoryError):
+            classify(self.control, self.report, reverted)
+        for client, route in [("python", PANEL), ("python", VPC), ("js", old_move),
                               ("js", MOVE), ("js", ("DELETE", "/new"))]:
             changed = deepcopy(self.routes)
             changed[client].symmetric_difference_update({route})

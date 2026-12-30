@@ -9,12 +9,22 @@ to a private or undocumented endpoint.
 
 ## Captured Evidence
 
-The 2026-12-29 public capture contains 95 sources (8,164,256 uncompressed
-bytes), documentation build `v1.9516.0`, 92 catalog entries, 91 OpenAPI schemas,
+The 2026-12-30 public capture contains 95 sources (8,168,330 uncompressed
+bytes), documentation build `v1.9523.0`, 92 catalog entries, 91 OpenAPI schemas,
 and 1,544 operations. Of those, 1,460 are listed, 76 unlisted and eight
 belong to the explicitly fake testing service. This includes all documented
 versions and is not an implemented operation count. The separate Object
 Storage link is covered by the [protocol inventory](SCALEWAY_PROTOCOL_INVENTORY.md).
+
+### December 30 source refresh
+
+The 13:51 UTC comparison with `v1.9516.0` changed four schemas. Audit Trail
+adds the `account_folder` resource type and its empty `account_folder_info`
+choice. Regional Cockpit exporter SRNs now omit the data-source parent.
+Two unlisted Account surfaces changed: the organization warning reasons
+include `compliance_concerns`, and `NotifyAccount` is deprecated. Both
+remain excluded. The SDK comparison and 17 raw discrepancies were reviewed
+again. No route, required input, effect, authorization or retry policy changed.
 
 ### December 29 source refresh
 
@@ -96,7 +106,7 @@ The inventory command checks scope only. The full drift release gate also
 requires live comparisons and complete execution links; a green scope
 decision alone is **not** release approval. The separate SDK fetch checks
 the branch tips of the [Python](https://github.com/scaleway/scaleway-sdk-python/tree/50a9355af28be8ff96c49e2db36ecbe334da2436)
-and [JavaScript](https://github.com/scaleway/scaleway-sdk-js/tree/9656ffc7c4dc9633a9fe9f5c4a768028a1201535)
+and [JavaScript](https://github.com/scaleway/scaleway-sdk-js/tree/bdcf7d6b598465431a728b81a165c58b21ffa861)
 clients. `scaleway_clients.py --capture NEW_DIR` downloads only the exact
 pinned archives; approve new source digests and review route changes before
 regenerating. No archive member is unpacked by its upstream path.
@@ -162,10 +172,10 @@ per-family evidence, limits and discrepancies. In particular:
   The remaining 15 are recorded but excluded, including internal, installer,
   console and platform sign-in flows. Billing v2, DataViz v1alpha1 and VPS v1
   are separate SDK contracts. Resource v1 is a shared Audit Trail model.
-- Python and JavaScript lack the next-hop list. JavaScript also spells
-  `MoveRegionalIpamIP` as a different path. Only the OpenAPI/Go/Python
-  path is eligible; no redirect, fallback or replay to the JavaScript
-  spelling. The experimental `TransferToIpam` is a separate operation.
+- Python and JavaScript lack the next-hop list. Both now agree with
+  OpenAPI and Go on `MoveRegionalIpamIP` at `/move-regional-ipam-ip`.
+  The former JavaScript path is not a fallback. The experimental
+  `TransferToIpam` is a separate operation.
 - Reseller v1 explicitly names Partner as its successor. Billing consumption
   requires a separate contract and is not an alias.
 

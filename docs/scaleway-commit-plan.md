@@ -90,8 +90,8 @@ release commit. Tagging and publication require separate approval.
 
 ## Survey Evidence And Source Discrepancies
 
-The December 29 refresh supersedes the September survey as the build input:
-documentation `v1.9516.0`, 91 schemas, 1,544 operations. Search v1alpha1
+The December 30 refresh supersedes the September survey as the build input:
+documentation `v1.9523.0`, 91 schemas, 1,544 operations. Search v1alpha1
 belongs to 14; Data Orchestrator v1alpha2 to 53; consumption limits v1
 to 71, not the bearer-authenticated OpenAI interface. Both wire versions and
 product labels are retained (Data Orchestrator has a beta catalog badge and

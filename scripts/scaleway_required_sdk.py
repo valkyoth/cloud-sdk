@@ -32,8 +32,6 @@ NO_SDK = {
     "mnq/v1beta1/ConsoleApi/GetProtocols",
 }
 GO_ONLY = "vpc/v2/RoutesWithNexthopApi/ListRoutesWithNexthop"
-# The TS client has /move-ipam, not the catalog's /move-regional-ipam-ip.
-NO_TS = "lb/v1/ZonedApi/MoveRegionalIpamIP"
 PRIVATE = {"_SetSecurityGroupRequest", "_SetSecurityGroupRuleRequest", "_SetSnapshotRequest"}
 PROFILE = {"organization", "organization_id", "project", "project_id", "region", "zone"}
 
@@ -272,10 +270,7 @@ class Evidence:
         schema_groups = {frozenset(group) for gs in body_groups(node).values() for group in gs}
         require(visible == schema_groups and props <= fields.keys(), f"SDK/schema disagreement: {key}")
         ts_model = ts.get(route)
-        if key == NO_TS:
-            require(route not in self.routes["js"], "unreviewed TS LB move route")
-        else:
-            require(ts_model and py.simple(ts_model) == py.simple(model), f"TS model disagreement: {key}")
+        require(ts_model and py.simple(ts_model) == py.simple(model), f"TS model disagreement: {key}")
         for name, evidence in fields.items():
             g = go_fields[name]
             values = re.findall(r"\breq\." + g.name + r" = ([^\n]+)", request)

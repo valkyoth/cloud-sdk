@@ -6,7 +6,7 @@ const DD: &str = "https://datadoghq.eu";
 
 pub(super) fn exporter() -> String {
     format!(
-        r#"{{"id":"{EXPORT}","datasource_id":"{SOURCE}","region":"fr-par","name":"orders","description":"export","exported_products":["instance"],"status":"ready","otlp_destination":{{"endpoint":"{URI}","headers":{{"X-Custom":"redacted"}}}},"srn":"srn://cockpit.scw.eu/regions/fr-par/data-sources/{SOURCE}/exporters/{EXPORT}"}}"#
+        r#"{{"id":"{EXPORT}","datasource_id":"{SOURCE}","region":"fr-par","name":"orders","description":"export","exported_products":["instance"],"status":"ready","otlp_destination":{{"endpoint":"{URI}","headers":{{"X-Custom":"redacted"}}}},"srn":"srn://cockpit.scw.eu/regions/fr-par/exporters/{EXPORT}"}}"#
     )
 }
 

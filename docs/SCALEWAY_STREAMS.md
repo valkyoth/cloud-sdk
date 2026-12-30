@@ -6,7 +6,7 @@ offsets, topics or JetStream administration are implemented. The SDK never
 connects to returned broker addresses. SQS, SNS and Console are separate APIs.
 
 The [pinned inventory](../provider-drift/scaleway/inventory.json) (build
-`v1.9516.0`) and [control contracts](../provider-drift/scaleway/contracts.jsonl)
+`v1.9523.0`) and [control contracts](../provider-drift/scaleway/contracts.jsonl)
 select these two namespaces on `https://api.scaleway.com`:
 
 - [Kafka v1alpha1](https://www.scaleway.com/en/developers/api/clusters-for-kafka/v1alpha1/schema.yml):

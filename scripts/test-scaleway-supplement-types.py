@@ -62,6 +62,20 @@ def component(label: str, name: str):
 
 
 class Types(unittest.TestCase):
+    def test_account_folder_is_an_empty_response_marker_only(self):
+        key = "audit_trail/v1alpha1/Api/ListEvents"
+        entry, schema, _ = rows[key]
+        marker = "scaleway.audit_trail.v1alpha1.AccountFolderInfo"
+        types = su.Types(entry, schema)
+        types.empty(marker, False)
+        with patch("scaleway_supplement_sdk.read_source", return_value="export interface AccountFolderInfo { id: string }"):
+            with self.assertRaises(InventoryError):
+                types.empty(marker, False)
+        changed = deepcopy(schema)
+        changed["components"]["schemas"][marker]["properties"] = {"id": {"type": "string"}}
+        with self.assertRaises(InventoryError):
+            su.Types(entry, changed).empty(marker, False)
+
     def test_pinned_python_field_types(self):
         @lru_cache(maxsize=1)
         def declarations(file):
@@ -107,11 +121,11 @@ class Types(unittest.TestCase):
         self.assertEqual(len(rows), 1591)
         self.assertEqual(result.keys(), rows.keys())
         self.assertEqual(sum(bool(x["changes"]) for x in result.values()), 308)
-        self.assertEqual(sum(len(x["empty"]) for x in result.values()), 439)
+        self.assertEqual(sum(len(x["empty"]) for x in result.values()), 444)
         self.assertEqual(Counter(v for x in result.values() for v in x["changes"].values()),
                          {"base64": 51, "items": 146, "map": 243, "open-map": 22, "point": 5, "scalar": 25})
         self.assertEqual(sum("open-map" in x["changes"].values() for x in result.values()), 16)
-        self.assertEqual(fingerprint(result), "836dc9fe2f5bfac822d72ba34ada353ac85fac554e58aaf479faeded3a4e66fe")
+        self.assertEqual(fingerprint(result), "f815c98d6689a0a3c60a7ec3647763b05ad63ed5ee4ced0daad89867492944e9")
 
     def test_physical_declarations_and_originals(self):
         declarations = Counter()
@@ -136,7 +150,7 @@ class Types(unittest.TestCase):
                     self.assertTrue(evidence["declaration"])
                     declarations[evidence["change"]] += 1
         self.assertEqual(unchanged, 48)
-        self.assertEqual(declarations, {"items": 122, "empty": 178, "map": 88, "open-map": 10,
+        self.assertEqual(declarations, {"items": 122, "empty": 179, "map": 88, "open-map": 10,
                                         "point": 4, "base64": 45, "scalar": 5})
         self.assertEqual(before, fingerprint(pairs_as_lists()))
 
@@ -266,6 +280,10 @@ class Wire(unittest.TestCase):
                 decl = structure(re.sub(r"^\t//$", "", package.structs[key][1], flags=re.M))
                 sdk_groups = [{decl.fields[member].tag for member in group} for group in decl.groups]
                 self.assertEqual(len(expected_groups), len(sdk_groups))
+                if (label, local) == ("audit_trail/v1alpha1/Api", "Resource"):
+                    self.assertEqual(len(sdk_groups), 1)
+                    self.assertEqual(set(expected_groups[0]) - sdk_groups[0], {"account_folder_info"})
+                    sdk_groups[0].add("account_folder_info")  # Verified against the JS SDK.
                 for names in expected_groups:
                     actual, = [g for g in sdk_groups if set(names) <= g]
                     extra.update((label, local, field) for field in actual - set(names))

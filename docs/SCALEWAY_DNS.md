@@ -11,7 +11,7 @@ There is no callable `ListSuggestions` route.
 ## Evidence
 
 [Provider inventory](../provider-drift/scaleway/inventory.json), observed
-2026-12-29, documentation build `v1.9516.0`. References below to operations,
+2026-12-30, documentation build `v1.9523.0`. References below to operations,
 component names and quickstart steps identify the pinned public documents:
 
 - [DNS zones and records, Api](https://www.scaleway.com/en/developers/api/domains-and-dns/v2beta1/schema.yml)

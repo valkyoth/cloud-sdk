@@ -32,6 +32,9 @@ or use audit data as authorization. The current and deprecated resource-type
 vocabularies are not interchangeable. To filter contract-signature events,
 use `ListEvents::RESOURCE_TYPE` with `"account_contract_signature"`. This
 does not attest that any particular terms were accepted.
+For account folders, use `"account_folder"`. The optional
+`account_folder_info` marker is an empty object and cannot appear alongside
+another resource information variant.
 The SDK cannot prove an event stream is
 complete or that every supported service appears in the audit log; check
 [provider coverage](https://www.scaleway.com/en/docs/audit-trail/reference-content/adt-supported-endpoints/).

@@ -32,7 +32,7 @@ sdk::define::model! { ListExporters, "List data exports (Read).", &[], &[], fals
 }
 sdk::define::constructor! { ListExporters, request; project_id: sdk::Text = PROJECT_ID }
 
-// cockpit/v1/RegionalApi/ListExporters c30cb4345b7a94c6706d133bf9a50a8136c599a2a46092f9273f8ad6b4af88cf
+// cockpit/v1/RegionalApi/ListExporters 70360106dc520b4a2aaa5c1717d0faa58a79281fb057371759fbd635f4d0e20c
 sdk::define::operation! { ListExporters => super::ListExportersResponse, sdk::schema::Spec {
     key: "cockpit/v1/RegionalApi/ListExporters", owner: 64, operation: cloud_sdk::operation_id!("cockpit_v1_regional_api_list_exporters"),
     service: cloud_sdk::service_id!("cockpit"), version: sdk::ApiVersion::V1,
@@ -61,7 +61,7 @@ sdk::define::model! { Exporter, "scaleway.cockpit.v1.Exporter", &[], &[&["datado
     CREATED_AT: sdk::Text = ("created_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body created_at. A timestamp of the creation date of the data export. (RFC 3339 format)");
     UPDATED_AT: sdk::Text = ("updated_at", Body, false, sdk::Rule { nullable: true, ..sdk::Rule::new(sdk::schema::Kind::Timestamp) }, "Body updated_at. A timestamp of the last update date of the data export. (RFC 3339 format)");
     REGION: sdk::Text = ("region", Body, false, sdk::Rule::new(sdk::schema::Kind::String), "Body region. The region in which the export is located.");
-    SRN: sdk::Text = ("srn", Body, false, sdk::Rule { pattern: Some(include_bytes!("../../../patterns/50b22996af60057411b8f783cbfe8551c1177e8eb15f4de18f9827a11f251719.dfa")), ..sdk::Rule::new(sdk::schema::Kind::Srn) }, "Body srn. The SRN of the exporter.");
+    SRN: sdk::Text = ("srn", Body, false, sdk::Rule { pattern: Some(include_bytes!("../../../patterns/8bb3dadcc4b341bfeaeab68b6161c6225b7cb5edb158e69eecc0cc93f796e034.dfa")), ..sdk::Rule::new(sdk::schema::Kind::Srn) }, "Body srn. The SRN of the exporter.");
 }
 
 sdk::define::model! { ExporterDatadogDestination, "scaleway.cockpit.v1.Exporter.DatadogDestination", &[], &[], false;
@@ -96,7 +96,7 @@ sdk::define::model! { CreateExporter, "Create a data export (BillableMutation)."
 }
 sdk::define::constructor! { CreateExporter, request; datasource_id: sdk::Text = DATASOURCE_ID, exported_products: sdk::Array<sdk::Text> = EXPORTED_PRODUCTS, name: sdk::Text = NAME }
 
-// cockpit/v1/RegionalApi/CreateExporter 3bc4855436b9b20af3d5486e8022492d52963a255a1b5b4a6dbdbe6cd8177cb1
+// cockpit/v1/RegionalApi/CreateExporter 6b41bfe64edc3daaa0ff7a58c145e85609681c089e7ffed6f8fcb223be3ed4e8
 sdk::define::operation! { CreateExporter => super::Exporter, sdk::schema::Spec {
     key: "cockpit/v1/RegionalApi/CreateExporter", owner: 64, operation: cloud_sdk::operation_id!("cockpit_v1_regional_api_create_exporter"),
     service: cloud_sdk::service_id!("cockpit"), version: sdk::ApiVersion::V1,
@@ -130,7 +130,7 @@ sdk::define::model! { GetExporter, "Get a data export (Read).", &[], &[], false;
 }
 sdk::define::constructor! { GetExporter, request; exporter_id: sdk::Text = EXPORTER_ID }
 
-// cockpit/v1/RegionalApi/GetExporter 262eb2f44a5ba5695c05fbaa1d83d8657d2bca17edf1bf7a3a6e9c0e3fede943
+// cockpit/v1/RegionalApi/GetExporter 4aac1ae6c9c6f18b0be7503b2d0a82ebcec114e21e8a52b018918aeaa87be60a
 sdk::define::operation! { GetExporter => super::Exporter, sdk::schema::Spec {
     key: "cockpit/v1/RegionalApi/GetExporter", owner: 64, operation: cloud_sdk::operation_id!("cockpit_v1_regional_api_get_exporter"),
     service: cloud_sdk::service_id!("cockpit"), version: sdk::ApiVersion::V1,
@@ -152,7 +152,7 @@ sdk::define::model! { UpdateExporter, "Update a data export (BillableDestructive
 }
 sdk::define::constructor! { UpdateExporter, request; exporter_id: sdk::Text = EXPORTER_ID }
 
-// cockpit/v1/RegionalApi/UpdateExporter b4213e0f1d8a39b5c8979565bddf0bcfc095de547415cf350b7ed5fb6428efac
+// cockpit/v1/RegionalApi/UpdateExporter dc77b67c4adfe358c3397fcb1415d25f4e24e4621f451fafd80e4f19a757d8a6
 sdk::define::operation! { UpdateExporter => super::Exporter, sdk::schema::Spec {
     key: "cockpit/v1/RegionalApi/UpdateExporter", owner: 64, operation: cloud_sdk::operation_id!("cockpit_v1_regional_api_update_exporter"),
     service: cloud_sdk::service_id!("cockpit"), version: sdk::ApiVersion::V1,

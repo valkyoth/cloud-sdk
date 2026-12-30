@@ -1,6 +1,6 @@
 # Scaleway Public Scope Research
 
-**Evidence reviewed 2026-12-29.** The [maintainer's decision](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision)
+**Evidence reviewed 2026-12-30.** The [maintainer's decision](SCALEWAY_SOURCE_INVENTORY.md#december-scope-decision)
 admits reviewed customer SDK operations as experimental. The sections below
 distinguish that SDK decision from the evidence for direct HTTP support.
 No resource requests, credentials, support contacts or customer tests.
@@ -52,9 +52,9 @@ candidates. A changed digest requires a new comparison, not this allowance.
 ## Baseline And Method
 
 - Read-only [snapshot](../provider-drift/scaleway/inventory.json), observed
-  2026-12-29 20:05:32 UTC, SHA-256
-  `6bacadc79f49a08e4f7fc5ae7cd2e93418a7ff9c9d8017d770e6bd96b2b0b8f4`.
-  [API index](https://www.scaleway.com/en/developers/api) build `v1.9516.0`: 95 sources, 92 catalog entries,
+  2026-12-30 13:51:32 UTC, SHA-256
+  `50f6f76ea711138033f23c770c3959cb09c3d57a42f79de874865ef400d57664`.
+  [API index](https://www.scaleway.com/en/developers/api) build `v1.9523.0`: 95 sources, 92 catalog entries,
   91 schemas, 1,544 operation entries. Of these, 76 operations belong to the
   12 unlisted schemas. Counts are discovery, not SDK coverage.
 - Compared with the [September inventory](https://github.com/valkyoth/cloud-sdk/blob/6a2d5a9f080edc2ad71cada5f341ebbca91c59f6/provider-drift/scaleway/inventory.json)

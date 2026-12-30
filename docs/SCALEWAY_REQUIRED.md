@@ -1,7 +1,7 @@
 # Scaleway control body presence
 
-Review date: 2026-12-29. Basis: [control inventory](../provider-drift/scaleway/inventory.json),
-documentation build `v1.9516.0` observed at 20:05 UTC, plus the admitted experimental
+Review date: 2026-12-30. Basis: [control inventory](../provider-drift/scaleway/inventory.json),
+documentation build `v1.9523.0` observed at 13:51 UTC, plus the admitted experimental
 schemas. This is a conservative input contract for this SDK. It does not claim that
 the service rejects every other payload. No service requests were made.
 
@@ -83,7 +83,7 @@ No checked-in copy of that regenerated output is needed.
   via [archived sources](../provider-drift/scaleway/sdk): exact method and route,
   `SetBody(req)`, JSON names, pointers, `omitempty`, union comments and assignments.
 - [Python](https://github.com/scaleway/scaleway-sdk-python/tree/50a9355af28be8ff96c49e2db36ecbe334da2436)
-  and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/tree/9656ffc7c4dc9633a9fe9f5c4a768028a1201535)
+  and [TypeScript](https://github.com/scaleway/scaleway-sdk-js/tree/bdcf7d6b598465431a728b81a165c58b21ffa861)
   via the [pinned client index](../provider-drift/scaleway/clients/index.json).
   For `package` in the record, Python uses `scaleway-async/scaleway_async/<package>/`
   (`api.py`, `types.py`, `marshalling.py`). TS uses
@@ -101,10 +101,9 @@ No checked-in copy of that regenerated output is needed.
   disk, imports or SDK execution. This archive is not required for generation.
 
 612 nonempty JSON operations match the Go and Python SDKs: 2,318 schema fields
-and 12 SDK-only fields. 611 also match TS; the archived TS types agree with the
-Python required/optional split on the 2,317 matching schema fields. LB
-`MoveRegionalIpamIP` uses `/move-regional-ipam-ip` rather than TS `/move-ipam`,
-so that declaration is not counted. Four bodies lack a matching SDK request:
+and 12 SDK-only fields. All 612 also match TS; the archived TS types agree
+with the Python required/optional split on the 2,318 matching schema fields,
+including `MoveRegionalIpamIP.ipam_id`. Four bodies lack a matching SDK request:
 Generative APIs `SetConsumptionLimits`, Inference `VerifyModel` (already requires
 `source`), IAM `CheckPermissions` and Instance `SetVolume`. The last two have
 insufficient evidence for additional unconditional names.

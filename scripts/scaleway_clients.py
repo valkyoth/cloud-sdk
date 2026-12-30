@@ -22,11 +22,12 @@ PINS = {
     # Never expand unreviewed archive members, even into an isolated directory.
     "python": ("50a9355af28be8ff96c49e2db36ecbe334da2436",
                "9decf5975a82a47b93b49cbcdcea05a03ea1f2787a4c709954499542c02f01ab"),
-    "js": ("9656ffc7c4dc9633a9fe9f5c4a768028a1201535",
-           "bb7519e1e33170fa5b9d4e2e713501b99635d7fdbbd86758dd434e0f0afa03b8"),
+    "js": ("bdcf7d6b598465431a728b81a165c58b21ffa861",
+           "ee71a5b1d9bf0cdaf19aeb3a841765b44da4a5838697277bb814de506d73cab3"),
 }
 MAX_FILE = 256 * 1024
 MAX_COMPRESSED = 2 * 1024 * 1024
+AUDIT_TYPES = "packages_generated/audit_trail/src/v1alpha1/types.gen.ts"
 SELECT = {
     "python": re.compile(r"scaleway-async/scaleway_async/(?:[a-z0-9_]+/v[a-z0-9]+|std)"
                          r"/(?:api|types|marshalling)\.py"),
@@ -53,7 +54,8 @@ def select(client: str, data: bytes) -> dict[str, bytes]:
         for index, member in enumerate(archive):
             require(index < 12000, "excessive archive members")
             name = member.name.removeprefix(prefix)
-            if name != "LICENSE" and not SELECT[client].fullmatch(name):
+            if name != "LICENSE" and not SELECT[client].fullmatch(name) and not (
+                    client == "js" and name == AUDIT_TYPES):
                 continue
             if name == "LICENSE":
                 name = client + "/LICENSE"
@@ -63,7 +65,7 @@ def select(client: str, data: bytes) -> dict[str, bytes]:
                 raw = reader.read(MAX_FILE + 1)
             require(len(raw) == member.size, "SDK source truncated")
             result[name] = raw
-    require(len(result) == {"python": 193, "js": 63}[client], "client file membership changed")
+    require(len(result) == {"python": 193, "js": 64}[client], "client file membership changed")
     return result
 
 
@@ -162,7 +164,7 @@ def live() -> int:
     return status
 
 
-INDEX_SHA = "1668feeedb1a4c80ab17d666a11d08e7ec3aef21fbf0eb09c47e79de42724c70"
+INDEX_SHA = "e793b4068c06c97c1aa945f332b112e1159eabdf8e24ad565ce94800e3f0045a"
 
 
 def main() -> int:
