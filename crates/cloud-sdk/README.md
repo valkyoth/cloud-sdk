@@ -32,9 +32,6 @@
 | [crates.io](https://crates.io) | ✅ Ready to use | 2026/12/29 |
 | [Scaleway](https://www.scaleway.com/en/developers/api/) | ✅ Ready to use | 2026/12/29 |
 
-Scaleway is ready to use [from this checkout](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-scaleway).
-The provider crate is not yet published on crates.io.
-
 # cloud-sdk
 
 `cloud-sdk` is a `no_std`-first Rust foundation for building secure, portable
@@ -142,8 +139,14 @@ the provider can select the transport for you:
 cargo add cloud-sdk-cratesio --features blocking-rustls
 ```
 
-For Scaleway, use the [checkout instructions](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-scaleway)
-to try the control client or select individual storage, messaging and AI features.
+For the [Scaleway client](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-scaleway),
+enable the control API and blocking transport, or select individual storage,
+messaging and AI features:
+
+```sh
+cargo add cloud-sdk-scaleway --features control,blocking-rustls
+cargo add cloud-sdk --no-default-features
+```
 
 ## Try Offline
 

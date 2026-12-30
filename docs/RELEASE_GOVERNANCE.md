@@ -1,6 +1,6 @@
 # Release Governance
 
-Status: stable release process, including the first Scaleway candidate.
+Status: stable release process, including the first Scaleway release.
 
 This document defines how a maintainer verifies, recovers, reproduces, and
 releases the exact reviewed source. It does not claim organizationally

@@ -1,12 +1,11 @@
 # Scaleway Commit Plan
 
-Status: implementation checkpoints 1-80 assembled for review, 2026-12-28.
-The [review candidate](SCALEWAY_QUALIFICATION.md) is on `main`.
-Commit 1 was independently reviewed through `545cfae3`. The December scope review supersedes the
-September follow-up allowance. Final independent review and GitHub acceptance
-are still required.
-The maintainer selected `1.2.0` for all seven review-candidate packages.
-This does not authorize publication.
+Status: checkpoints 1-80 implemented on `main`. The
+[independent review](../security/pentest/v1.2.0.md) passed on 2026-12-30.
+See the [qualification record](SCALEWAY_QUALIFICATION.md) for the December
+scope decisions, which supersede the September follow-up allowance.
+The public plan selects all seven packages at `1.2.0`. GitHub checks,
+tagging and publication remain separate steps.
 This document supersedes the earlier GA-only 30-checkpoint assessment and the
 historical version-based Scaleway sketch in RELEASE_PLAN.md.
 

@@ -1,11 +1,10 @@
 # Crate Version Matrix
 
-The `1.2.0` review candidate aligns all seven packages. The first
-Scaleway publication follows its four first-party dependencies. Candidate
-mode selects **no** packages for publication; only after review can the
-public plan select the following versions in this dependency order.
+The [public release plan](../release-crates.toml) selects all seven packages
+at `1.2.0` in the order below. The first Scaleway publication follows its
+four first-party dependencies. Selection is not evidence of publication.
 
-| Package | Published baseline | Candidate | Change |
+| Package | Published baseline | Release | Change |
 | --- | --- | --- | --- |
 | `cloud-sdk-sanitization` | `1.1.4` | `1.2.0` | `metadata` |
 | `cloud-sdk` | `1.1.4` | `1.2.0` | `code` |

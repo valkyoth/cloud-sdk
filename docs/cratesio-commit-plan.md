@@ -879,5 +879,5 @@ The [candidate record](CRATESIO_CANDIDATE.md) and
 publication approval. The candidate version alone did not authorize a release.
 
 The [current package matrix](CRATE_VERSION_MATRIX.md) distinguishes the
-published `1.1.4` baseline from the unpublished `1.2.0` Scaleway candidate.
-The [release plan](../release-crates.toml) selects no packages for upload.
+published `1.1.4` baseline from the `1.2.0` Scaleway release.
+The [release plan](../release-crates.toml) selects all seven packages.

@@ -2,7 +2,7 @@
 
 ## Install
 
-After publication, choose one setup in your application's Cargo project.
+Choose one setup in your application's Cargo project.
 For a local checkout, use the paths in the [provider README](../crates/cloud-sdk-scaleway/README.md)
 with the same feature selection. The examples import
 `cloud_sdk` directly for pagination, polling and transport types, so add

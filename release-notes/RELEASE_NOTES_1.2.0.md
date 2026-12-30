@@ -1,13 +1,21 @@
 # cloud-sdk 1.2.0
 
-Security-Review: PENDING
-Pentest: PENDING
+Security-Review: PASS
+Pentest: PASS
 Publication: PENDING
 
-Unpublished review candidate. Based on v1.1.4, all seven packages target
-1.2.0. Nothing is selected for upload while the release plan is in candidate
-mode. Independent review, GitHub checks and explicit release approval remain
-required.
+Version 1.2.0 adds Scaleway alongside Hetzner and crates.io. All seven
+packages move to 1.2.0 from the v1.1.4 workspace baseline. The
+[independent review and retest](../security/pentest/v1.2.0.md) passed on
+the implementation recorded as `5370b7b0`. GitHub checks, tagging and
+publication are separate steps.
+
+To use the blocking Scaleway control client:
+
+```sh
+cargo add cloud-sdk-scaleway --features control,blocking-rustls
+cargo add cloud-sdk --no-default-features
+```
 
 ## Scaleway
 
@@ -35,6 +43,12 @@ transport for typed control requests, or choose individual protocol features.
   sensitive reads. Returned URLs and secret values are not new instructions.
   Never assume a timeout, transport failure or cancellation means a write
   was not applied. Reconcile before issuing a new request.
+- [Instance firewall confirmations](../docs/SCALEWAY_COMPUTE.md) compare
+  networks rather than IPv6 spelling. A normalized wildcard can stand for
+  an omitted filter, but not a different requested network.
+- [Object Storage](../docs/SCALEWAY_STORAGE.md) distinguishes confirmed
+  non-delivery (`NotSent`) from an uncertain outcome (`DeliveryUnknown`)
+  for buffered calls and uploads. Neither triggers an automatic retry.
 
 All 1,762 contracts have blocking, Send-async and local-async fixture
 coverage. This is not a claim that every service was live tested. See the
@@ -73,7 +87,10 @@ or crates.io. The minimum compiler remains Rust 1.92.0; development uses
 Rust 1.101.0. [FIPS remains deferred](../docs/RELEASE_PLAN.md).
 
 The blocking adapter can feed a download into an upload without nesting
-runtimes. HTTP status remains available on body timeouts after final headers.
+runtimes. Raw and prepared uploads hold the last chunk until source EOF and
+reject final replies observed before the HTTP client takes that chunk.
+Local handoff does not prove remote receipt. HTTP status remains available
+on body timeouts after final headers.
 The testkit classifies delivery failures and counts write attempts. Bounded
 query writers leave prior output intact on insufficient capacity. Prepared
 async requests clear response body and header buffers before the first poll.

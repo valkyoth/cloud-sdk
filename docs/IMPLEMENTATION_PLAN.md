@@ -1,6 +1,6 @@
 # cloud-sdk Implementation Plan
 
-Status: the `1.2.0` candidate adds Scaleway alongside the published providers.
+Status: `1.2.0` adds Scaleway alongside Hetzner and crates.io.
 
 Workspace name: `cloud-sdk`
 
@@ -8,8 +8,9 @@ Provider-neutral entry point: `cloud-sdk`
 
 The [Scaleway plan](scaleway-commit-plan.md) follows published `1.1.4`,
 preserving Hetzner and the [public crates.io API](cratesio-commit-plan.md).
-All seven packages use `1.2.0` on this branch. Publication is disabled
-until independent review, GitHub acceptance and explicit approval.
+All seven packages use `1.2.0`. The [review report](../security/pentest/v1.2.0.md)
+records the tested revision. Tagging still requires green GitHub checks and
+explicit approval.
 
 1.0 target: a serious production-ready provider-neutral `cloud-sdk` foundation
 and complete Hetzner Cloud, DNS, Console Storage Box, and Robot provider with

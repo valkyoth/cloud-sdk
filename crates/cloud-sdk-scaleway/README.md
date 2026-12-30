@@ -4,7 +4,7 @@ The Scaleway provider for [cloud-sdk](https://crates.io/crates/cloud-sdk)
 supports control APIs, Object Storage, messaging, registries, observability
 and AI. The default build is `no_std` and makes no network requests.
 
-This crate is not yet published. Check the [service index](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SERVICES.md)
+Check the [service index](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_SERVICES.md)
 for API versions, experimental operations and protocol limits. Coverage
 counts refer to offline fixtures, not live access to every service.
 
@@ -38,7 +38,7 @@ cargo add cloud-sdk-scaleway --path /path/to/cloud-sdk/crates/cloud-sdk-scaleway
 cargo add cloud-sdk --path /path/to/cloud-sdk/crates/cloud-sdk --no-default-features
 ```
 
-After publication, install the same features from crates.io instead:
+To install the same features from crates.io instead:
 
 ```sh
 cargo add cloud-sdk-scaleway --features control,blocking-rustls

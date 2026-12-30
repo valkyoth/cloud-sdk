@@ -2,9 +2,9 @@
 
 ## v1.2.0
 
-Candidate evidence relative to published `v1.1.4`. All seven SDK packages
+Release evidence relative to published `v1.1.4`. All seven SDK packages
 target `1.2.0`. The lockfile identity table includes internal version and
-dependency changes. Public selection remains disabled during review.
+dependency changes. See the [package matrix](CRATE_VERSION_MATRIX.md) for publication order.
 
 The provider adds a path package using the existing core and the workspace's
 optional Serde. S3 also uses Serde JSON, otherwise only a dev dependency.

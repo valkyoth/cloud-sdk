@@ -1,8 +1,9 @@
 # Scaleway 1.2.0 qualification
 
-This is the unpublished Scaleway candidate on `main`, not an independent review
-report. All seven packages target `1.2.0`. The [release plan](../release-crates.toml)
-is in candidate mode: **no package is selected for publication**.
+The [public release plan](../release-crates.toml) selects all seven packages
+at `1.2.0`. The [independent review and retest](../security/pentest/v1.2.0.md)
+passed for the implementation recorded as `5370b7b0`. This document describes
+the scope and how to reproduce local checks, not publication approval.
 See the [service index](SCALEWAY_SERVICES.md) for what applications can call.
 
 ## Scope and evidence
@@ -10,11 +11,9 @@ See the [service index](SCALEWAY_SERVICES.md) for what applications can call.
 The [plan](scaleway-commit-plan.md) began at `v1.1.0`. The independently
 reviewed first checkpoint ended at `545cfae3`. Merge `7f95c470` integrated
 the maintenance line through `f2947425`, including the published `v1.1.4`.
-The dependency, package and SemVer baseline is `v1.1.4`. The independent
-review must include the provider from the beginning, shared changes and
-merge resolutions. Compare the full candidate with the published baseline,
-not just its first-parent commits. The earlier review does not certify the
-combined branch. Record the exact reviewed hash only after acceptance.
+The dependency, package and SemVer baseline is `v1.1.4`. Compare the full
+reviewed tree with that baseline, including the provider, shared changes
+and merge resolutions, not just first-parent commits.
 
 The 1,460 listed operations and 142 experimental extensions account for
 1,602 contracts: 1,591 control operations and 11 Generative API operations.
@@ -90,9 +89,9 @@ different final commit. A successful exit qualifies local evidence only.
 
 The [release runbook](RELEASE_RUNBOOK.md) covers promotion. The public gate
 `scripts/release_1_2_gate.sh` requires readiness at entry and exit, repeats
-the candidate checks and verifies live governance. It must not pass during
-candidate preparation. In particular there is no placeholder pentest report.
-The [package matrix](CRATE_VERSION_MATRIX.md) is a preview, not authorization.
+the candidate checks and verifies live governance. The
+[package matrix](CRATE_VERSION_MATRIX.md) records dependency order, not
+authorization to publish.
 After first upload, the publisher checks the archive against the index
 and verifies the required owner before proceeding.
 
@@ -212,4 +211,4 @@ the reviewed commit belongs in the independent report, not a self-reference.
 | 77 | Live Evidence And Cleanup Qualification | `af760e20`, `57ac737f`, `3f8f0e11`, `50bcd5dc`, `c8deebd2`, `8d2ed8ad`, `ba509d84`, `4a409668`, `91a7be40`, `a30a377e`, `9da4128d`, `fea709e0` |
 | 78 | Adversarial And Fuzz Qualification | `3c888227`, `14543868`, `76243e0a`, `1bad75d8`, `9d44f317`, `a89dda74`, `35c1e516`, `76bce500` |
 | 79 | Compatibility, Packaging And Supply Chain | `bc6ff178`, `d1707d9d`, `ed9fea7a`, `fd6b6d70`, `dd201683` |
-| 80 | Full Provider Review And Release Candidate | `c5caed56`, `0803bfdf`, `c137e6ac`, `9d78eedf`, `baafbf6f`, `d23ca978`, `07861fb1` and this review candidate |
+| 80 | Full Provider Review And Release Candidate | `c5caed56`, `0803bfdf`, `c137e6ac`, `9d78eedf`, `baafbf6f`, `d23ca978`, `07861fb1`; follow-ups through `14a67b90` and `5370b7b0` |

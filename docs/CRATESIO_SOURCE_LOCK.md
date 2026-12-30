@@ -3,7 +3,7 @@
 The [initial release](CRATE_VERSION_MATRIX.md#v110-release-table) shipped
 51 operations in `1.1.0`. [Version 1.1.2](../release-notes/RELEASE_NOTES_1.1.2.md)
 added invitation listing and update by invitation ID, bringing the total to 53.
-The unpublished [`1.2.0` Scaleway candidate](SCALEWAY_QUALIFICATION.md) uses the
+The [`1.2.0` Scaleway release](SCALEWAY_QUALIFICATION.md) uses the
 published `1.1.4` baseline and reruns the source-lock and drift checks.
 Earlier checkpoint records describe their historical scope, not outstanding
 implementation work.
