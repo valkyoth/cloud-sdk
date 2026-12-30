@@ -40,7 +40,7 @@ tag!(ItemKind,"Output item discriminator.",Message=>"message",FunctionCall=>"fun
 tag!(OutputKind,"Response content discriminator.",OutputText=>"output_text");
 tag!(FormatType,"Output format discriminator.",Text=>"text",JsonSchema=>"json_schema",JsonObject=>"json_object");
 
-record!(FunctionCall,"Untrusted model output. Never executed by the SDK.",
+record!(FunctionCall,"Untrusted model output. For `FinishReason::Length`, arguments are unvalidated, possibly truncated text. Never executed by the SDK.",
     name:Text=>"name",arguments:Text=>"arguments");
 record!(ToolCall,"One assistant call requiring caller review.",
     id:Text=>"id",kind:FunctionType=>"type",function:FunctionCall=>"function");
@@ -103,9 +103,13 @@ record!(ResponseResult,"Stateless result with its explicit completion state.",
     status:GenerationStatus=>"status",model:Text=>"model",output:Vec<OutputItem> =>"output",
     text:Option<ResponseText> =>"text",usage:Option<ResponseUsage> =>"usage");
 
-fn call(name: &Text, arguments: &Text) -> Result<(), Error> {
+fn call_name(name: &Text) -> Result<(), Error> {
     name.inspect(super::super::input::function_name)
-        .map_err(|_| Error::Schema)?;
+        .map_err(|_| Error::Schema)
+}
+
+fn call(name: &Text, arguments: &Text) -> Result<(), Error> {
+    call_name(name)?;
     arguments.inspect(|s| Schema::new(s).map(|_| ()))
 }
 
@@ -131,7 +135,11 @@ pub(super) fn chat(value: &Value, req: &Chat<'_>) -> Result<ChatResult, Error> {
             return Err(Error::Schema);
         }
         for item in calls {
-            call(&item.function.name, &item.function.arguments)?;
+            if c.finish_reason == FinishReason::Length {
+                call_name(&item.function.name)?;
+            } else {
+                call(&item.function.name, &item.function.arguments)?;
+            }
         }
     }
     if let Some(usage) = &result.usage {

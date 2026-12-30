@@ -109,6 +109,51 @@ fn rotated_or_rejected_generations_never_dispatch_again() {
 }
 
 #[test]
+fn transport_failure_settles_the_generation_in_all_modes() {
+    let mut buffer = EndpointStorage::new();
+    let c = storage(&mut buffer);
+    let observed = |status| {
+        TransportFailure::response_started_with_status(ok(StatusCode::new(status).ok_or(())), ())
+    };
+    for (failure, reusable) in [
+        (TransportFailure::not_sent(()), true),
+        (observed(200), true),
+        (observed(502), true),
+        (observed(401), false),
+        (observed(403), false),
+        (observed(100), false),
+        (TransportFailure::response_started(()), false),
+        (TransportFailure::possibly_sent(()), false),
+    ] {
+        for mode in 0..3 {
+            let mut mock = Mock::new(c, 200, XML, b"");
+            mock.failure = Some(failure);
+            let creds = credentials(c);
+            let access = Access::Signed(producer::access(&creds));
+            let q = ok(c.get_bucket_policy_status());
+            let mut body = vec![1; q.response_capacity()];
+            let mut headers = [1; MAX_RESPONSE_HEADER_BYTES];
+            let scratch = Scratch {
+                body: &mut body,
+                headers: &mut headers,
+            };
+            let op = ok(q.approve(Action::GetBucketPolicyStatus, Intent::Read, budget()));
+            let result = match mode {
+                0 => op.execute_blocking(&mock, access, scratch),
+                1 => ready(op.execute_async(&mock, access, scratch)),
+                _ => ready(op.execute_local_async(&mock, access, scratch)),
+            };
+            assert_eq!(result.err(), Some(Error::DeliveryUnknown));
+            assert!(body.iter().chain(&headers).all(|b| *b == 0));
+            assert_eq!(mock.calls.load(Ordering::SeqCst), 1);
+            let reserved =
+                creds.reserve_dispatch(ok(c.credential_scope()), producer::CLOCK.credential_time());
+            assert_eq!(reserved.map(|lease| lease.complete()).is_ok(), reusable);
+        }
+    }
+}
+
+#[test]
 fn presigning_cannot_outlive_a_short_generation() {
     let mut buffer = EndpointStorage::new();
     let c = storage(&mut buffer);

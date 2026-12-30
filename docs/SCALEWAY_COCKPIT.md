@@ -133,8 +133,9 @@ for prompt cancellation. Protect caller inputs and transport-owned copies.
   1-20 entries and a 15-86400 second evaluation interval. Rule lookbacks
   accept only simple s/m/h ranges up to one hour, without offsets, subqueries
   or timestamp modifiers. The server enforces tenant-wide quotas, including
-  the 70-group metrics limit. HTTP 202 requires a JSON success envelope;
-  acceptance does not mean that evaluation is active.
+  the 70-group metrics limit. HTTP 202 requires JSON with `"status":"success"`.
+  Each of `error` and `errorType` must be absent, null or an empty string.
+  Acceptance does not mean that evaluation is active.
 - `Manager` supports the fixed v2 operations below. Silences require at least
   one positive exact matcher and a finite interval. Alert submissions carry
   1-100 typed alerts. A configuration replacement is deliberately limited to

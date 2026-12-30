@@ -77,13 +77,8 @@ pub(super) fn request(
             expect(target.website.get(site::Website::PATH)?, target.path)?;
             if op == site::DeleteWebsite::ID {
                 let plan = v.plan()?;
-                let info = plan.get(api::Hosting::DOMAIN_INFO)?.required()?;
-                confirm(!plans::is_main(plan, target.name)?)?;
-                // Older responses supply just the free prefix. A directory
-                // with this label is not evidence that the site is secondary.
-                if let Presence::Value(sub) = info.get(api::HostingDomain::SUBDOMAIN)? {
-                    confirm(sub.inspect(|v| target.name.split('.').next() != Some(v))?)?;
-                }
+                plan.get(api::Hosting::DOMAIN_INFO)?.required()?;
+                plans::require_secondary(plan, target.name)?;
             }
             Ok(())
         }

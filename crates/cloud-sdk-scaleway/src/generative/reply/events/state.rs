@@ -56,6 +56,8 @@ impl StreamProgress {
         }
     }
     /// True only for clean protocol completion without a reported length limit.
+    /// Audio can complete with deltas and `[DONE]` alone. Check for an
+    /// explicit `transcript.text.done` event if a final transcript is required.
     /// This does not imply that tools have been run or results are correct.
     #[must_use]
     pub fn full_output(self) -> bool {
@@ -76,7 +78,8 @@ pub(in crate::generative) struct Protocol {
     has_output: bool,
     sealed: bool,
     response_in_progress: bool,
-    item_in_progress: bool,
+    open_items: Vec<Text>,
+    unidentified_item: bool,
     pub(super) done: bool,
 }
 
@@ -124,7 +127,8 @@ impl Protocol {
             has_output: false,
             sealed: false,
             response_in_progress: false,
-            item_in_progress: false,
+            open_items: Vec::new(),
+            unidentified_item: false,
             done: false,
         })
     }
@@ -153,6 +157,36 @@ impl Protocol {
             output,
             total,
         })
+    }
+
+    fn track_item(&mut self, item: &OutputItem) -> Result<(), Error> {
+        const MAX_OPEN_ITEMS: usize = 128;
+        let Some(status) = item.status else {
+            return Ok(());
+        };
+        if status == GenerationStatus::Incomplete {
+            return Err(Error::Incomplete);
+        }
+        let Some(id) = item.id.as_ref().filter(|id| !id.matches("")) else {
+            // No later completion can be attributed to an anonymous start.
+            self.unidentified_item |= status == GenerationStatus::InProgress;
+            return Ok(());
+        };
+        let position = id.inspect(|s| self.open_items.iter().position(|open| open.matches(s)));
+        match (status, position) {
+            (GenerationStatus::InProgress, None) => {
+                if self.open_items.len() >= MAX_OPEN_ITEMS {
+                    return Err(Error::Limit);
+                }
+                self.open_items.try_reserve(1).map_err(|_| Error::Limit)?;
+                self.open_items.push(id.inspect(Text::copy_from)?);
+            }
+            (GenerationStatus::Completed, Some(index)) => {
+                self.open_items.swap_remove(index);
+            }
+            _ => {}
+        }
+        Ok(())
     }
 
     pub(super) fn frame(
@@ -191,12 +225,8 @@ impl Protocol {
                 {
                     return Err(Error::Schema);
                 }
-                if result
-                    .output
-                    .iter()
-                    .any(|item| item.status == Some(GenerationStatus::Incomplete))
-                {
-                    return Err(Error::Incomplete);
+                for item in &result.output {
+                    self.track_item(item)?;
                 }
                 self.has_output |= result.output.iter().any(|item| match item.kind {
                     ItemKind::Message => item.content.as_ref().is_some_and(|c| !c.is_empty()),
@@ -207,13 +237,6 @@ impl Protocol {
                 if let Some(status) = result.status {
                     self.sealed = status == GenerationStatus::Completed;
                     self.response_in_progress = status == GenerationStatus::InProgress;
-                }
-                // Accounting-only chunks carry no new item completion evidence.
-                if self.sealed || result.output.iter().any(|item| item.status.is_some()) {
-                    self.item_in_progress = result
-                        .output
-                        .iter()
-                        .any(|item| item.status == Some(GenerationStatus::InProgress));
                 }
                 if let Some(usage) = &result.usage {
                     progress.usage = Some(self.accounting(
@@ -334,7 +357,8 @@ impl Protocol {
     pub(super) fn terminal(&self, progress: &StreamProgress) -> Result<(), Error> {
         if !self.has_output
             || self.response_in_progress
-            || self.item_in_progress
+            || !self.open_items.is_empty()
+            || self.unidentified_item
             || (self.require_usage && progress.usage.is_none())
             || (self.operation == Operation::CreateChatCompletionSse
                 && self.finished.count_ones() != u32::from(self.count))

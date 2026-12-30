@@ -72,6 +72,64 @@ class TransportTests(unittest.TestCase):
         self.assertEqual([c.args[0] for c in upload.call_args_list], commands)
         self.assertEqual([c.args[0] for c in dry_run.call_args_list], [c + ["--dry-run"] for c in commands])
 
+    def test_mixed_release_pacing_credits_index_time_including_on_resume(self):
+        names = release.PUBLISH_ORDER[:4]
+        plan = {"crates": {name: {"version": "1.2.0", "previous_version": previous}
+                           for name, previous in zip(names, ("none", "1.1.4", "none", "1.1.4"))}}
+        args = SimpleNamespace(version="1.2.0", dry_run=False)
+        for resume in (False, True):
+            now = 0
+            uploads = []
+            def advance(seconds):
+                nonlocal now
+                now += seconds
+            def upload(command, root, name, version, checksum, *, verify_state, initial):
+                uploads.append((name, initial, now))
+            with self.subTest(resume=resume), patch.object(tx.time, "monotonic", lambda: now), \
+                    patch.object(tx.time, "sleep", side_effect=advance) as waits, \
+                    patch.object(release, "run"), patch.object(release, "package_checksum", return_value=DIGEST), \
+                    patch.object(tx, "wait_index", side_effect=lambda *a: advance(20)), \
+                    patch.object(tx, "upload", upload):
+                release.publish_sequence(args, names[1:] if resume else names, plan, "head",
+                                         prior=names[:1] if resume else ())
+            expected = [(names[0], True, 0), (names[1], False, 120),
+                        (names[2], True, 660), (names[3], False, 780)]
+            self.assertEqual(uploads, expected[1:] if resume else expected)
+            self.assertEqual([call.args[0] for call in waits.call_args_list], [100, 520, 100])
+            self.assertEqual(now, 800)
+
+    def test_first_publication_retries_have_room_for_longer_delays(self):
+        now = 0
+        def advance(seconds):
+            nonlocal now
+            now += seconds
+        replies = [Mock(returncode=1, stderr=LIMIT.replace("180", hint)) for hint in ("180", "900", "1")]
+        replies.append(Mock(returncode=0, stderr=""))
+        with patch.object(tx.time, "monotonic", lambda: now), \
+                patch.object(tx.time, "sleep", side_effect=advance) as waits, \
+                patch.object(tx.subprocess, "run", side_effect=replies), \
+                patch.object(tx, "indexed", return_value=False) as index:
+            tx.upload([], ".", "cloud-sdk-scaleway", "1.2.0", DIGEST, verify_state=self.verify, initial=True)
+        self.assertEqual([call.args[0] for call in waits.call_args_list], [660, 900, 660])
+        self.assertEqual(index.call_count, 3)
+        self.assertEqual(self.verify.call_count, 4)
+
+    def test_mixed_release_rechecks_checkout_after_pacing(self):
+        args = SimpleNamespace(version="1.2.0", dry_run=False)
+        names = release.PUBLISH_ORDER
+        plan = {"crates": {name: {"version": "1.2.0", "previous_version":
+                                  "none" if name == "cloud-sdk-scaleway" else "1.1.4"} for name in names}}
+        def changed(seconds):
+            self.verify.side_effect = RuntimeError("HEAD changed")
+        with patch.object(tx.time, "sleep", side_effect=changed), patch.object(release, "run"), \
+                patch.object(release, "package_checksum", return_value=DIGEST), \
+                patch.object(tx, "wait_index") as index, \
+                patch.object(tx.subprocess, "run", return_value=Mock(returncode=0, stderr="")) as upload:
+            with self.assertRaisesRegex(RuntimeError, "HEAD changed"):
+                release.publish_sequence(args, names, plan, "head")
+        self.assertEqual(upload.call_count, 1)
+        self.assertEqual(index.call_count, 1)
+
     def test_upload_limit_without_retry_hint_still_backs_off(self):
         limited = Mock(returncode=1, stderr=LIMIT.split("retry-after:")[0])
         with patch.object(tx.subprocess, "run", side_effect=[limited, Mock(returncode=0, stderr="")]), \

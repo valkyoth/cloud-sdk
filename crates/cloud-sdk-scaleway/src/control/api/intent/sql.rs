@@ -1,6 +1,6 @@
 //! Serverless SQL control plane. Returned endpoints and export links are inert.
 use super::*;
-use crate::identity::{ResourceId, Srn};
+use crate::identity::{Region, ResourceId, Srn};
 
 mod result;
 
@@ -11,6 +11,12 @@ mod result;
 pub enum SqlReview<'a> {
     /// Create an isolated database, optionally from a specific backup.
     Create {
+        /// Exact project scope, including the organization when specified.
+        account: AccountScope<'a>,
+        /// Region in which the database may be created.
+        region: Region,
+        /// Requested major version, or explicit approval of the provider default.
+        version: Option<&'a str>,
         /// Database name approved in this project.
         name: &'a str,
         /// Reviewed CPU floor, including zero for idle suspension.
@@ -140,14 +146,21 @@ pub(super) fn request(s: Subject<'_>, spec: &Spec, intent: Intent<'_>) -> Result
         (
             "CreateDatabase",
             SqlReview::Create {
+                account,
+                region,
+                version,
                 name,
                 minimum,
                 maximum,
                 source,
             },
         ) if name == text("name")?
+            && version == s.get("version").map(Part::text).transpose()?
             && source == s.get("from_backup_id").map(Part::text).transpose()? =>
         {
+            if account != s.account() || Locality::Regional(region) != s.destination.locality() {
+                return Err(ContractError::Scope);
+            }
             scale(s, minimum, maximum)
         }
         (

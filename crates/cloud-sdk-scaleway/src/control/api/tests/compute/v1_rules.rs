@@ -46,6 +46,18 @@ fn security_group_replacement_binds_read_only_smtp_and_default_policies() -> Res
 }
 
 #[test]
+fn outbound_ip_range_requires_network_base() -> Result<()> {
+    let review = review::<CreateSecurityGroupRule>(&[ID]).effects(&[NetworkPolicy]);
+    for cidr in ["10.0.0.1/0", "192.0.2.1/24", "2001:db8::1/64"] {
+        write(&review).rejects(
+            &CreateSecurityGroupRule::request(ID, "TCP", "inbound", "drop", cidr)?,
+            ContractError::Value,
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn rules_use_uppercase_protocol_single_port_clear_and_explicit_replacement() -> Result<()> {
     let path = format!("{INSTANCE}/security_groups/{ID}/rules");
     let rule = format!(

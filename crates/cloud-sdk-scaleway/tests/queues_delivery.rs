@@ -72,9 +72,10 @@ fn long_poll_handles_empty_and_scoped_messages() -> Result<(), Error> {
     );
     let response = decode(receive(&queue), Some(&message(&extra)))?;
     assert!(!format!("{response:?}").contains("private"));
-    let item = response.first().ok_or(Error::Response)?;
+    let delivery = response.first().ok_or(Error::Response)?;
+    let item = delivery.message.as_ref().map_err(|_| Error::Response)?;
     assert!(item.body.with_text(|v| v == "private & text"));
-    assert!(item.receipt.with_handle(|v| v == "private+handle/="));
+    assert!(delivery.receipt.with_handle(|v| v == "private+handle/="));
     assert!(item.message_id.with_text(|v| v == "id-1"));
     assert!(item.attributes_md5.is_some());
     assert_eq!(item.system.sequence_number, Some(128));
@@ -105,7 +106,7 @@ fn long_poll_handles_empty_and_scoped_messages() -> Result<(), Error> {
     assert!(matches!(&kind.value, ReceivedValue::String(s) if s.with_text(|v|v=="private-kind")));
     let delete = || DeleteMessage {
         queue: &queue,
-        receipt: &item.receipt,
+        receipt: &delivery.receipt,
     };
     let prepared = prepare(delete(), &mut dst)?;
     assert!(
@@ -180,8 +181,47 @@ fn receive_rejects_unsolicited_and_conflicting_attributes() -> Result<(), Error>
         custom.repeat(2),
         custom.replace("</Value>", "<StringValue>x</StringValue></Value>"),
     ] {
-        assert!(decode(receive(&queue), Some(&message(&extra))).is_err());
+        let deliveries = decode(receive(&queue), Some(&message(&extra)))?;
+        assert!(deliveries.first().ok_or(Error::Response)?.message.is_err());
     }
+    Ok(())
+}
+
+#[test]
+fn rejected_payload_does_not_discard_receipts_or_neighboring_messages() -> Result<(), Error> {
+    let queue = queue("Work")?;
+    let bad = message(concat!(
+        "<MessageAttribute><Name>meta.num</Name><Value><DataType>Number</DataType>",
+        "<StringValue>007</StringValue></Value></MessageAttribute>"
+    ));
+    let good = message("").replace("private+handle/=", "other");
+    let missing = message("")
+        .replace("<Body>private &amp; text</Body>", "")
+        .replace("private+handle/=", "missing");
+    let deliveries = decode(receive(&queue), Some(&format!("{bad}{good}{missing}")))?;
+    assert!(!format!("{deliveries:?}").contains("private"));
+    let [first, second, third] = deliveries.as_slice() else {
+        return Err(Error::Response);
+    };
+    assert!(matches!(first.message, Err(Error::Invalid)));
+    assert!(second.message.is_ok());
+    assert!(second.receipt.with_handle(|v| v == "other"));
+    assert!(matches!(third.message, Err(Error::Response)));
+    let mut dst = [0; 512];
+    let delete = DeleteMessage {
+        queue: &queue,
+        receipt: &first.receipt,
+    };
+    assert!(
+        prepare(delete, &mut dst)?
+            .body()
+            .ends_with(b"&ReceiptHandle=private%2Bhandle%2F%3D")
+    );
+    assert_eq!(
+        decode(receive(&queue), Some(&bad.repeat(2))).err(),
+        Some(Error::Duplicate)
+    );
+    assert!(decode(receive(&queue), Some(&bad.replace("private+handle/=", ""))).is_err());
     Ok(())
 }
 

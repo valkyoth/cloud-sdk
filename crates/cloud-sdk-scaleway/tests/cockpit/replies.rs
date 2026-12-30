@@ -72,7 +72,10 @@ pub fn reply(action: Action) -> (&'static str, &'static str) {
         | Action::LogDeleteNamespace
         | Action::LegacySetGroup
         | Action::LegacyDeleteGroup
-        | Action::LegacyDeleteNamespace => (JSON, r#"{"status":"success","data":null}"#),
+        | Action::LegacyDeleteNamespace => (
+            JSON,
+            r#"{"status":"success","data":null,"errorType":"","error":""}"#,
+        ),
         Action::ManagerExpireSilence
         | Action::ManagerSend
         | Action::ManagerSetConfig

@@ -53,8 +53,14 @@ buffered `Attempt::execute_*` interface. At dispatch, the SDK fingerprints
 the final neutral plan with the contract hash, exact effect, observation
 and transfer profile using SHA-256, spends one `CostPermit` attempt, and
 disables automatic retries. Use `execute_blocking`, `execute_async` (Send)
-or `execute_local_async` with an authorized raw executor. Only CORS preflight
-takes anonymous access. Never log the body, target, headers or returned data.
+or `execute_local_async` with an authorized raw executor whose errors implement
+`DeliveryClassified`. Only CORS preflight takes anonymous access. Never log
+the body, target, headers or returned data.
+
+For signed raw requests, a 401 or 403 rejects the credential generation.
+Known non-delivery or another final status releases the lease, even if the
+transport cannot finish reading the response. Uncertain delivery without a
+final status rejects the generation. Releasing a lease does not authorize a retry.
 
 Supply at least `request.response_capacity()` bytes for body scratch and
 `cloud_sdk::transport::MAX_RESPONSE_HEADER_BYTES` for header scratch.
@@ -64,6 +70,9 @@ require a matched media type. XML documents use exact schemas, no DTD and
 the standard S3 namespace or no namespace, with explicit exceptions below.
 No unsolicited headers, success inferred from an arbitrary 2xx, or follow-up
 to an error's Endpoint. Errors carry classifications, never provider messages.
+For an admitted non-success response, unrecognized or malformed error XML
+falls back to the HTTP status. Embedded errors in 200 responses still require
+valid XML.
 
 Treat transport failure, cancellation, invalid post-dispatch data and embedded
 errors as needing reconciliation before reissuing a mutation. A response
@@ -116,7 +125,9 @@ and [conditional writes](https://github.com/scaleway/docs-content/blob/df311cdab
 - GET and HEAD take an `Object` and `Read`. Select explicit media types
   (default application/octet-stream), permitted metadata names, strong ETag
   or IMF-fixdate condition and optional exact inclusive range. Check
-  Content-Length, range, total, version, ETag, checksum and 200 vs 206.
+  Content-Length, range, total, version, ETag and checksum. Ranged GET requires
+  206. Ranged HEAD accepts 200 or 206 with an exact Content-Range and length.
+  Whole-object GET and HEAD require 200.
   An HTTP 304 or 412 reports a precondition result, not fresh data or a
   region redirect. For GET, the selected range or known full size must fit
   the response budget. HEAD does not download the object. No decompression.
@@ -159,6 +170,10 @@ Use `Approved::upload_*` for nonempty PUT or upload-part slices. This calls
 Zero-byte PUT uses buffered execution. The default content type for these
 requests is application/octet-stream. Choose `UploadEncoding::Identity` or
 explicit `Chunked` with a signed variant; no other content coding is implied.
+Both streaming profiles reject a PUT with `Properties::encoding` (for example
+`gzip`) as `Error::Unsupported` before dispatch. Use buffered PUT within its
+limit, or set the encoding at multipart initiation and upload the encoded bytes
+as parts.
 Plan scratch binds the decoded SHA-256, decoded length, frame size and variant
 instead of another copy of the object. The transfer binds the exact signed length in
 `PreparedTransfer`. Do not double-frame, buffer, follow redirects or replay.

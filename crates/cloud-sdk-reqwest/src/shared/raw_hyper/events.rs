@@ -86,7 +86,8 @@ impl RawHyperClient {
         }
         let maximum =
             u64::try_from(body_limit).map_err(|_| reject(RawHttpError::ResponseTooLarge))?;
-        let source = StreamingResponse::from_head(response, deadline, maximum, length);
+        let max_frames = body_limit.max(cloud_sdk::transport::MAX_RESPONSE_CHUNKS);
+        let source = StreamingResponse::from_head(response, deadline, maximum, max_frames, length);
         Ok((
             ResponseCompletion::new(status, 0, ResponseMetadata::EMPTY),
             Some(source),

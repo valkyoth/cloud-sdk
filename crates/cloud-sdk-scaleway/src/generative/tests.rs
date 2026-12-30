@@ -194,6 +194,37 @@ fn execute(
     result
 }
 
+fn checked_billable(
+    req: Request<'_>,
+    client: &Wire<'_>,
+    rate: &mut RateGate<'_>,
+    mode: u8,
+) -> Result<Reply, Failure> {
+    let mut assignment = [0; 512];
+    let held = snapshot(&owner(destination(), &mut assignment), destination());
+    let mut work = Workspace::default();
+    let mut body = [0; 8192];
+    let prepared = ok(req.prepare(
+        project(),
+        GenerativePath::DefaultProject,
+        LIMITS,
+        &mut work,
+        &mut body,
+    ));
+    let mut digest = [0; 32];
+    let mut plan = ok(prepared.confirm(
+        confirm(destination(), cost()),
+        &mut [0; 16384],
+        &mut digest,
+        &FixtureDigest,
+    ));
+    let mut permit = ok(plan.authorize(at()));
+    let result = execute(ok(permit.begin(at())), client, &held, rate, mode);
+    assert_eq!(permit.delivery(), Delivery::Checked);
+    assert!(permit.begin(at()).is_err());
+    result
+}
+
 fn exercise(req: Request<'_>, client: &Wire<'_>, risk: Risk, check: impl Fn(Reply)) {
     let mut assignment = [0; 512];
     let credentials = owner(destination(), &mut assignment);

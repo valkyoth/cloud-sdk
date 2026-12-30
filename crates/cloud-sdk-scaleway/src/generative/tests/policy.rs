@@ -199,13 +199,17 @@ fn quota_success_malformed_metadata_and_origin_fail_closed() {
     assert_eq!(client.count(), 1);
     client.headers = &[("x-ratelimit-limit-tokens", b"1")];
     let mut limiter = gate();
-    for phase in [DeliveryPhase::ResponseStarted, DeliveryPhase::NotSent] {
-        let fail = execute(ok(p.read()), &client, &held, &mut limiter, 0)
-            .err()
-            .unwrap_or_else(|| unreachable!());
-        assert_eq!(fail.phase(), phase);
-        assert!(matches!(fail.error(), Error::Progress(_)));
-    }
+    assert!(matches!(
+        execute(ok(p.read()), &client, &held, &mut limiter, 0),
+        Ok(Reply::Models(_))
+    ));
+    let error = crate::progress::ProgressError::InvalidHeader;
+    assert_eq!(limiter.check(p.rate_scope(), Time.monotonic()), Err(error));
+    let Err(fail) = execute(ok(p.read()), &client, &held, &mut limiter, 0) else {
+        unreachable!()
+    };
+    assert_eq!(fail.phase(), DeliveryPhase::NotSent);
+    assert_eq!(*fail.error(), Error::Progress(error));
     assert_eq!(client.count(), 2);
 }
 

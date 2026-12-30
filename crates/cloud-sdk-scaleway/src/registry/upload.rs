@@ -42,10 +42,6 @@ impl<'a> Upload<'a> {
         if minimum == Some(0) {
             return Err(Error::Range);
         }
-        let max = u64::try_from(MAX_UPLOAD_CHUNK_BYTES).map_err(|_| Error::Limit)?;
-        if expected.size > max && minimum.is_some_and(|size| size > max) {
-            return Err(Error::Limit);
-        }
         let target = Target::session(repository, location, None)?;
         Ok(Self {
             repository,

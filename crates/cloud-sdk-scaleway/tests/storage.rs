@@ -180,7 +180,11 @@ fn retain_one_version_without_a_bypass() -> Result<(), Error> {
 /// a trusted UTC clock and an explicit budget. Do not follow redirects.
 pub async fn inspect_public_status(
     client: Storage<'_>,
-    executor: &(impl cloud_sdk::transport::AsyncAuthorizedRawHttpExecutor + Sync),
+    executor: &(
+         impl cloud_sdk::transport::AsyncAuthorizedRawHttpExecutor<
+        Error: cloud_sdk::transport::DeliveryClassified,
+    > + Sync
+     ),
     access: cloud_sdk_scaleway::storage::SigningSnapshot<'_>,
     budget: cloud_sdk_scaleway::storage::Budget,
 ) -> Result<bool, Error> {

@@ -17,6 +17,86 @@ fn response_policy() -> RawResponsePolicy<'static> {
 }
 
 #[test]
+fn prepared_upload_checks_the_waiting_reply_before_releasing_the_last_chunk() {
+    use std::{
+        io::{Read, Write},
+        sync::mpsc,
+        thread,
+        vec::Vec,
+    };
+
+    struct GatedEof(Source, mpsc::Receiver<()>);
+    impl BlockingStreamSource for GatedEof {
+        type Error = ();
+
+        fn replayability(&self) -> StreamReplayability<'_> {
+            StreamReplayability::NotReplayable
+        }
+
+        fn read_chunk(&mut self, output: &mut [u8]) -> Result<StreamRead, ()> {
+            let read = BlockingStreamSource::read_chunk(&mut self.0, output)?;
+            if read == StreamRead::End {
+                ok(self.1.recv_timeout(Duration::from_secs(2)));
+            }
+            Ok(read)
+        }
+    }
+
+    let listener = ok(TcpListener::bind("127.0.0.1:0"));
+    let client = client(&format!("http://{}/v1", ok(listener.local_addr())));
+    let (sent, replied) = mpsc::channel();
+    let worker = thread::spawn(move || {
+        let (mut stream, _) = ok(listener.accept());
+        ok(stream.set_read_timeout(Some(Duration::from_secs(2))));
+        let mut wire = Vec::new();
+        while !wire.ends_with(b"\r\n\r\nabcd") {
+            assert!(wire.len() < 4096);
+            let mut byte = [0];
+            ok(stream.read_exact(&mut byte));
+            wire.extend_from_slice(&byte);
+        }
+        ok(stream.write_all(
+            b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\r\n{}",
+        ));
+        ok(sent.send(()));
+        // Keep the connection open: the response alone must stop the producer.
+        assert_eq!(ok(stream.read(&mut [0; 2])), 0);
+    });
+    let fields = fields("named-fixture");
+    let prepared = transfer(
+        origin(&client),
+        &fields,
+        "named-fixture",
+        Method::Put,
+        StreamFraming::Declared(6),
+    );
+    let mut scratch = [0xa5; 2];
+    let mut body = [0xa5; 16];
+    let mut headers = [0xa5; 64];
+    let mut response = ResponseBuffer::new(&mut body, 16, &mut headers);
+    let result = client.upload_prepared(
+        prepared,
+        response_policy(),
+        &mut GatedEof(Source::new(), replied),
+        &mut scratch,
+        response.writer(),
+    );
+    assert_eq!(
+        result,
+        Err(TransportFailure::response_started_with_status(
+            StatusCode::OK,
+            RawHttpError::RequestFailed,
+        ))
+    );
+    assert!(!response.writer().is_committed());
+    drop(response);
+    assert_eq!(scratch, [0; 2]);
+    assert_eq!(body, [0; 16]);
+    assert_eq!(headers, [0; 64]);
+    ok(worker.join());
+}
+
+#[test]
 fn live_blocking_download_can_supply_a_prepared_upload() {
     let download = ok(spawn_raw_response(
         b"HTTP/1.1 200 OK\r\nTransfer-Encoding: Chunked\r\nContent-Encoding: Identity\r\n\r\n\

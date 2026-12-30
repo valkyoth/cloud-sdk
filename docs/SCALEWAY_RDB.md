@@ -160,7 +160,7 @@ a cleared hold.
 | `DeleteUser` | Revoke | User, P; preserve another administrator |
 | `SetPrivilege` | Grant / Revoke | S P; only `none` is revocation |
 | `AddInstanceSettings` / `SetInstanceSettings` / `DeleteInstanceSettings` | Append / Replace / Remove | Settings (mutable names), I; S except DELETE |
-| `AddInstanceACLRules` / `SetInstanceACLRules` / `DeleteInstanceACLRules` | Append / Replace or Clear / Remove | N; S except DELETE; extra `all_sources()` for adding a /0 |
+| `AddInstanceACLRules` / `SetInstanceACLRules` / `DeleteInstanceACLRules` | Append / Replace or Clear / Remove | N; S except DELETE; extra `all_sources()` for adding or setting full IPv4 or IPv6 coverage |
 | `CreateEndpoint` | Attach | N; load balancer or one Private Network |
 | `MigrateEndpoint` / `DeleteEndpoint` | Migrate / Detach | Endpoint, N I; check old and new attachments separately |
 | `CreateReadReplica` | Provision | ReplicaCount, N; at most three replicas per primary |
@@ -204,7 +204,11 @@ a cleared hold.
   No HA or encryption disablement through upgrade. Explicitly decide endpoint
   migration in a major upgrade. Validate engine support, availability,
   backups and maintenance applicability independently before dispatch.
-- ACL requests require network-aligned CIDRs. Private service IPs are host
+- ACL requests require network-aligned CIDRs. The SDK checks the union
+  of submitted prefixes per address family, including split ranges.
+  Append requests do not include prior rules. Review the combined result
+  against a fresh ACL listing before appending, or replace the full list.
+  Private service IPs are host
   addresses with a prefix, or select IPAM, never both. Arrays of settings,
   names, tags and ACLs are bounded to 256, setting values and ACL descriptions
   to 4,096 bytes. An empty ACL replacement requires Clear. DELETE list

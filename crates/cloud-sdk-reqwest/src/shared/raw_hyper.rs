@@ -86,7 +86,7 @@ pub(super) struct ResponseState {
     informational_rejection: AtomicU8,
     rejection_notification: Notify,
     final_status: AtomicU16,
-    prepared_transfer: bool,
+    prepared_upload: Option<Arc<AtomicU8>>,
 }
 
 impl ResponseState {
@@ -97,7 +97,7 @@ impl ResponseState {
             informational_rejection: AtomicU8::new(0),
             rejection_notification: Notify::const_new(),
             final_status: AtomicU16::new(0),
-            prepared_transfer: false,
+            prepared_upload: None,
         }
     }
 
@@ -360,7 +360,12 @@ impl RawHyperClient {
             .store(response.status().as_u16(), Ordering::Release);
         let status = StatusCode::new(response.status().as_u16())
             .ok_or_else(|| TransportFailure::response_started(RawHttpError::InvalidStatus))?;
-        if state.prepared_transfer {
+        if let Some(upload) = &state.prepared_upload {
+            // Check at the head, before polling the response body can give a
+            // concurrent request-body task more time to take the final frame.
+            if upload.load(Ordering::Acquire) & upload::BODY_DRAINED == 0 {
+                return Err(state.after_dispatch(RawHttpError::RequestFailed));
+            }
             transfer::check_upload_head(status, response.headers())
                 .map_err(|error| TransportFailure::response_started_with_status(status, error))?;
         }

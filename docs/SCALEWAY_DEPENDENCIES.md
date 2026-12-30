@@ -65,6 +65,8 @@ transitive package. [Remote Read](SCALEWAY_REMOTE_READ.md) preflights
 the raw Snappy block length, bounds both compressed and expanded bytes
 and clears private buffers even on decoder failure. Ingestion uses
 caller-bounded encoders. Neither dependency reaches the default graph.
+The [pacn admission](dependency-admission-pacn.md) records the single-owner
+risk, archive identity and conditions for retaining the codec.
 
 The isolated C77 Unix integration test reuses [rustix](dependency-admission-rustix.md) only as a development dependency for descriptor-relative metadata checks. There is no credential discovery in the library or live test execution in CI.
 

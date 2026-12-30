@@ -77,7 +77,7 @@ impl<S> core::fmt::Debug for RawUpload<'_, S> {
 
 const PRODUCER_DONE: u8 = 1;
 const ABORTED: u8 = 2;
-const BODY_DRAINED: u8 = 4;
+pub(super) const BODY_DRAINED: u8 = 4;
 
 pub(super) struct UploadBody {
     receiver: mpsc::Receiver<Bytes>,
@@ -167,6 +167,13 @@ impl AsyncStreamSink for UploadSink {
         Ok(input.len())
     }
     async fn commit(&mut self) -> Result<(), Self::Error> {
+        if self.last.is_some() {
+            // Give the reactor and Hyper's connection task a chance to surface
+            // a waiting response before either driver releases the last frame.
+            // This is not a barrier against a concurrent reply on the wire.
+            tokio::task::yield_now().await;
+            tokio::task::yield_now().await;
+        }
         if Instant::now() >= self.deadline {
             return Err(RawHttpError::TimedOut);
         }
@@ -210,7 +217,6 @@ struct UploadSetup {
 struct Exchange<'a, F> {
     future: Pin<&'a mut F>,
     state: &'a ResponseState,
-    upload_state: Arc<AtomicU8>,
     deadline: Instant,
     dispatched: bool,
 }
@@ -220,14 +226,13 @@ impl<'a, F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Ex
         Self {
             future,
             state,
-            upload_state: Arc::clone(&sink.state),
             deadline: sink.deadline,
             dispatched: false,
         }
     }
 
     fn failure(&self, error: RawHttpError) -> RawTransportFailure {
-        if self.state.prepared_transfer && !self.dispatched {
+        if self.state.prepared_upload.is_some() && !self.dispatched {
             TransportFailure::not_sent(error)
         } else {
             self.state.after_dispatch(error)
@@ -241,6 +246,18 @@ impl<'a, F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Ex
         Ok(())
     }
 
+    fn check_before_resume(&mut self, cx: &mut Context<'_>) -> Result<(), RawTransportFailure> {
+        // Never start a request just to check for a response.
+        if self.dispatched
+            && self.state.prepared_upload.is_some()
+            && let Poll::Ready(result) = self.poll(cx, false)
+        {
+            result?;
+            return Err(self.failure(RawHttpError::RequestFailed));
+        }
+        self.check_deadline()
+    }
+
     fn poll(
         &mut self,
         cx: &mut Context<'_>,
@@ -251,14 +268,10 @@ impl<'a, F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Ex
         self.dispatched = true;
         let result = self.future.as_mut().poll(cx);
         let received = self.state.final_status.load(Ordering::Acquire) != 0;
-        // A completed producer may still have the final prepared chunk queued.
-        if self.state.prepared_transfer
-            && received
-            && (!uploaded || self.upload_state.load(Ordering::Acquire) & BODY_DRAINED == 0)
-        {
-            return Poll::Ready(Err(self.failure(RawHttpError::RequestFailed)));
-        }
         if !uploaded && (received || matches!(result, Poll::Ready(Ok(_)))) {
+            if self.state.prepared_upload.is_some() {
+                return Poll::Ready(Err(self.failure(RawHttpError::RequestFailed)));
+            }
             return Poll::Ready(Err(TransportFailure::response_started(
                 RawHttpError::RequestFailed,
             )));
@@ -289,7 +302,7 @@ macro_rules! execute_upload {
             let deadline = exchange.deadline;
             let operation = poll_fn(|cx| {
                 if !uploaded {
-                    exchange.check_deadline()?;
+                    exchange.check_before_resume(cx)?;
                     match producer.as_mut().poll(cx) {
                         Poll::Ready(Ok(_)) => uploaded = true,
                         Poll::Ready(Err(error)) => {
@@ -298,6 +311,9 @@ macro_rules! execute_upload {
                                 _ => RawHttpError::RequestFailed,
                             };
                             return Poll::Ready(Err(exchange.failure(error)));
+                        }
+                        Poll::Pending if exchange.dispatched && state.prepared_upload.is_some() => {
+                            return Poll::Pending;
                         }
                         Poll::Pending => {}
                     }
@@ -350,7 +366,7 @@ impl RawHyperClient {
             .headers_mut()
             .insert(http::header::CONTENT_LENGTH, HeaderValue::from(length));
         let state = Arc::new(ResponseState {
-            prepared_transfer,
+            prepared_upload: prepared_transfer.then(|| Arc::clone(&upload_state)),
             ..ResponseState::new(policy.informational_limit())
         });
         let observer = Arc::clone(&state);

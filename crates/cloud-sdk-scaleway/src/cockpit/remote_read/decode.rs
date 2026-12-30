@@ -34,7 +34,7 @@ pub(super) fn block(prepared: &Prepared<'_>, input: &[u8]) -> Result<Response, E
     }
     let mut secret = SecretBoxBytes::try_zeroed(size, max).map_err(|_| Error::Allocation)?;
     secret.with_secret_mut(|buf| {
-        if decompress_block(input, buf).map_err(Error::Snappy)? != size {
+        if decompress_block(input, buf).map_err(|_| Error::Snappy)? != size {
             return Err(Error::BlockLength);
         }
         response(prepared, buf)

@@ -1,8 +1,4 @@
-use super::{
-    opening::{Opening, reserve},
-    window::Window,
-    *,
-};
+use super::{opening::Opening, window::Window, *};
 use cloud_sdk::transport::MAX_HEADER_VALUE_BYTES;
 use cloud_sdk_sanitization::sanitize_bytes;
 use core::{
@@ -28,10 +24,9 @@ async fn monitored<T>(
 impl Permit<'_, '_> {
     fn check(&self, window: &Window, now: Observation) -> Result<(), Error> {
         window.check(now, false)?;
-        // Do not pin the generation busy across the stream. Honor rotation,
-        // lockout and revocation on every read, wake and visitor boundary.
-        reserve(self.credential, self.prepared.source, now)?.complete();
-        Ok(())
+        self.prepared
+            .source
+            .with_scope(|scope| self.credential.recheck(scope, now.monotonic))
     }
 
     fn allowance(&self, deadline: Deadline) -> Option<Allowance> {
@@ -138,7 +133,8 @@ macro_rules! drive {
         }
 
         let mut live = {
-            let dispatch = reserve($permit.credential, source, first)?;
+            let dispatch = source
+                .with_scope(|scope| $permit.credential.reserve_dispatch(scope, first.monotonic))?;
             let mut opening = Opening::new(dispatch, $permit.record);
             let mut bytes = [0; MAX_HEADER_VALUE_BYTES];
             let mut secret = SecretBuffer::new(&mut bytes);

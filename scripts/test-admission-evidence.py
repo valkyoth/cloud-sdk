@@ -12,12 +12,18 @@ FILES = (
     "tests/reqwest-feature-unification/Cargo.toml",
     "tests/reqwest-feature-unification/Cargo.lock", "fuzz/Cargo.lock",
     "docs/dependency-admission-ssh-public-key.md",
+    "docs/dependency-admission-pacn.md", "crates/cloud-sdk-scaleway/Cargo.toml",
 )
 
 
 def main():
     checker.validate(checker.ROOT)
     cases = [
+        (FILES[12], "| `pacn` | `0.1.0`", "| `pacn` | `0.1.1`"),
+        *((FILES[i], "a4ea0816", "00000000") for i in (1, 10, 12)),
+        (FILES[0], 'pacn = { version = "=0.1.0"', 'pacn = { version = "0.1.0"'),
+        (FILES[13], 'pacn = { workspace = true, optional = true }', 'pacn = { workspace = true }'),
+        (FILES[13], 'ingestion = ["alloc", "dep:pacn"', 'ingestion = ["alloc"'),
         (FILES[4], "- Version: `1.1.7`", "- Version: `1.1.4`"),
         (FILES[4], "78fc2861", "00000000"),
         (FILES[5], "| `syn` | `3.0.12`", "| `syn` | `3.0.10`"),

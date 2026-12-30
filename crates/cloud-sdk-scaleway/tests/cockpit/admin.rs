@@ -31,6 +31,33 @@ fn set<'a>(rules: &'a [Rule<'a>], namespace: &'a str, interval_seconds: u32) -> 
 }
 
 #[test]
+fn rule_deletion_requires_success_without_populated_errors() -> Result<(), Error> {
+    for ruler in [Ruler::Metrics, Ruler::Logs, Ruler::LegacyLogs] {
+        let request = Request::Rules(ruler, Rules::DeleteNamespace("ops"));
+        let decode = |body: &str| {
+            prepared(request, &mut [0; 512]).decode(202, Some("application/json"), body.as_bytes())
+        };
+        for body in [
+            r#"{"status":"success"}"#,
+            r#"{"status":"success","error":"","errorType":""}"#,
+            r#"{"status":"success","error":null,"errorType":null}"#,
+        ] {
+            assert!(matches!(decode(body)?.data, Data::Accepted));
+        }
+        for body in [
+            r#"{"status":"error","error":"","errorType":""}"#,
+            r#"{"status":"success","error":"failed","errorType":null}"#,
+            r#"{"status":"success","error":"","errorType":"internal"}"#,
+        ] {
+            assert_eq!(decode(body).err(), Some(Error::Query));
+        }
+        assert!(decode(r#"{"status":"success","error":false}"#).is_err());
+        assert!(decode(r#"{"status":"success","errorType":[]}"#).is_err());
+    }
+    Ok(())
+}
+
+#[test]
 fn conditional_rule_replacement_and_yaml_flow_mapping() -> Result<(), Error> {
     let mut storage = [0; 4096];
     let rules = [rule("rate(up[1h]) > 2")];
@@ -210,6 +237,25 @@ fn silences_require_a_positive_match_and_correlate_replacement() -> Result<(), E
             .err(),
         Some(Error::Response)
     );
+    Ok(())
+}
+
+#[test]
+fn federation_label_limit_counts_decoded_utf8_bytes() -> Result<(), Error> {
+    let request = Request::Metrics(Via::Get, Metrics::Federate(&["up"]));
+    let decode = |prefix: &str| {
+        let body = format!("up{{job=\"{prefix}\\n\u{e9}\"}} 1");
+        prepared(request, &mut [0; 512]).decode(200, Some("text/plain"), body.as_bytes())
+    };
+    let Data::Federation(samples) = decode(&"x".repeat(2045))?.data else {
+        return Err(Error::Response);
+    };
+    let (_, label) = samples
+        .first()
+        .and_then(|s| s.labels.first())
+        .ok_or(Error::Response)?;
+    assert!(label.with_text(|s| s.len() == 2048 && s.ends_with("\n\u{e9}")));
+    assert_eq!(decode(&"x".repeat(2046)).err(), Some(Error::Limit));
     Ok(())
 }
 

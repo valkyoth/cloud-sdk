@@ -84,15 +84,21 @@ fn download<T: BlockingTransferExecutor, D: BlockingStreamSink>(
   `upload_prepared(transfer, response_policy, source, scratch, writer)`.
   The provider must ensure the bytes match the signature. The adapter
   validates framing and withholds the last chunk until source EOF. Earlier
-  bytes may already have reached the server. An early final response cannot
-  commit the writer. A committed bounded response can still be an HTTP
+  bytes may already have reached the server. The adapter checks for a pending
+  response before releasing the last chunk. It rejects a final response
+  observed before source completion or before Hyper takes the last chunk.
+  That handoff does not prove delivery: a concurrent reply may only become
+  visible afterward. A committed bounded response can still be an HTTP
   error; apply the provider's status policy. Inspect delivery phase and any
   observed status before reconciliation. Never infer replay permission.
 - **Download:** use a full GET, `FiniteDownload`, `Transactional` and either
   `Declared(n)` or `ExecutorOwned`. Only HTTP 200 without Content-Range and
   with identity coding and explicit length or chunked framing is accepted.
-  Size limits apply to actual bytes. A sink must hide tentative writes,
-  implement synchronous abort and publish atomically on successful commit.
+  Size limits apply to actual bytes. The upstream data-frame limit is the
+  transfer's `max_observations()`; the driver separately counts source reads,
+  sink writes and waits against the observation budget. A sink must hide
+  tentative writes, implement synchronous abort and publish atomically on
+  successful commit.
   Do any provider-specific digest verification in the sink **before**
   publishing. A failed or cancelled attempt aborts once, including a future
   dropped before polling. The outcome stays `NotStarted` until the stream
@@ -125,4 +131,6 @@ retained status and headers first: the committed success body is empty,
 `AuthorizedEventExchange::into_source` to take the non-replayable source,
 then use the blocking, async or local stream traits. Dropping it abandons
 further reads. The original total deadline includes consumer backpressure.
+The live data-frame limit is the larger of the success body byte limit and
+`MAX_RESPONSE_CHUNKS`. Frames need not correspond to individual events.
 The adapter never reconnects or interprets event fields or terminal markers.

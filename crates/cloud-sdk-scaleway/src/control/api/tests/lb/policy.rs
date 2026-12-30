@@ -63,6 +63,33 @@ fn route_creation_replacement_and_removal() -> Result<()> {
 }
 
 #[test]
+fn acl_subnets_require_network_bases_but_accept_bare_hosts() -> Result<()> {
+    let allow = AclActionInput::object()?.with(AclActionInput::TYPE_, "allow")?;
+    for subnet in ["10.0.0.1/0", "192.0.2.9/24", "2001:db8::1/64", "::1/0"] {
+        let ips = [Some(subnet)];
+        let predicate = AclMatchInput::object()?.with(AclMatchInput::IP_SUBNET, &ips)?;
+        refused(
+            CreateAcl::request(FRONT, "ops", &allow, &predicate, 1)?,
+            LbChange::Add,
+            ContractError::Value,
+        );
+    }
+    let ips = [Some("10.0.0.1"), Some("2001:db8::/64"), Some("::1/128")];
+    let predicate = AclMatchInput::object()?.with(AclMatchInput::IP_SUBNET, &ips)?;
+    let req = CreateAcl::request(FRONT, "ops", &allow, &predicate, 1)?;
+    let case = approved(review(&req, LbChange::Add));
+    let _ = case.client::<CreateAcl>(&[]).prepare(&req, case.intent)?;
+    let _ = zonal().exchange(
+        GetAcl::request(ACL)?,
+        Method::Get,
+        &format!("{BASE}/acls/{ACL}"),
+        None,
+        &acl().replace("192.0.2.0/24", "192.0.2.9/24"),
+    );
+    Ok(())
+}
+
+#[test]
 fn create_change_and_delete_acl() -> Result<()> {
     let allow = AclActionInput::object()?.with(AclActionInput::TYPE_, "allow")?;
     let predicate =

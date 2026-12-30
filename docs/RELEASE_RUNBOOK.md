@@ -4,6 +4,16 @@ This is the operational summary for an existing milestone. The normative
 requirements and pentest evidence model remain in the
 [release plan](RELEASE_PLAN.md).
 
+## Dependency updates
+
+Prefer at least seven days of registry history for routine new package
+versions. For an urgent security fix, document the reason for early adoption
+and review the source and ownership changes immediately rather than delaying
+the fix. This is a review guideline, not an automated age check. Exact
+third-party requirements also constrain downstream resolution: a lockfile
+refresh alone cannot pick up a newer patch of an exact pin. Prioritize a
+maintenance release when an admitted version needs a security update.
+
 ## Implementation Stop
 
 1. Finish code, tests, docs, crate versions, release metadata, lockfiles, and
@@ -131,10 +141,18 @@ only when the exact version is visible, not yanked, and matches that SHA-256.
 There is no per-crate Enter prompt. The script's own `--dry-run` only prints
 the planned uploads and does not poll the registry.
 
+Update-only releases proceed as soon as the index confirms each upload.
+When the selection includes a new crate name (`previous_version = "none"`),
+allow at least 120 seconds between uploads and 660 seconds between two new
+names. Index, ownership and packaging checks count toward these intervals.
+On resume the clock restarts before verifying the earlier packages because
+the sparse index does not record publication times. There is no final sleep.
+
 Missing versions are polled every ten seconds for up to 31 checks. Explicit
 HTTP 429 responses honor the registry delay (minimum 60 seconds for reads,
-120 for uploads), with at most four attempts and a ten-minute retry budget
-per upload or index confirmation. Before retrying an upload the script checks
+120 for updates and 660 for new names), with at most four attempts.
+The retry budget is ten minutes per index confirmation or update and one
+hour per new name. Before retrying an upload the script checks
 the index and revalidates the signed checkout. Timeouts and ambiguous upload
 errors stop the sequence rather than repeating a potentially successful write.
 

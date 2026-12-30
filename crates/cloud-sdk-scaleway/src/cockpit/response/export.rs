@@ -28,8 +28,10 @@ pub struct ExposedSample {
 }
 
 fn quoted(input: &str) -> Result<(Text, &str), Error> {
+    const MAX_LABEL_BYTES: usize = 2048;
     let source = input.strip_prefix('"').ok_or(Error::Response)?;
-    let mut value = Text::new("", 0)?;
+    // Escapes only shrink the encoded text.
+    let mut value = Text::with_capacity(source.len().min(MAX_LABEL_BYTES))?;
     let mut chars = source.char_indices();
     while let Some((pos, c)) = chars.next() {
         let c = match c {
@@ -45,7 +47,7 @@ fn quoted(input: &str) -> Result<(Text, &str), Error> {
             c if c.is_control() => return Err(Error::Response),
             c => c,
         };
-        value.append(c, 2048)?;
+        value.append(c, MAX_LABEL_BYTES)?;
     }
     Err(Error::Response)
 }

@@ -28,12 +28,14 @@ def check_readmes(stage, root, core, provider):
             raise ValueError("README depends on the temporary Scaleway branch")
     statuses = [line.split("|")[2].strip() for line in root.splitlines()
                 if line.startswith("| [Scaleway](") and line.count("|") == 4]
+    if statuses != ["\u2705 Ready to use"]:
+        raise ValueError("expected one ready Scaleway provider row")
     if stage == "candidate":
-        if statuses != ["`1.2.0` review candidate"] or "not yet published" not in provider:
-            raise ValueError("candidate README status missing")
+        if "not yet published" not in provider:
+            raise ValueError("candidate README publication notice missing")
         return
-    if stage != "public" or statuses != ["\u2705 Ready to use"]:
-        raise ValueError("public README status missing")
+    if stage != "public":
+        raise ValueError("unexpected Scaleway release stage")
     stale = ("review candidate", "not yet published", "after publication")
     if any(fragment in doc.lower() for doc in (root, provider) for fragment in stale):
         raise ValueError("candidate-only Scaleway text in a public README")

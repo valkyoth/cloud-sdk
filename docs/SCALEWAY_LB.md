@@ -172,7 +172,8 @@ where the public schema is incomplete, not assertions about server defaults.
   Configured destinations are never contacted by this SDK.
 - Review ACL priorities and exact match/action combinations. Reject empty
   predicates, invalid redirects, null subnet/filter entries and duplicate
-  replacement indices. Regular expressions remain inert, bounded data,
+  replacement indices. Single IPs are allowed; a CIDR must specify the
+  network address with no host bits set. Regular expressions remain inert, bounded data,
   not locally evaluated patterns. For route creation and replacement pass
   `.routes(&snapshot)` with `LbRoutes`: current frontend and backend IDs,
   each observed parent LB, the frontend protocol and all observed route

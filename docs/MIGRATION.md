@@ -12,6 +12,20 @@ the [client guide](SCALEWAY_CLIENT.md); check upstream API version, account,
 locality and operation effect rather than inferring them from the package
 version.
 
+If you tried Scaleway from a development checkout before its first release:
+
+- Inspect each [queue delivery](SCALEWAY_QUEUES.md) via `delivery.message`.
+  The queue-bound `delivery.receipt` remains available on payload errors.
+- Bind [SQL creation](SCALEWAY_SQL.md) to the reviewed account, region and
+  optional version. Use network addresses, not host addresses, in CIDR rules.
+- Custom [Object Storage](SCALEWAY_STORAGE.md) raw executors must classify
+  delivery errors. Use the service markers for `registry` and `generative-apis`
+  rather than deriving credential scopes from feature names.
+- Handle Remote Read's unit variant `Error::Snappy` without inspecting an
+  upstream codec error. Check the [AI rate gate](SCALEWAY_GENERATIVE.md)
+  separately from a completed reply; it can block the next call without
+  invalidating an existing result.
+
 For Hetzner, `ServerActionRequest::ChangeAliasIps` now rejects an empty slice
 during preparation as well as construction. To intentionally remove all aliases
 from one network, pass `cloud::servers::actions::ClearAliasIps::new(network)`

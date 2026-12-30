@@ -10,9 +10,16 @@ pub(super) fn scope(s: Subject<'_>) -> Result<()> {
 }
 
 fn password(part: &Part<'_>) -> Result<()> {
-    // No password is copied into review evidence or diagnostics.
+    // Local creation and rotation policy. Never copy into review evidence or diagnostics.
     let value = part.text()?;
-    if value.trim().is_empty() || value.contains(char::is_control) || value.len() > 4096 {
+    if value.len() > 4 * 63
+        || !(12..=63).contains(&value.chars().count())
+        || value.contains(char::is_control)
+        || !value.contains(char::is_uppercase)
+        || !value.contains(char::is_lowercase)
+        || !value.bytes().any(|b| b.is_ascii_digit())
+        || !value.bytes().any(|b| b.is_ascii_punctuation())
+    {
         return Err(ContractError::Value);
     }
     Ok(())

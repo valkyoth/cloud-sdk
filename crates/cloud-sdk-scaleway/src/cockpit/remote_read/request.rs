@@ -196,7 +196,7 @@ impl<'a> Prepared<'a> {
             }
             compress_block(buf, output).map_err(|cause| match cause {
                 SnappyError::OutputTooSmall | SnappyError::InputTooLarge => Error::Limit,
-                other => Error::Snappy(other),
+                _ => Error::Snappy,
             })
         })?;
         Ok(Self {

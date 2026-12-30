@@ -196,6 +196,49 @@ fn restore_binding_and_expiry_policy_include_existing_holds() -> Result<()> {
 }
 
 #[test]
+fn acl_union_is_checked_per_family_for_append_and_replace_only() -> Result<()> {
+    for ranges in [
+        ["192.0.0.0/2", "0.0.0.0/1", "128.0.0.0/2"],
+        ["8000::/1", "4000::/2", "::/2"],
+    ] {
+        let [a, b, c] = ranges;
+        let first = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, a)?;
+        let second = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, b)?;
+        let third = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, c)?;
+        let items = [&first, &second, &third];
+        let add = AddInstanceACLRules::request(DB, &items)?;
+        let append = review(&add, RdbChange::Append).network_change();
+        approved(&append).rejects(&add, ContractError::Intent);
+        let proof = append.all_sources();
+        let case = approved(&proof);
+        let _ = case
+            .client::<AddInstanceACLRules>(&[])
+            .prepare(&add, case.intent)?;
+        let set = SetInstanceACLRules::request(DB, &items)?;
+        approved(&review(&set, RdbChange::Replace).network_change())
+            .rejects(&set, ContractError::Intent);
+        let delete = DeleteInstanceACLRules::request(DB, &ranges)?;
+        let proof = review(&delete, RdbChange::Remove).network_change();
+        let case = approved(&proof);
+        let _ = case
+            .client::<DeleteInstanceACLRules>(&[])
+            .prepare(&delete, case.intent)?;
+    }
+    let half = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, "0.0.0.0/1")?;
+    let nested = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, "0.0.0.0/2")?;
+    let last = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, "192.0.0.0/2")?;
+    let other = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, "8000::/1")?;
+    let items = [&half, &nested, &last, &other];
+    let set = SetInstanceACLRules::request(DB, &items)?;
+    let proof = review(&set, RdbChange::Replace).network_change();
+    let case = approved(&proof);
+    let _ = case
+        .client::<SetInstanceACLRules>(&[])
+        .prepare(&set, case.intent)?;
+    Ok(())
+}
+
+#[test]
 fn acl_ranges_mutable_allowlist_and_cardinality_are_checked_before_dispatch() -> Result<()> {
     let allow = ACLRuleRequest::object()?.with(ACLRuleRequest::IP, "0.0.0.0/0")?;
     let items = [&allow];

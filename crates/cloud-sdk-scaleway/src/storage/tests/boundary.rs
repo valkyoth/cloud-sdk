@@ -329,6 +329,84 @@ fn fail_closed_xml_status_region_and_media() {
 }
 
 #[test]
+fn service_errors_use_valid_xml_or_fall_back_to_the_status() {
+    let mut buffer = EndpointStorage::new();
+    let client = storage(&mut buffer);
+    let condition = "<Error><Code>PreconditionFailed</Code><Condition>If-Match</Condition></Error>";
+    assert_eq!(
+        xml::failure(412, condition.as_bytes()),
+        Ok(Error::Service {
+            status: 412,
+            code: Code::Precondition
+        })
+    );
+    for (status, body, code) in [
+        (412, condition, Code::Precondition),
+        (
+            400,
+            "<Error><Code>BadDigest</Code><ExpectedDigest>x</ExpectedDigest><CalculatedDigest>y</CalculatedDigest></Error>",
+            Code::Digest,
+        ),
+        (
+            412,
+            "<Error><Code>SlowDown</Code><Unknown/></Error>",
+            Code::Precondition,
+        ),
+        (503, "<Error><Code>SlowDown", Code::Other),
+    ] {
+        let result = exchange(
+            || Ok(request(client)),
+            Action::GetBucketLocation,
+            Intent::Read,
+            status,
+            XML,
+            body.as_bytes(),
+        );
+        assert_eq!(result.err(), Some(Error::Service { status, code }));
+    }
+}
+
+#[test]
+fn ranged_head_requires_exact_metadata_for_both_success_statuses() {
+    use object::{Object, Range, Read};
+    let mut buffer = EndpointStorage::new();
+    let client = storage(&mut buffer);
+    let id = ok(Object::current("object"));
+    let read = Read {
+        range: Some(Range { first: 3, last: 5 }),
+        total: Some(7),
+        ..Default::default()
+    };
+    let head = |read, status, range: &str| {
+        exchange(
+            || client.head_object(id, read),
+            Action::HeadObject,
+            Intent::Read,
+            status,
+            &[
+                ("etag", "v1"),
+                ("content-length", "3"),
+                ("content-range", range),
+            ],
+            b"",
+        )
+    };
+    for status in [200, 206] {
+        let metadata = ok(head(read, status, "bytes 3-5/7")).value;
+        assert_eq!(metadata.range, read.range);
+        assert_eq!((metadata.length, metadata.total), (3, 7));
+        assert_eq!(
+            head(read, status, "bytes 2-4/7").err(),
+            Some(Error::Integrity)
+        );
+    }
+    assert_eq!(
+        head(Read::default(), 206, "bytes 3-5/7").err(),
+        Some(Error::Response)
+    );
+}
+
+#[test]
 fn short_response_scratch_is_cleaned_before_handoff() {
     let mut buffer = EndpointStorage::new();
     let client = storage(&mut buffer);

@@ -148,6 +148,36 @@ fn create_audio_transcription() {
 }
 
 #[test]
+fn create_batch_keeps_job_id_when_exhausted_quota_exceeds_wait_budget() {
+    let mut host = [0; 253];
+    let req = batch(&mut host);
+    let mut wire = Wire::new(Method::Post, "/v1/batches", BATCH.as_bytes());
+    wire.headers = &[
+        ("x-ratelimit-limit-tokens", b"40"),
+        ("x-ratelimit-remaining-tokens", b"0"),
+        ("x-ratelimit-reset-tokens", b"11s"),
+    ];
+    for mode in 0..3 {
+        let mut rate = gate();
+        let reply = ok(checked_billable(
+            Request::CreateBatch(&req),
+            &wire,
+            &mut rate,
+            mode,
+        ));
+        let Reply::Batch(job) = reply else {
+            unreachable!()
+        };
+        assert!(job.id.inspect(|id| id == ID));
+        assert_eq!(
+            rate.check(ok(rate_scope(project())), Time.monotonic()),
+            Err(crate::progress::ProgressError::ScheduleBudget)
+        );
+    }
+    assert_eq!(wire.count(), 3);
+}
+
+#[test]
 fn create_batch() {
     let mut host = [0; 253];
     let req = batch(&mut host);

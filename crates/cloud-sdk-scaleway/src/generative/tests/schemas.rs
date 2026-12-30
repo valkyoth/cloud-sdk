@@ -248,6 +248,72 @@ fn invalid_options_never_prepare() {
 }
 
 #[test]
+fn float_embeddings_must_fit_the_response_value_budget_before_dispatch() {
+    let mut req = EmbeddingRequest {
+        full_dimensions: 1024,
+        input: EmbeddingInput::Many(&["x"; 32]),
+        ..embedding()
+    };
+    for format in [None, Some(Encoding::Float)] {
+        req.encoding_format = format;
+        assert_eq!(encoded(Request::Embedding(&req)), Err(Error::Limit));
+    }
+    req.encoding_format = Some(Encoding::Base64);
+    ok(encoded(Request::Embedding(&req)));
+
+    req.encoding_format = None;
+    req.full_dimensions = 8192;
+    req.matryoshka = true;
+    req.input = EmbeddingInput::Many(&["x"; 4]);
+    // Four rows with 8184 coordinates plus row and envelope overhead fit exactly.
+    req.dimensions = Some(8184);
+    ok(encoded(Request::Embedding(&req)));
+    req.dimensions = Some(8185);
+    assert_eq!(encoded(Request::Embedding(&req)), Err(Error::Limit));
+}
+
+#[test]
+fn only_length_limited_chat_preserves_unvalidated_tool_arguments() {
+    let fragment = r#"{"query":"private-"#;
+    for (reason, name) in [
+        ("length", "lookup"),
+        ("length", "bad name"),
+        ("tool_calls", "lookup"),
+        ("stop", "lookup"),
+    ] {
+        let body = ok(serde_json::to_vec(&json!({
+            "object":"chat.completion", "id":"c", "model":LANGUAGE.id,
+            "choices":[{"index":0, "finish_reason":reason,
+                "message":{"role":"assistant", "tool_calls":[
+                    {"id":"one","type":"function","function":{"name":name,"arguments":fragment}}
+                ]}
+            }],
+            "usage":{"total_tokens":8,"completion_tokens":3,"prompt_tokens":5}
+        })));
+        let wire = Wire::new(Method::Post, "/v1/chat/completions", &body);
+        let result = checked_billable(Request::Chat(&chat()), &wire, &mut gate(), 0);
+        if reason == "length" && name == "lookup" {
+            let Reply::Chat(reply) = ok(result) else {
+                unreachable!()
+            };
+            let Some(choice) = reply.choices.first() else {
+                unreachable!()
+            };
+            assert_eq!(choice.finish_reason, FinishReason::Length);
+            assert_eq!(reply.usage.map(|u| u.total_tokens), Some(8));
+            let call = choice
+                .message
+                .tool_calls
+                .as_ref()
+                .and_then(|calls| calls.first());
+            assert!(call.is_some_and(|c| c.function.arguments.inspect(|s| s == fragment)));
+        } else {
+            assert!(matches!(result, Err(f) if *f.error() == Error::Schema));
+        }
+    }
+}
+
+#[test]
 fn typed_tool_output_and_vector_validation() {
     let body=br#"{"object":"chat.completion","id":"c","model":"gpt-oss-120b","choices":[{"index":0,"message":{"role":"assistant","content":null,"tool_calls":[{"id":"one","type":"function","function":{"name":"lookup","arguments":"{}"}}]},"logprobs":{"content":[{"token":"x","logprob":-0.1,"bytes":[120],"top_logprobs":[{"token":"y","bytes":null,"logprob":-2}]}],"refusal":null},"finish_reason":"tool_calls"}]}"#;
     exercise(

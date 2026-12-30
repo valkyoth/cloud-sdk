@@ -23,7 +23,7 @@ fn with_permit(req: Request<'_>, check: impl FnOnce(&mut Permit<'_>)) {
 }
 
 #[test]
-fn rejected_or_throttled_heads_are_never_published() {
+fn only_checked_heads_are_published_even_when_quota_stops_the_gate() {
     for status in [200, 307, 401, 403, 429, 503] {
         let mut assignment = [0; 512];
         let credentials = owner(destination(), &mut assignment);
@@ -42,26 +42,28 @@ fn rejected_or_throttled_heads_are_never_published() {
             let mut decoder = [0xa5; 2560];
             let mut chunk = [0xa5; 16];
             let call = ok(permit.begin(at()));
-            let failure = call
-                .open_blocking(
-                    exchange,
-                    &held,
-                    &Time,
-                    &mut rate,
-                    ok(StreamBuffers::new(
-                        Buffers::new(&mut [0; 4096], &mut [0; 1024]),
-                        FRAMING,
-                        &mut decoder,
-                        &mut chunk,
-                    )),
-                )
-                .err()
-                .unwrap_or_else(|| unreachable!());
-            assert_eq!(failure.observed_status(), Some(code));
+            let result = call.open_blocking(
+                exchange,
+                &held,
+                &Time,
+                &mut rate,
+                ok(StreamBuffers::new(
+                    Buffers::new(&mut [0; 4096], &mut [0; 1024]),
+                    FRAMING,
+                    &mut decoder,
+                    &mut chunk,
+                )),
+            );
             if status == 200 {
-                assert!(matches!(failure.error(), Error::Progress(_)));
+                drop(ok(result));
+                assert_eq!(
+                    rate.check(ok(rate_scope(project())), Time.monotonic()),
+                    Err(crate::progress::ProgressError::InvalidHeader)
+                );
                 assert_eq!(permit.delivery(), Delivery::Checked);
             } else {
+                let failure = result.err().unwrap_or_else(|| unreachable!());
+                assert_eq!(failure.observed_status(), Some(code));
                 assert_eq!(
                     permit.delivery(),
                     Delivery::Failed(DeliveryPhase::ResponseStarted)

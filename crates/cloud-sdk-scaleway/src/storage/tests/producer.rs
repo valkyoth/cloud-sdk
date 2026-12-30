@@ -77,7 +77,6 @@ macro_rules! consume {
             assert_eq!(StreamFraming::Declared(n), $call.policy().framing());
         }
         BlockingRawHttpExecutor::execute($mock, $call.request(), $raw, $response)
-            .map_err(TransportFailure::response_started)
     }};
 }
 
@@ -265,6 +264,60 @@ fn signed_chunked_upload_and_early_reply() {
         }
     }
     assert_eq!(mock.calls.load(Ordering::SeqCst), 18);
+}
+
+#[test]
+fn encoded_put_is_unsupported_before_stream_dispatch() {
+    let mut buffer = EndpointStorage::new();
+    let c = storage(&mut buffer);
+    let mock = Mock::new(c, 200, &[], b"");
+    let creds = snapshot(c);
+    let options = Upload {
+        properties: object::Properties {
+            encoding: Some("gzip"),
+            ..Default::default()
+        },
+        sha256: true,
+        ..Default::default()
+    };
+    for encoding in [
+        UploadEncoding::Identity,
+        UploadEncoding::Chunked {
+            variant: StreamingVariant::Signed,
+            chunk_size: 8192,
+        },
+        UploadEncoding::Chunked {
+            variant: StreamingVariant::SignedSha256Trailer,
+            chunk_size: 8192,
+        },
+    ] {
+        for mode in 0..3 {
+            let q = ok(c.put_object(ok(ObjectKey::new("upload")), b"encoded", options));
+            assert_eq!(q.header("content-encoding"), Some("gzip"));
+            let op = ok(q.approve(Action::PutObject, Intent::Write, budget()));
+            let mut stream = [1; 128];
+            let mut body = [1; ERROR_LIMIT];
+            let mut headers = [1; MAX_RESPONSE_HEADER_BYTES];
+            let spec = UploadStream {
+                access: access(&creds),
+                encoding,
+                scratch: &mut stream,
+            };
+            let scratch = Scratch {
+                body: &mut body,
+                headers: &mut headers,
+            };
+            let result = match mode {
+                0 => op.upload_blocking(&mock, spec, scratch),
+                1 => ready(op.upload_async(&mock, spec, scratch)),
+                _ => ready(op.upload_local_async(&mock, spec, scratch)),
+            };
+            assert_eq!(result.err(), Some(Error::Unsupported));
+            assert!(body.iter().chain(&headers).chain(&stream).all(|b| *b == 0));
+        }
+    }
+    assert_eq!(mock.calls.load(Ordering::SeqCst), 0);
+    ok(creds.reserve_dispatch(ok(c.credential_scope()), OBSERVED)).complete();
 }
 
 #[test]

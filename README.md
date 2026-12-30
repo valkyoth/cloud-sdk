@@ -30,7 +30,7 @@
 | [Hetzner Cloud](https://docs.hetzner.cloud/reference/cloud) | ✅ Ready to use | 2026/12/29 |
 | [Hetzner Robot](https://robot.hetzner.com/doc/webservice/en.html) | ✅ Ready to use | 2026/12/29 |
 | [crates.io](https://crates.io) | ✅ Ready to use | 2026/12/29 |
-| [Scaleway](https://www.scaleway.com/en/developers/api/) | `1.2.0` review candidate | 2026/12/29 |
+| [Scaleway](https://www.scaleway.com/en/developers/api/) | ✅ Ready to use | 2026/12/29 |
 
 # cloud-sdk
 

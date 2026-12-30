@@ -3,6 +3,7 @@ use super::*;
 use crate::identity::{AccountScope, ProjectId};
 
 mod account;
+mod acl;
 #[path = "intent/inference.rs"]
 pub mod dedicated_ai;
 mod qaas;

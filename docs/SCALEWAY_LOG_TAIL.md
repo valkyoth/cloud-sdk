@@ -169,7 +169,9 @@ behavior. A library that cannot enforce all the following limits is unsuitable.
   HTTP 401/403 rejects this generation; 429 is throttling, not retry authority.
   A verified switch records 101 and releases exclusive credential admission.
   Each subsequent read, wake and visitor boundary rechecks the original
-  generation. Revocation, expiry or rotation cannot switch to another token.
+  generation without reserving it. Another dispatch can use the same
+  generation while the tail is open. Rejection, revocation, expiry or
+  rotation stops the tail at the next check without switching tokens.
 - A failed or cancelled possibly delivered attempt blocks this session.
   Inspect `last_submission()` and independently verify cost, delivery and
   partial effects before calling `reconcile(nonce, resolution)`. Reconciliation

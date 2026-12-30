@@ -7,6 +7,63 @@ fn order(password: &str) -> Result<Record<'_, CreateCluster>> {
 }
 
 #[test]
+fn split_public_acl_requires_widening_approval_on_create() -> Result<()> {
+    let versions = versions()?;
+    let nodes = catalog(stock())?;
+    let base = create(&versions, &nodes);
+    let first = ACLRuleSpec::object()?.with(ACLRuleSpec::IP_CIDR, "128.0.0.0/1")?;
+    let second = ACLRuleSpec::object()?.with(ACLRuleSpec::IP_CIDR, "0.0.0.0/1")?;
+    let rules = [&first, &second];
+    let password = sample_password(12);
+    let request = order(&password)?.with(CreateCluster::ACL_RULES, &rules)?;
+    approved(&base.effects(&[PublicEndpoint])).rejects(&request, ContractError::Intent);
+    let review = base.effects(&[PublicEndpoint, WidenAcl]);
+    let case = approved(&review);
+    let _ = case
+        .client::<CreateCluster>(&[])
+        .prepare(&request, case.intent)?;
+    Ok(())
+}
+
+#[test]
+fn password_policy_applies_to_creation_and_rotation() -> Result<()> {
+    let versions = versions()?;
+    let nodes = catalog(stock())?;
+    let new = create(&versions, &nodes).effects(&[PublicEndpoint, WidenAcl]);
+    let old = read(&cluster())?;
+    let rotate = RedisReview::for_cluster::<UpdateCluster>(&old).effects(&[ChangeCredentials]);
+    let valid = sample_password(12);
+    for value in [
+        sample_password(1),
+        sample_password(11),
+        sample_password(64),
+        valid.to_ascii_lowercase(),
+        valid.to_ascii_uppercase(),
+        valid.replace(|c: char| c.is_ascii_digit(), "a"),
+        valid.replace(|c: char| c.is_ascii_punctuation(), "a"),
+        format!("{valid}\n"),
+    ] {
+        approved(&new).rejects(&order(&value)?, ContractError::Value);
+        approved(&rotate).rejects(
+            &UpdateCluster::request(ID)?.with(UpdateCluster::PASSWORD, &value)?,
+            ContractError::Value,
+        );
+    }
+    for value in [valid, format!("{}\u{00e9}", sample_password(62))] {
+        let case = approved(&new);
+        let _ = case
+            .client::<CreateCluster>(&[])
+            .prepare(&order(&value)?, case.intent)?;
+        let patch = UpdateCluster::request(ID)?.with(UpdateCluster::PASSWORD, &value)?;
+        let case = approved(&rotate);
+        let _ = case
+            .client::<UpdateCluster>(&[])
+            .prepare(&patch, case.intent)?;
+    }
+    Ok(())
+}
+
+#[test]
 fn create_requires_a_catalog_selection_and_handles_the_default_public_endpoint() -> Result<()> {
     let versions = versions()?;
     let nodes = catalog(stock())?;

@@ -197,7 +197,7 @@ Each action is the same-named request type. The output column is the type of
 | Request | Output | Explicit effect | Permission (any) |
 |---|---|---|---|
 | `CreateQueue` | `QueueUrl` | `Configure` | CanManage |
-| `ReceiveMessage` | `Vec<Received>` | `Receive` | CanReceive |
+| `ReceiveMessage` | `Vec<Delivery>` | `Receive` | CanReceive |
 | `SendMessage` | `Sent` | `Publish` | CanPublish |
 | `SendMessageBatch` | `Batch<Sent>` | `Publish` | CanPublish |
 | `ListQueues` | `Vec<QueueUrl>` | `Inspect` | CanManage |
@@ -304,6 +304,10 @@ lookups, not an encoding API.
   when `wait_time_seconds()` returns None. Empty results are valid. System
   attributes use `MessageField`; user selectors accept explicit names,
   `prefix.*`, or a single `All` or `.*`. Returned fields must be selected.
+  Inspect each `Delivery.message` result separately. A payload validation
+  error preserves that delivery's receipt and the other messages. Invalid
+  XML structure, excessive counts and missing, invalid or repeated receipts
+  still reject the whole response. No message is automatically acknowledged.
   The receipt, not MessageId, authorizes deletion or visibility changes.
   Prefer the checked receipt; `Receipt::from_handle` is for previously
   persisted opaque data with an independently established queue binding.

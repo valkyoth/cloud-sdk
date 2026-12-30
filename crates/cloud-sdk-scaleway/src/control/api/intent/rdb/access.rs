@@ -1,7 +1,7 @@
 //! Permissions, mutable settings and network access have separate consequences.
 use super::changes::{bind_path, consent, retention};
 use super::*;
-use core::net::IpAddr;
+use acl::Network;
 
 pub(super) fn identifier(name: &str) -> Result<()> {
     label(name)?;
@@ -137,18 +137,6 @@ fn modify_settings(
     })
 }
 
-fn cidr(value: &str) -> Result<(IpAddr, u32)> {
-    let (address, prefix) = catalog::network(value)?;
-    let aligned = match address {
-        IpAddr::V4(ip) => u32::from(ip).trailing_zeros() >= 32_u32.saturating_sub(prefix),
-        IpAddr::V6(ip) => u128::from(ip).trailing_zeros() >= 128_u32.saturating_sub(prefix),
-    };
-    if !aligned {
-        return Err(ContractError::Value);
-    }
-    Ok((address, prefix))
-}
-
 fn acl(fields: Fields<'_>, op: &str, r: &RdbReview<'_>) -> Result<RdbChange> {
     consent(r.network)?;
     let remove = op == "DeleteInstanceACLRules";
@@ -162,7 +150,7 @@ fn acl(fields: Fields<'_>, op: &str, r: &RdbReview<'_>) -> Result<RdbChange> {
     }
     let network = |item: &Part<'_>| {
         if remove {
-            return cidr(item.text()?);
+            return Network::parse(item.text()?);
         }
         let rule = Fields::object(item)?;
         if let Some(description) = rule.optional("description")? {
@@ -171,18 +159,10 @@ fn acl(fields: Fields<'_>, op: &str, r: &RdbReview<'_>) -> Result<RdbChange> {
                 return Err(ContractError::Value);
             }
         }
-        cidr(rule.text("ip")?)
+        Network::parse(rule.text("ip")?)
     };
-    for (i, item) in items.iter().enumerate() {
-        let current = network(item)?;
-        if !remove && current.1 == 0 {
-            consent(r.all_sources)?;
-        }
-        for old in prior(items, i)? {
-            if network(old)? == current {
-                return Err(ContractError::Duplicate);
-            }
-        }
+    if acl::covers_all(items.iter().map(network))? && !remove {
+        consent(r.all_sources)?;
     }
     Ok(match op {
         "AddInstanceACLRules" => RdbChange::Append,

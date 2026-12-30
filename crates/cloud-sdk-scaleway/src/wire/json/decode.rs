@@ -85,7 +85,7 @@ impl Builder {
         self.values = self
             .values
             .checked_add(1)
-            .filter(|n| *n <= 32_768)
+            .filter(|n| *n <= super::MAX_JSON_VALUES)
             .ok_or(Error::Limit)?;
         let value = Value(node);
         match self.stack.last_mut() {

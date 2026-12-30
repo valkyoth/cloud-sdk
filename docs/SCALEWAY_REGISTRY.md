@@ -299,7 +299,9 @@ Each buffered chunk is capped at `MAX_UPLOAD_CHUNK_BYTES` (8 MiB), and the
 whole upload at the neutral `MAX_STREAM_BYTES`. Non-final PATCH bodies must
 meet the server's minimum chunk size. The returned `Upload` retains the
 highest minimum advertised at creation or by later acknowledgements, even
-when the next reply omits it. Content-Range uses inclusive decimal
+when the next reply omits it. Check `Upload::minimum_chunk_bytes()` before
+choosing a chunk. A minimum above the buffered cap is valid; use
+`append_stream` for non-final chunks in that case. Content-Range uses inclusive decimal
 offsets. The next offset advances only on a matching 202 and exact Range.
 A final PATCH can exhaust the blob, in which case `final_bytes` is empty.
 A final nonempty PUT may instead supply the remaining bytes.

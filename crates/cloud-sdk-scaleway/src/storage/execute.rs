@@ -2,9 +2,10 @@ use cloud_sdk::{
     authentication::UnixTime,
     operation::{CostPermit, PermitTimestamp, PreparedRequest},
     transport::{
-        AsyncAuthorizedRawHttpExecutor, BlockingAuthorizedRawHttpExecutor, BoundTransport,
-        HeaderValue, LocalAuthorizedRawHttpExecutor, MediaType, RequestHeader, RequestHeaders,
-        ResponseBuffer, TransportRequest, drive_async_authorized_raw, drive_async_raw,
+        AsyncAuthorizedRawHttpExecutor, AsyncExecutionError, BlockingAuthorizedRawHttpExecutor,
+        BoundTransport, DeliveryClassified, DeliveryPhase, HeaderValue,
+        LocalAuthorizedRawHttpExecutor, MediaType, RequestHeader, RequestHeaders, ResponseBuffer,
+        StatusCode, TransportRequest, drive_async_authorized_raw, drive_async_raw,
         drive_local_authorized_raw, drive_local_raw,
     },
 };
@@ -152,6 +153,33 @@ fn handoff<'a>(
     Ok((request, authorization.ok_or(Error::Signing)?))
 }
 
+fn failed(error: impl DeliveryClassified) -> (DeliveryPhase, Option<StatusCode>) {
+    (error.delivery_phase(), error.observed_status())
+}
+
+fn async_failed(
+    error: AsyncExecutionError<impl DeliveryClassified>,
+) -> (DeliveryPhase, Option<StatusCode>) {
+    match error {
+        AsyncExecutionError::Transport(error) => failed(error),
+        AsyncExecutionError::Response(_) => (DeliveryPhase::PossiblySent, None),
+    }
+}
+
+fn settle(
+    lease: CredentialDispatch<'_, AccessKeyPair>,
+    phase: DeliveryPhase,
+    status: Option<StatusCode>,
+) -> Result<()> {
+    match (phase, status.map(StatusCode::get)) {
+        (_, Some(401 | 403)) => lease.reject().map_err(|_| Error::Signing)?,
+        (DeliveryPhase::NotSent, _) | (_, Some(200..)) => lease.complete(),
+        // Dropping an unclassified lease rejects the generation.
+        _ => return Err(Error::DeliveryUnknown),
+    }
+    Ok(())
+}
+
 // Keep the signed storage alive across the transport await. Every mode
 // shares the same preflight, handoff construction and post-commit validation.
 macro_rules! dispatch {
@@ -176,20 +204,22 @@ macro_rules! dispatch {
         let ($wire, $auth) = dispatch.wire(&operation.data, send_time, &mut outgoing)?;
         let attempt = permit.begin(send_time).map_err(|_| Error::Consent)?;
         let lease = local.0.take();
-        let result = $send.map_err(|_| Error::DeliveryUnknown).and_then(|()| {
+        if let Err((phase, status)) = $send {
+            attempt.complete(phase);
             if let Some(lease) = lease {
-                match response.with_response(|r| r.status().get()) {
-                    Ok(401 | 403) => lease.reject().map_err(|_| Error::Signing)?,
-                    Ok(200..) => lease.complete(),
-                    _ => return Err(Error::DeliveryUnknown),
-                }
+                settle(lease, phase, status)?;
             }
-            operation.finish($policy, &response)
-        });
+            return Err(Error::DeliveryUnknown);
+        }
+        if let Some(lease) = lease {
+            let status = response.with_response(|r| r.status()).ok();
+            settle(lease, DeliveryPhase::ResponseStarted, status)?;
+        }
+        let result = operation.finish($policy, &response);
         if result.is_ok() {
             attempt.complete_applied();
         } else {
-            attempt.complete(cloud_sdk::transport::DeliveryPhase::PossiblySent);
+            attempt.complete(DeliveryPhase::PossiblySent);
         }
         result
     }};
@@ -199,7 +229,7 @@ impl<T> Approved<'_, T> {
     /// Sign, send once and decode on a blocking executor.
     pub fn execute_blocking(
         self,
-        executor: &(impl BlockingAuthorizedRawHttpExecutor + ?Sized),
+        executor: &(impl BlockingAuthorizedRawHttpExecutor<Error: DeliveryClassified> + ?Sized),
         access: Access<'_>,
         scratch: Scratch<'_>,
     ) -> Result<Reply<T>> {
@@ -213,13 +243,14 @@ impl<T> Approved<'_, T> {
                 Some(value) => executor.execute_authorized(expected, value, wire, policy, writer),
                 None => executor.execute(wire, policy, writer),
             }
+            .map_err(failed)
         )
     }
 
     /// Send-async dispatch. Cancellation after handoff leaves delivery uncertain.
     pub fn execute_async(
         self,
-        executor: &(impl AsyncAuthorizedRawHttpExecutor + Sync + ?Sized),
+        executor: &(impl AsyncAuthorizedRawHttpExecutor<Error: DeliveryClassified> + Sync + ?Sized),
         access: Access<'_>,
         scratch: Scratch<'_>,
     ) -> impl core::future::Future<Output = Result<Reply<T>>> + Send
@@ -239,6 +270,7 @@ impl<T> Approved<'_, T> {
                             .await,
                     None => drive_async_raw(executor, wire, policy, writer).await,
                 }
+                .map_err(async_failed)
             )
         }
     }
@@ -246,7 +278,7 @@ impl<T> Approved<'_, T> {
     /// Local-async equivalent, without a Send requirement on the executor.
     pub fn execute_local_async(
         self,
-        executor: &(impl LocalAuthorizedRawHttpExecutor + ?Sized),
+        executor: &(impl LocalAuthorizedRawHttpExecutor<Error: DeliveryClassified> + ?Sized),
         access: Access<'_>,
         scratch: Scratch<'_>,
     ) -> impl core::future::Future<Output = Result<Reply<T>>> {
@@ -263,6 +295,7 @@ impl<T> Approved<'_, T> {
                             .await,
                     None => drive_local_raw(executor, wire, policy, writer).await,
                 }
+                .map_err(async_failed)
             )
         }
     }

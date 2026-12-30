@@ -60,7 +60,7 @@ impl Range {
 /// Additional read constraints. The default admits only application/octet-stream.
 #[derive(Clone, Copy, Default)]
 pub struct Read<'a> {
-    /// Exact single range, requiring a matching 206.
+    /// Exact single range. GET requires 206; HEAD accepts 200 or 206.
     pub range: Option<Range>,
     /// Optional strong validator or HTTP-date precondition.
     pub condition: Option<Condition<'a>>,
@@ -128,10 +128,10 @@ impl<'a> Storage<'a> {
         {
             return Err(Error::Input);
         }
-        let statuses = if read.range.is_some() && action == Action::GetObject {
-            &[PARTIAL][..]
-        } else {
-            OK
+        let statuses = match (read.range.is_some(), action) {
+            (true, Action::HeadObject) => &[PARTIAL, StatusCode::OK][..],
+            (true, _) => &[PARTIAL][..],
+            _ => OK,
         };
         let mut d = self.object(action, Intent::Read, object, statuses, limit)?;
         d.retain(INFO)?;

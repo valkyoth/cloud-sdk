@@ -48,13 +48,21 @@ impl fmt::Debug for Receipt {
     }
 }
 
-/// One delivered message; dropping this never acknowledges or renews it.
+/// One queue delivery. Inspect `message` before deciding how to handle the
+/// receipt. Dropping this never acknowledges or renews it.
+#[derive(Debug)]
+pub struct Delivery {
+    /// Queue-bound delivery receipt, independent of payload validation.
+    pub receipt: Receipt,
+    /// Checked payload or the validation failure for this delivery only.
+    pub message: Result<Received, Error>,
+}
+
+/// One successfully decoded message.
 #[derive(Debug)]
 pub struct Received {
     /// Provider message identifier.
     pub message_id: Protected,
-    /// Queue-bound delivery receipt.
-    pub receipt: Receipt,
     /// Exact decoded body, including original significant whitespace.
     pub body: Protected,
     /// Reported body digest, not a local verification.
@@ -157,9 +165,9 @@ impl ReceiveMessage<'_> {
         Ok(())
     }
 
-    fn parse(&self, _: Scope, result: Node<'_, '_>) -> Result<Vec<Received>, Error> {
+    fn parse(&self, _: Scope, result: Node<'_, '_>) -> Result<Vec<Delivery>, Error> {
         let max = usize::from(self.max_messages.unwrap_or(1));
-        let mut messages: Vec<Received> = Vec::new();
+        let mut messages: Vec<Delivery> = Vec::new();
         for message in result.children() {
             if messages.len() == max {
                 return Err(Error::Mismatch);
@@ -174,41 +182,48 @@ impl ReceiveMessage<'_> {
             {
                 return Err(Error::Duplicate);
             }
-            let body = text(child(message, "Body")?, MAX_MESSAGE_BYTES)?;
-            if body.raw().is_empty() {
-                return Err(Error::Response);
-            }
-            let (system, attributes) = attributes(self, message, body.raw().len())?;
-            let attributes_md5 = message
-                .single("MD5OfMessageAttributes")?
-                .map(Digest::read)
-                .transpose()?;
-            if attributes_md5.is_some() && attributes.is_empty() {
-                return Err(Error::Mismatch);
-            }
             push(
                 &mut messages,
-                Received {
-                    message_id: message_id(message)?,
-                    body_md5: Digest::read(child(message, "MD5OfBody")?)?,
+                Delivery {
                     receipt,
-                    body,
-                    system,
-                    attributes,
-                    attributes_md5,
+                    message: self.payload(message),
                 },
                 max,
             )?;
         }
         Ok(messages)
     }
+
+    fn payload(&self, message: Node<'_, '_>) -> Result<Received, Error> {
+        let body = text(child(message, "Body")?, MAX_MESSAGE_BYTES)?;
+        if body.raw().is_empty() {
+            return Err(Error::Response);
+        }
+        let (system, attributes) = attributes(self, message, body.raw().len())?;
+        let attributes_md5 = message
+            .single("MD5OfMessageAttributes")?
+            .map(Digest::read)
+            .transpose()?;
+        if attributes_md5.is_some() && attributes.is_empty() {
+            return Err(Error::Mismatch);
+        }
+        Ok(Received {
+            message_id: message_id(message)?,
+            body_md5: Digest::read(child(message, "MD5OfBody")?)?,
+            body,
+            system,
+            attributes,
+            attributes_md5,
+        })
+    }
 }
 
+// Check required payload fields in payload(), after isolating the receipt.
 const MESSAGE: &[Field<'static>] = &[
-    Field::text("MessageId"),
-    Field::text("Body"),
+    Field::text("MessageId").occurs(Occurs::Optional),
+    Field::text("Body").occurs(Occurs::Optional),
     Field::text("ReceiptHandle"),
-    Field::text("MD5OfBody"),
+    Field::text("MD5OfBody").occurs(Occurs::Optional),
     Field::text("MD5OfMessageAttributes").occurs(Occurs::Optional),
     Field::record("Attribute", &[Field::text("Name"), Field::text("Value")])
         .occurs(Occurs::Repeated),
@@ -232,6 +247,6 @@ const MESSAGE: &[Field<'static>] = &[
 operation!(
     ReceiveMessage<'_>,
     ReceiveMessage,
-    Vec<Received>,
+    Vec<Delivery>,
     &[Field::record("Message", MESSAGE).occurs(Occurs::Repeated),]
 );

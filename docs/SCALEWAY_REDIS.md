@@ -72,7 +72,10 @@ needs `RedisEffect::BetaNode`.
 
 **Omitting endpoints, or supplying an empty list, exposes the cluster publicly.**
 This requires `PublicEndpoint`. Default or empty ACLs for that public
-endpoint also need `WidenAcl`. An explicit false or omitted `tls_enabled`
+endpoint also need `WidenAcl`. The same approval is required when the
+submitted ACL covers all IPv4, including through several prefixes. Adding
+public connectivity checks the union of the observed ACLs as well.
+An explicit false or omitted `tls_enabled`
 requires `AllowPlaintext`. These are local acknowledgements, never defaults
 silently added to the wire. The following example explicitly chooses TLS
 and one private endpoint with provider-managed IPAM. It prepares and reviews
@@ -114,6 +117,15 @@ fn private_order<T: BoundTransport>(
 ```
 
 Example names, types and versions are illustrative, not live availability.
+For creation and rotation, the SDK requires 12 to 63 Unicode scalar values,
+including uppercase and lowercase letters, an ASCII digit and ASCII
+punctuation, with no control characters. This is a local policy based on
+the [creation guide](https://www.scaleway.com/en/docs/managed-databases-for-redis/how-to/create-a-database-for-redis/),
+which lists complexity under username criteria. The
+[Redis v1 API reference](https://www.scaleway.com/en/developers/api/managed-database-redis/redistm-database-instance)
+does not specify password bounds. Passing these checks does not guarantee
+provider acceptance.
+
 Passwords stay in caller-owned input and the protected prepared body, never
 the review. Do not log request data, endpoint details, permit context or
 returned files. Drop snapshots and responses promptly and clear any

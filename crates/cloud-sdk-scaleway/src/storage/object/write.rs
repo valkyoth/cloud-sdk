@@ -53,6 +53,8 @@ pub struct Properties<'a> {
     /// Content disposition.
     pub disposition: Option<&'a str>,
     /// Representation encoding; aws-chunked is reserved for the signer.
+    /// Use buffered PUT or set this at multipart initiation. Streaming a
+    /// single PUT with this field set returns `Error::Unsupported`.
     pub encoding: Option<&'a str>,
     /// Representation language.
     pub language: Option<&'a str>,

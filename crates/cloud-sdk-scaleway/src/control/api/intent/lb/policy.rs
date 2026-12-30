@@ -149,7 +149,13 @@ fn predicate(f: Fields<'_>) -> Result<()> {
         .optional("http_filter")?
         .filter(|s| *s != "acl_http_filter_none");
     if ips {
-        unique_inputs(f.list("ip_subnet")?, syntax::subnet)?;
+        unique_inputs(f.list("ip_subnet")?, |text| {
+            if text.contains('/') {
+                acl::Network::parse(text).map(|_| ())
+            } else {
+                syntax::ip(text)
+            }
+        })?;
     }
     if edge && ips {
         return Err(ContractError::Combination);

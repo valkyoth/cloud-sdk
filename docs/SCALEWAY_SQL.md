@@ -45,7 +45,9 @@ actual state instead of retrying automatically.
   For non-version resources, validate the ID, region,
   project, organization when known and any returned SRN. The service prefix in a
   resource name is `serverless-db`, unlike the path segment `serverless-sqldb`.
-- `SqlReview::Create` distinguishes an empty database from a specific source backup.
+- `SqlReview::Create` binds the exact account scope, region, database name,
+  CPU bounds and optional backup. Approve an explicit major version with
+  `Some("16")`, for example, or use `None` only to accept the service default.
   `Restore` binds both IDs before overwriting live data; `Delete` binds one UUID.
   Confirm the backup's project, age and availability before either restore path.
 - Backup reads and `SqlReview::Export` also require `Intent::sensitive()`.

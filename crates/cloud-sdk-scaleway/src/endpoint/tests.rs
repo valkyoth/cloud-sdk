@@ -371,6 +371,7 @@ fn consumption_limits_are_not_serverless_inference() {
         GenerativePath::DefaultProject,
     ));
     assert_eq!(limits.service(), ai.service());
+    assert_eq!(ai.service(), service::Generative::ID);
     assert_eq!(limits.identity().host(), "api.scaleway.com");
     assert_eq!(limits.audience(), Audience::Control);
     assert_eq!(ai.identity().host(), "api.scaleway.ai");

@@ -8,6 +8,7 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 
 VERSION_TABLES = (
+    ("pacn", "## Packages", "| Package | Version | Scope | License | Default features |", "pacn"),
     ("reqwest", "## Decision", "| Crate | Version | Role | Default features |",
      "reqwest base64-ng bytes http http-body-util hyper hyper-rustls hyper-util tokio "
      "url rustls rustls-platform-verifier webpki-roots aws-lc-rs aws-lc-sys "
@@ -83,12 +84,31 @@ def validate_tokio(root, dependency, lock):
         raise ValueError("Tokio admission is stale or ambiguous")
 
 
+def validate_pacn(root, dependency, lock):
+    features(dependency, [])
+    pin = dependency["version"]
+    version, checksum = artifact(lock, "pacn", pin)
+    if artifact(read_toml(root / "fuzz/Cargo.lock"), "pacn", pin) != (version, checksum):
+        raise ValueError("inconsistent pacn archive")
+    document = (root / "docs/dependency-admission-pacn.md").read_text(encoding="utf-8")
+    recorded = [line for line in document.splitlines() if line.startswith("Registry SHA-256:")]
+    if recorded != [f"Registry SHA-256: `{checksum}`."]:
+        raise ValueError("pacn admission is stale or ambiguous")
+    provider = read_toml(root / "crates/cloud-sdk-scaleway/Cargo.toml")
+    if provider["dependencies"]["pacn"] != {"workspace": True, "optional": True}:
+        raise ValueError("pacn must remain an optional workspace dependency")
+    users = {key for key, items in provider["features"].items() if "dep:pacn" in items}
+    if users != {"ingestion", "remote-read"}:
+        raise ValueError("unreviewed pacn feature selection")
+
+
 def validate(root):
     manifest = read_toml(root / "Cargo.toml")
     dependency = manifest["workspace"]["dependencies"]["rustix"]
     features(dependency, ["fs", "process", "std"])
     workspace_lock = read_toml(root / "Cargo.lock")
     validate_version_tables(root, workspace_lock)
+    validate_pacn(root, manifest["workspace"]["dependencies"]["pacn"], workspace_lock)
     validate_tokio(root, manifest["workspace"]["dependencies"]["tokio"], workspace_lock)
     version, checksum = artifact(workspace_lock, "rustix", dependency["version"])
     document = (root / "docs/dependency-admission-rustix.md").read_text(encoding="ascii")
@@ -123,7 +143,7 @@ def main():
     except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:
         print(f"admission evidence: {error}", file=sys.stderr)
         return 1
-    print("Reqwest, Serde and SSH key admissions match Cargo.lock; Tokio, rustix and checker pins, features and checksums match.")
+    print("Reqwest, Serde and SSH key admissions match Cargo.lock; pacn, Tokio, rustix and checker pins, features and checksums match.")
     return 0
 
 

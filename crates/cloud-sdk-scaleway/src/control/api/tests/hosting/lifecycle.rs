@@ -59,6 +59,22 @@ fn alias_and_free_domain_are_not_cascading_removal() -> Result<()> {
     sensitive(&cascade).rejects(&Cascade::request(HOST, &[DOMAIN])?, Denied);
     sensitive(&cascade.change(Change::DeleteDomains(&[DOMAIN])))
         .rejects(&Cascade::request(HOST, &[DOMAIN])?, Denied);
+    let protected = &["old.example.test", "shop.scw.site"];
+    sensitive(&cascade.change(Change::DeleteDomains(protected)))
+        .rejects(&Cascade::request(HOST, protected)?, Denied);
+    let legacy = no_custom().replace(r#","domain_info":{"subdomain":"shop"}"#, "");
+    let source = get(&active().replace(&summary()[1..], &legacy[1..]))?;
+    let legacy_plan = source.data()?;
+    sensitive(&selected::<Cascade>(
+        &legacy_plan,
+        Change::DeleteDomains(protected),
+    ))
+    .rejects(&Cascade::request(HOST, protected)?, Denied);
+    sensitive(&selected::<Terminate>(
+        &free,
+        Change::Delete("shop.scw.site"),
+    ))
+    .rejects(&Terminate::request(HOST)?, Denied);
     sensitive(&cascade.change(Change::DeleteDomains(&[])))
         .rejects(&Cascade::request(HOST, &[])?, Missing);
     Ok(())

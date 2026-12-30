@@ -176,13 +176,13 @@ pub(super) fn decode(
 }
 
 fn success(root: &Value) -> Result<(), Error> {
-    if !root.required("status")?.with_text(|s| s == "success")?
-        || root.get("error")?.is_some()
-        || root.get("errorType")?.is_some()
-    {
-        return Err(Error::Query);
+    let mut ok = root.required("status")?.with_text(|s| s == "success")?;
+    for key in ["error", "errorType"] {
+        if let Some(value) = root.get(key)? {
+            ok &= value.kind() == Kind::Null || value.with_text(str::is_empty)?;
+        }
     }
-    Ok(())
+    if ok { Ok(()) } else { Err(Error::Query) }
 }
 
 fn text(v: &Value, max: usize) -> Result<Text, Error> {

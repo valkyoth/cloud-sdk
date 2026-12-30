@@ -1,6 +1,8 @@
 use super::{Error, Grant, LogSource, Prepared};
 use crate::{
-    credentials::{CredentialSnapshot, Credentials, ProductToken},
+    credentials::{
+        CredentialError, CredentialScope, CredentialSnapshot, Credentials, ProductToken,
+    },
     workflow::{Approval, Resolution},
 };
 use cloud_sdk::{
@@ -94,6 +96,23 @@ impl Report {
     }
 }
 
+impl LogSource<'_> {
+    pub(super) fn with_scope<T>(
+        self,
+        check: impl FnOnce(CredentialScope<'_>) -> Result<T, CredentialError>,
+    ) -> Result<T, Error> {
+        let mut host = [0; 253];
+        let dest = self.0.destination(&mut host).map_err(|_| Error::Scope)?;
+        let mut audience = [0; MAX_SCOPE_VALUE_BYTES];
+        let scope = dest
+            .authentication(&mut audience)
+            .map_err(|_| Error::Scope)?
+            .credential_scope()
+            .map_err(Error::Credential)?;
+        check(scope).map_err(Error::Credential)
+    }
+}
+
 /// One serialized nonce stream for log tail only. Does not follow rotation.
 pub struct Session<'a> {
     source: LogSource<'a>,
@@ -116,17 +135,9 @@ impl<'a> Session<'a> {
         if grant != Grant::ReadLogs {
             return Err(Error::Permission);
         }
-        let mut host = [0; 253];
-        let dest = source.0.destination(&mut host).map_err(|_| Error::Scope)?;
-        let mut audience = [0; MAX_SCOPE_VALUE_BYTES];
-        let scope = dest
-            .authentication(&mut audience)
-            .map_err(|_| Error::Scope)?
-            .credential_scope()
-            .map_err(Error::Credential)?;
         Ok(Self {
             source,
-            credential: owner.snapshot(scope, now).map_err(Error::Credential)?,
+            credential: source.with_scope(|scope| owner.snapshot(scope, now))?,
             expires: owner.lifetime().map(|t| t.expires_at()),
             highest,
             last: None,

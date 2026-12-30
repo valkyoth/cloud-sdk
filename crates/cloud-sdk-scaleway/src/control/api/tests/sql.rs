@@ -12,12 +12,17 @@ const SCALE: SqlReview<'static> = SqlReview::Scale {
     minimum: 0,
     maximum: 15,
 };
-const CREATE: SqlReview<'static> = SqlReview::Create {
-    name: "catalog",
-    minimum: 0,
-    maximum: 15,
-    source: Some(BACKUP),
-};
+fn create(version: Option<&'static str>) -> SqlReview<'static> {
+    SqlReview::Create {
+        account: project(),
+        region: Region::FrPar,
+        version,
+        name: "catalog",
+        minimum: 0,
+        maximum: 15,
+        source: Some(BACKUP),
+    }
+}
 
 fn context() -> Case<'static> {
     Case {
@@ -114,7 +119,7 @@ fn database_inventory_binds_project_filters_region_and_version() -> Result<()> {
 #[test]
 fn review_creation_scaling_restore_and_permanent_removal() -> Result<()> {
     let path = format!("{PATH}/databases/{DATABASE}");
-    let _ = approved(CREATE).exchange(
+    let _ = approved(create(Some("16"))).exchange(
         CreateDatabase::request(PROJECT,"catalog",0,15)?.with(CreateDatabase::FROM_BACKUP_ID,BACKUP)?.with(CreateDatabase::VERSION,"16")?,
         Method::Post,&format!("{PATH}/databases"),Some(&format!(r#"{{"project_id":"{PROJECT}","name":"catalog","cpu_min":0,"cpu_max":15,"from_backup_id":"{BACKUP}","version":"16"}}"#)),&db());
     let _ = approved(SCALE).exchange(
@@ -201,7 +206,7 @@ fn review_cannot_be_substituted_or_silently_discarded() -> Result<()> {
         &RestoreDatabaseFromBackup::request(DATABASE, DATABASE)?,
         ContractError::Intent,
     );
-    approved(CREATE).rejects(
+    approved(create(None)).rejects(
         &CreateDatabase::request(PROJECT, "catalog", 0, 15)?,
         ContractError::Intent,
     );
@@ -230,6 +235,44 @@ fn review_cannot_be_substituted_or_silently_discarded() -> Result<()> {
             error,
         );
     }
+    Ok(())
+}
+
+#[test]
+fn create_requires_the_reviewed_account_region_and_version() -> Result<()> {
+    let request = |project| {
+        CreateDatabase::request(project, "catalog", 0, 15)?
+            .with(CreateDatabase::FROM_BACKUP_ID, BACKUP)
+    };
+    let pinned = request(PROJECT)?.with(CreateDatabase::VERSION, "16")?;
+    let review = create(Some("16"));
+    approved(review).rejects(&request(PROJECT)?, ContractError::Intent);
+    approved(create(None)).rejects(&pinned, ContractError::Intent);
+    approved(create(Some("15"))).rejects(&pinned, ContractError::Intent);
+    let mut elsewhere = review;
+    let SqlReview::Create { region, .. } = &mut elsewhere else {
+        return Err(ContractError::Intent);
+    };
+    *region = Region::NlAms;
+    approved(elsewhere).rejects(&pinned, ContractError::Scope);
+    for (org, project) in [(ORG, DATABASE), (BACKUP, PROJECT)] {
+        let account = AccountScope::OrganizationProject {
+            organization: ok(OrganizationId::new(org)),
+            project: ok(ProjectId::new(project)),
+        };
+        Case {
+            account,
+            ..approved(review)
+        }
+        .rejects(
+            &request(project)?.with(CreateDatabase::VERSION, "16")?,
+            ContractError::Scope,
+        );
+    }
+    let _ = approved(create(None)).exchange(
+        request(PROJECT)?, Method::Post, &format!("{PATH}/databases"),
+        Some(&format!(r#"{{"project_id":"{PROJECT}","name":"catalog","cpu_min":0,"cpu_max":15,"from_backup_id":"{BACKUP}"}}"#)),
+        &db());
     Ok(())
 }
 

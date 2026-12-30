@@ -185,6 +185,24 @@ fn create_audio_transcription_sse() {
     );
 }
 
+#[test]
+fn audio_protocol_completion_does_not_guarantee_a_final_transcript() {
+    let bytes = alloc::format!("{AUDIO_ONE}{DONE}");
+    exercise_stream(
+        Request::AudioStream(&batch::audio()),
+        Fixture::new(AUDIO, bytes.as_bytes()),
+        |mode, mut events, _| {
+            let EventData::Audio(part) = data(mode, &mut events) else {
+                unreachable!()
+            };
+            assert!(part.kind.inspect(|kind| kind == "transcript.text.delta"));
+            assert!(part.text.is_none());
+            end(mode, &mut events, 1, bytes.len());
+            assert!(events.progress().full_output());
+        },
+    );
+}
+
 fn with_usage() -> Chat<'static> {
     let mut req = chat();
     req.options.stream_options = Field::Value(StreamOptions {

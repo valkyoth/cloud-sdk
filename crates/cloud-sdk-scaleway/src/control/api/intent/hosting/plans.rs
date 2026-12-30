@@ -67,7 +67,7 @@ pub(super) fn check(s: Subject<'_>, op: &str, v: &HostingReview<'_>) -> Result<(
             v.unprotected()?;
             selection(s, "domains", Some(names), domain)?;
             for name in names {
-                confirm(!is_main(v.plan()?, name)?)?;
+                require_secondary(v.plan()?, name)?;
             }
             confirm(!names.is_empty())
         }
@@ -108,6 +108,21 @@ pub(super) fn is_main(plan: &View<'_, H>, target: &str) -> Result<bool> {
         }
     }
     Ok(matches!(plan.get(H::DOMAIN)?,Presence::Value(value) if value.inspect(|v|v==target)?))
+}
+
+// A legacy prefix can veto deletion, but never proves an exact primary identity.
+pub(super) fn require_secondary(plan: &View<'_, H>, target: &str) -> Result<()> {
+    confirm(!is_main(plan, target)?)?;
+    let label = target.split('.').next().ok_or(ContractError::Value)?;
+    if let Presence::Value(old) = plan.get(H::DOMAIN)? {
+        confirm(old.inspect(|v| v != label)?)?;
+    }
+    if let Presence::Value(info) = plan.get(H::DOMAIN_INFO)?
+        && let Presence::Value(sub) = info.get(Domain::SUBDOMAIN)?
+    {
+        confirm(sub.inspect(|v| v != label)?)?;
+    }
+    Ok(())
 }
 
 pub(super) fn free_domain(value: &str) -> Result<()> {

@@ -1,39 +1,9 @@
 use super::*;
+use acl::Network;
 use model::ACLRule;
 
 type Rules<'a> = List<'a, Object<ACLRule>>;
 const MAX: usize = 256;
-
-// A rule is a network, not the host/prefix notation of a private endpoint.
-#[derive(Clone, Copy, PartialEq, Eq)]
-struct Network {
-    base: u32,
-    mask: u32,
-}
-
-impl Network {
-    fn parse(value: &str) -> Result<Self> {
-        let (ip, prefix) = value.split_once('/').ok_or(ContractError::Value)?;
-        let base = ip
-            .parse::<Ipv4Addr>()
-            .map_err(|_| ContractError::Value)?
-            .to_bits();
-        let mask = match scalar::parse_u32(prefix)? {
-            0 => 0,
-            n @ 1..=32 => u32::MAX
-                .checked_shl(32u32.saturating_sub(n))
-                .ok_or(ContractError::Value)?,
-            _ => return Err(ContractError::Value),
-        };
-        if base & mask != base {
-            return Err(ContractError::Value);
-        }
-        Ok(Self { base, mask })
-    }
-    fn contains(self, other: Self) -> bool {
-        self.mask <= other.mask && other.base & self.mask == self.base
-    }
-}
 
 fn spec(part: &Part<'_>) -> Result<Network> {
     let fields = object(part)?;
@@ -43,7 +13,7 @@ fn spec(part: &Part<'_>) -> Result<Network> {
             return Err(ContractError::Value);
         }
     }
-    Network::parse(required(fields, "ip_cidr")?)
+    Network::ipv4(required(fields, "ip_cidr")?)
 }
 
 fn proposed(s: Subject<'_>) -> Result<&[Part<'_>]> {
@@ -61,12 +31,12 @@ fn proposed(s: Subject<'_>) -> Result<&[Part<'_>]> {
 }
 
 pub(super) fn order(s: Subject<'_>, evidence: &RedisReview<'_>, public: bool) -> Result<()> {
-    let rules = if s.get("acl_rules").is_some() {
-        proposed(s)?
-    } else {
-        &[]
-    };
-    if public && rules.is_empty() || rules.iter().any(|r| spec(r).is_ok_and(|n| n.mask == 0)) {
+    let rules = s
+        .get("acl_rules")
+        .map(array)
+        .transpose()?
+        .unwrap_or_default();
+    if public && rules.is_empty() || acl::covers_all(rules.iter().map(spec))? {
         evidence.require(Effect::WidenAcl)?;
     }
     Ok(())
@@ -75,7 +45,7 @@ pub(super) fn order(s: Subject<'_>, evidence: &RedisReview<'_>, public: bool) ->
 fn existing(rule: &View<'_, ACLRule>) -> Result<Network> {
     rule.get(ACLRule::IP_CIDR)?
         .required()?
-        .inspect(Network::parse)?
+        .inspect(Network::ipv4)?
 }
 
 // Exposing a private cluster can activate dormant ACLs without an ACL request.
@@ -86,13 +56,8 @@ pub(super) fn exposure(old: &View<'_, Cluster>, evidence: &RedisReview<'_>) -> R
     let Presence::Value(list) = old.get(Cluster::ACL_RULES)? else {
         return evidence.require(Effect::WidenAcl);
     };
-    if list.is_empty() {
+    if list.is_empty() || acl::covers_all(list.iter().map(|rule| existing(&rule?)))? {
         return evidence.require(Effect::WidenAcl);
-    }
-    for rule in list.iter() {
-        if existing(&rule?)?.mask == 0 {
-            return evidence.require(Effect::WidenAcl);
-        }
     }
     Ok(())
 }
@@ -159,7 +124,7 @@ pub(super) fn request(
 
 fn rule(value: &Value) -> Result<()> {
     value.required("id")?;
-    value.required("ip_cidr")?.with_text(Network::parse)??;
+    value.required("ip_cidr")?.with_text(Network::ipv4)??;
     if let Some(desc) = optional(value, "description")? {
         desc.with_text(|v| {
             if v.contains(char::is_control) || v.len() > 1024 {

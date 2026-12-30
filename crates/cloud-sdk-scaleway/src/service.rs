@@ -15,7 +15,7 @@ macro_rules! services {
             }
         )+
 
-        /// Protocol identities used to separate credential audiences.
+        /// Protocol markers. A service ID alone does not distinguish credential audiences.
         pub const SERVICES: &[ServiceId] = &[$($service::ID),+];
     };
 }
@@ -25,7 +25,7 @@ services! {
     ObjectStorage => "s3",
     Queues => "sqs",
     Topics => "sns",
-    Registry => "distribution",
+    Registry => "registry",
     Cockpit => "cockpit",
-    Generative => "generative",
+    Generative => "generative-apis",
 }

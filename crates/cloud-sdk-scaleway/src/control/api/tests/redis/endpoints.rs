@@ -267,6 +267,31 @@ fn endpoint_response_must_retain_target_and_match_the_reviewed_addresses() -> Re
 }
 
 #[test]
+fn public_attachment_checks_combined_dormant_acl_coverage() -> Result<()> {
+    let rules = format!(
+        "{},{}",
+        acl().replace("192.0.2.0/24", "0.0.0.0/1"),
+        acl()
+            .replace(ACL, OTHER)
+            .replace("192.0.2.0/24", "128.0.0.0/1")
+    );
+    let existing = cluster()
+        .replace(&public(), &private(ENDPOINT, "static"))
+        .replace(&acl(), &rules);
+    let old = read(&existing)?;
+    let spec = EndpointSpecPublicNetworkSpec::object()?;
+    let request = UpdateEndpoint::request(ENDPOINT)?.with(UpdateEndpoint::PUBLIC_NETWORK, &spec)?;
+    let review = RedisReview::for_cluster::<UpdateEndpoint>(&old);
+    approved(&review.effects(&[PublicEndpoint])).rejects(&request, ContractError::Intent);
+    let both = review.effects(&[PublicEndpoint, WidenAcl]);
+    let case = approved(&both);
+    let _ = case
+        .client::<UpdateEndpoint>(&[])
+        .prepare(&request, case.intent)?;
+    Ok(())
+}
+
+#[test]
 fn public_attachment_checks_preexisting_tls_and_acl_and_cannot_piggyback_on_patch() -> Result<()> {
     let existing = cluster()
         .replace(&public(), &private(ENDPOINT, "static"))

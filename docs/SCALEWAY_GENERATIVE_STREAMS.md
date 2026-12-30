@@ -93,8 +93,9 @@ let progress = events.progress();
 Use `open_blocking` and `next_blocking` without `await` for a raw blocking
 client. Use `open_local` and `next_local` for a local executor. Each open
 consumes one C13 `Approval::BillableMutation` attempt and one exchange, and
-checks the admitted head and C12 quota before returning any source. Opening
-does **not** read event data. The error handshake needs
+checks the head and observes C12 quota before returning any source. A quota
+observation error stops the gate for future calls but does not discard an
+admitted stream. Opening does **not** read event data. The error handshake needs
 `min(4096, limits.response)` body bytes. Successful HTTP 200 carries no
 buffered body; `Delivery::Checked` is only delivery of the response head.
 
@@ -124,11 +125,17 @@ retains a single deadline including backpressure.
   chunk is checked once, not added repeatedly. Responses use the documented
   `id`, `model` and `output` records, not arbitrary event envelopes. Once
   the response is marked in progress, an item finishing on its own does
-  not finish the response. Usage alone does not finish an open item.
-  Transcription accepts `transcript.text.delta` and `transcript.text.done`
-  with protected text and optional token probabilities. Unknown event
-  shapes are not considered successful. Review and validate assembled tool
-  arguments independently before any action.
+  not finish the response. Each `in_progress` item needs a `completed`
+  item with the same nonempty ID. Neither usage nor response completion
+  closes an item. Up to 128 distinct IDs can be open at once. An in-progress
+  item without a usable ID cannot be matched and prevents completion.
+  Review and validate assembled tool arguments independently before any action.
+- Transcription accepts `transcript.text.delta` and `transcript.text.done`
+  with protected text and optional token probabilities. The SDK does not
+  require `transcript.text.done`: deltas followed by `[DONE]` and clean EOF
+  can yield `full_output() == true` without a final transcript. If you need
+  final text, require an `EventData::Audio` event with kind
+  `transcript.text.done` and a populated `text` field as well as clean completion.
 - After `Err`, inspect `events.progress()` for admitted events, bytes read
   (including a chunk that exceeded the stream limit) and optional usage.
   Missing usage is unknown, not zero. Dropping a polled read

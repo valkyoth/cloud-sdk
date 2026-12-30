@@ -32,14 +32,16 @@ class SelectionTests(unittest.TestCase):
         draft = "| [Scaleway](url) | `1.2.0` review candidate | date |"
         ready = "| [Scaleway](url) | \u2705 Ready to use | date |"
         provider = "This crate is not yet published."
-        selection.check_readmes("candidate", draft, draft, provider)
+        selection.check_readmes("candidate", ready, ready, provider)
         selection.check_readmes("public", ready, ready, "Scaleway")
         for stage, root, core, text in (
-            ("public", draft, draft, provider), ("candidate", ready, ready, provider),
-            ("candidate", draft, draft, "Available"), ("public", ready, draft, "Scaleway"),
-            ("candidate", draft, draft, provider + " Use the `scaleway` branch."),
-            ("candidate", draft, draft, provider + " /blob/scaleway/docs/"),
-            ("candidate", draft + "\n/tree/scaleway/", draft + "\n/tree/scaleway/", provider),
+            ("public", draft, draft, "Scaleway"), ("candidate", draft, draft, provider),
+            ("candidate", "", "", provider), ("candidate", ready, draft, provider),
+            ("candidate", ready + "\n" + ready, ready + "\n" + ready, provider),
+            ("candidate", ready, ready, "Available"), ("public", ready, draft, "Scaleway"),
+            ("candidate", ready, ready, provider + " Use the `scaleway` branch."),
+            ("candidate", ready, ready, provider + " /blob/scaleway/docs/"),
+            ("candidate", ready + "\n/tree/scaleway/", ready + "\n/tree/scaleway/", provider),
             ("public", ready, ready, provider), ("public", ready, ready, "After publication"),
             ("public", ready, ready, "/blob/scaleway/docs/"), ("public", ready, ready, "/tree/scaleway/"),
             ("public", ready + "\n" + ready, ready + "\n" + ready, "Scaleway"),

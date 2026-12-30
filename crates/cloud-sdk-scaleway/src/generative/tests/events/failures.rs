@@ -100,6 +100,82 @@ fn response_progress_survives_chunks_without_a_response_status() {
 }
 
 #[test]
+fn response_completion_requires_each_open_id_to_finish() {
+    use serde_json::json;
+    let start = json!({"type":"reasoning","id":"a","status":"in_progress"});
+    let other = json!({"type":"reasoning","id":"b","status":"in_progress"});
+    let finish = json!({"type":"reasoning","id":"a","status":"completed"});
+    let finish_other = json!({"type":"reasoning","id":"b","status":"completed"});
+    let anonymous = json!({"type":"message","status":"in_progress",
+        "content":[{"type":"output_text","text":"private-text"}]});
+    let frame = |output: serde_json::Value, status: Option<&str>| {
+        let chunk = json!({"id":"r","model":LANGUAGE.id,"output":output,"status":status});
+        alloc::format!("data: {chunk}\n\n")
+    };
+    let request = responses();
+    let stream = Request::ResponseStream(&request);
+    for (first, last, status) in [
+        (json!([start]), json!([finish_other]), None),
+        (json!([start, other]), json!([finish_other]), None),
+        (json!([start]), json!([]), Some("completed")),
+        (json!([anonymous]), json!([finish]), Some("completed")),
+        (
+            json!([anonymous]),
+            json!([{"type":"message","status":"completed"}]),
+            None,
+        ),
+    ] {
+        let bytes = alloc::format!("{}{}{DONE}", frame(first, None), frame(last, status));
+        fails(
+            stream,
+            Fixture::new(RESPONSES, bytes.as_bytes()),
+            Error::Incomplete,
+            2,
+        );
+    }
+
+    let bytes = alloc::format!(
+        "{}{}{}{DONE}",
+        frame(json!([start, other]), None),
+        frame(json!([start, finish_other]), None),
+        frame(json!([finish]), Some("completed")),
+    );
+    exercise_stream(
+        stream,
+        Fixture::new(RESPONSES, bytes.as_bytes()),
+        |mode, mut events, _| {
+            for _ in 0..3 {
+                assert!(matches!(data(mode, &mut events), EventData::Response(_)));
+            }
+            end(mode, &mut events, 3, bytes.len());
+            assert!(events.progress().full_output());
+        },
+    );
+}
+
+#[test]
+fn response_open_item_storage_is_bounded() {
+    let mut protocol = ok(reply::Protocol::new(Request::ResponseStream(&responses())));
+    let mut progress = reply::StreamProgress::new();
+    for id in 0..=128 {
+        let data = alloc::format!(
+            r#"{{"id":"r","model":"gpt-oss-120b","output":[{{"type":"reasoning","id":"{id}","status":"in_progress"}}]}}"#
+        );
+        let frame = sse::Event {
+            event: "message",
+            data: &data,
+            last_event_id: "",
+        };
+        let result = protocol.decode(frame, FRAMING.max_event_bytes, &mut progress);
+        if id == 128 {
+            assert!(matches!(result, Err(Error::Limit)));
+        } else {
+            assert!(ok(result).is_some());
+        }
+    }
+}
+
+#[test]
 fn accounting_alone_cannot_finish_an_output_item() {
     let bytes = concat!(
         "data: {\"id\":\"r\",\"model\":\"gpt-oss-120b\",\"output\":[{\"type\":\"reasoning\",\"id\":\"i\",\"status\":\"in_progress\"}]}\n\n",

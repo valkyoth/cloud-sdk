@@ -1,4 +1,4 @@
-"""Bounded retries and index checks for updates to existing crates.io crates."""
+"""Bounded retries, publication pacing and index checks for crates.io."""
 
 import json
 import math
@@ -19,8 +19,10 @@ class NoRedirect(HTTPRedirectHandler):
 open_index = build_opener(NoRedirect()).open
 
 
-MIN_UPLOAD_RETRY = 120  # Only after an explicit upload rate limit.
-MAX_REGISTRY_WAIT = 600  # Per index confirmation or upload retry sequence.
+UPDATE_INTERVAL = 120
+INITIAL_INTERVAL = 660
+MAX_REGISTRY_WAIT = 600  # Per index confirmation or update retry sequence.
+MAX_INITIAL_WAIT = 3600  # Allow three first-publication backoffs.
 MAX_INDEX_BYTES = 8 * 1024 * 1024
 MAX_RECORD_BYTES = 256 * 1024  # Excludes the JSON-lines LF separator.
 
@@ -32,6 +34,23 @@ def delay(seconds, reason):
     if seconds > 0:
         print(f"{reason}: waiting {seconds}s", flush=True)
         time.sleep(seconds)
+
+
+class PublicationPace:
+    """Space uploads in releases that introduce new package names."""
+
+    def __init__(self):
+        self.next_upload = self.next_initial = time.monotonic()
+
+    def recorded(self, initial):
+        now = time.monotonic()
+        self.next_upload = now + UPDATE_INTERVAL
+        if initial:
+            self.next_initial = now + INITIAL_INTERVAL
+
+    def wait(self, initial):
+        deadline = max(self.next_upload, self.next_initial) if initial else self.next_upload
+        delay(deadline - time.monotonic(), "Publication pacing")
 
 
 def retry_delay(hint, minimum):
@@ -125,8 +144,9 @@ def wait_index(name, version, expected_checksum):
     raise RuntimeError(f"{name} {version} not yet visible; verify the upload before resuming")
 
 
-def upload(command, root, name, version, expected_checksum, *, verify_state):
-    deadline = time.monotonic() + MAX_REGISTRY_WAIT
+def upload(command, root, name, version, expected_checksum, *, verify_state, initial=False):
+    minimum = INITIAL_INTERVAL if initial else UPDATE_INTERVAL
+    deadline = time.monotonic() + (MAX_INITIAL_WAIT if initial else MAX_REGISTRY_WAIT)
     for attempt in range(4):
         remaining(deadline)
         verify_state()
@@ -144,6 +164,6 @@ def upload(command, root, name, version, expected_checksum, *, verify_state):
         header = re.search(r"(?im)^\s*retry-after:[ \t]*([^\r\n]+)", err)
         body = re.search(r'(?i)try again after ([A-Za-z]{3}, [^"\n]+? GMT)', err)
         hint = header or body
-        retry_wait(deadline, retry_delay(hint[1] if hint else None, MIN_UPLOAD_RETRY), f"{name}: upload limited")
+        retry_wait(deadline, retry_delay(hint[1] if hint else None, minimum), f"{name}: upload limited")
         if indexed(name, version, expected_checksum, deadline):
             raise RuntimeError(f"{name} {version} is already visible; verify before resuming")

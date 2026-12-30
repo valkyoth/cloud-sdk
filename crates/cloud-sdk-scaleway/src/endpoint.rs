@@ -28,11 +28,12 @@
 //! # }
 //! ```
 
+use crate::service;
 use cloud_sdk::transport::{
     AcknowledgedCustomEndpoint, BoundTransport, EndpointIdentity, EndpointPolicy, EndpointScheme,
     RegionEndpoint,
 };
-use cloud_sdk::{ServiceId, service_id};
+use cloud_sdk::{ServiceId, ServiceMarker};
 
 use crate::identity::{AccountScope, Locality, Partition, Region, ResourceId, ResourceName};
 
@@ -229,12 +230,12 @@ impl<'a> Destination<'a> {
     pub const fn service(self) -> ServiceId {
         match self.route {
             Route::Control(route) => route.service(),
-            Route::S3(..) => service_id!("s3"),
-            Route::Sqs(_) => service_id!("sqs"),
-            Route::Sns(_) => service_id!("sns"),
-            Route::Registry(..) => service_id!("registry"),
-            Route::Cockpit(..) => service_id!("cockpit"),
-            Route::Generative(_) => service_id!("generative-apis"),
+            Route::S3(..) => service::ObjectStorage::ID,
+            Route::Sqs(_) => service::Queues::ID,
+            Route::Sns(_) => service::Topics::ID,
+            Route::Registry(..) => service::Registry::ID,
+            Route::Cockpit(..) => service::Cockpit::ID,
+            Route::Generative(_) => service::Generative::ID,
         }
     }
 

@@ -78,7 +78,6 @@ fn delivery(data: &[u8]) -> bool {
     };
     assert!(items.len() <= 2);
     for (i, item) in items.iter().enumerate() {
-        assert!(item.body.with_text(|s| !s.is_empty()));
         assert_eq!(format!("{:?}", item.receipt), "Receipt([redacted])");
         assert!(!format!("{item:?}").contains("scw-marker"));
         assert!(
@@ -90,6 +89,10 @@ fn delivery(data: &[u8]) -> bool {
                 .receipt
                 .with_handle(|a| item.receipt.with_handle(|b| a != b))
         }));
+        let Ok(item) = &item.message else {
+            continue;
+        };
+        assert!(item.body.with_text(|s| !s.is_empty()));
         assert_eq!(item.body_md5.as_hex().len(), 32);
         assert!(item.attributes.len() <= 10);
         for attr in &item.attributes {
@@ -98,7 +101,8 @@ fn delivery(data: &[u8]) -> bool {
             }
         }
     }
-    true
+    // A recoverable receipt does not mean the payload passed validation.
+    items.iter().all(|delivery| delivery.message.is_ok())
 }
 
 fn subscriptions(data: &[u8]) -> bool {

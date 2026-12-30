@@ -85,7 +85,9 @@ cleanup, panel login, email retrieval, redirects or credential forwarding.
   UpdateHostingFreeDomain replaces the free name. DeleteHostingDomains
   destroys the selected additional domains **and** dependent DNS, FTP and
   mail services. Confirm all dependencies first; the main domain is not
-  eligible for that operation.
+  eligible for that operation. If the service supplies only a free prefix,
+  a matching first label blocks domain and website deletion. A prefix match
+  alone never authorizes resetting or deleting the hosting plan.
 - ResetHosting wipes files, email and databases and reprovisions the plan.
   DeleteHosting is billable and destructive. In the pinned contract deletion
   is deferred until month end. Do not equate `deleting` with removal.

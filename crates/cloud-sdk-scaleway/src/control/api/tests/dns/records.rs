@@ -45,6 +45,36 @@ fn active_records_filters_and_clear_are_separate_exchanges() -> Result<()> {
 }
 
 #[test]
+fn record_targets_preserve_case_and_underscores_without_relaxing_owners() -> Result<()> {
+    let request =
+        || z::ListDNSZoneRecords::request(NAME, "www")?.with(z::ListDNSZoneRecords::TYPE_, "CNAME");
+    let query = request()?;
+    let proof = review(&query, DnsChange::Inspect).evidence(zone_state());
+    let record = RECORD.replace("\"A\"", "\"CNAME\"");
+    let answer = |target| page("records", &record.replace("192.0.2.1", target));
+    let _ = run(
+        &proof,
+        request()?,
+        Method::Get,
+        &format!("dns-zones/{NAME}/records?name=www&type=CNAME"),
+        None,
+        &answer("_Token._domainkey.Example.TEST."),
+    );
+    for bad in [
+        "-host.test",
+        "abc..test",
+        "bad name",
+        "*.test",
+        "bad/test",
+        "abc..",
+    ] {
+        delivery::rejected(&query, &proof, &answer(bad))?;
+    }
+    delivery::rejected(&query, &proof, &answer("valid.test").replace("www", "WWW"))?;
+    Ok(())
+}
+
+#[test]
 fn ordered_bulk_clear_add_set_and_delete_with_both_selectors() -> Result<()> {
     let wipe = Clear::object()?;
     let clear = Change::object()?.with(Change::CLEAR, &wipe)?;
@@ -123,6 +153,7 @@ fn supported_record_data_and_cname_exclusivity() -> Result<()> {
         ("A", "192.0.2.1"),
         ("AAAA", "2001:db8::1"),
         ("CNAME", "www.example.test."),
+        ("CNAME", "_AbC.acm-validations.AWS."),
         ("CAA", "0 issue ca.example.test"),
         ("DNAME", "alias.example.test."),
         ("HTTPS", "1 . alpn=h2"),

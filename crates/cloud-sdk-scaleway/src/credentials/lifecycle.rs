@@ -217,6 +217,16 @@ impl<M: CredentialMaterial> CredentialSnapshot<'_, M> {
         Ok(())
     }
 
+    /// Validate an established stream without claiming another dispatch.
+    #[cfg(feature = "cockpit")]
+    pub(crate) fn recheck(
+        &self,
+        scope: CredentialScope<'_>,
+        now: CredentialTimestamp,
+    ) -> Result<(), CredentialError> {
+        self.generation.validate(scope, now)
+    }
+
     /// Rechecks the actual prepared scope, generation and time, then claims
     /// exclusive admission. Hold the returned guard through classification,
     /// including across suspension in an async client.

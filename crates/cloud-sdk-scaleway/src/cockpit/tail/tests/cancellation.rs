@@ -86,6 +86,31 @@ fn abandoned_or_cooperatively_cancelled_handshake_and_read() {
 }
 
 #[test]
+fn pending_stream_survives_another_dispatch_until_rejection() {
+    let mut host = [0; 253];
+    let mut audience = [0; 256];
+    let owner = owner(&mut host, &mut audience);
+    let mut session = session(&owner);
+    let mut scratch = [6; 2048];
+    let mut storage = [7; 512];
+    let mock = Mock::new(&[Step::Pending]);
+    let mut cx = Context::from_waker(Waker::noop());
+    let approved = permit(&mut session, &mut storage);
+    let mut future = pin!(approved.execute_async(&mock, now, &mut scratch, visit));
+    assert_eq!(future.as_mut().poll(&mut cx), Poll::Pending);
+
+    let other = ok(owner.snapshot(owner.scope(), now().monotonic));
+    let dispatch = ok(other.reserve_dispatch(owner.scope(), now().monotonic));
+    assert_eq!(future.as_mut().poll(&mut cx), Poll::Pending);
+    ok(dispatch.reject());
+    assert!(matches!(
+        future.as_mut().poll(&mut cx),
+        Poll::Ready(Err(Error::Credential(_)))
+    ));
+    mock.counts(1, 1, 1, 1);
+}
+
+#[test]
 fn pending_stream_stops_on_either_deadline_rollback_or_revocation() {
     for case in 0..6 {
         let mut host = [0; 253];

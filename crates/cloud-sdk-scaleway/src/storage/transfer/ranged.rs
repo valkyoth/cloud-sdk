@@ -5,8 +5,8 @@ use crate::storage::{
 };
 use cloud_sdk::transport::{
     AsyncAuthorizedRawHttpExecutor, AsyncStreamSink, BlockingAuthorizedRawHttpExecutor,
-    BlockingStreamSink, LocalAsyncStreamSink, LocalAuthorizedRawHttpExecutor, StreamAttempt,
-    StreamCompletion, StreamOutcome, StreamPartialState,
+    BlockingStreamSink, DeliveryClassified, LocalAsyncStreamSink, LocalAuthorizedRawHttpExecutor,
+    StreamAttempt, StreamCompletion, StreamOutcome, StreamPartialState,
 };
 use cloud_sdk_sanitization::SecretBuffer;
 use sha2::{Digest, Sha256};
@@ -128,7 +128,7 @@ impl RangedDownload<'_> {
     /// visible until all responses and the independent final checksum pass.
     pub fn download_blocking(
         self,
-        executor: &(impl BlockingAuthorizedRawHttpExecutor + ?Sized),
+        executor: &(impl BlockingAuthorizedRawHttpExecutor<Error: DeliveryClassified> + ?Sized),
         credential: SigningSnapshot<'_>,
         mut authorize: impl FnMut(Range) -> Result<Budget>,
         sink: &mut impl BlockingStreamSink,
@@ -152,7 +152,7 @@ impl RangedDownload<'_> {
     /// Send-async bounded range download with cancellation rollback.
     pub fn download_async(
         self,
-        executor: &(impl AsyncAuthorizedRawHttpExecutor + Sync + ?Sized),
+        executor: &(impl AsyncAuthorizedRawHttpExecutor<Error: DeliveryClassified> + Sync + ?Sized),
         credential: SigningSnapshot<'_>,
         mut authorize: impl FnMut(Range) -> Result<Budget> + Send,
         sink: &mut (impl AsyncStreamSink + Send),
@@ -179,7 +179,7 @@ impl RangedDownload<'_> {
     /// Local-async equivalent for single-threaded transports and sinks.
     pub fn download_local_async(
         self,
-        executor: &(impl LocalAuthorizedRawHttpExecutor + ?Sized),
+        executor: &(impl LocalAuthorizedRawHttpExecutor<Error: DeliveryClassified> + ?Sized),
         credential: SigningSnapshot<'_>,
         mut authorize: impl FnMut(Range) -> Result<Budget>,
         sink: &mut impl LocalAsyncStreamSink,

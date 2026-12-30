@@ -12,6 +12,8 @@ use core::fmt;
 mod decode;
 pub use decode::decode;
 
+pub(crate) const MAX_JSON_VALUES: usize = 32_768;
+
 /// JSON kind without numeric/string coercions.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Kind {

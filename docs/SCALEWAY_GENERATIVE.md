@@ -140,9 +140,13 @@ unknown delivery also closes it. A completed HTTP exchange does not imply
 successful decoding or authorize another billable attempt.
 
 C12 gates every call and observes retained request/token quota triplets and
-Retry-After on both successes and admitted errors. A malformed observation
-stops that gate. Throttling never schedules work itself. Status and delivery
-phase are available on `Failure`. Do not infer permission from a cooldown.
+Retry-After on both successes and admitted errors. Malformed quota metadata
+or an exceeded schedule budget stops the gate without discarding a checked
+reply. Keep the result, especially a new batch ID. Separately call
+`gate.check(prepared.rate_scope(), clock.monotonic())` to see the stored
+error or current cooldown. A stopped gate blocks the next dispatch.
+Status and delivery phase are available on `Failure`. No gate decision
+authorizes replay.
 
 ## JSON operations
 
@@ -169,13 +173,19 @@ phase are available on `Failure`. Do not infer permission from a cooldown.
   Only declared function tools are selectable. Strict function validation and
   parallel-call settings may be ignored remotely. Validate output before use.
 - Schema fragments accept only bounded JSON objects. Prior function
-  arguments are JSON strings containing such objects. The SDK never invokes
-  functions, executes code or retrieves media. HTTPS references and data
-  images go to the model as supplied; obtain permission to disclose them.
+  arguments are JSON strings containing such objects. For chat choices with
+  `FinishReason::Length`, the SDK checks tool names but preserves argument
+  strings as **unvalidated, potentially truncated text**. Do not execute
+  these calls. The SDK never invokes functions, executes code or retrieves
+  media. HTTPS references and data images go to the model as supplied;
+  obtain permission to disclose them.
 - Embeddings support scalar or multiple input strings (2048 maximum),
   JSON numbers or standard Base64 little-endian float32 vectors. Checked
   dimensions are bounded by C11 (8192 coordinates); reduced dimensions
-  require the reviewed model capability. Rerank accepts at most 1000 strings.
+  require the reviewed model capability. For default or explicit float output,
+  preparation requires `(dimensions + 4) * input_count + 16 <= 32768` to
+  fit the JSON value budget. Base64 uses one string per vector. Both formats
+  still need a sufficient response byte budget. Rerank accepts at most 1000 strings.
   Invalid or duplicate indices, model substitutions, non-finite numbers and
   inconsistent usage totals fail closed.
 - The [C11 JSON decoder](SCALEWAY_WIRE.md) limits structure and text in

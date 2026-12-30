@@ -144,7 +144,9 @@ impl<'a> BodyFields<'a> {
             }
             _ if field.ends_with("_id") => id(value),
             "name" | "commercial_type" | "server_type" | "image" | "image_label" => name(value),
-            "ip_range" | "source_ip_range" | "destination_ip_range" => network::cidr(value),
+            "ip_range" | "source_ip_range" | "destination_ip_range" => {
+                acl::Network::parse(value).map(|_| ())
+            }
             "export_uri" if !value.is_empty() => Err(ContractError::Value),
             _ if value.starts_with("unknown_")
                 && self.0.iter().any(|pair| {

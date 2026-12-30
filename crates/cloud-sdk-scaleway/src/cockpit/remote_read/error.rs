@@ -39,7 +39,7 @@ pub enum Error {
     /// Invalid or non-minimal raw Snappy block length.
     BlockLength,
     /// Raw Snappy block failed structural validation or compression.
-    Snappy(pacn::snappy::SnappyError),
+    Snappy,
     /// Invalid protobuf envelope, key, cardinality of singular fields or scalar.
     Protobuf,
     /// Unreviewed protobuf field (including histograms or exemplars).

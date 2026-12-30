@@ -1,6 +1,7 @@
 use super::*;
 use cloud_sdk::transport::{
-    AsyncStreamSource, PreparedTransfer, StreamFraming, StreamKind, StreamRead, StreamReplayability,
+    AsyncStreamSource, MAX_RESPONSE_CHUNKS, PreparedTransfer, StreamFraming, StreamKind,
+    StreamRead, StreamReplayability,
 };
 use tokio::time::{Instant, timeout_at};
 
@@ -15,6 +16,7 @@ pub struct StreamingResponse {
     maximum: u64,
     observed: u64,
     frames: usize,
+    max_frames: usize,
     length: Option<u64>,
     ended: bool,
 }
@@ -81,7 +83,7 @@ impl StreamingResponse {
                     self.frames = self
                         .frames
                         .checked_add(1)
-                        .filter(|v| *v <= cloud_sdk::transport::MAX_RESPONSE_CHUNKS)
+                        .filter(|v| *v <= self.max_frames)
                         .ok_or_else(|| {
                             TransportFailure::response_started(
                                 RawHttpError::ResponseChunkLimitExceeded,
@@ -148,7 +150,8 @@ impl RawHyperClient {
             http::header::ACCEPT_ENCODING,
             HeaderValue::from_static("identity"),
         );
-        self.open_body(request, maximum, None, deadline).await
+        self.open_body(request, maximum, MAX_RESPONSE_CHUNKS, None, deadline)
+            .await
     }
 
     pub(crate) async fn open_prepared(
@@ -162,9 +165,13 @@ impl RawHyperClient {
             .map_err(TransportFailure::not_sent)?;
         let deadline = self.stream_deadline()?;
         let request = self.prepare_transfer(transfer.request(), transfer.authorization())?;
+        let limits = transfer.policy().limits();
+        let max_frames = usize::try_from(limits.max_observations())
+            .map_err(|_| TransportFailure::not_sent(RawHttpError::RequestBuildFailed))?;
         self.open_body(
             request,
-            transfer.policy().limits().max_bytes(),
+            limits.max_bytes(),
+            max_frames,
             Some(transfer.policy().framing()),
             deadline,
         )
@@ -181,6 +188,7 @@ impl RawHyperClient {
         &self,
         request: http::Request<RequestBody>,
         maximum: u64,
+        max_frames: usize,
         framing: Option<StreamFraming>,
         deadline: Instant,
     ) -> Result<StreamingResponse, RawTransportFailure> {
@@ -218,7 +226,7 @@ impl RawHyperClient {
             }
         }
         Ok(StreamingResponse::from_head(
-            response, deadline, maximum, length,
+            response, deadline, maximum, max_frames, length,
         ))
     }
 
@@ -278,6 +286,7 @@ impl StreamingResponse {
         response: http::Response<Incoming>,
         deadline: Instant,
         maximum: u64,
+        max_frames: usize,
         length: Option<u64>,
     ) -> Self {
         Self {
@@ -287,6 +296,7 @@ impl StreamingResponse {
             maximum,
             observed: 0,
             frames: 0,
+            max_frames,
             length,
             ended: false,
         }

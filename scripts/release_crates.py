@@ -289,7 +289,15 @@ def publish_sequence(args, steps, plan, expected_head, *, prior=()) -> None:
     def verify_state():
         verify_release_state(ROOT, args.version, expected_head, dry_run=args.dry_run)
 
-    for package in (*prior, *steps):
+    packages = (*prior, *steps)
+    new_names = {name for name in packages if plan["crates"][name].get("previous_version") == "none"}
+    pace = transport.PublicationPace() if new_names and not args.dry_run else None
+    # Sparse index records have no timestamp. On resume, conservatively count
+    # from startup, crediting time spent verifying the already uploaded packages.
+    if pace and prior:
+        pace.recorded(bool(new_names.intersection(prior)))
+    for package in packages:
+        initial = package in new_names
         command = publish_command(package)
         version = plan["crates"][package]["version"]
         verify_state()
@@ -303,11 +311,16 @@ def publish_sequence(args, steps, plan, expected_head, *, prior=()) -> None:
             run(command + ["--dry-run"], dry_run=False)
         checksum = package_checksum(package, version)
         if package not in prior:
+            if pace:
+                pace.wait(initial)
             print(f"+ {' '.join(command)}", flush=True)
-            transport.upload(command, ROOT, package, version, checksum, verify_state=verify_state)
+            transport.upload(command, ROOT, package, version, checksum,
+                             verify_state=verify_state, initial=initial)
+            if pace:
+                pace.recorded(initial)
         transport.wait_index(package, version, checksum)
         print(f"Verified {package} {version} in the crates.io index.", flush=True)
-        if plan["crates"][package].get("previous_version") == "none":
+        if initial:
             verify_state()
             run(["scripts/check_release_governance.py", "--verify-owner", package], dry_run=False)
 

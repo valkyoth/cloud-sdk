@@ -30,7 +30,7 @@ impl<S: BlockingStreamSource> BlockingStreamSource for Source<'_, S> {
 }
 
 // Keep the caller's source outside Tokio: it may itself be a live blocking
-// response with a private runtime. Drive HTTP when the queue needs capacity.
+// response with a private runtime. Drive HTTP on backpressure and at commit.
 struct Sink<'a, F> {
     runtime: &'a Runtime,
     exchange: Exchange<'a, F>,
@@ -65,9 +65,15 @@ impl<F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Blocki
     }
 
     fn commit(&mut self) -> Result<(), Self::Error> {
-        self.runtime
-            .block_on(self.inner.commit())
-            .map_err(|error| self.exchange.failure(error))
+        let exchange = &mut self.exchange;
+        let mut commit = core::pin::pin!(self.inner.commit());
+        self.runtime.block_on(poll_fn(|cx| {
+            exchange.check_before_resume(cx)?;
+            commit
+                .as_mut()
+                .poll(cx)
+                .map_err(|error| exchange.failure(error))
+        }))
     }
 
     fn abort(&mut self, partial: StreamPartialState) {

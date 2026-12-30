@@ -3,17 +3,27 @@
 use super::*;
 use core::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 
-fn labels(text: &str, record: bool) -> Result<()> {
+enum Name {
+    Domain,
+    Owner,
+    Target,
+}
+
+fn labels(text: &str, kind: Name) -> Result<()> {
     nonempty(text.len(), 253)?;
     for (i, label) in text.split('.').enumerate() {
-        if record && i == 0 && label == "*" {
+        if matches!(kind, Name::Owner) && i == 0 && label == "*" {
             continue;
         }
         if !(1..=63).contains(&label.len())
             || label.starts_with('-')
             || label.ends_with('-')
             || !label.bytes().all(|c| {
-                c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-' || record && c == b'_'
+                c.is_ascii_lowercase()
+                    || c.is_ascii_digit()
+                    || c == b'-'
+                    || !matches!(kind, Name::Domain) && c == b'_'
+                    || matches!(kind, Name::Target) && c.is_ascii_uppercase()
             })
         {
             return Err(ContractError::Value);
@@ -22,8 +32,25 @@ fn labels(text: &str, record: bool) -> Result<()> {
     Ok(())
 }
 
+pub(super) fn target(text: &str) -> Result<()> {
+    if text == "." {
+        return Ok(());
+    }
+    let name = text.strip_suffix('.').unwrap_or(text);
+    labels(name, Name::Target)?;
+    if name.contains('.')
+        && name
+            .rsplit('.')
+            .next()
+            .is_none_or(|t| !t.bytes().any(|b| b.is_ascii_alphabetic()))
+    {
+        return Err(ContractError::Value);
+    }
+    Ok(())
+}
+
 pub(super) fn domain(text: &str) -> Result<()> {
-    labels(text, false)?;
+    labels(text, Name::Domain)?;
     if !text.contains('.')
         || text
             .rsplit('.')
@@ -39,12 +66,12 @@ pub(super) fn search(text: &str) -> Result<()> {
     if text.contains('.') {
         domain(text)
     } else {
-        labels(text, false)
+        labels(text, Name::Domain)
     }
 }
 
 pub(super) fn tld(text: &str) -> Result<()> {
-    labels(text, false)?;
+    labels(text, Name::Domain)?;
     if !text.bytes().any(|c| c.is_ascii_lowercase()) {
         return Err(ContractError::Value);
     }
@@ -68,7 +95,7 @@ pub(super) fn certificate(text: &str) -> Result<()> {
 pub(super) fn zone(domain_name: &str, sub: &str) -> Result<()> {
     domain(domain_name)?;
     if !sub.is_empty() {
-        labels(sub, false)?;
+        labels(sub, Name::Domain)?;
         limit(
             sub.len()
                 .saturating_add(domain_name.len())
@@ -83,7 +110,7 @@ pub(super) fn relative(text: &str, zone: &str) -> Result<()> {
     if text.is_empty() {
         return Ok(());
     }
-    labels(text, true)?;
+    labels(text, Name::Owner)?;
     if text == zone || child(text, zone) {
         return Err(ContractError::Scope);
     }

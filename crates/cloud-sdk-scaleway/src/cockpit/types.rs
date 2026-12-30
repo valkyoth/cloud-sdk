@@ -109,12 +109,19 @@ impl Bounds {
 pub struct Text(String);
 
 impl Text {
+    pub(super) fn with_capacity(capacity: usize) -> Result<Self, Error> {
+        let mut value = String::new();
+        value
+            .try_reserve_exact(capacity)
+            .map_err(|_| Error::Allocation)?;
+        Ok(Self(value))
+    }
+
     pub(super) fn append(&mut self, ch: char, max: usize) -> Result<(), Error> {
-        let add = ch.len_utf8();
-        if self.0.len().saturating_add(add) > max {
+        // Reallocation would release the previous contents without sanitizing them.
+        if self.0.len().saturating_add(ch.len_utf8()) > max.min(self.0.capacity()) {
             return Err(Error::Limit);
         }
-        self.0.try_reserve(add).map_err(|_| Error::Allocation)?;
         self.0.push(ch);
         Ok(())
     }
@@ -123,12 +130,9 @@ impl Text {
         if input.len() > max {
             return Err(Error::Limit);
         }
-        let mut value = String::new();
-        value
-            .try_reserve_exact(input.len())
-            .map_err(|_| Error::Allocation)?;
-        value.push_str(input);
-        Ok(Self(value))
+        let mut value = Self::with_capacity(input.len())?;
+        value.0.push_str(input);
+        Ok(value)
     }
 
     /// Borrow protected text; the caller owns cleanup of any copy.
@@ -141,6 +145,19 @@ impl Drop for Text {
     fn drop(&mut self) {
         sanitize_string(&mut self.0);
     }
+}
+
+#[test]
+fn protected_text_never_grows_past_its_reservation() -> Result<(), Error> {
+    let mut text = Text::with_capacity(8)?;
+    let capacity = text.0.capacity();
+    for _ in 0..capacity {
+        text.append('x', usize::MAX)?;
+    }
+    assert_eq!(text.append('y', usize::MAX), Err(Error::Limit));
+    assert_eq!(text.0.capacity(), capacity);
+    assert_eq!(text.0.len(), capacity);
+    Ok(())
 }
 
 impl fmt::Debug for Text {

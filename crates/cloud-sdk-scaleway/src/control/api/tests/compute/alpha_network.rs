@@ -148,6 +148,13 @@ fn lowercase_protocol_nested_ports_and_rule_membership() -> Result<()> {
         format!(r#"{{"security_group_id":"{ID}","security_group_rules":[{{{expected}}}]}}"#);
     let applied = format!(r#"[{{"id":"{OTHER}",{expected}}}]"#);
     let group = format!(r#"{{{},"rules":{applied}}}"#, zonal());
+    let _ = case().exchange(
+        GetSecurityGroup::request(ID)?,
+        Method::Get,
+        &format!("{ALPHA}/security-groups/{ID}"),
+        None,
+        &group.replace("192.0.2.0/24", "192.0.2.9/24"),
+    );
     let add = review::<AddSecurityGroupRules>(&[]).effects(&[NetworkPolicy]);
     let _ = write(&add).exchange(
         AddSecurityGroupRules::request(ID, &rules)?,
@@ -157,6 +164,18 @@ fn lowercase_protocol_nested_ports_and_rule_membership() -> Result<()> {
         &format!(r#"{{"security_group":{group},"added_rules":{applied}}}"#),
     );
     for malformed in [
+        format!(r#"{{"security_group":{group},"added_rules":{applied}}}"#)
+            .replace("accept", "drop"),
+        format!(r#"{{"security_group":{group},"added_rules":{applied}}}"#)
+            .replace("192.0.2.0/24", "0.0.0.0/0"),
+        format!(
+            r#"{{"security_group":{},"added_rules":{applied}}}"#,
+            group.replace("443", "444")
+        ),
+        format!(
+            r#"{{"security_group":{},"added_rules":{applied}}}"#,
+            group.replace("192.0.2.0/24", "0.0.0.0/0")
+        ),
         format!(r#"{{"security_group":{group},"added_rules":[]}}"#),
         format!(r#"{{"security_group":{group},"added_rules":[{{}}]}}"#),
         format!(
@@ -183,6 +202,22 @@ fn lowercase_protocol_nested_ports_and_rule_membership() -> Result<()> {
     let set = SetSecurityGroupRules::request(ID, &rules)?;
     let decision = review::<SetSecurityGroupRules>(&[]).effects(&[NetworkPolicy]);
     write(&decision).rejects(&set, ContractError::Intent);
+    for changed in [
+        group.replace("accept", "drop"),
+        group.replace("inbound", "outbound"),
+        group.replace("tcp", "udp"),
+        group.replace("192.0.2.0/24", "0.0.0.0/0"),
+        group.replace(r#""end":443"#, r#""end":444"#),
+        group.replace(r#""position":1"#, r#""position":2"#),
+    ] {
+        write(&decision.effects(&[NetworkPolicy, Replace])).malformed(
+            SetSecurityGroupRules::request(ID, &rules)?,
+            Method::Put,
+            &path,
+            &request,
+            &changed,
+        )?;
+    }
     let _ = write(&decision.effects(&[NetworkPolicy, Replace])).exchange(
         set,
         Method::Put,
@@ -204,5 +239,89 @@ fn lowercase_protocol_nested_ports_and_rule_membership() -> Result<()> {
         Some(&format!(r#"{{"security_group_rule_ids":["{OTHER}"]}}"#)),
         "",
     );
+    Ok(())
+}
+
+#[test]
+fn returned_rules_are_matched_once_regardless_of_order() -> Result<()> {
+    use SecurityGroupRuleConfig as Rule;
+    let rule = || {
+        Rule::object()?
+            .with(Rule::PROTOCOL, "tcp")?
+            .with(Rule::DIRECTION, "inbound")
+    };
+    let drop = rule()?.with(Rule::ACTION, "drop")?;
+    let accept = rule()?.with(Rule::ACTION, "accept")?;
+    let entries = [&drop, &accept];
+    let request = || SetSecurityGroupRules::request(ID, &entries);
+    let policy = r#""protocol":"tcp","direction":"inbound""#;
+    let payload = format!(
+        r#"{{"security_group_id":"{ID}","security_group_rules":[{{{policy},"action":"drop"}},{{{policy},"action":"accept"}}]}}"#
+    );
+    let group = format!(
+        r#"{{{},"rules":[{{"id":"{OTHER}",{policy},"action":"accept","position":2}},{{"id":"{ID}",{policy},"action":"drop","position":1}}]}}"#,
+        zonal()
+    );
+    let path = format!("{ALPHA}/security-group-rules");
+    let review = review::<SetSecurityGroupRules>(&[]).effects(&[NetworkPolicy, Replace]);
+    let _ = write(&review).exchange(request()?, Method::Put, &path, Some(&payload), &group);
+    write(&review).malformed(
+        request()?,
+        Method::Put,
+        &path,
+        &payload,
+        &group.replace("drop", "accept"),
+    )?;
+    Ok(())
+}
+
+#[test]
+fn update_checks_both_ranges_and_port_bounds_and_distinguishes_clear() -> Result<()> {
+    use SecurityGroupRulePortRangeInput as Ports;
+    use UpdateSecurityGroupRule as Update;
+    let review = review::<Update>(&[OTHER]).effects(&[NetworkPolicy, Replace]);
+    let path = format!("{ALPHA}/security-group-rules/{OTHER}");
+    for cidr in ["10.0.0.1/0", "2001:db8::1/64"] {
+        write(&review).rejects(
+            &Update::request(OTHER)?.with(Update::DESTINATION_IP_RANGE, cidr)?,
+            ContractError::Value,
+        );
+    }
+    let ports = Ports::object()?
+        .with(Ports::START, 100)?
+        .with(Ports::END, 200)?;
+    let patch = || {
+        Update::request(OTHER)?
+            .with(Update::SOURCE_IP_RANGE, "192.0.2.0/24")?
+            .with(Update::DESTINATION_IP_RANGE, "198.51.100.0/24")?
+            .with(Update::SOURCE_PORTS, &ports)?
+            .with(Update::DESTINATION_PORTS, &ports)
+    };
+    let fields = concat!(
+        r#""source_ip_range":"192.0.2.0/24","destination_ip_range":"198.51.100.0/24","#,
+        r#""source_ports":{"start":100,"end":200},"destination_ports":{"start":100,"end":200}"#
+    );
+    let payload = format!("{{{fields}}}");
+    let group = format!(
+        r#"{{{},"rules":[{{"id":"{OTHER}","protocol":"tcp",{fields}}}]}}"#,
+        zonal()
+    );
+    let _ = write(&review).exchange(patch()?, Method::Patch, &path, Some(&payload), &group);
+    for bad in [
+        group.replace("192.0.2.0/24", "0.0.0.0/0"),
+        group.replace("198.51.100.0/24", "0.0.0.0/0"),
+        group.replacen(r#""start":100"#, r#""start":101"#, 1),
+        group.replace(
+            r#""destination_ports":{"start":100,"end":200}"#,
+            r#""destination_ports":{"start":100,"end":201}"#,
+        ),
+    ] {
+        write(&review).malformed(patch()?, Method::Patch, &path, &payload, &bad)?;
+    }
+    let clear = || Update::request(OTHER)?.with_null(Update::SOURCE_IP_RANGE);
+    let payload = r#"{"source_ip_range":null}"#;
+    write(&review).malformed(clear()?, Method::Patch, &path, payload, &group)?;
+    let cleared = group.replace(r#""source_ip_range":"192.0.2.0/24","#, "");
+    let _ = write(&review).exchange(clear()?, Method::Patch, &path, Some(payload), &cleared);
     Ok(())
 }

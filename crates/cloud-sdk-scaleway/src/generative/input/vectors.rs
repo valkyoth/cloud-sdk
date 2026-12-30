@@ -40,14 +40,30 @@ impl EmbeddingRequest<'_> {
         }
         object(w, |o| {
             o.put("model", self.model)?;
-            match self.input {
-                EmbeddingInput::Text(s) if !s.is_empty() => o.put("input", s)?,
+            let count = match self.input {
+                EmbeddingInput::Text(s) if !s.is_empty() => {
+                    o.put("input", s)?;
+                    1
+                }
                 EmbeddingInput::Many(items)
                     if (1..=2048).contains(&items.len()) && items.iter().all(|s| !s.is_empty()) =>
                 {
-                    o.put("input", items)?
+                    o.put("input", items)?;
+                    items.len()
                 }
                 _ => return Err(Error::Input),
+            };
+            if self.encoding_format != Some(Encoding::Base64) {
+                // Each row adds an object, index, kind and array. Reserve the envelope and usage.
+                let values = usize::try_from(dim)
+                    .ok()
+                    .and_then(|d| d.checked_add(4))
+                    .and_then(|d| d.checked_mul(count))
+                    .and_then(|n| n.checked_add(16))
+                    .ok_or(Error::Limit)?;
+                if values > json::MAX_JSON_VALUES {
+                    return Err(Error::Limit);
+                }
             }
             o.optional("encoding_format", self.encoding_format)?;
             o.optional("dimensions", self.dimensions)

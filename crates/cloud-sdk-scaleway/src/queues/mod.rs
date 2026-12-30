@@ -49,7 +49,7 @@ pub use delivery::{
 };
 pub use identity::{CreateQueue, DeleteQueue, GetQueueUrl, ListQueues, PurgeQueue, QueueUrl};
 pub use receive::{
-    MessageField, Receipt, ReceiveMessage, Received, ReceivedAttribute, ReceivedValue,
+    Delivery, MessageField, Receipt, ReceiveMessage, Received, ReceivedAttribute, ReceivedValue,
     SystemAttributes,
 };
 pub use redrive::{Redrive, RedrivePolicy};

@@ -1,27 +1,6 @@
 use super::{window::Window, *};
-use crate::credentials::{CredentialDispatch, CredentialSnapshot, ProductToken};
-use cloud_sdk::{
-    authentication::MAX_SCOPE_VALUE_BYTES,
-    transport::{DeliveryPhase, HeaderValue},
-};
-
-pub(super) fn reserve<'a>(
-    credential: &'a CredentialSnapshot<'_, ProductToken>,
-    source: LogSource<'_>,
-    now: Observation,
-) -> Result<CredentialDispatch<'a, ProductToken>, Error> {
-    let mut host = [0; 253];
-    let dest = source.0.destination(&mut host).map_err(|_| Error::Scope)?;
-    let mut audience = [0; MAX_SCOPE_VALUE_BYTES];
-    let scope = dest
-        .authentication(&mut audience)
-        .map_err(|_| Error::Scope)?
-        .credential_scope()
-        .map_err(Error::Credential)?;
-    credential
-        .reserve_dispatch(scope, now.monotonic)
-        .map_err(Error::Credential)
-}
+use crate::credentials::{CredentialDispatch, ProductToken};
+use cloud_sdk::transport::{DeliveryPhase, HeaderValue};
 
 pub(super) struct Live<S: Socket>(pub(super) S);
 impl<S: Socket> Drop for Live<S> {

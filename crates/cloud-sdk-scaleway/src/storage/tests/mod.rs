@@ -73,6 +73,7 @@ struct Mock<'a> {
     headers: &'a [(&'a str, &'a str)],
     body: &'a [u8],
     calls: AtomicUsize,
+    failure: Option<TransportFailure<()>>,
     pending: bool,
     pending_on: Option<usize>,
     early: bool,
@@ -92,6 +93,7 @@ impl<'a> Mock<'a> {
             headers,
             body,
             calls: AtomicUsize::new(0),
+            failure: None,
             pending: false,
             pending_on: None,
             early: false,
@@ -155,22 +157,25 @@ impl BoundTransport for Mock<'_> {
 }
 
 impl BlockingRawHttpExecutor for Mock<'_> {
-    type Error = ();
+    type Error = TransportFailure<()>;
 
     fn execute(
         &self,
         _: TransportRequest<'_>,
         _: RawResponsePolicy<'_>,
         writer: &mut ResponseWriter<'_>,
-    ) -> core::result::Result<(), ()> {
+    ) -> core::result::Result<(), Self::Error> {
         let mut a = ok(writer.begin_attempt());
         self.fill(ok(a.headers_mut()));
+        if let Some(error) = self.failure {
+            return Err(error);
+        }
         ok(a.body_mut())
             .get_mut(..self.body.len())
-            .ok_or(())?
+            .ok_or(TransportFailure::response_started(()))?
             .copy_from_slice(self.body);
         a.commit(self.status, self.body.len(), ResponseMetadata::EMPTY)
-            .map_err(|_| ())
+            .map_err(|_| TransportFailure::response_started(()))
     }
 }
 
@@ -182,20 +187,20 @@ impl BlockingAuthorizedRawHttpExecutor for Mock<'_> {
         request: TransportRequest<'_>,
         policy: RawResponsePolicy<'_>,
         writer: &mut ResponseWriter<'_>,
-    ) -> core::result::Result<(), ()> {
+    ) -> core::result::Result<(), Self::Error> {
         self.check(expected, auth, request);
         BlockingRawHttpExecutor::execute(self, request, policy, writer)
     }
 }
 
 impl AsyncRawHttpExecutor for Mock<'_> {
-    type Error = ();
+    type Error = TransportFailure<()>;
     async fn execute<'e, 'r, 'p, 'w, 'b>(
         &'e self,
         _: TransportRequest<'r>,
         _: RawResponsePolicy<'p>,
         mut staging: AsyncResponseStaging<'w, 'b>,
-    ) -> core::result::Result<ResponseCompletion, ()>
+    ) -> core::result::Result<ResponseCompletion, Self::Error>
     where
         'e: 'w,
         'r: 'w,
@@ -203,9 +208,12 @@ impl AsyncRawHttpExecutor for Mock<'_> {
         'b: 'w,
     {
         self.fill(ok(staging.headers_mut()));
+        if let Some(error) = self.failure {
+            return Err(error);
+        }
         ok(staging.body_mut())
             .get_mut(..self.body.len())
-            .ok_or(())?
+            .ok_or(TransportFailure::response_started(()))?
             .copy_from_slice(self.body);
         if self.pending || self.pending_on == Some(self.calls.load(Ordering::SeqCst)) {
             core::future::pending::<()>().await;
@@ -226,7 +234,7 @@ impl AsyncAuthorizedRawHttpExecutor for Mock<'_> {
         request: TransportRequest<'r>,
         policy: RawResponsePolicy<'p>,
         staging: AsyncResponseStaging<'w, 'b>,
-    ) -> core::result::Result<ResponseCompletion, ()>
+    ) -> core::result::Result<ResponseCompletion, Self::Error>
     where
         'e: 'w,
         'r: 'w,

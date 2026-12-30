@@ -137,7 +137,9 @@ macro_rules! upload {
     ($this:ident, $exec:ident, $access:ident, $encoding:ident, $buf:ident,
      $guard:ident, $send:ident $(, $await:ident)?) => {{
         let operation = &$this.0;
-        if !matches!(operation.action(), Action::PutObject | Action::UploadPart) {
+        if !matches!(operation.action(), Action::PutObject | Action::UploadPart)
+            || operation.header("content-encoding").is_some()
+        {
             return Err(Error::Unsupported);
         }
         let response = $buf?;

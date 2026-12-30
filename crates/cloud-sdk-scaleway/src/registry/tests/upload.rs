@@ -313,7 +313,7 @@ fn empty_blob_close_requires_its_own_pullable_location_and_matching_digest() {
 }
 
 #[test]
-fn unsupported_size_and_chunk_limits_fail_before_more_io() {
+fn unsupported_size_and_zero_minimum_are_rejected() {
     let adapter = Fixture::new(&[]);
     let client = adapter.client();
     let blob = Blob {
@@ -321,19 +321,45 @@ fn unsupported_size_and_chunk_limits_fail_before_more_io() {
         digest: Digest::of(b""),
     };
     assert_eq!(invalid(client.start_upload(blob)), Error::Limit);
-    let bytes = valid(u64::try_from(MAX_UPLOAD_CHUNK_BYTES)).saturating_add(1);
-    let blob = Blob {
-        size: bytes,
-        ..blob
-    };
+    let blob = valid(Blob::of(b"abc"));
     let path = format!("{START}{ID}");
-    assert_eq!(
-        invalid(Upload::start(repository(), blob, &path, Some(bytes))),
-        Error::Limit
-    );
     assert_eq!(
         invalid(Upload::start(repository(), blob, &path, Some(0))),
         Error::Range
     );
     adapter.complete();
+}
+
+#[test]
+fn large_minimum_preserves_the_session_for_streamed_patches() {
+    let buffered = valid(u64::try_from(MAX_UPLOAD_CHUNK_BYTES));
+    let minimum = buffered.saturating_add(1);
+    let blob = Blob {
+        size: minimum.saturating_add(1),
+        digest: Digest::of(b"fixture"),
+    };
+    let path = format!("{START}{ID}");
+    let hint = minimum.to_string();
+    let fields = [
+        ("Location", path.as_str()),
+        ("OCI-Chunk-Min-Length", hint.as_str()),
+    ];
+    let steps = [Step::new(Method::Post, START, 202).output(b"", &fields)];
+    let limits = valid(StreamLimits::new(minimum, 1024, 16384, 32768, 0));
+    for mode in MODES {
+        let adapter = Fixture::new(&steps);
+        let client = adapter.client();
+        let start = valid(client.start_upload(blob));
+        let upload = valid(mode.run(start.confirm_mutation_and_cost(approval())));
+        assert_eq!(upload.minimum_chunk_bytes(), minimum);
+        let mut source = super::stream::Source(None);
+        let patch = valid(client.append_stream(upload, minimum, &mut source, limits));
+        assert_eq!(patch.operation(), Operation::AppendChunk);
+        let upload = valid(Upload::start(repository(), blob, &path, Some(minimum)));
+        assert_eq!(
+            invalid(client.append_stream(upload, buffered, &mut source, limits)),
+            Error::Range
+        );
+        adapter.complete();
+    }
 }

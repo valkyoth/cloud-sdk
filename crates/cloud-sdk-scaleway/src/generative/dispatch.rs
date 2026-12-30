@@ -205,7 +205,8 @@ fn finish<R>(
     let started = |e| Failure::response_started_with_status(status, e);
     checked
         .with_headers(|h| {
-            quota(context, gate, clock, h)?;
+            // Observation failures stop the matching gate, not this checked reply.
+            let _ = quota(context, gate, clock, h);
             if matches!(context.request, super::Request::ListBatch(_))
                 && crate::progress::PageObservation::HEADER_NAMES
                     .iter()

@@ -217,8 +217,9 @@ reloads records and updates the SOA serial, optionally recreating zones.
 dot for routes; perform trusted IDNA conversion separately. Labels are
 1-63 bytes, full names at most 253. Short owners allow underscores and a
 leftmost wildcard. Use the empty name for the apex. A supplied absolute
-owner, ambiguous casing or CNAME at the apex is rejected. Trailing dots
-in record targets matter; no implicit rewriting. Presentation, family,
+owner, ambiguous owner casing or CNAME at the apex is rejected. Record
+targets allow ASCII uppercase and underscores, including validation and DKIM
+labels. Case and trailing dots are preserved. Presentation, family,
 TTL, priority, RRSet consistency and duplicates are checked within a
 submitted record array. This is not a DNS parser, a zone-wide consistency
 proof or a promise of atomicity. Review other existing records and the

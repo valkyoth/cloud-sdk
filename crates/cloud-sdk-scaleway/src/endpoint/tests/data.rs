@@ -21,6 +21,8 @@ fn regional_hosts_are_product_specific_including_milan() {
         ));
         assert_eq!(root.identity().host(), s3);
         assert_eq!(registry_api.identity().host(), registry);
+        assert_eq!(registry_api.service(), service::Registry::ID);
+        assert_eq!(registry_api.service(), service_id!("registry"));
         assert!(root.bind(target("/")).is_ok());
         assert!(root.bind(target("/bucket")).is_err());
         assert!(registry_api.bind(target("/v2/")).is_ok());

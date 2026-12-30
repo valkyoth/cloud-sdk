@@ -71,13 +71,7 @@ pub(super) fn results(s: Subject<'_>, data: &Value, action: &str) -> Result<()> 
     }
     if action == "UpdateSecurityGroupRule" {
         let target = path(s, "security_group_rule_id")?;
-        let current = member(members, target)?;
-        for field in ["protocol", "direction", "action", "position"] {
-            if let Some(expected) = b.value(field) {
-                echo(current.required(field)?, expected)?;
-            }
-        }
-        return Ok(());
+        return confirm(b, member(members, target)?, true);
     }
     equal(group.required("id")?, b.require("security_group_id")?)?;
     let rules = if action == "AddSecurityGroupRules" {
@@ -85,20 +79,14 @@ pub(super) fn results(s: Subject<'_>, data: &Value, action: &str) -> Result<()> 
     } else {
         members
     };
-    if rules.len() != b.array("security_group_rules")?.len() {
+    let submitted = b.array("security_group_rules")?;
+    if rules.len() != submitted.len() {
         return Err(ContractError::Combination);
     }
     for (i, rule) in rules.iter().enumerate() {
         network::rule(rule)?;
         rule.required("id")?.with_text(|observed| {
             id(observed)?;
-            if action == "AddSecurityGroupRules" {
-                let current = member(members, observed)?;
-                for field in ["protocol", "direction", "action"] {
-                    rule.required(field)?
-                        .with_text(|v| equal(current.required(field)?, v))??;
-                }
-            }
             for other in rules.iter().take(i) {
                 if other.required("id")?.with_text(|x| x == observed)? {
                     return Err(ContractError::Duplicate);
@@ -106,6 +94,68 @@ pub(super) fn results(s: Subject<'_>, data: &Value, action: &str) -> Result<()> 
             }
             Ok(())
         })??;
+    }
+    // Reserve explicitly positioned matches before allowing assigned positions.
+    // All other filters are exact, so equivalent unpositioned rules are interchangeable.
+    let mut used = [false; 512];
+    for positioned in [true, false] {
+        for entry in submitted {
+            let expected = BodyFields::object(entry)?;
+            if expected.has("position") != positioned {
+                continue;
+            }
+            let (rule, taken) = rules
+                .iter()
+                .zip(&mut used)
+                .find(|(rule, taken)| !**taken && confirm(expected, rule, false).is_ok())
+                .ok_or(ContractError::Scope)?;
+            *taken = true;
+            if action == "AddSecurityGroupRules" {
+                let current = rule.required("id")?.with_text(|id| member(members, id))??;
+                confirm(expected, current, false)?;
+                let position = |item: &Value| {
+                    optional(item, "position")?
+                        .map(validation::unsigned)
+                        .transpose()
+                };
+                if position(rule)? != position(current)? {
+                    return Err(ContractError::Scope);
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn confirm(b: BodyFields<'_>, item: &Value, patch: bool) -> Result<()> {
+    for field in [
+        "protocol",
+        "direction",
+        "action",
+        "position",
+        "source_ip_range",
+        "destination_ip_range",
+        "source_ports",
+        "destination_ports",
+    ] {
+        // PATCH omission preserves state; a null explicitly clears the field.
+        if !b.has(field) && (patch || field == "position") {
+            continue;
+        }
+        match (b.value(field), optional(item, field)?) {
+            (None, None) => {}
+            (Some(part @ Part::Object(_)), Some(pair)) => {
+                let ports = BodyFields::object(part)?;
+                for bound in ["start", "end"] {
+                    echo(
+                        pair.required(bound)?,
+                        ports.get(bound).ok_or(ContractError::Missing)?,
+                    )?;
+                }
+            }
+            (Some(part), Some(value)) => echo(value, part)?,
+            _ => return Err(ContractError::Scope),
+        }
     }
     Ok(())
 }

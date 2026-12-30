@@ -45,6 +45,8 @@ assert_eq!(format!("{request:?}"), "Record([redacted])");
   and snapshot tags remain scalar. A flexible IP selector accepts an ID
   or a single address. CIDR prefixes, family, network membership, MAC spelling
   and port range order are checked where present. Use canonical UUIDs, not URLs.
+  Supply network-aligned CIDRs for outgoing security group rules. The SDK
+  rejects nonzero host bits instead of silently expanding the requested range.
 - Both v1 `ListServersTypes` and v2alpha1 `ListServerTypes` can return
   `gpu_info: null`. Use `Presence` to distinguish this from a missing
   member or typed hardware details. Do not infer GPU capacity from null.
@@ -217,6 +219,11 @@ v1 write with an alpha call. In particular:
 | `stateful` and `enable_default_security` | `stateless` and `disable_default_rules`, both reversed in meaning |
 | Uppercase rule protocol, destination port scalars | Lowercase protocol, separate source/destination ranges, one-based positions |
 | Raw server user data | JSON containing one Base64 encoding of the supplied bytes |
+
+For v2alpha1 rule additions and replacements, each submitted rule must
+match a distinct returned rule, including address filters, port bounds and
+any explicit position. An update checks only submitted fields; an explicit
+null requires the field to be cleared. Reconcile a mismatch before retrying.
 
 When a private interface uses a security group, confirm that the group
 is stateful (`stateless = false` on v2alpha1) before approving the network

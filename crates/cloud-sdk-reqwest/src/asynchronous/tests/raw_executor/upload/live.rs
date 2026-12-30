@@ -10,6 +10,7 @@ use tokio::sync::Notify;
 struct GatedSource {
     source: Source,
     gate: Arc<Notify>,
+    gate_after: usize,
 }
 impl AsyncStreamSource for GatedSource {
     type Error = ();
@@ -17,7 +18,7 @@ impl AsyncStreamSource for GatedSource {
         StreamReplayability::NotReplayable
     }
     async fn read_chunk<'a>(&'a mut self, output: &'a mut [u8]) -> Result<StreamRead, ()> {
-        if self.source.reads == 1 {
+        if self.source.reads == self.gate_after {
             self.gate.notified().await;
         }
         self.source.read_chunk(output).await
@@ -74,8 +75,20 @@ fn server(mode: u8, gate: Arc<Notify>) -> (std::string::String, thread::JoinHand
             1 => {
                 stream.write_all(b"HTTP/1.1 413 Content Too Large\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}").unwrap_or_else(|e| unreachable!("early reply: {e}"));
             }
-            3 => {
+            3 | 5 => {
+                if mode == 5 {
+                    let mut next = [0; 2];
+                    stream
+                        .read_exact(&mut next)
+                        .unwrap_or_else(|e| unreachable!("second chunk: {e}"));
+                    assert_eq!(&next, b"cd");
+                }
                 stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{}").unwrap_or_else(|e| unreachable!("early reply: {e}"));
+                if mode == 5 {
+                    // Make EOF runnable with the reply waiting on the socket.
+                    gate.notify_one();
+                    assert_eq!(stream.read(&mut [0]).ok(), Some(0));
+                }
             }
             _ => thread::sleep(Duration::from_millis(500)),
         }
@@ -88,7 +101,7 @@ fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
     use crate::shared::transfer_tests::{fields, ok, origin, transfer};
     use cloud_sdk::transport::{AsyncTransferExecutor, LocalTransferExecutor};
     run_async_test(async {
-        for (mode, code) in [(0, None), (1, Some(413)), (3, Some(200))] {
+        for (mode, code) in [(0, None), (1, Some(413)), (3, Some(200)), (5, Some(200))] {
             let gate = Arc::new(Notify::new());
             let (endpoint, worker) = server(mode, Arc::clone(&gate));
             let client = build_raw_loopback(&endpoint).unwrap_or_else(|| unreachable!());
@@ -99,6 +112,7 @@ fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
                     pending: false,
                 },
                 gate,
+                gate_after: if mode == 5 { 3 } else { 1 },
             };
             let mut scratch = [0xa5; 2];
             let mut body = [0xa5; 16];
@@ -141,7 +155,11 @@ fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
                     assert_eq!(error.phase(), DeliveryPhase::ResponseStarted);
                     assert_eq!(error.error(), &RawHttpError::RequestFailed);
                     assert!(!response.writer().is_committed());
-                    assert_eq!(source.source.reads, 1);
+                    if mode == 5 {
+                        assert!((3..=4).contains(&source.source.reads));
+                    } else {
+                        assert_eq!(source.source.reads, 1);
+                    }
                 }
                 None => {
                     ok(result);
@@ -153,7 +171,7 @@ fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
             assert_eq!(scratch, [0; 2]);
             assert_eq!(body, [0; 16]);
             assert_eq!(headers, [0; 128]);
-            ok(worker.join());
+            ok(ok(tokio::task::spawn_blocking(move || worker.join()).await));
         }
     });
 }
@@ -183,6 +201,7 @@ fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
                     pending: false,
                 },
                 gate,
+                gate_after: 1,
             };
             let mut scratch = [0xa5; 2];
             let mut body = [0xa5; 16];

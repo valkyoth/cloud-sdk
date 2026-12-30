@@ -1,6 +1,6 @@
 //! Bound ordered record changes. The advertised write set is narrower than
 //! Record.Type: do not infer write support from a wire discriminant.
-use super::*;
+use super::{names::target, *};
 
 pub(super) fn writable(kind: &str) -> bool {
     matches!(
@@ -26,17 +26,6 @@ fn integer(text: &str) -> Result<u16> {
 
 fn number(field: Option<&str>) -> Result<u16> {
     integer(field.ok_or(ContractError::Missing)?)
-}
-
-fn target(value: &str) -> Result<()> {
-    if value == "." {
-        return Ok(());
-    }
-    if value.ends_with('.') {
-        names::fqdn(value)
-    } else {
-        names::search(value)
-    }
 }
 
 // Presentation-level checks only. The service is authoritative for DNS

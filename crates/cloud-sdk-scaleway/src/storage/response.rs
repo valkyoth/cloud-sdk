@@ -133,7 +133,9 @@ impl<T> Request<'_, T> {
             return Err(Error::Response);
         }
         if !status.is_success() {
-            return Err(xml::failure(status.get(), body)?);
+            return Err(
+                xml::failure(status.get(), body).or_else(|_| xml::failure(status.get(), &[]))?
+            );
         }
         if !self.data.rules.statuses.contains(&status) {
             return Err(Error::Response);

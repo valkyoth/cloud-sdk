@@ -61,8 +61,10 @@ assert!(ApiVersion::parse("latest").is_err());
 
 An API's wire version is not its SDK version. For example, an alpha version
 does not acquire a stable API guarantee by shipping in a stable crate. Select
-a documented version explicitly. Control, S3, SQS, SNS, registry distribution,
-Cockpit and Generative APIs have separate service identities.
+a documented version explicitly. Registry distribution uses `registry` and
+Generative APIs use `generative-apis`. A control route can share the same
+service ID as a data endpoint. Credentials must also match the destination
+and audience; the service ID alone never authorizes a request.
 
 Use the [endpoint policy](https://github.com/valkyoth/cloud-sdk/blob/main/docs/SCALEWAY_ENDPOINTS.md)
 to bind a location, resource and project to a destination. A URL returned

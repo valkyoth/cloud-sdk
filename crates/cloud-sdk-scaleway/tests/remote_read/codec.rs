@@ -1,5 +1,5 @@
 use super::*;
-use pacn::snappy::{SnappyError, compress_block};
+use pacn::snappy::compress_block;
 
 const NAME: &[u8] = b"\x0a\x0e\x0a\x08__name__\x12\x02up";
 const FIRST: &[u8] = b"\x12\x02\x10\x01";
@@ -33,7 +33,6 @@ fn reject(proto: &[u8], error: Error) -> Test {
 
 #[test]
 fn snappy_one_block_exact_nonempty_size_and_offsets() -> Test {
-    use SnappyError::*;
     let tails = [REPLY, b"\x00"].concat();
     let padded = [
         b"\xa1\x00".as_slice(),
@@ -49,14 +48,14 @@ fn snappy_one_block_exact_nonempty_size_and_offsets() -> Test {
         (b"\xff\xff\xff\xff\x0f", Error::Limit),
         (b"\xff\x06\x00\x00sNaPpY", Error::BlockLength),
         (b"\x80\x20\x00\x0a", Error::BlockLength),
-        (b"\x01\xfc\xff\xff\xff\xff", Error::Snappy(LengthMismatch)),
-        (b"\x01\x04\x00\x00", Error::Snappy(LengthMismatch)),
-        (b"\x01\x02\x00\x00", Error::Snappy(InvalidOffset)),
-        (b"\x04\x01\x01", Error::Snappy(InvalidOffset)),
-        (b"\x01\x03\xff\xff\xff\xff", Error::Snappy(InvalidOffset)),
-        (b"\x02\x00\x0a\x02\x00\x00", Error::Snappy(InvalidOffset)),
-        (b"\x02\x04\x0a", Error::Snappy(InputTruncated)),
-        (&tails, Error::Snappy(TrailingData)),
+        (b"\x01\xfc\xff\xff\xff\xff", Error::Snappy),
+        (b"\x01\x04\x00\x00", Error::Snappy),
+        (b"\x01\x02\x00\x00", Error::Snappy),
+        (b"\x04\x01\x01", Error::Snappy),
+        (b"\x01\x03\xff\xff\xff\xff", Error::Snappy),
+        (b"\x02\x00\x0a\x02\x00\x00", Error::Snappy),
+        (b"\x02\x04\x0a", Error::Snappy),
+        (&tails, Error::Snappy),
     ] {
         let mut storage = [3; 100];
         let result = prepare(&mut storage)?.decode_block(input);
