@@ -88,6 +88,20 @@ class Offline(Command):
         self.assertNotIn("do-not-log", self.err.getvalue())
         self.assertNotIn("untrusted.invalid", self.err.getvalue())
 
+    def test_raw_source_markers_cannot_precede_the_evidence_table(self):
+        for name, pins, _ in check.TABLES:
+            text = (check.DOCS / name).read_text(encoding="utf-8")
+            for marker in [
+                pins[0].url,
+                "[extra](https://RAW.GITHUBUSERCONTENT.COM/example)",
+                "raw.githubusercontent.com",
+                "raw.githubusercontent.com:443/example",
+                "https://raw.githubusercontent.com.invalid/example",
+                "https://example.invalid/?ref=raw.githubusercontent.com/example",
+            ]:
+                with self.subTest(name=name, marker=marker):
+                    self.invalid_doc(name, (marker + "\n" + text).encode("utf-8"))
+
     def test_missing_oversized_and_linked_documents(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(check, "DOCS", Path(tmp)):
             self.assertEqual(check.main(["--fetch"]), 2)
@@ -187,6 +201,9 @@ class SourcePolicy(unittest.TestCase):
         real = REMOTE_READ[0].url
         with patch.object(source.subprocess, "run") as worker:
             for bad in [real + "?", real + "#section", real + "\n", real + "/other",
+                        "https://example.invalid/" + real,
+                        "https://example.invalid/?source=" + real,
+                        real.replace(".com/", ".com@example.invalid/"),
                         real.replace("v3.5.0", "main"), real.replace("v3.5.0", "v3.5.1"),
                         real.replace("client.go", "client_test.go"), real.replace("client.go", "%63lient.go"),
                         real.replace("https:", "http:"), real.replace("://", "://test@"),

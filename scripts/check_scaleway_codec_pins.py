@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import sys
 import time
+from urllib.parse import urlsplit
 
 from provider_drift_model import SHA256, read_bounded_bytes
 from scaleway_codec_sources import CODEC_URLS, INGESTION, REMOTE_READ, Pin, admitted
@@ -26,14 +27,22 @@ MAX_TOTAL = 1024 * 1024
 DEADLINE = 120
 PER_FILE = 15
 
+# These are reserved Markdown markers, not an origin check. Even a bare
+# mention of a locked raw host outside the final table is ambiguous. Only
+# the independent admitted()/approved_url() checks can authorize a fetch.
+RAW_HOSTS = {urlsplit(url).netloc for url in CODEC_URLS}
+MISPLACED_EVIDENCE = re.compile(
+    r"^[ \t]*\|[ \t]*\[|[a-f0-9]{64}|" + "|".join(map(re.escape, sorted(RAW_HOSTS))),
+    re.IGNORECASE | re.MULTILINE,
+)
+
 
 def _check_table(name: str, pins: tuple[Pin, ...]) -> None:
     """Compare a closed projection, never parse a download target from Markdown."""
     doc = read_bounded_bytes(DOCS / name, name, MAX_DOCUMENT).decode("utf-8")
     before, found, rows = doc.replace("\r\n", "\n").partition("\n" + HEADER)
     if (not found or before.split("\n").count("## Evidence pins") != 1
-            or "raw.githubusercontent.com/" in before
-            or re.search(r"(?im)^[ \t]*\|[ \t]*\[|[a-f0-9]{64}", before)):
+            or MISPLACED_EVIDENCE.search(before)):
         raise InventoryError(f"{name}: missing or ambiguous codec evidence table")
     # The table is the last block. Do not silently skip unknown or malformed lines.
     lines = rows.removesuffix("\n").split("\n")
