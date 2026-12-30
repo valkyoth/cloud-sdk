@@ -192,6 +192,7 @@ dependencies = [
  "cloud-sdk-reqwest",
  "cloud-sdk-sanitization",
  "cloud-sdk-testkit",
+ "getrandom 0.4.4",
  "hmac",
  "md-5",
  "pacn",

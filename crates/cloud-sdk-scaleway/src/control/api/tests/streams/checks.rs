@@ -10,7 +10,8 @@ fn no_unreviewed_brokers_networks_or_disk_costs() -> Result<()> {
     let selected = [&attach];
     let disk = volume()?;
     let az = ClusterMultiAZDetailsInput::object()?;
-    let make = |n| create(&disk, &selected, INPUT, n)?.with(CreateCluster::MULTI_AZ, &az);
+    let password = sample_password(22);
+    let make = |n| create(&disk, &selected, &password, n)?.with(CreateCluster::MULTI_AZ, &az);
     let networks = [id(PN)];
     let base = plan(&networks);
     for (n, error) in [
@@ -28,7 +29,7 @@ fn no_unreviewed_brokers_networks_or_disk_costs() -> Result<()> {
     };
     let zone =
         ClusterMonoAZDetailsInput::object()?.with(ClusterMonoAZDetailsInput::ZONE, "fr-par-1")?;
-    let single = create(&disk, &selected, INPUT, 1)?.with(CreateCluster::MONO_AZ, &zone)?;
+    let single = create(&disk, &selected, &password, 1)?.with(CreateCluster::MONO_AZ, &zone)?;
     let r = proposed(&one);
     let case = approved(&r);
     let client = case.client::<CreateCluster>(&[]);
@@ -38,8 +39,10 @@ fn no_unreviewed_brokers_networks_or_disk_costs() -> Result<()> {
         ..one
     };
     approved(&proposed(&foreign)).rejects(&single, ContractError::Scope);
-    approved(&proposed(&base))
-        .rejects(&create(&disk, &selected, INPUT, 3)?, ContractError::Missing);
+    approved(&proposed(&base)).rejects(
+        &create(&disk, &selected, &password, 3)?,
+        ContractError::Missing,
+    );
     approved(&proposed(&base)).rejects(
         &make(3)?.with(CreateCluster::MONO_AZ, &zone)?,
         ContractError::Combination,
@@ -65,7 +68,7 @@ fn no_unreviewed_brokers_networks_or_disk_costs() -> Result<()> {
         ContractError::Combination,
     );
     approved(&proposed(&base)).rejects(
-        &create(&disk, &[&spec], INPUT, 3)?.with(CreateCluster::MULTI_AZ, &az)?,
+        &create(&disk, &[&spec], &password, 3)?.with(CreateCluster::MULTI_AZ, &az)?,
         ContractError::Combination,
     );
     let budget = KafkaPlan {

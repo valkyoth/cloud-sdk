@@ -54,7 +54,8 @@ fn restoration_requires_billable_destruction_remote_preconditions_and_unexpired_
 fn cancelled_rotation_consumes_permit_and_requires_reconciliation() -> Result<()> {
     let db = parent()?;
     let users = access::users(&db)?;
-    let req = v1::UpdateUser::request(ID, "report", "fixture-only")?;
+    let password = sample_password(12);
+    let req = v1::UpdateUser::request(ID, "report", &password)?;
     let checked = review(&req)
         .instance(&db)
         .users(&users)
@@ -229,7 +230,9 @@ fn restore_conflict_and_ambiguous_success_never_resubmit() -> Result<()> {
 fn unexpected_grants_password_echo_or_user_substitution_reject_checked_200() -> Result<()> {
     let db = parent()?;
     let users = access::users(&db)?;
-    let req = v1::UpdateUser::request(ID, "report", "fixture-only")?;
+    let password = sample_password(12);
+    let req = v1::UpdateUser::request(ID, "report", &password)?;
+    let payload = format!(r#"{{"password":"{password}"}}"#);
     let checked = review(&req)
         .instance(&db)
         .users(&users)
@@ -238,7 +241,7 @@ fn unexpected_grants_password_echo_or_user_substitution_reject_checked_200() -> 
         access::USER.replace("read", "db_admin"),
         access::USER.replace("orders", "admin"),
         access::USER.replace("report", "someone"),
-        access::USER.replace(r#""roles""#, r#""password":"fixture-only","roles""#),
+        access::USER.replace(r#""roles""#, &format!(r#""password":"{password}","roles""#)),
         access::USER.replace(
             r#""roles""#,
             r#""connection_uri":"mongodb://example","roles""#,
@@ -250,7 +253,7 @@ fn unexpected_grants_password_echo_or_user_substitution_reject_checked_200() -> 
             &req,
             Method::Patch,
             &format!("{V1}/instances/{ID}/users/report"),
-            r#"{"password":"fixture-only"}"#,
+            &payload,
             &response,
             false,
         )?;

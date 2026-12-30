@@ -38,13 +38,14 @@ fn provision_with_key_and_reviewed_private_network() -> Result<()> {
     )?;
     let spec = EndpointSpec::object()?.with(EndpointSpec::PRIVATE_NETWORK, &network)?;
     let endpoints = [&spec];
+    let password = sample_password(16);
     let request = CreateDeployment::request(CreateDeploymentFields {
         project_id: PROJECT,
         name: "sales",
         version: "v25",
         replica_count: 2,
         shard_count: 1,
-        password: "inert-fixture-42",
+        password: &password,
         cpu_min: 2,
         cpu_max: 4,
         endpoints: &endpoints,
@@ -53,7 +54,7 @@ fn provision_with_key_and_reviewed_private_network() -> Result<()> {
     .with(CreateDeployment::KMS_KEY_ID, OTHER)?
     .with(CreateDeployment::MOVE_FACTOR, 0.25)?
     .with(CreateDeployment::TAGS, &["daily"])?;
-    assert!(!format!("{request:?}").contains("inert-fixture-42"));
+    assert!(!format!("{request:?}").contains(&password));
     let expected = [Exposure::Private(rid(NETWORK))];
     let approval = Change::Warehouse(Action::Create {
         name: "sales",
@@ -64,7 +65,7 @@ fn provision_with_key_and_reviewed_private_network() -> Result<()> {
         move_factor: Some(0.25),
     });
     let body = format!(
-        r#"{{"project_id":"{PROJECT}","name":"sales","tags":["daily"],"version":"v25","replica_count":2,"shard_count":1,"password":"inert-fixture-42","cpu_min":2,"cpu_max":4,"endpoints":[{{"private_network":{{"private_network_id":"{NETWORK}"}}}}],"ram_per_cpu":8,"move_factor":0.25,"kms_key_id":"{OTHER}"}}"#
+        r#"{{"project_id":"{PROJECT}","name":"sales","tags":["daily"],"version":"v25","replica_count":2,"shard_count":1,"password":"{password}","cpu_min":2,"cpu_max":4,"endpoints":[{{"private_network":{{"private_network_id":"{NETWORK}"}}}}],"ram_per_cpu":8,"move_factor":0.25,"kms_key_id":"{OTHER}"}}"#
     );
     read().rejects(&request, ContractError::Intent);
     let response = deployment("creating");
@@ -197,14 +198,17 @@ fn database_identity_and_admin_access() -> Result<()> {
     let user = format!(
         r#"{{"deployment_id":"{ITEM}","name":"reader","is_admin":false,"srn":"srn://datawarehouse.scw.eu/regions/fr-par/deployments/{ITEM}/users/reader"}}"#
     );
+    let initial = sample_password(16);
     let _ = review(&Change::Warehouse(Action::CreateUser(
         parent, "reader", false,
     )))
     .exchange(
-        CreateUser::request(ITEM, "reader", "inert-fixture-42", false)?,
+        CreateUser::request(ITEM, "reader", &initial, false)?,
         Method::Post,
         &format!("{base}/users"),
-        Some(r#"{"name":"reader","password":"inert-fixture-42","is_admin":false}"#),
+        Some(&format!(
+            r#"{{"name":"reader","password":"{initial}","is_admin":false}}"#
+        )),
         &user,
     );
     let _ = read().exchange(
@@ -214,9 +218,10 @@ fn database_identity_and_admin_access() -> Result<()> {
         None,
         &page("users", &user),
     );
+    let changed = sample_password(17);
     let patch = UpdateUser::request(ITEM, "reader")?
         .with(UpdateUser::IS_ADMIN, true)?
-        .with(UpdateUser::PASSWORD, "inert-fixture-43")?;
+        .with(UpdateUser::PASSWORD, &changed)?;
     let item = format!("{base}/users/reader");
     let expected = Change::Warehouse(Action::UpdateUser {
         deployment: parent,
@@ -229,7 +234,7 @@ fn database_identity_and_admin_access() -> Result<()> {
         patch,
         Method::Patch,
         &item,
-        Some(r#"{"password":"inert-fixture-43","is_admin":true}"#),
+        Some(&format!(r#"{{"password":"{changed}","is_admin":true}}"#)),
         &user.replace("false", "true"),
     );
     // The pinned contract includes an empty JSON object only for the user deletion.
@@ -391,8 +396,9 @@ fn stale_deployment_and_risky_changes() -> Result<()> {
         &UpdateUser::request(ITEM, "reader")?.with(UpdateUser::IS_ADMIN, true)?,
         ContractError::Intent,
     );
+    let short = sample_password(5);
     review(&assumed).rejects(
-        &UpdateUser::request(ITEM, "reader")?.with(UpdateUser::PASSWORD, "short")?,
+        &UpdateUser::request(ITEM, "reader")?.with(UpdateUser::PASSWORD, &short)?,
         ContractError::Value,
     );
     review(&Change::Warehouse(Action::DeleteDatabase(parent, "system"))).rejects(

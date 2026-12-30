@@ -68,6 +68,13 @@ caller-bounded encoders. Neither dependency reaches the default graph.
 
 The isolated C77 Unix integration test reuses [rustix](dependency-admission-rustix.md) only as a development dependency for descriptor-relative metadata checks. There is no credential discovery in the library or live test execution in CI.
 
+Offline tests use the already locked [getrandom 0.4.4](https://docs.rs/getrandom/0.4.4/getrandom/fn.fill.html)
+as a development dependency with default features disabled. It supplies
+per-test password inputs and multipart checkpoint keys. Tests fail if the
+operating system cannot supply randomness. There is no new runtime dependency
+or entropy requirement for applications. Submission counters are not keys:
+tests derive them from the session's last accepted number.
+
 The non-publishing fuzz package selects the Scaleway provider, testkit and offline protocol codecs for 16 new targets. No live credentials, cloud transport feature, remote provider or additional direct third-party dependency is needed.
 
 C79 updates the [transport](dependency-admission-reqwest.md) to the exact
@@ -91,7 +98,7 @@ No provider default gains a transport, runtime or serializer.
 | `Cargo.lock` | `cloud-sdk-hetzner` | `ec5aa71fbc7f7147db4c4097aa7ad63de5e3ab301f3a54f38540d984409807ff` | `52b5cf330b619084112f6159b9150c459bbab400b7e7b16721d0dc18fdf969fb` |
 | `Cargo.lock` | `cloud-sdk-reqwest` | `d10aa563e9ebd2511d0056b0a21d67ed6208c277a2bfc814c08097156b117a8c` | `0252f79be64b923c934d0a946fe2bcfff0a91c8360f678cc00c66049ff572d8a` |
 | `Cargo.lock` | `cloud-sdk-sanitization` | `a39e4a1c31bda2b6acf94f1baf4d8ba0dfd23c4002f21868493110ba20805e03` | `1ba6d596f9278b24b5a53683fccb179d5bb457d3f71fc4439fbc9804dbf9b06e` |
-| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `6b87896087e1e06c543611e02784b4493c6f51e1c8384f70264f3b1100cf518f` |
+| `Cargo.lock` | `cloud-sdk-scaleway` | `-` | `2c796d489c2e44760a74ff8d08ee47f8871cbe482b912e7ce418becd10c55507` |
 | `Cargo.lock` | `cloud-sdk-testkit` | `4bbcb31a2bf6d0ac407cd25db1fe3454bbbd8d3d0d03f352fbababb00b635448` | `a8c42496d4d86538fd93cc19e36d702ec67733f9c25cdf2f632870e0c50b4573` |
 | `Cargo.lock` | `cmov` | `-` | `7f0fb59ab85e4954ac6eb0c65a3b8bb9124564cb853c99eeb5218b165a896f2e` |
 | `Cargo.lock` | `ctutils` | `-` | `a3e1887c858e2982c670636300b85b23477c7d3eb1f222993cb73f707f8a6e25` |

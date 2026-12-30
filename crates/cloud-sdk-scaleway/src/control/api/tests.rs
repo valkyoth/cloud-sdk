@@ -30,6 +30,7 @@ mod dns;
 mod edge;
 mod email;
 mod filesystems;
+mod fixtures;
 mod gateways;
 mod hosting;
 mod iam;
@@ -60,6 +61,8 @@ mod validation;
 mod vault;
 mod vpc;
 mod watcher;
+
+use fixtures::sample_password;
 
 // Only report the static contract ID and test name after a checked decode and
 // a consumed exact-wire exchange. Do not write targets, fields or payloads.
@@ -208,7 +211,8 @@ impl Case<'_> {
             ok(prepared.inspect(|actual, path_seen, body| {
                 assert_eq!(actual, method);
                 assert_eq!(path_seen, path);
-                assert_eq!(body, data.map(str::as_bytes));
+                // Compare exact bytes without dumping a credential-bearing body on failure.
+                assert!(body == data.map(str::as_bytes), "wrong body for {}", O::ID);
             }));
             let mut storage = PlanStorage::new();
             if O::RISK != Risk::Read {

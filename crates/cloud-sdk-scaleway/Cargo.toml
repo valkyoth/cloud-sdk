@@ -54,6 +54,7 @@ xmlparser = { workspace = true, optional = true }
 
 [dev-dependencies]
 cloud-sdk-testkit.workspace = true
+getrandom.workspace = true
 serde_json.workspace = true
 
 [target.'cfg(unix)'.dev-dependencies]

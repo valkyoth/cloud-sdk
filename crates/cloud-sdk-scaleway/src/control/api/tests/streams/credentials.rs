@@ -34,25 +34,28 @@ fn nested_users_and_password_rotation() -> Result<()> {
         cluster: id(CLUSTER),
         username: USER,
     });
+    let password = sample_password(22);
     approved(&r).rejects(
-        &UpdateUser::request(CLUSTER, "other", INPUT)?,
+        &UpdateUser::request(CLUSTER, "other", &password)?,
         ContractError::Scope,
     );
+    let short = sample_password(5);
     approved(&r).rejects(
-        &UpdateUser::request(CLUSTER, USER, "short")?,
+        &UpdateUser::request(CLUSTER, USER, &short)?,
         ContractError::Value,
     );
+    let control = format!("{}\n{}", sample_password(7), sample_password(9));
     approved(&r).rejects(
-        &UpdateUser::request(CLUSTER, USER, "fixture\nforbidden")?,
+        &UpdateUser::request(CLUSTER, USER, &control)?,
         ContractError::Value,
     );
-    let request = UpdateUser::request(CLUSTER, USER, INPUT)?;
+    let request = UpdateUser::request(CLUSTER, USER, &password)?;
     assert_eq!(format!("{request:?}"), "Record([redacted])");
     let _ = approved(&r).exchange(
         request,
         Method::Patch,
         &format!("{path}/{USER}"),
-        Some(r#"{"password":"fixture-not-a-password"}"#),
+        Some(&format!(r#"{{"password":"{password}"}}"#)),
         &user(),
     );
     Ok(())

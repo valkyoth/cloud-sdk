@@ -114,9 +114,13 @@ fn reviews_do_not_survive_other_decisions_or_transfer_to_other_clusters() -> Res
         &UpdateCluster::request(ID)?.with_null(UpdateCluster::TAGS)?,
         Invalid,
     );
-    for password in ["", "   ", "line\nbreak"] {
+    for password in [
+        sample_password(0),
+        " ".repeat(3),
+        format!("{}\n{}", sample_password(4), sample_password(5)),
+    ] {
         approved(&valid.effects(&[ChangeCredentials])).rejects(
-            &UpdateCluster::request(ID)?.with(UpdateCluster::PASSWORD, password)?,
+            &UpdateCluster::request(ID)?.with(UpdateCluster::PASSWORD, &password)?,
             Invalid,
         );
     }
@@ -130,8 +134,8 @@ fn avoid_unsupported_topology_ambiguous_migration_and_implicit_plaintext() -> Re
     let nodes = catalog(stock())?;
     let order = create(&engines, &nodes).effects(&[WidenAcl, PublicEndpoint]);
     let cx = approved(&order);
-    let new =
-        |size| CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", "example-only", size);
+    let password = sample_password(12);
+    let new = |size| CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", &password, size);
     cx.rejects(&new(3)?, Denied);
     cx.rejects(&new(3)?.with(CreateCluster::TLS_ENABLED, false)?, Denied);
     for size in [-1, 0, 7, i32::MAX] {

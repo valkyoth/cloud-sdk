@@ -67,21 +67,23 @@ fn user_lifecycle_and_exact_set_replacement() -> Result<()> {
     use v1::*;
     let db = parent()?;
     let path = format!("{V1}/instances/{ID}");
+    let password = sample_password(12);
     let _ = exchange!(
-        CreateUser::request(ID, "report", "fixture-only")?,
+        CreateUser::request(ID, "report", &password)?,
         |r| r.instance(&db).change(Change::CreateUser),
         Post,
         &format!("{path}/users"),
-        Some(r#"{"name":"report","password":"fixture-only"}"#),
+        Some(&format!(r#"{{"name":"report","password":"{password}"}}"#)),
         NEW
     );
     let before = users(&db)?;
+    let replacement = sample_password(11);
     let _ = exchange!(
-        UpdateUser::request(ID, "report", "new-fixture")?,
+        UpdateUser::request(ID, "report", &replacement)?,
         |r| r.instance(&db).users(&before).change(Change::UpdateUser),
         Patch,
         &format!("{path}/users/report"),
-        Some(r#"{"password":"new-fixture"}"#),
+        Some(&format!(r#"{{"password":"{replacement}"}}"#)),
         USER
     );
     let write = UserRole::object()?
@@ -120,12 +122,13 @@ fn alpha_user_role_path_and_explicit_revoke() -> Result<()> {
     use alpha::*;
     let db = alpha_parent()?;
     let path = format!("{ALPHA}/instances/{ID}");
+    let password = sample_password(12);
     let _ = exchange!(
-        CreateUser::request(ID, "report", "fixture-only")?,
+        CreateUser::request(ID, "report", &password)?,
         |r| r.alpha_instance(&db).change(Change::CreateUser),
         Post,
         &format!("{path}/users"),
-        Some(r#"{"name":"report","password":"fixture-only"}"#),
+        Some(&format!(r#"{{"name":"report","password":"{password}"}}"#)),
         NEW
     );
     let account = USER.replace("database_name", "database");
@@ -141,15 +144,16 @@ fn alpha_user_role_path_and_explicit_revoke() -> Result<()> {
         None,
         &format!(r#"{{"users":[{account}],"total_count":1}}"#)
     );
+    let replacement = sample_password(11);
     let _ = exchange!(
-        UpdateUser::request(ID, "report", "new-fixture")?,
+        UpdateUser::request(ID, "report", &replacement)?,
         |r| r
             .alpha_instance(&db)
             .alpha_users(&before)
             .change(Change::UpdateUser),
         Patch,
         &format!("{path}/users/report"),
-        Some(r#"{"password":"new-fixture"}"#),
+        Some(&format!(r#"{{"password":"{replacement}"}}"#)),
         &account
     );
     let role = UserRole::object()?

@@ -13,7 +13,6 @@ const LINKED: &str = r#"{"database_name":"owner_inventory","users":["owner_edito
 const EMPTY: &str = r#"{"username":"owner_editor","databases":[]}"#;
 const BEFORE: &str = r#"{"username":"owner_editor","databases":["owner_orders"]}"#;
 const AFTER: &str = r#"{"username":"owner_editor","databases":["owner_inventory","owner_orders"]}"#;
-const FIXTURE: &str = "mock-input-1";
 
 fn user(current: &View<'_, api::Hosting>, body: &str) -> Result<ControlResponse<User>> {
     Ok(
@@ -230,7 +229,11 @@ fn creation_checks_final_prefixed_names_and_optional_grants() -> Result<()> {
         LINKED,
     );
     let new = empty.service(Service::CreateDatabase(NAME, Grant::New(LOGIN)));
-    let mut bytes = *b"mock-input-1";
+    let password = sample_password(12);
+    let body = format!(
+        r#"{{"database_name":"inventory","new_user":{{"username":"editor","password":"{password}"}}}}"#
+    );
+    let mut bytes = password.into_bytes();
     {
         let guard = HostingPassword::new(&mut bytes)?;
         let nested = Nested::object()?
@@ -239,8 +242,7 @@ fn creation_checks_final_prefixed_names_and_optional_grants() -> Result<()> {
         let req = item()?.with(Create::NEW_USER, &nested)?;
         assert_eq!(format!("{req:?}"), "Record([redacted])");
         assert_eq!(format!("{guard:?}"), "HostingPassword([redacted])");
-        let _ = sensitive(&new).exchange(req,Method::Post,&path,
-            Some(r#"{"database_name":"inventory","new_user":{"username":"editor","password":"mock-input-1"}}"#),LINKED);
+        let _ = sensitive(&new).exchange(req, Method::Post, &path, Some(&body), LINKED);
         sensitive(&new).rejects(
             &item()?
                 .with(Create::NEW_USER, &nested)?
@@ -251,7 +253,8 @@ fn creation_checks_final_prefixed_names_and_optional_grants() -> Result<()> {
     assert!(bytes.iter().all(|b| *b == 0));
     let nested = Nested::object()?.with(Nested::USERNAME, "editor")?;
     sensitive(&new).rejects(&item()?.with(Create::NEW_USER, &nested)?, Missing);
-    let nested = nested.with(Nested::PASSWORD, "too short")?;
+    let short = format!("{} {}", sample_password(3), sample_password(5));
+    let nested = nested.with(Nested::PASSWORD, &short)?;
     sensitive(&new).rejects(&item()?.with(Create::NEW_USER, &nested)?, Value);
     sensitive(&new).rejects(&req()?, Denied);
     sensitive(&empty).rejects(&item()?.with_null(Create::EXISTING_USERNAME)?, Denied);
@@ -283,32 +286,36 @@ fn creation_rotation_and_dependency_checked_deletes() -> Result<()> {
     let current = source.data()?;
     let base = format!("{BASE}/hostings/{HOST}");
     let add = manage::<Add>(&current, Service::DatabaseUser(LOGIN));
+    let password = sample_password(12);
     let _ = sensitive(&add).exchange(
-        Add::request(HOST, "editor", FIXTURE)?,
+        Add::request(HOST, "editor", &password)?,
         Method::Post,
         &format!("{base}/databases-users"),
-        Some(r#"{"username":"editor","password":"mock-input-1"}"#),
+        Some(&format!(
+            r#"{{"username":"editor","password":"{password}"}}"#
+        )),
         EMPTY,
     );
     let name = format!("owner_{}", "a".repeat(27));
     sensitive(&add.service(Service::DatabaseUser(&name)))
-        .rejects(&Add::request(HOST, &name, FIXTURE)?, Limit);
-    sensitive(&add).rejects(&Add::request(HOST, "owner_editor", "bad")?, Value);
+        .rejects(&Add::request(HOST, &name, &password)?, Limit);
+    let short = sample_password(3);
+    sensitive(&add).rejects(&Add::request(HOST, "owner_editor", &short)?, Value);
     bad(
         sensitive(&add),
-        Add::request(HOST, LOGIN, FIXTURE)?,
+        Add::request(HOST, LOGIN, &password)?,
         BEFORE,
         Scope,
     );
     let account = user(&current, BEFORE)?;
     let account = account.data()?;
     let rotate = manage::<Rotate>(&current, Service::ManageUser(LOGIN, &account));
-    let req = || Rotate::request(HOST, LOGIN, FIXTURE);
+    let req = || Rotate::request(HOST, LOGIN, &password);
     let _ = sensitive(&rotate).exchange(
         req()?,
         Method::Post,
         &format!("{base}/databases-users/{LOGIN}/change-password"),
-        Some(r#"{"password":"mock-input-1"}"#),
+        Some(&format!(r#"{{"password":"{password}"}}"#)),
         BEFORE,
     );
     bad(sensitive(&rotate), req()?, AFTER, Scope);

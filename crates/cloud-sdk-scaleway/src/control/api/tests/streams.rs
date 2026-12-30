@@ -20,7 +20,6 @@ const CRED: &str = "77777777-7777-4777-8777-777777777777";
 const OTHER: &str = "88888888-8888-4888-8888-888888888888";
 const USER: &str = "ingest.worker";
 const NODE: &str = "KAFKA-DEV-S";
-const INPUT: &str = "fixture-not-a-password";
 const VERSION: &str = "4.0.0";
 const BYTES: u64 = 20_000_000_000;
 

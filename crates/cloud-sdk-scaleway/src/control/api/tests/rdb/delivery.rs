@@ -106,6 +106,15 @@ pub(super) fn rejected<O: Operation>(
     evidence: &RdbReview<'_>,
     bad: &str,
 ) -> Result<()> {
+    rejected_redacting(request, evidence, bad, bad)
+}
+
+pub(super) fn rejected_redacting<O: Operation>(
+    request: &Record<'_, O>,
+    evidence: &RdbReview<'_>,
+    bad: &str,
+    redacted: &str,
+) -> Result<()> {
     let cx = approved(evidence);
     let origin = cx.client::<O>(&[]);
     let prepared = origin.prepare(request, cx.intent)?;
@@ -133,7 +142,7 @@ pub(super) fn rejected<O: Operation>(
         assert!(matches!(error, CallError::Decode(_)), "{}", O::ID);
         assert_eq!(error.delivery_phase(), DeliveryPhase::ResponseStarted);
         assert_eq!(run.delivery(), Delivery::Checked);
-        assert!(!format!("{error:?}").contains(SAMPLE));
+        assert!(!format!("{error:?}").contains(redacted));
         assert!(client.transport.is_complete());
         assert!(body.iter().chain(&headers).all(|b| *b == 0));
         assert!(
@@ -145,14 +154,18 @@ pub(super) fn rejected<O: Operation>(
 
 #[test]
 fn secret_echo_unapproved_admin_and_changed_grants_fail_after_dispatch() -> Result<()> {
-    let update = UpdateUser::request(DB, "alice")?.with(UpdateUser::PASSWORD, SAMPLE)?;
+    let password = sample_password(9);
+    let update = UpdateUser::request(DB, "alice")?.with(UpdateUser::PASSWORD, &password)?;
     let reviewed = review(&update, RdbChange::Credentials).evidence(alice(false, true));
     for bad in [
         user().replace("alice", "bob"),
         user().replace("false", "true"),
-        user().replace("false", r#"false,"extra":{"password":"Example.9"}"#),
+        user().replace(
+            "false",
+            &format!(r#"false,"extra":{{"password":"{password}"}}"#),
+        ),
     ] {
-        rejected(&update, &reviewed, &bad)?;
+        rejected_redacting(&update, &reviewed, &bad, &password)?;
     }
     let grant = SetPrivilege::request(DB, "shop", "alice", "readonly")?;
     let reviewed = review(&grant, RdbChange::Grant).privileges();

@@ -41,7 +41,7 @@ fn operator_management_is_bound_to_both_deployment_and_username() -> Result<()> 
     let choice = review::<Add>(Some(DEP))
         .current(&current)
         .change(Change::AddUser("ops$"));
-    let mut synthetic = [b'X'; 16];
+    let mut synthetic = sample_password(16).into_bytes();
     with_password(&mut synthetic, |password| -> Result<()> {
         let request = Add::request(DEP, "ops$", password)?;
         assert_eq!(format!("{request:?}"), "Record([redacted])");
@@ -50,20 +50,21 @@ fn operator_management_is_bound_to_both_deployment_and_username() -> Result<()> 
             request,
             Method::Post,
             &root,
-            Some(r#"{"username":"ops$","password":"XXXXXXXXXXXXXXXX"}"#),
+            Some(&format!(r#"{{"username":"ops$","password":"{password}"}}"#)),
             &format!(
                 r#"{{"deployment_id":"{DEP}","username":"ops$","region":"fr-par","srn":"srn://messageq.scw.eu/regions/fr-par/deployments/{DEP}/users/ops$"}}"#
             ),
         );
         Ok(())
     })??;
-    assert_eq!(synthetic, [0; 16]);
+    assert!(synthetic.as_slice() == [0; 16]);
     let unconfirmed = review::<Rotate>(Some(DEP)).change(Change::RotatePassword("ops$"));
-    protected(&unconfirmed).rejects(&Rotate::request(DEP, "ops$", "XXXXXXXXXXXX")?, Denied);
+    let password = sample_password(12);
+    protected(&unconfirmed).rejects(&Rotate::request(DEP, "ops$", &password)?, Denied);
     let choice = review::<Rotate>(Some(DEP))
         .current(&current)
         .change(Change::RotatePassword("ops$"));
-    let mut synthetic = [b'Z'; 16];
+    let mut synthetic = sample_password(16).into_bytes();
     with_password(&mut synthetic, |password| -> Result<()> {
         let request = Rotate::request(DEP, "ops$", password)?;
         cx(&choice).rejects(&request, Denied);
@@ -71,12 +72,12 @@ fn operator_management_is_bound_to_both_deployment_and_username() -> Result<()> 
             request,
             Method::Patch,
             &format!("{root}/ops%24"),
-            Some(r#"{"password":"ZZZZZZZZZZZZZZZZ"}"#),
+            Some(&format!(r#"{{"password":"{password}"}}"#)),
             &user("ops$"),
         );
         Ok(())
     })??;
-    assert_eq!(synthetic, [0; 16]);
+    assert!(synthetic.as_slice() == [0; 16]);
     let observed = list_users()?;
     let entries = observed
         .data()?
@@ -155,21 +156,24 @@ fn secret_input_is_wiped_and_no_admin_access_is_inferred() -> Result<()> {
         assert_eq!(with_password(&mut bytes, |_| ()), Err(Value));
         assert_eq!(bytes, [0; 16]);
     }
-    let mut excess = [b'X'; 257];
+    let mut excess = sample_password(257).into_bytes();
     assert_eq!(with_password(&mut excess, |_| ()), Err(Limit));
-    assert_eq!(excess, [0; 257]);
+    assert!(excess.as_slice() == [0; 257]);
     let response = get(&active())?;
     let current = response.data()?;
     let choice = review::<Add>(Some(DEP))
         .current(&current)
         .change(Change::AddUser("ops"));
     let case = protected(&choice);
-    case.rejects(&Add::request(DEP, "ops", "short")?, Value);
-    case.rejects(&Add::request(DEP, "ops", "not\npermitted")?, Value);
-    case.rejects(&Add::request(DEP, "other", "XXXXXXXXXXXX")?, Denied);
-    case.rejects(&Add::request(OTHER, "ops", "XXXXXXXXXXXX")?, Scope);
+    let password = sample_password(12);
+    let (short, last) = password.split_at_checked(11).ok_or(Value)?;
+    let with_newline = format!("{short}\n{last}");
+    case.rejects(&Add::request(DEP, "ops", short)?, Value);
+    case.rejects(&Add::request(DEP, "ops", &with_newline)?, Value);
+    case.rejects(&Add::request(DEP, "other", &password)?, Denied);
+    case.rejects(&Add::request(OTHER, "ops", &password)?, Scope);
     protected(&choice.change(Change::AddUser("")))
-        .rejects(&Add::request(DEP, "", "XXXXXXXXXXXX")?, Value);
+        .rejects(&Add::request(DEP, "", &password)?, Value);
     for (reply, error) in [
         (user("other"), Scope),
         (user("ops").replace(DEP, OTHER), Scope),
@@ -179,12 +183,7 @@ fn secret_input_is_wiped_and_no_admin_access_is_inferred() -> Result<()> {
             Value,
         ),
     ] {
-        bad(
-            case,
-            Add::request(DEP, "ops", "XXXXXXXXXXXX")?,
-            &reply,
-            error,
-        );
+        bad(case, Add::request(DEP, "ops", &password)?, &reply, error);
     }
     let list = review::<List>(Some(DEP)).current(&current);
     let case = protected(&list);

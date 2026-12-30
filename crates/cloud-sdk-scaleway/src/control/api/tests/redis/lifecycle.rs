@@ -1,7 +1,7 @@
 use super::*;
 
-fn order() -> Result<Record<'static, CreateCluster>> {
-    CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", "example-only", 3)?
+fn order(password: &str) -> Result<Record<'_, CreateCluster>> {
+    CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", password, 3)?
         .with(CreateCluster::NAME, "cache")?
         .with(CreateCluster::TLS_ENABLED, true)
 }
@@ -11,16 +11,17 @@ fn create_requires_a_catalog_selection_and_handles_the_default_public_endpoint()
     let versions = versions()?;
     let nodes = catalog(stock())?;
     let base = create(&versions, &nodes);
-    let request = order()?;
+    let password = sample_password(12);
+    let request = order(&password)?;
     approved(&base).rejects(&request, ContractError::Intent);
     approved(&base.effects(&[PublicEndpoint])).rejects(&request, ContractError::Intent);
     let evidence = base.effects(&[PublicEndpoint, WidenAcl]);
     let body = format!(
         concat!(
             r#"{{"project_id":"{}","name":"cache","version":"7.0.5","node_type":"RED1-micro","#,
-            r#""user_name":"cache-user","password":"example-only","cluster_size":3,"tls_enabled":true}}"#
+            r#""user_name":"cache-user","password":"{}","cluster_size":3,"tls_enabled":true}}"#
         ),
-        PROJECT
+        PROJECT, password
     );
     assert_eq!(format!("{request:?}"), "Record([redacted])");
     let _ = approved(&evidence).exchange(
@@ -49,7 +50,8 @@ fn explicit_acl_and_settings_are_nested_on_the_paid_order() -> Result<()> {
     let specs = [&endpoint];
     let rules = [&rule];
     let settings = [&timeout];
-    let request = CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", "example-only", 3)?
+    let password = sample_password(12);
+    let request = CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", &password, 3)?
         .with(CreateCluster::NAME, "cache")?
         .with(CreateCluster::TAGS, &["cache", "tier 2"])?
         .with(CreateCluster::ACL_RULES, &rules)?
@@ -59,11 +61,11 @@ fn explicit_acl_and_settings_are_nested_on_the_paid_order() -> Result<()> {
     let body = format!(
         concat!(
             r#"{{"project_id":"{}","name":"cache","version":"7.0.5","tags":["cache","tier 2"],"#,
-            r#""node_type":"RED1-micro","user_name":"cache-user","password":"example-only","cluster_size":3,"#,
+            r#""node_type":"RED1-micro","user_name":"cache-user","password":"{}","cluster_size":3,"#,
             r#""acl_rules":[{{"ip_cidr":"192.0.2.0/24","description":"office"}}],"endpoints":[{{"public_network":{{}}}}],"#,
             r#""tls_enabled":true,"cluster_settings":[{}]}}"#
         ),
-        PROJECT, CURRENT
+        PROJECT, password, CURRENT
     );
     let _ = approved(&evidence).exchange(
         request,
@@ -79,11 +81,12 @@ fn explicit_acl_and_settings_are_nested_on_the_paid_order() -> Result<()> {
 fn credential_change_and_deletion_cannot_share_approval() -> Result<()> {
     let old = read(&cluster())?;
     let review = RedisReview::for_cluster::<UpdateCluster>(&old);
+    let password = sample_password(19);
     let patch = UpdateCluster::request(ID)?
         .with(UpdateCluster::TAGS, &[])?
         .with(UpdateCluster::NAME, "new")?
         .with(UpdateCluster::USER_NAME, "new-user")?
-        .with(UpdateCluster::PASSWORD, "replacement-example")?;
+        .with(UpdateCluster::PASSWORD, &password)?;
     let path = format!("{BASE}/clusters/{ID}");
     approved(&review).rejects(&patch, ContractError::Intent);
     let evidence = review.effects(&[ChangeCredentials]);
@@ -95,7 +98,9 @@ fn credential_change_and_deletion_cannot_share_approval() -> Result<()> {
         patch,
         Method::Patch,
         &path,
-        Some(r#"{"name":"new","tags":[],"user_name":"new-user","password":"replacement-example"}"#),
+        Some(&format!(
+            r#"{{"name":"new","tags":[],"user_name":"new-user","password":"{password}"}}"#
+        )),
         &response,
     );
     let delete = DeleteCluster::request(ID)?;

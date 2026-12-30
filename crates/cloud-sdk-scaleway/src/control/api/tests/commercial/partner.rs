@@ -90,13 +90,16 @@ fn explicit_lock_unlock_json_and_admin_invitation_204() -> Result<()> {
         Some("{}"),
         &format!(r#"{{"id":"{ID}","status":"opened"}}"#),
     );
-    let invite = RequestAdminRole::request(ID, "demo", "demo@example.org", "fictional-only")?;
+    let input = sample_password(16);
+    let invite = RequestAdminRole::request(ID, "demo", "demo@example.org", &input)?;
     assert_eq!(format!("{invite:?}"), "Record([redacted])");
     let _ = cx.exchange(
         invite,
         Method::Post,
         &format!("{path}/request-admin-role"),
-        Some(r#"{"username":"demo","email":"demo@example.org","password":"fictional-only"}"#),
+        Some(&format!(
+            r#"{{"username":"demo","email":"demo@example.org","password":"{input}"}}"#
+        )),
         "",
     );
     Ok(())
@@ -118,7 +121,7 @@ fn partner_rejects_missing_grants_and_mixed_identities() -> Result<()> {
         ContractError::Value,
     );
     customer().rejects(
-        &RequestAdminRole::request(ID, "a", "a@example.org", "")?,
+        &RequestAdminRole::request(ID, "a", "a@example.org", &sample_password(0))?,
         ContractError::Value,
     );
     let no_terms = Case {
@@ -135,7 +138,7 @@ fn partner_rejects_missing_grants_and_mixed_identities() -> Result<()> {
     }
     .rejects(&LockOrganization::request(ID)?, ContractError::Intent);
     no_terms.rejects(
-        &RequestAdminRole::request(ID, "a", "a@example.org", "fictional")?,
+        &RequestAdminRole::request(ID, "a", "a@example.org", &sample_password(16))?,
         ContractError::Intent,
     );
     let path = format!("/partner/v1/organizations/{ID}");

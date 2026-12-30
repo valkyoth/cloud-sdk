@@ -78,7 +78,7 @@ mod rpn_reads;
 use DedicatedChange as Change;
 
 fn with_password(use_secret: impl FnOnce(&str) -> Result<()>) -> Result<()> {
-    let mut buffer = *b"fixture";
+    let mut buffer = sample_password(16).into_bytes();
     let outcome = {
         let secret = cloud_sdk_sanitization::SecretBuffer::new(&mut buffer);
         use_secret(ok(core::str::from_utf8(secret.as_slice())))

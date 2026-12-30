@@ -101,7 +101,9 @@ fn editing_access_and_replacing_tags_are_separate_from_administration() -> Resul
             },
             Patch,
             &format!("{path}/backups"),
-            Some(r#"{"password":"fixture","autologin":false,"acl_enabled":true}"#),
+            Some(&format!(
+                r#"{{"password":"{password}","autologin":false,"acl_enabled":true}}"#
+            )),
             r#"{"id":9,"status":"ready","autologin":false,"acl_enabled":true}"#,
         );
         Ok(())

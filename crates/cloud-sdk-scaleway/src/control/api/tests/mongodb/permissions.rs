@@ -4,10 +4,16 @@ use cloud_sdk_sanitization::SecretBuffer;
 #[test]
 fn switching_review_account_location_operation_or_secret_storage_is_not_consent() -> Result<()> {
     let source = parent()?;
-    let mut buffer = *b"fixture-only";
+    let password = sample_password(12);
+    let mut buffer = password.as_bytes().to_vec();
     {
         let guard = SecretBuffer::new(&mut buffer);
         let value = ok(core::str::from_utf8(guard.as_slice()));
+        assert!(value == password, "password copy changed the contents");
+        assert!(
+            !core::ptr::eq(value, password.as_str()),
+            "password storage must differ"
+        );
         let request = v1::CreateUser::request(ID, "report", value)?;
         let approved_request = review(&request)
             .instance(&source)
@@ -15,7 +21,15 @@ fn switching_review_account_location_operation_or_secret_storage_is_not_consent(
         let cx = approved(&approved_request);
         let client = cx.client::<v1::CreateUser>(&[]);
         let prepared = client.prepare(&request, cx.intent)?;
-        assert_eq!(format!("{request:?}"), "Record([redacted])");
+        let debug = format!("{request:?}");
+        assert!(
+            !debug.contains(value),
+            "CreateUser debug exposed the password"
+        );
+        assert!(
+            debug == "Record([redacted])",
+            "unexpected CreateUser debug format"
+        );
         prepared.inspect(|_, _, body| assert!(body.is_some()))?;
         for intent in [
             Intent::default().mongodb(&approved_request),
@@ -34,7 +48,7 @@ fn switching_review_account_location_operation_or_secret_storage_is_not_consent(
             .change(Change::CreateUser);
         approved(&other_account).rejects(&request, ContractError::Intent);
         cx.rejects(
-            &v1::CreateUser::request(ID, "report", "fixture-only")?,
+            &v1::CreateUser::request(ID, "report", &password)?,
             ContractError::Intent,
         );
         cx.rejects(
@@ -128,12 +142,16 @@ fn privileged_grants_empty_replacements_and_ambiguous_role_scope_are_rejected() 
 #[test]
 fn user_identity_secret_limits_and_malformed_grants() -> Result<()> {
     let source = parent()?;
+    let password = sample_password(12);
+    let blank = " ".repeat(password.len());
     for (name, pw, error) in [
-        ("1invalid", "fixture", ContractError::Value),
-        ("bad", " \t ", ContractError::Value),
-        ("bad", "fixture\n", ContractError::Value),
-        ("bad", &"x".repeat(1025), ContractError::Limit),
-        (&"u".repeat(64), "fixture", ContractError::Limit),
+        ("1invalid", password.as_str(), ContractError::Value),
+        ("bad", &sample_password(0), ContractError::Value),
+        ("bad", &blank, ContractError::Value),
+        ("bad", &format!("{blank}\t{blank}"), ContractError::Value),
+        ("bad", &format!("{password}\n"), ContractError::Value),
+        ("bad", &sample_password(1025), ContractError::Limit),
+        (&"u".repeat(64), password.as_str(), ContractError::Limit),
     ] {
         let req = v1::CreateUser::request(ID, name, pw)?;
         approved(&review(&req).instance(&source).change(Change::CreateUser)).rejects(&req, error);

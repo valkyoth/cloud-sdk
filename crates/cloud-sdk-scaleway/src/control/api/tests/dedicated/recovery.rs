@@ -123,9 +123,9 @@ fn physical_raid_install_and_cancel_have_independent_reviews() -> Result<()> {
             },
             Post,
             &format!("{path}/install"),
-            Some(
-                r#"{"os_id":3,"hostname":"box.example","root_password":"fixture","partitions":[{"file_system":"ext4","mount_point":"/","raid_level":"raid1","capacity":4096,"connectors":["SATA0","SATA1"]}],"ssh_key_ids":["key-3"]}"#
-            ),
+            Some(&format!(
+                r#"{{"os_id":3,"hostname":"box.example","root_password":"{password}","partitions":[{{"file_system":"ext4","mount_point":"/","raid_level":"raid1","capacity":4096,"connectors":["SATA0","SATA1"]}}],"ssh_key_ids":["key-3"]}}"#
+            )),
             r#"{"os_id":3,"hostname":"box.example","status":"booting"}"#,
         );
         Ok(())

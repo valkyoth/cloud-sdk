@@ -32,22 +32,25 @@ fn database_creation_and_reviewed_unmanaged_removal() -> Result<()> {
 #[test]
 fn user_creation_password_rotation_grant_and_revocation() -> Result<()> {
     let path = format!("instances/{DB}/users");
-    let create = || CreateUser::request(DB, "alice", SAMPLE, false);
+    let password = sample_password(9);
+    let create = || CreateUser::request(DB, "alice", &password, false);
     write(
         &review(&create()?, RdbChange::Credentials),
         create()?,
         Method::Post,
         &path,
-        Some(r#"{"name":"alice","password":"Example.9","is_admin":false}"#),
+        Some(&format!(
+            r#"{{"name":"alice","password":"{password}","is_admin":false}}"#
+        )),
         user(),
     );
-    let update = || UpdateUser::request(DB, "alice")?.with(UpdateUser::PASSWORD, SAMPLE);
+    let update = || UpdateUser::request(DB, "alice")?.with(UpdateUser::PASSWORD, &password);
     write(
         &review(&update()?, RdbChange::Credentials).evidence(alice(false, true)),
         update()?,
         Method::Patch,
         &format!("{path}/alice"),
-        Some(r#"{"password":"Example.9"}"#),
+        Some(&format!(r#"{{"password":"{password}"}}"#)),
         user(),
     );
     let grant = || SetPrivilege::request(DB, "shop", "alice", "readonly");

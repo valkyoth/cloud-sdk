@@ -2,18 +2,19 @@ use super::*;
 
 #[test]
 fn provision_with_borrowed_credentials_and_key() -> Result<()> {
+    let password = sample_password(9);
     let encryption = EncryptionAtRestInput::object()?
         .with(EncryptionAtRestInput::ENABLED, true)?
         .with(EncryptionAtRestInput::KMS_KEY_ID, KEY)?;
     let build = || {
-        CreateInstance::request("orders", "PostgreSQL-15", "alice", SAMPLE, "db-pro2-xxs")?
+        CreateInstance::request("orders", "PostgreSQL-15", "alice", &password, "db-pro2-xxs")?
             .with(CreateInstance::VOLUME_SIZE, 30_000_000_000)?
             .with(CreateInstance::VOLUME_TYPE, "sbs_5k")?
             .with(CreateInstance::ENCRYPTION, &encryption)?
             .with(CreateInstance::PROJECT_ID, PROJECT)
     };
     let body = format!(
-        r#"{{"project_id":"{PROJECT}","name":"orders","engine":"PostgreSQL-15","user_name":"alice","password":"Example.9","node_type":"db-pro2-xxs","volume_type":"sbs_5k","volume_size":30000000000,"encryption":{{"enabled":true,"kms_key_id":"{KEY}"}}}}"#
+        r#"{{"project_id":"{PROJECT}","name":"orders","engine":"PostgreSQL-15","user_name":"alice","password":"{password}","node_type":"db-pro2-xxs","volume_type":"sbs_5k","volume_size":30000000000,"encryption":{{"enabled":true,"kms_key_id":"{KEY}"}}}}"#
     );
     write(
         &review(&build()?, RdbChange::Provision)
@@ -148,6 +149,7 @@ fn maintenance_restart_renew_and_delete() -> Result<()> {
 
 #[test]
 fn encryption_create_and_upgrade_targets_cannot_be_substituted() -> Result<()> {
+    let password = sample_password(9);
     let encrypted = EncryptionAtRestInput::object()?
         .with(EncryptionAtRestInput::ENABLED, true)?
         .with(EncryptionAtRestInput::KMS_KEY_ID, KEY)?;
@@ -155,14 +157,14 @@ fn encryption_create_and_upgrade_targets_cannot_be_substituted() -> Result<()> {
         .with(EncryptionAtRestInput::ENABLED, false)?
         .with(EncryptionAtRestInput::KMS_KEY_ID, KEY)?;
     let build = || {
-        CreateInstance::request("orders", "PostgreSQL-15", "alice", SAMPLE, "db-pro2-xxs")?
+        CreateInstance::request("orders", "PostgreSQL-15", "alice", &password, "db-pro2-xxs")?
             .with(CreateInstance::PROJECT_ID, PROJECT)
     };
     let req = build()?.with(CreateInstance::ENCRYPTION, &encrypted)?;
     let proof = review(&req, RdbChange::Provision)
         .privileges()
         .network_change();
-    delivery::rejected(&req, &proof, &instance().replace(KEY, OTHER))?;
+    delivery::rejected_redacting(&req, &proof, &instance().replace(KEY, OTHER), &password)?;
     let request = build()?.with(CreateInstance::ENCRYPTION, &invalid)?;
     approved(
         &review(&request, RdbChange::Provision)
@@ -297,15 +299,17 @@ fn echoed_tags_and_initialization_settings_cannot_be_substituted() -> Result<()>
         .with(InstanceSettingInput::NAME, "custom_setting")?
         .with(InstanceSettingInput::VALUE, "off")?;
     let settings = [&item];
-    let req = CreateInstance::request("orders", "PostgreSQL-15", "alice", SAMPLE, "db-pro2-xxs")?
-        .with(CreateInstance::PROJECT_ID, PROJECT)?
-        .with(CreateInstance::INIT_SETTINGS, &settings)?;
+    let password = sample_password(9);
+    let req =
+        CreateInstance::request("orders", "PostgreSQL-15", "alice", &password, "db-pro2-xxs")?
+            .with(CreateInstance::PROJECT_ID, PROJECT)?
+            .with(CreateInstance::INIT_SETTINGS, &settings)?;
     let proof = review(&req, RdbChange::Provision)
         .network_change()
         .privileges();
     let result = instance()
         .replace("settings", "init_settings")
         .replace("future_setting", "custom_setting");
-    delivery::rejected(&req, &proof, &result)?;
+    delivery::rejected_redacting(&req, &proof, &result, &password)?;
     Ok(())
 }

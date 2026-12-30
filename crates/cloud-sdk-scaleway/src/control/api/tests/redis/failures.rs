@@ -58,8 +58,8 @@ fn abandon_a_credential_change_once_even_before_poll() -> Result<()> {
     let evidence =
         RedisReview::for_cluster::<UpdateCluster>(&observed).effects(&[ChangeCredentials]);
     let cx = approved(&evidence);
-    let change =
-        UpdateCluster::request(ID)?.with(UpdateCluster::PASSWORD, "replacement-example")?;
+    let password = sample_password(19);
+    let change = UpdateCluster::request(ID)?.with(UpdateCluster::PASSWORD, &password)?;
     assert_eq!(format!("{change:?}"), "Record([redacted])");
     for local in [true, false] {
         let client = cx.client::<UpdateCluster>(&[]);

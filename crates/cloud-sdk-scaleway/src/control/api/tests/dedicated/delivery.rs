@@ -38,7 +38,8 @@ fn no_order_without_current_evidence_fresh_permit_and_cost_review() -> Result<()
 fn cancellation_spends_a_password_permit_and_clears_caller_scratch() -> Result<()> {
     use virtual_server::ChangeServerPassword as Reset;
     let observed = active_vps()?;
-    let request = Reset::request("vps-42", "fixture")?;
+    let input = sample_password(16);
+    let request = Reset::request("vps-42", &input)?;
     let checked = review(Access::Vps, &request).change(Change::ResetVpsPassword(&observed));
     let cx = case(Access::Vps, &checked);
     for local in [false, true] {
@@ -114,25 +115,27 @@ fn ambiguous_acceptance_and_provider_failure_do_not_trigger_duplicate_orders() -
 #[test]
 fn changed_or_echoed_administrator_material_and_wrong_group_fail_closed() -> Result<()> {
     let observed = current("ready")?;
+    let backup = sample_password(16);
     let request = UpdateServerBackup::request(42)?
-        .with(UpdateServerBackup::PASSWORD, "fixture")?
+        .with(UpdateServerBackup::PASSWORD, backup.as_str())?
         .with(UpdateServerBackup::ACL_ENABLED, true)?;
     let checked = review(Access::Phoenix, &request).change(Change::BackupAccess {
         server: &observed,
         backup_id: 9,
         widen: false,
     });
+    let echoed = format!(r#"{{"id":9,"acl_enabled":true,"status":"ready","password":"{backup}"}}"#);
     for response in [
         r#"{"id":10,"acl_enabled":true,"status":"ready"}"#,
         r#"{"id":9,"acl_enabled":false,"status":"ready"}"#,
-        r#"{"id":9,"acl_enabled":true,"status":"ready","password":"fixture"}"#,
+        &echoed,
     ] {
         failed(
             case(Access::Phoenix, &checked),
             &request,
             Method::Patch,
             &format!("{BASE}/servers/42/backups"),
-            r#"{"password":"fixture","acl_enabled":true}"#,
+            &format!(r#"{{"password":"{backup}","acl_enabled":true}}"#),
             response,
             false,
         )?;
@@ -149,17 +152,18 @@ fn changed_or_echoed_administrator_material_and_wrong_group_fail_closed() -> Res
         false,
     )?;
     let active = active_vps()?;
-    let reset = virtual_server::ChangeServerPassword::request("vps-42", "fixture")?;
+    let input = sample_password(16);
+    let reset = virtual_server::ChangeServerPassword::request("vps-42", &input)?;
     let checked = review(Access::Vps, &reset).change(Change::ResetVpsPassword(&active));
     failed(
         case(Access::Vps, &checked),
         &reset,
         Method::Post,
         "/vps/v1/servers/vps-42/change-password",
-        r#"{"password":"fixture"}"#,
+        &format!(r#"{{"password":"{input}"}}"#),
         &virtual_item().replace(
             r#""status":"active""#,
-            r#""status":"active","password":"fixture""#,
+            &format!(r#""status":"active","password":"{input}""#),
         ),
         false,
     )

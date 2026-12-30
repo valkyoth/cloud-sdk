@@ -46,7 +46,6 @@ fn id(text: &str) -> ResourceId<'_> {
 
 const OTHER: &str = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
 const OTHER_ENDPOINT: &str = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
-const SAMPLE: &str = "Example.9";
 
 fn time(text: &str) -> Timestamp {
     ok(Timestamp::parse(text))

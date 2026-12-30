@@ -14,6 +14,26 @@ pub(super) fn check<O: Operation>(
     reply: &str,
     accept: bool,
 ) -> Result<()> {
+    check_redaction(
+        case,
+        request,
+        (method, path),
+        data,
+        reply,
+        accept,
+        "fixture-only",
+    )
+}
+
+fn check_redaction<O: Operation>(
+    case: Case<'_>,
+    request: &Record<'_, O>,
+    (method, path): (Method, &str),
+    data: Option<&str>,
+    reply: &str,
+    accept: bool,
+    redacted: &str,
+) -> Result<()> {
     let headers: &[RequestHeader<'_>] = if data.is_some() {
         &[
             RequestHeader::accept(MediaType::JSON),
@@ -43,7 +63,7 @@ pub(super) fn check<O: Operation>(
         };
         assert!(client.transport.is_complete());
         assert!(body.iter().chain(&head).all(|b| *b == 0));
-        assert!(!format!("{result:?}").contains("fixture-only"));
+        assert!(!format!("{result:?}").contains(redacted));
         if accept {
             assert!(result.is_ok());
         } else {
@@ -263,23 +283,25 @@ fn dataviz_never_accepts_a_returned_password_wrong_parent_or_unapproved_public_e
     let response = super::deployments::current()?;
     let old = response.data()?;
     let row = format!(r#"{{"username":"reader","deployment_id":"{DV}","region":"fr-par"}}"#);
+    let password = sample_password(12);
+    let body = format!(r#"{{"password":"{password}"}}"#);
     for invalid in [
         row.replace(DV, OTHER),
         row.replace("reader", "admin"),
         row.replace("fr-par", "nl-ams"),
-        row.replace("reader\"", r#"reader","password":"fixture-only""#),
+        row.replace("reader\"", &format!(r#"reader","password":"{password}""#)),
     ] {
-        check(
+        check_redaction(
             alpha(&review::<d::UpdateUser>(Action::Deployment(
                 &old,
                 Change::User("reader"),
             ))),
-            &d::UpdateUser::request(DV, "reader", "fixture-only")?,
-            Method::Patch,
-            &format!("{D}/deployments/{DV}/users/reader"),
-            Some(r#"{"password":"fixture-only"}"#),
+            &d::UpdateUser::request(DV, "reader", &password)?,
+            (Method::Patch, &format!("{D}/deployments/{DV}/users/reader")),
+            Some(&body),
             &invalid,
             false,
+            &password,
         )?;
     }
     let next = super::deployments::deployment().replace("orders", "renamed");

@@ -86,13 +86,14 @@ fn manage_user() -> Result<()> {
         Some(r#"{"username":"member"}"#),
         &reply,
     );
-    let record = UpdateUserPassword::request(USER, "fixture-only-no-access")?;
+    let password = sample_password(22);
+    let record = UpdateUserPassword::request(USER, &password)?;
     assert_eq!(format!("{record:?}"), "Record([redacted])");
     let _password = review(IamChange::UpdatePassword(id)).exchange(
         record,
         Method::Post,
         &format!("{path}/update-password"),
-        Some(r#"{"password":"fixture-only-no-access"}"#),
+        Some(&format!(r#"{{"password":"{password}"}}"#)),
         &reply,
     );
     let _lock = review(IamChange::LockUser(id)).exchange(

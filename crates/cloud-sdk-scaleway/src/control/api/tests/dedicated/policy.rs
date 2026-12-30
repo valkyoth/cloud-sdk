@@ -157,7 +157,8 @@ fn wrong_server_stale_state_network_widening_and_lockout_fail_before_dispatch() 
     );
     reject(
         Access::Phoenix,
-        UpdateServerBackup::request(42)?.with(UpdateServerBackup::PASSWORD, "")?,
+        UpdateServerBackup::request(42)?
+            .with(UpdateServerBackup::PASSWORD, sample_password(0).as_str())?,
         backup,
         Value,
     );
@@ -257,16 +258,17 @@ fn install_requires_eligible_os_login_and_feasible_layout() -> Result<()> {
         approval,
         Denied,
     );
+    let input = sample_password(16);
     reject(
         Access::Phoenix,
-        InstallServer::request(42, 3, "x")?.with(InstallServer::USER_PASSWORD, "fixture")?,
+        InstallServer::request(42, 3, "x")?.with(InstallServer::USER_PASSWORD, input.as_str())?,
         approval,
         Combination,
     );
     reject(
         Access::Phoenix,
         InstallServer::request(42, 3, "x")?
-            .with(InstallServer::ROOT_PASSWORD, "fixture")?
+            .with(InstallServer::ROOT_PASSWORD, input.as_str())?
             .with(InstallServer::IP_ID, 17)?,
         approval,
         Combination,
@@ -375,8 +377,9 @@ fn no_cross_generation_invitation_or_subnet_confusion() -> Result<()> {
 fn vps_password_approval_uses_caller_storage_and_never_grants_power() -> Result<()> {
     use virtual_server::{ChangeServerPassword as Reset, ManageServerPower as Power};
     let vps = active_vps()?;
-    let first = String::from("fixture");
+    let first = sample_password(16);
     let other = first.clone();
+    assert_ne!(first.as_ptr(), other.as_ptr());
     let expected = Reset::request("vps-42", &first)?;
     let checked = review(Access::Vps, &expected).change(Change::ResetVpsPassword(&vps));
     let cx = case(Access::Vps, &checked);
@@ -389,7 +392,7 @@ fn vps_password_approval_uses_caller_storage_and_never_grants_power() -> Result<
     .rejects(&expected, Denied);
     reject(
         Access::Vps,
-        Reset::request("vps-42", "")?,
+        Reset::request("vps-42", &sample_password(0))?,
         Change::ResetVpsPassword(&vps),
         Value,
     );

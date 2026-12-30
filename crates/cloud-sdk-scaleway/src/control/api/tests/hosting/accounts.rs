@@ -12,7 +12,6 @@ const DIRECTORY: &str = "/home/owner/public_html/incoming";
 const LOGIN: &str = "uploads";
 const FTP: &str = r#"{"username":"uploads","path":"/home/owner/public_html/incoming"}"#;
 const EMAIL: &str = r#"{"domain":"store.example.test","username":"sales"}"#;
-const FIXTURE: &str = "mock-input-1";
 const PRIMARY: HostingDomain<'static> = HostingDomain {
     name: DOMAIN,
     website: None,
@@ -20,18 +19,20 @@ const PRIMARY: HostingDomain<'static> = HostingDomain {
 
 #[test]
 fn password_input_clears_accepted_and_rejected_material() -> Result<()> {
+    let mut invalid_utf8 = sample_password(19).into_bytes();
+    invalid_utf8.push(0xff);
     for mut bytes in [
-        alloc::vec![0xff;20],
-        alloc::vec![b'a';257],
-        b"mock-input\n1".to_vec(),
-        b"short".to_vec(),
-        b" mock-input-1".to_vec(),
-        alloc::vec![],
+        invalid_utf8,
+        sample_password(257).into_bytes(),
+        format!("{}\n{}", sample_password(10), sample_password(1)).into_bytes(),
+        sample_password(5).into_bytes(),
+        format!(" {}", sample_password(12)).into_bytes(),
+        sample_password(0).into_bytes(),
     ] {
         assert!(HostingPassword::new(&mut bytes).is_err());
         assert!(bytes.iter().all(|b| *b == 0));
     }
-    let mut bytes = *b"mock-input-1";
+    let mut bytes = sample_password(12).into_bytes();
     let guard = HostingPassword::new(&mut bytes)?;
     let req = AddMail::request(HOST, DOMAIN, "sales", guard.expose()?)?;
     assert_eq!(format!("{req:?}"), "Record([redacted])");
@@ -77,20 +78,28 @@ fn ftp_filter_identity_and_root_permissions() -> Result<()> {
             current: None,
         },
     );
-    let _ = sensitive(&add).exchange(AddFtp::request(HOST,LOGIN,DIRECTORY,FIXTURE)?,Method::Post,&base,
-        Some(r#"{"username":"uploads","path":"/home/owner/public_html/incoming","password":"mock-input-1"}"#),FTP);
+    let password = sample_password(12);
+    let _ = sensitive(&add).exchange(
+        AddFtp::request(HOST, LOGIN, DIRECTORY, &password)?,
+        Method::Post,
+        &base,
+        Some(&format!(
+            r#"{{"username":"uploads","path":"/home/owner/public_html/incoming","password":"{password}"}}"#
+        )),
+        FTP,
+    );
     let target = Service::Ftp {
         username: LOGIN,
         path: DIRECTORY,
         current: Some(&item),
     };
     let rotate = manage::<RotateFtp>(&current, target);
-    let new = || RotateFtp::request(HOST, LOGIN, FIXTURE);
+    let new = || RotateFtp::request(HOST, LOGIN, &password);
     let _ = sensitive(&rotate).exchange(
         new()?,
         Method::Post,
         &format!("{base}/{LOGIN}/change-password"),
-        Some(r#"{"password":"mock-input-1"}"#),
+        Some(&format!(r#"{{"password":"{password}"}}"#)),
         FTP,
     );
     let delete = manage::<RemoveFtp>(&current, target);
@@ -149,10 +158,11 @@ fn ftp_filter_identity_and_root_permissions() -> Result<()> {
     }))
     .rejects(&RemoveFtp::request(HOST, LOGIN)?, Denied);
     sensitive(&add).rejects(
-        &AddFtp::request(HOST, LOGIN, "public_html", FIXTURE)?,
+        &AddFtp::request(HOST, LOGIN, "public_html", &password)?,
         Denied,
     );
-    sensitive(&add).rejects(&AddFtp::request(HOST, LOGIN, DIRECTORY, "short")?, Value);
+    let short = sample_password(5);
+    sensitive(&add).rejects(&AddFtp::request(HOST, LOGIN, DIRECTORY, &short)?, Value);
     Ok(())
 }
 
@@ -160,6 +170,7 @@ fn ftp_filter_identity_and_root_permissions() -> Result<()> {
 fn ftp_rejects_main_user_and_ambiguous_storage() -> Result<()> {
     let source = get(&active())?;
     let current = source.data()?;
+    let password = sample_password(12);
     for (name, path, error) in [
         (USER, DIRECTORY, Denied),
         ("OWNER", DIRECTORY, Denied),
@@ -183,7 +194,7 @@ fn ftp_rejects_main_user_and_ambiguous_storage() -> Result<()> {
                 current: None,
             },
         );
-        sensitive(&add).rejects(&AddFtp::request(HOST, name, path, FIXTURE)?, error);
+        sensitive(&add).rejects(&AddFtp::request(HOST, name, path, &password)?, error);
     }
     Ok(())
 }
@@ -224,12 +235,14 @@ fn mail_compound_identity_and_removal_by_post() -> Result<()> {
             current: None,
         },
     );
-    let body = r#"{"domain":"store.example.test","username":"sales","password":"mock-input-1"}"#;
+    let password = sample_password(12);
+    let body =
+        format!(r#"{{"domain":"store.example.test","username":"sales","password":"{password}"}}"#);
     let _ = sensitive(&add).exchange(
-        AddMail::request(HOST, DOMAIN, "sales", FIXTURE)?,
+        AddMail::request(HOST, DOMAIN, "sales", &password)?,
         Method::Post,
         &format!("{host}/mail-accounts"),
-        Some(body),
+        Some(&body),
         EMAIL,
     );
     let target = Service::Mail {
@@ -238,12 +251,12 @@ fn mail_compound_identity_and_removal_by_post() -> Result<()> {
         current: Some(&item),
     };
     let rotate = manage::<RotateMail>(&current, target);
-    let new = || RotateMail::request(HOST, DOMAIN, "sales", FIXTURE);
+    let new = || RotateMail::request(HOST, DOMAIN, "sales", &password);
     let _ = sensitive(&rotate).exchange(
         new()?,
         Method::Post,
         &format!("{host}/change-mail-password"),
-        Some(body),
+        Some(&body),
         EMAIL,
     );
     let remove = manage::<RemoveMail>(&current, target);
@@ -294,7 +307,7 @@ fn mail_compound_identity_and_removal_by_post() -> Result<()> {
         Value,
     );
     sensitive(&add).rejects(
-        &AddMail::request(HOST, "other.example.test", "sales", FIXTURE)?,
+        &AddMail::request(HOST, "other.example.test", "sales", &password)?,
         Denied,
     );
     let other_domain = HostingDomain {
@@ -307,7 +320,7 @@ fn mail_compound_identity_and_removal_by_post() -> Result<()> {
         current: None,
     }))
     .rejects(
-        &AddMail::request(HOST, other_domain.name, "sales", FIXTURE)?,
+        &AddMail::request(HOST, other_domain.name, "sales", &password)?,
         Scope,
     );
     for login in ["sales@other.test", "..", "*", "a..b", "input "] {
@@ -316,7 +329,7 @@ fn mail_compound_identity_and_removal_by_post() -> Result<()> {
             domain: PRIMARY,
             current: None,
         }))
-        .rejects(&AddMail::request(HOST, DOMAIN, login, FIXTURE)?, Value);
+        .rejects(&AddMail::request(HOST, DOMAIN, login, &password)?, Value);
     }
     sensitive(&rotate.service(Service::Mail {
         username: "sales",

@@ -48,7 +48,8 @@ fn provision_with_reviewed_private_network_and_compare_rollout() -> Result<()> {
     let disk = volume()?;
     let az = ClusterMultiAZDetailsInput::object()?;
     let selected = [&attach];
-    let request = create(&disk, &selected, INPUT, 3)?
+    let password = sample_password(22);
+    let request = create(&disk, &selected, &password, 3)?
         .with(CreateCluster::MULTI_AZ, &az)?
         .with(CreateCluster::TAGS, &["env=dev", "test"])?;
     assert_eq!(format!("{request:?}"), "Record([redacted])");
@@ -59,9 +60,9 @@ fn provision_with_reviewed_private_network_and_compare_rollout() -> Result<()> {
         concat!(
             r#"{{"project_id":"{}","name":"orders","version":"4.0.0","tags":["env=dev","test"],"node_amount":3,"node_type":"KAFKA-DEV-S","#,
             r#""volume":{{"size_bytes":20000000000,"type":"sbs_5k"}},"endpoints":[{{"private_network":{{"private_network_id":"{}"}}}}],"#,
-            r#""user_name":"ingest.worker","password":"fixture-not-a-password","multi_az":{{}}}}"#
+            r#""user_name":"ingest.worker","password":"{}","multi_az":{{}}}}"#
         ),
-        PROJECT, PN
+        PROJECT, PN, password
     );
     let response = approved(&proposed(&plan)).exchange(
         request,

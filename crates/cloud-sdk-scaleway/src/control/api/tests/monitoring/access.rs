@@ -85,31 +85,36 @@ fn users_are_bound_to_deployment_and_exact_username() -> Result<()> {
         None,
         &page("users", &row),
     );
+    let initial = sample_password(15);
     let _ = alpha(&review::<CreateUser>(user)).exchange(
-        CreateUser::request(DV, "viewer", "fixture-initial")?,
+        CreateUser::request(DV, "viewer", &initial)?,
         Method::Post,
         &path,
-        Some(r#"{"username":"viewer","password":"fixture-initial"}"#),
+        Some(&format!(
+            r#"{{"username":"viewer","password":"{initial}"}}"#
+        )),
         &row,
     );
     let reset = review::<UpdateUser>(user);
+    let changed = sample_password(16);
     alpha(&reset).rejects(
-        &UpdateUser::request(OTHER, "viewer", "fixture-changed")?,
+        &UpdateUser::request(OTHER, "viewer", &changed)?,
         ContractError::Scope,
     );
     alpha(&reset).rejects(
-        &UpdateUser::request(DV, "manager", "fixture-changed")?,
+        &UpdateUser::request(DV, "manager", &changed)?,
         ContractError::Scope,
     );
+    let short = sample_password(5);
     alpha(&reset).rejects(
-        &UpdateUser::request(DV, "viewer", "short")?,
+        &UpdateUser::request(DV, "viewer", &short)?,
         ContractError::Value,
     );
     let _ = alpha(&reset).exchange(
-        UpdateUser::request(DV, "viewer", "fixture-changed")?,
+        UpdateUser::request(DV, "viewer", &changed)?,
         Method::Patch,
         &format!("{path}/viewer"),
-        Some(r#"{"password":"fixture-changed"}"#),
+        Some(&format!(r#"{{"password":"{changed}"}}"#)),
         &row,
     );
     let _ = alpha(&review::<DeleteUser>(user)).exchange(

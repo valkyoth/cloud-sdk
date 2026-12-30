@@ -36,7 +36,7 @@ fn global_vps_orders_administration_and_deletion_return_server_objects() -> Resu
             Change::ResetVpsPassword(&observed),
             Post,
             &format!("{path}/change-password"),
-            Some(r#"{"password":"fixture"}"#),
+            Some(&format!(r#"{{"password":"{password}"}}"#)),
             &server,
         );
         Ok(())

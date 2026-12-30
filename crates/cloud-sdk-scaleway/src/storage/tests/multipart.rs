@@ -7,7 +7,6 @@ const ABC: &str = "ungWv48Bz+pBQUDeXa4iI7ADYaOWF3qctBD/YfIAFa0=";
 const FIRST: &str = "A6e9UY8+TsrBHy5390N5KLpdgKwLKyalI9kOdii/1Zs=";
 const ONE: &str = "T4tCwi3TcptRm6b2jS2nzFstYG0F2u1a1RKMwD5sY1g=-1";
 const TWO: &str = "8NEI2YRcrBCIzXx28+cKexCVFA21yMeHf/zZ5g3wdgs=-2";
-const MAC: [u8; 32] = [0x76; 32];
 const ID: &str = "upload+/id=";
 const PART: &[(&str, &str)] = &[("etag", "\"part-2\""), ("x-amz-checksum-sha256", ABC)];
 
@@ -205,22 +204,26 @@ fn resume_tamper_wrong_generation_and_pending_work() {
             bytes,
         )
     };
-    let pending = ok(ok(s.upload_part(c, 1, b"abc")).multipart_checkpoint(&MAC, 3));
+    let mut material = [0; 32];
+    let mut guarded = cloud_sdk_sanitization::SecretBuffer::new(&mut material);
+    ok(getrandom::fill(guarded.as_mut_slice()));
+    let mac = ok(guarded.as_slice().try_into());
+    let pending = ok(ok(s.upload_part(c, 1, b"abc")).multipart_checkpoint(mac, 3));
     let bytes = pending.as_bytes();
-    let mut restored = ok(resume(c, ID, 3, &MAC, bytes));
+    let mut restored = ok(resume(c, ID, 3, mac, bytes));
     assert_eq!(restored.state(), State::PartPending);
     assert!(restored.upload_part(c, 1, b"abc").is_err());
-    assert!(resume(c, ID, 2, &MAC, bytes).is_err());
-    assert!(resume(c, "forged", 3, &MAC, bytes).is_err());
-    assert!(resume(c, ID, 3, &[1; 32], bytes).is_err());
-    assert!(resume(c, ID, 3, &MAC, b"short").is_err());
+    assert!(resume(c, ID, 2, mac, bytes).is_err());
+    assert!(resume(c, "forged", 3, mac, bytes).is_err());
+    assert!(resume(c, ID, 3, mac, b"short").is_err());
     let mut damaged = bytes.to_vec();
     let Some(last) = damaged.last_mut() else {
         unreachable!("nonempty checkpoint required");
     };
     *last ^= 1;
     assert_ne!(damaged.as_slice(), bytes);
-    assert!(resume(c, ID, 3, &MAC, &damaged).is_err());
+    let bad_payload = resume(c, ID, 3, mac, &damaged);
+    assert_eq!(bad_payload.err(), Some(Error::Integrity));
     let mut other = EndpointStorage::new();
     let wrong = ok(Storage::new(
         c.project(),
@@ -228,13 +231,18 @@ fn resume_tamper_wrong_generation_and_pending_work() {
         c.address,
         &mut other,
     ));
-    assert!(resume(wrong, ID, 3, &MAC, bytes).is_err());
+    assert!(resume(wrong, ID, 3, mac, bytes).is_err());
     let mut s = create(c, 0, p, ID);
     ingest(&mut s, c, 0, 1);
-    let open = ok(s.checkpoint(&MAC, 4));
-    let resumed = ok(resume(c, ID, 4, &MAC, open.as_bytes()));
+    let open = ok(s.checkpoint(mac, 4));
+    let resumed = ok(resume(c, ID, 4, mac, open.as_bytes()));
     assert_eq!(ok(resumed.composite()).as_str(), ONE);
     assert_eq!(resumed.parts().len(), 1);
+
+    *ok(guarded.as_mut_slice().first_mut().ok_or(Error::Input)) ^= 1;
+    let wrong_mac = ok(guarded.as_slice().try_into());
+    let bad_key = resume(c, ID, 3, wrong_mac, bytes);
+    assert_eq!(bad_key.err(), Some(Error::Integrity));
 }
 
 fn observed(s: &Session, c: Storage<'_>, mode: u8, match_id: bool) -> ListingResult {

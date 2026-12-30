@@ -323,7 +323,8 @@ fn private_order_does_not_authorize_an_unexpected_public_endpoint() -> Result<()
         .with(Private::IPAM_CONFIG, &ipam)?;
     let spec = EndpointSpec::object()?.with(EndpointSpec::PRIVATE_NETWORK, &network)?;
     let entries = [&spec];
-    let request = CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", "example-only", 3)?
+    let password = sample_password(12);
+    let request = CreateCluster::request(PROJECT, VERSION, SKU, "cache-user", &password, 3)?
         .with(CreateCluster::NAME, "cache")?
         .with(CreateCluster::ENDPOINTS, &entries)?
         .with(CreateCluster::TLS_ENABLED, true)?;
@@ -331,10 +332,10 @@ fn private_order_does_not_authorize_an_unexpected_public_endpoint() -> Result<()
     let body = format!(
         concat!(
             r#"{{"project_id":"{}","name":"cache","version":"7.0.5","node_type":"RED1-micro","#,
-            r#""user_name":"cache-user","password":"example-only","cluster_size":3,"#,
+            r#""user_name":"cache-user","password":"{}","cluster_size":3,"#,
             r#""endpoints":[{{"private_network":{{"id":"{}","ipam_config":{{}}}}}}],"tls_enabled":true}}"#
         ),
-        PROJECT, NETWORK
+        PROJECT, password, NETWORK
     );
     for invalid in [
         cluster(),

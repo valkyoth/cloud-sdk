@@ -45,13 +45,15 @@ fn replacing_or_reusing_the_wrong_approval_never_inherits_privilege() -> Result<
 #[test]
 fn password_storage_is_borrowed_redacted_and_cleared_even_after_failure() -> Result<()> {
     use cloud_sdk_sanitization::SecretBuffer;
-    let mut secret = *b"Example.9";
-    let mut copy = secret;
+    let mut secret = sample_password(9).into_bytes();
+    let mut copy = secret.clone();
     {
         let guarded = SecretBuffer::new(&mut secret);
         let other = SecretBuffer::new(&mut copy);
         let original = ok(core::str::from_utf8(guarded.as_slice()));
         let alternate = ok(core::str::from_utf8(other.as_slice()));
+        assert!(original == alternate);
+        assert!(!core::ptr::eq(original, alternate));
         let req = CreateUser::request(DB, "alice", original, false)?;
         assert_eq!(format!("{req:?}"), "Record([redacted])");
         let proof = review(&req, RdbChange::Credentials);
@@ -59,25 +61,45 @@ fn password_storage_is_borrowed_redacted_and_cleared_even_after_failure() -> Res
             &CreateUser::request(DB, "alice", alternate, false)?,
             ContractError::Intent,
         );
-        delivery::rejected(
+        delivery::rejected_redacting(
             &req,
             &proof,
-            r#"{"name":"alice","is_admin":false,"password":"Example.9"}"#,
+            &format!(r#"{{"name":"alice","is_admin":false,"password":"{original}"}}"#),
+            original,
         )?;
     }
     assert!(secret.iter().chain(&copy).all(|b| *b == 0));
-    for text in [
-        "Example9",
-        "EXAMPLE.9",
-        "example.9",
-        "Example.a",
-        "Aa.1",
-        "Aabc.1\nZ",
-    ] {
-        let create = CreateUser::request(DB, "alice", text, false)?;
+    Ok(())
+}
+
+#[test]
+fn generated_passwords_exercise_the_exact_class_and_length_policy() -> Result<()> {
+    for len in [8, 128] {
+        let text = sample_password(len);
+        let create = CreateUser::request(DB, "alice", &text, false)?;
+        let proof = review(&create, RdbChange::Credentials);
+        let case = approved(&proof);
+        let client = case.client::<CreateUser>(&[]);
+        let _prepared = client.prepare(&create, case.intent)?;
+        assert!(client.transport.is_complete());
+    }
+
+    let password = sample_password(9);
+    // Replace every occurrence, including any in the random suffix, without shortening the input.
+    let invalid = [
+        sample_password(8).replace(|c: char| c.is_ascii_punctuation(), "a"),
+        password.to_ascii_uppercase(),
+        password.to_ascii_lowercase(),
+        password.replace(|c: char| c.is_ascii_digit(), "a"),
+        sample_password(4),
+        sample_password(7),
+        format!("{}\n{}", sample_password(6), sample_password(1)),
+    ];
+    for text in invalid {
+        let create = CreateUser::request(DB, "alice", &text, false)?;
         approved(&review(&create, RdbChange::Credentials)).rejects(&create, ContractError::Value);
     }
-    let long = format!("Example.9{}", "x".repeat(120));
+    let long = sample_password(129);
     let req = UpdateUser::request(DB, "alice")?.with(UpdateUser::PASSWORD, &long)?;
     approved(&review(&req, RdbChange::Credentials).evidence(alice(false, true)))
         .rejects(&req, ContractError::Value);
@@ -86,7 +108,8 @@ fn password_storage_is_borrowed_redacted_and_cleared_even_after_failure() -> Res
 
 #[test]
 fn deletion_and_admin_reviews_do_not_cross_the_last_administrator_or_a_hold() -> Result<()> {
-    let grant = CreateUser::request(DB, "alice", SAMPLE, true)?;
+    let password = sample_password(9);
+    let grant = CreateUser::request(DB, "alice", &password, true)?;
     approved(&review(&grant, RdbChange::Grant)).rejects(&grant, ContractError::Intent);
     approved(&review(&grant, RdbChange::Credentials).privileges())
         .rejects(&grant, ContractError::Intent);
