@@ -110,6 +110,11 @@ fn rotated_or_rejected_generations_never_dispatch_again() {
 
 #[test]
 fn transport_failure_settles_the_generation_in_all_modes() {
+    use cloud_sdk::transport::DeliveryPhase;
+    assert_eq!(
+        Error::transport(DeliveryPhase::NotSent, Some(StatusCode::OK)),
+        Error::DeliveryUnknown
+    );
     let mut buffer = EndpointStorage::new();
     let c = storage(&mut buffer);
     let observed = |status| {
@@ -143,7 +148,12 @@ fn transport_failure_settles_the_generation_in_all_modes() {
                 1 => ready(op.execute_async(&mock, access, scratch)),
                 _ => ready(op.execute_local_async(&mock, access, scratch)),
             };
-            assert_eq!(result.err(), Some(Error::DeliveryUnknown));
+            let expected = if failure.phase() == DeliveryPhase::NotSent {
+                Error::NotSent
+            } else {
+                Error::DeliveryUnknown
+            };
+            assert_eq!(result.err(), Some(expected));
             assert!(body.iter().chain(&headers).all(|b| *b == 0));
             assert_eq!(mock.calls.load(Ordering::SeqCst), 1);
             let reserved =

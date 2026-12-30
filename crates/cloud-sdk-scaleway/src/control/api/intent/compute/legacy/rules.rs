@@ -128,7 +128,10 @@ pub(super) fn outcomes(b: BodyFields<'_>, data: &Value) -> Result<()> {
 }
 
 pub(super) fn confirm(b: BodyFields<'_>, item: &Value, patch: bool) -> Result<()> {
-    for field in ["action", "direction", "protocol", "ip_range", "position"] {
+    if let Some(range) = b.text("ip_range")? {
+        network::confirm_range(Some(range), item.required("ip_range")?)?;
+    }
+    for field in ["action", "direction", "protocol", "position"] {
         if let Some(input) = b.value(field) {
             echo(item.required(field)?, input)?;
         }

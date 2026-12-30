@@ -23,6 +23,15 @@ pub(super) fn cidr(value: &str) -> Result<()> {
     width(prefix, address(ip)?.is_ipv4())
 }
 
+pub(super) fn confirm_range(want: Option<&str>, got: &Value) -> Result<acl::Network> {
+    let observed = got.with_text(acl::Network::parse)??;
+    let matches = match want {
+        Some(text) => acl::Network::parse(text)? == observed,
+        None => observed.is_any(),
+    };
+    matches.then_some(observed).ok_or(ContractError::Scope)
+}
+
 fn width(prefix: &str, ipv4: bool) -> Result<()> {
     let bits = crate::wire::scalar::parse_u32(prefix)?;
     if bits > if ipv4 { 32 } else { 128 } {

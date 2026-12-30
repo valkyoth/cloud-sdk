@@ -32,6 +32,9 @@
 | [crates.io](https://crates.io) | ✅ Ready to use | 2026/12/29 |
 | [Scaleway](https://www.scaleway.com/en/developers/api/) | ✅ Ready to use | 2026/12/29 |
 
+Scaleway is ready to use [from this checkout](https://github.com/valkyoth/cloud-sdk/tree/main/crates/cloud-sdk-scaleway).
+The provider crate is not yet published on crates.io.
+
 # cloud-sdk
 
 `cloud-sdk` is a `no_std`-first Rust foundation for building secure, portable
@@ -114,6 +117,11 @@ Portable and native platform evidence is documented in
 
 Choose the provider you need. Add `cloud-sdk` itself if you import core
 types such as request buffers or transport traits directly.
+
+The SDK pins direct third-party dependencies to exact versions. To pick up
+a fix outside a pin, upgrade the affected SDK crates together and check
+your lockfile. Updating only the pinned dependency with `cargo update` cannot
+override the SDK's requirement.
 
 ```sh
 cargo add cloud-sdk

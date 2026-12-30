@@ -43,6 +43,8 @@ pub enum Error {
     Allocation,
     /// Signing or independent credential verification failed before dispatch.
     Signing,
+    /// The transport confirmed that it did not send the request. No automatic retry.
+    NotSent,
     /// A transport failed after handoff. Delivery is uncertain.
     DeliveryUnknown,
     /// Missing, malformed, contradictory or unexpected response data.
@@ -56,6 +58,19 @@ pub enum Error {
         /// Redacted classification.
         code: Code,
     },
+}
+
+impl Error {
+    pub(super) fn transport(
+        phase: cloud_sdk::transport::DeliveryPhase,
+        status: Option<cloud_sdk::transport::StatusCode>,
+    ) -> Self {
+        if phase == cloud_sdk::transport::DeliveryPhase::NotSent && status.is_none() {
+            Self::NotSent
+        } else {
+            Self::DeliveryUnknown
+        }
+    }
 }
 
 impl From<crate::wire::CodecError> for Error {

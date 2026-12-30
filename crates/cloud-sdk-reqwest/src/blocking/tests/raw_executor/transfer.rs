@@ -18,6 +18,15 @@ fn response_policy() -> RawResponsePolicy<'static> {
 
 #[test]
 fn prepared_upload_checks_the_waiting_reply_before_releasing_the_last_chunk() {
+    check_waiting_reply(false);
+}
+
+#[test]
+fn raw_upload_checks_the_waiting_reply_before_releasing_the_last_chunk() {
+    check_waiting_reply(true);
+}
+
+fn check_waiting_reply(raw: bool) {
     use std::{
         io::{Read, Write},
         sync::mpsc,
@@ -74,20 +83,35 @@ fn prepared_upload_checks_the_waiting_reply_before_releasing_the_last_chunk() {
     let mut body = [0xa5; 16];
     let mut headers = [0xa5; 64];
     let mut response = ResponseBuffer::new(&mut body, 16, &mut headers);
-    let result = client.upload_prepared(
-        prepared,
-        response_policy(),
-        &mut GatedEof(Source::new(), replied),
-        &mut scratch,
-        response.writer(),
-    );
-    assert_eq!(
-        result,
-        Err(TransportFailure::response_started_with_status(
-            StatusCode::OK,
-            RawHttpError::RequestFailed,
-        ))
-    );
+    let mut source = GatedEof(Source::new(), replied);
+    let result = if raw {
+        let value = format!("fixture-{}", std::process::id());
+        let upload = crate::blocking::RawUpload::new(
+            ok(client.endpoint_identity()),
+            ok(HeaderValue::new(&value)),
+            &mut source,
+            prepared.policy(),
+            &mut scratch,
+        );
+        client.execute_upload(
+            prepared.request(),
+            response_policy(),
+            upload,
+            response.writer(),
+        )
+    } else {
+        client.upload_prepared(
+            prepared,
+            response_policy(),
+            &mut source,
+            &mut scratch,
+            response.writer(),
+        )
+    };
+    let failure = result.err().unwrap_or_else(|| unreachable!());
+    assert_eq!(failure.phase(), DeliveryPhase::ResponseStarted);
+    assert_eq!(failure.error(), &RawHttpError::RequestFailed);
+    assert_eq!(failure.observed_status(), (!raw).then_some(StatusCode::OK));
     assert!(!response.writer().is_committed());
     drop(response);
     assert_eq!(scratch, [0; 2]);

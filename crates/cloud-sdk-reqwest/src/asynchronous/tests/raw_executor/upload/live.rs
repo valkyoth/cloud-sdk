@@ -178,8 +178,9 @@ fn prepared_upload_retains_early_status_but_never_commits_a_partial_exchange() {
 
 #[test]
 fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
+    use crate::shared::transfer_tests::ok;
     run_async_test(async {
-        for mode in [0, 1, 2, 4] {
+        for mode in [0, 1, 2, 4, 5] {
             let gate = Arc::new(Notify::new());
             let (endpoint, worker) = server(mode, Arc::clone(&gate));
             let client = RawAsyncClientBuilder::new(
@@ -201,7 +202,7 @@ fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
                     pending: false,
                 },
                 gate,
-                gate_after: 1,
+                gate_after: if mode == 5 { 3 } else { 1 },
             };
             let mut scratch = [0xa5; 2];
             let mut body = [0xa5; 16];
@@ -231,7 +232,7 @@ fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
                 .await;
             match mode {
                 0 => assert_eq!(result, Ok(())),
-                1 => assert_eq!(
+                1 | 5 => assert_eq!(
                     result,
                     Err(cloud_sdk::transport::TransportFailure::response_started(
                         RawHttpError::RequestFailed
@@ -253,17 +254,20 @@ fn upload_is_live_and_early_reply_or_deadline_cancels_the_borrowed_producer() {
                     ))
                 ),
             }
-            assert_eq!(
-                source.source.reads,
-                if matches!(mode, 0 | 4) { 4 } else { 1 }
-            );
+            if mode == 5 {
+                assert!((3..=4).contains(&source.source.reads));
+                assert!(!response.writer().is_committed());
+            } else {
+                assert_eq!(
+                    source.source.reads,
+                    if matches!(mode, 0 | 4) { 4 } else { 1 }
+                );
+            }
             assert_eq!(scratch, [0; 2]);
             drop(response);
             assert_eq!(body, [0; 16]);
             assert_eq!(headers, [0; 128]);
-            worker
-                .join()
-                .unwrap_or_else(|_| unreachable!("server failed"));
+            ok(ok(tokio::task::spawn_blocking(move || worker.join()).await));
         }
     });
 }

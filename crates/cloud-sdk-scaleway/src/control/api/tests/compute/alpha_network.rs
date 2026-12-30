@@ -156,6 +156,17 @@ fn lowercase_protocol_nested_ports_and_rule_membership() -> Result<()> {
         &group.replace("192.0.2.0/24", "192.0.2.9/24"),
     );
     let add = review::<AddSecurityGroupRules>(&[]).effects(&[NetworkPolicy]);
+    let normalized = applied.replace(
+        r#""position":1"#,
+        r#""position":1,"destination_ip_range":"0.0.0.0/0""#,
+    );
+    let _ = write(&add).exchange(
+        AddSecurityGroupRules::request(ID, &rules)?,
+        Method::Post,
+        &path,
+        Some(&request),
+        &format!(r#"{{"security_group":{group},"added_rules":{normalized}}}"#),
+    );
     let _ = write(&add).exchange(
         AddSecurityGroupRules::request(ID, &rules)?,
         Method::Post,
@@ -164,6 +175,10 @@ fn lowercase_protocol_nested_ports_and_rule_membership() -> Result<()> {
         &format!(r#"{{"security_group":{group},"added_rules":{applied}}}"#),
     );
     for malformed in [
+        format!(r#"{{"security_group":{group},"added_rules":{normalized}}}"#)
+            .replace("0.0.0.0/0", "0.0.0.0/1"),
+        format!(r#"{{"security_group":{group},"added_rules":{normalized}}}"#)
+            .replace("0.0.0.0/0", "::/0"),
         format!(r#"{{"security_group":{group},"added_rules":{applied}}}"#)
             .replace("accept", "drop"),
         format!(r#"{{"security_group":{group},"added_rules":{applied}}}"#)
@@ -265,6 +280,66 @@ fn returned_rules_are_matched_once_regardless_of_order() -> Result<()> {
     let path = format!("{ALPHA}/security-group-rules");
     let review = review::<SetSecurityGroupRules>(&[]).effects(&[NetworkPolicy, Replace]);
     let _ = write(&review).exchange(request()?, Method::Put, &path, Some(&payload), &group);
+    // Both actions are identical; only the second rule requires IPv6.
+    let v6 = rule()?
+        .with(Rule::ACTION, "drop")?
+        .with(Rule::SOURCE_IP_RANGE, "::/0")?;
+    let pair = [&drop, &v6];
+    let wire = payload.replace(
+        r#""action":"accept""#,
+        r#""action":"drop","source_ip_range":"::/0""#,
+    );
+    let observed = group
+        .replace(
+            r#""action":"drop""#,
+            r#""action":"drop","source_ip_range":"0.0.0.0/0""#,
+        )
+        .replace(
+            r#""action":"accept""#,
+            r#""action":"drop","source_ip_range":"::/0""#,
+        );
+    let _ = write(&review).exchange(
+        SetSecurityGroupRules::request(ID, &pair)?,
+        Method::Put,
+        &path,
+        Some(&wire),
+        &observed,
+    );
+    write(&review).malformed(
+        SetSecurityGroupRules::request(ID, &pair)?,
+        Method::Put,
+        &path,
+        &wire,
+        &observed.replace("::/0", "0.0.0.0/0"),
+    )?;
+    // Both replies contain the source range, but only the first has a destination.
+    let dest = rule()?
+        .with(Rule::ACTION, "drop")?
+        .with(Rule::DESTINATION_IP_RANGE, "::/0")?;
+    let source_field = r#""source_ip_range":"::/0""#;
+    let dest_field = r#""destination_ip_range":"::/0""#;
+    let wire = format!(
+        r#"{{"security_group_id":"{ID}","security_group_rules":[{{{policy},"action":"drop",{source_field}}},{{{policy},"action":"drop",{dest_field}}}]}}"#
+    );
+    let observed = observed.replace("0.0.0.0/0", "::/0").replacen(
+        source_field,
+        &format!("{source_field},{dest_field}"),
+        1,
+    );
+    let _ = write(&review).exchange(
+        SetSecurityGroupRules::request(ID, &[&v6, &dest])?,
+        Method::Put,
+        &path,
+        Some(&wire),
+        &observed,
+    );
+    write(&review).malformed(
+        SetSecurityGroupRules::request(ID, &[&v6, &dest])?,
+        Method::Put,
+        &path,
+        &wire,
+        &observed.replace(&format!(",{dest_field}"), ""),
+    )?;
     write(&review).malformed(
         request()?,
         Method::Put,
@@ -323,5 +398,20 @@ fn update_checks_both_ranges_and_port_bounds_and_distinguishes_clear() -> Result
     write(&review).malformed(clear()?, Method::Patch, &path, payload, &group)?;
     let cleared = group.replace(r#""source_ip_range":"192.0.2.0/24","#, "");
     let _ = write(&review).exchange(clear()?, Method::Patch, &path, Some(payload), &cleared);
+    let any = group.replace("192.0.2.0/24", "0.0.0.0/0");
+    let _ = write(&review).exchange(clear()?, Method::Patch, &path, Some(payload), &any);
+    let v6 = || Update::request(OTHER)?.with(Update::DESTINATION_IP_RANGE, "2001:DB8:0::/48");
+    let payload = r#"{"destination_ip_range":"2001:DB8:0::/48"}"#;
+    let observed = cleared.replace("198.51.100.0/24", "2001:db8::/48");
+    let _ = write(&review).exchange(v6()?, Method::Patch, &path, Some(payload), &observed);
+    for changed in ["2001:db8::/49", "2001:db8:1::/48", "2001:db8::1/48", "::/0"] {
+        write(&review).malformed(
+            v6()?,
+            Method::Patch,
+            &path,
+            payload,
+            &observed.replace("2001:db8::/48", changed),
+        )?;
+    }
     Ok(())
 }

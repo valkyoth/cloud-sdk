@@ -36,6 +36,19 @@ impl Network {
         range.ipv4.then_some(range).ok_or(ContractError::Value)
     }
 
+    pub(super) fn is_any(self) -> bool {
+        let max = if self.ipv4 {
+            u128::from(u32::MAX)
+        } else {
+            u128::MAX
+        };
+        self.first == 0 && self.last == max
+    }
+
+    pub(super) fn same_family(self, other: Self) -> bool {
+        self.ipv4 == other.ipv4
+    }
+
     pub(super) fn contains(self, other: Self) -> bool {
         self.ipv4 == other.ipv4 && self.first <= other.first && self.last >= other.last
     }

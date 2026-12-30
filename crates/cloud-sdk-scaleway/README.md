@@ -25,6 +25,10 @@ the same typed `ListProjects` request and response.
 
 ## Install
 
+The SDK pins direct third-party dependencies to exact versions. For fixes
+outside those pins, update the SDK checkout and verify your lockfile;
+`cargo update` alone cannot override an exact requirement.
+
 From a checkout of the repository, replace `/path/to/cloud-sdk`
 with its absolute path. The identity example imports the core traits
 directly, so it needs both dependencies:

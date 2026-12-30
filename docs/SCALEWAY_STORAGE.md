@@ -62,6 +62,11 @@ Known non-delivery or another final status releases the lease, even if the
 transport cannot finish reading the response. Uncertain delivery without a
 final status rejects the generation. Releasing a lease does not authorize a retry.
 
+For buffered calls and streaming uploads, `Error::NotSent` means the transport
+reported non-delivery without an observed HTTP status. `Error::DeliveryUnknown`
+means the SDK cannot confirm the outcome. Reconcile before repeating a
+mutation. Neither error triggers an automatic retry.
+
 Supply at least `request.response_capacity()` bytes for body scratch and
 `cloud_sdk::transport::MAX_RESPONSE_HEADER_BYTES` for header scratch.
 Both are cleared before dispatch and on completion or cancellation. The raw

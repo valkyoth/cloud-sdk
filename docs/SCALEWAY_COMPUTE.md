@@ -222,8 +222,13 @@ v1 write with an alpha call. In particular:
 
 For v2alpha1 rule additions and replacements, each submitted rule must
 match a distinct returned rule, including address filters, port bounds and
-any explicit position. An update checks only submitted fields; an explicit
-null requires the field to be cleared. Reconcile a mismatch before retrying.
+any explicit position. Both Instance versions compare supplied CIDRs by
+address family, network and prefix, not IPv6 spelling. In v2alpha1 an
+omitted filter on a new rule can be returned as an explicit all-addresses
+range (`0.0.0.0/0` or `::/0`) of the matching family. PATCH omission leaves
+the field unchecked; an explicit null requires a cleared filter (absent,
+null or all addresses). A supplied range must still be echoed, even for
+an explicit /0. Reconcile a mismatch before retrying.
 
 When a private interface uses a security group, confirm that the group
 is stateful (`stateless = false` on v2alpha1) before approving the network

@@ -126,10 +126,11 @@ fn classify(failure: UploadFailure<()>) -> Error {
     {
         return super::super::xml::failure(status.get(), &[]).unwrap_or(Error::Response);
     }
+    let delivery = Error::transport(failure.phase(), failure.observed_status());
     match failure.into_error() {
         TransferFailure::Admission(e) => admission(e),
         TransferFailure::Response(_) => Error::Response,
-        _ => Error::DeliveryUnknown,
+        TransferFailure::Execution(_) => delivery,
     }
 }
 

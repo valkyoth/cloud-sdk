@@ -48,6 +48,9 @@ The default and `std`-only graphs remain portable and transport-free.
 Use `cargo add` in your application to select published dependencies and write
 version requirements to its manifest. These examples need no wildcard or
 manually maintained version pin. Review the resulting manifest and lockfile.
+The adapter pins its direct third-party dependencies exactly. If a fix
+requires a different pinned version, upgrade the adapter and compatible SDK
+crates together; `cargo update` alone cannot override the pin.
 
 ```sh
 cargo add cloud-sdk
@@ -197,9 +200,11 @@ complete authorization value, borrowed source, finite declared-length direct
 policy, and cleanup-owned scratch. They use a one-chunk queue plus bounded
 transport buffering, not a whole-body copy. Owned chunks and credential headers
 use sanitization-backed storage. Source length/progress, the original total
-deadline, and the usual raw response policies remain enforced. Early final
-responses before verified source completion fail closed; no redirect or retry
-occurs. An error/cancellation cannot roll back bytes already sent. Sources must
+deadline, and the usual raw response policies remain enforced. The final chunk
+is held until the source confirms EOF. A final response observed before the
+HTTP client takes that chunk fails the upload. This checks local handoff, not
+remote receipt. No redirect or retry occurs. An error or cancellation cannot
+roll back bytes already sent. Sources must
 cooperate: deadlines cannot preempt synchronous caller code or a non-returning
 future poll. Providers still own operation consent and credential-scope checks.
 

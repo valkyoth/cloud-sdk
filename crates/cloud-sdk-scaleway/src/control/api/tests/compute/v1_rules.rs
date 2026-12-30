@@ -65,6 +65,12 @@ fn rules_use_uppercase_protocol_single_port_clear_and_explicit_replacement() -> 
     );
     let payload = format!(r#"{{"rule":{rule}}}"#);
     write(&review::<CreateSecurityGroupRule>(&[ID]).effects(&[NetworkPolicy])).created(
+        CreateSecurityGroupRule::request(ID, "TCP", "inbound", "accept", "2001:DB8:0::/48")?,
+        &path,
+        r#"{"protocol":"TCP","direction":"inbound","action":"accept","ip_range":"2001:DB8:0::/48"}"#,
+        &payload.replace("192.0.2.0/24", "2001:db8::/48"),
+    )?;
+    write(&review::<CreateSecurityGroupRule>(&[ID]).effects(&[NetworkPolicy])).created(
         CreateSecurityGroupRule::request(ID,"TCP","inbound","accept","192.0.2.0/24")?.with(CreateSecurityGroupRule::DEST_PORT_FROM,443)?,
         &path,r#"{"protocol":"TCP","direction":"inbound","action":"accept","ip_range":"192.0.2.0/24","dest_port_from":443}"#,
         &payload.replace(r#""position":1"#,r#""position":1,"dest_port_from":443"#))?;

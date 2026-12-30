@@ -205,8 +205,22 @@ fn signed_chunked_upload_and_early_reply() {
     let expected = ok(Checksum::of(&bytes).base64());
     let head = [("etag", "ok"), ("x-amz-checksum-sha256", expected.as_str())];
     let mut mock = Mock::new(c, 200, &head, b"");
-    for early in [false, true] {
+    for (early, failure, expected) in [
+        (false, None, None),
+        (true, None, Some(Error::DeliveryUnknown)),
+        (
+            false,
+            Some(TransportFailure::not_sent(())),
+            Some(Error::NotSent),
+        ),
+        (
+            false,
+            Some(TransportFailure::possibly_sent(())),
+            Some(Error::DeliveryUnknown),
+        ),
+    ] {
         mock.early = early;
+        mock.failure = failure;
         for encoding in [
             UploadEncoding::Identity,
             UploadEncoding::Chunked {
@@ -246,7 +260,7 @@ fn signed_chunked_upload_and_early_reply() {
                     1 => ready(op.upload_async(&mock, args, scratch)),
                     _ => ready(op.upload_local_async(&mock, args, scratch)),
                 };
-                assert_eq!(r.err(), early.then_some(Error::DeliveryUnknown));
+                assert_eq!(r.err(), expected);
                 assert!(
                     body.iter()
                         .chain(headers.iter())
@@ -258,12 +272,12 @@ fn signed_chunked_upload_and_early_reply() {
                         .reserve_dispatch(ok(c.credential_scope()), OBSERVED)
                         .map(|lease| lease.complete())
                         .is_err(),
-                    early
+                    expected == Some(Error::DeliveryUnknown)
                 );
             }
         }
     }
-    assert_eq!(mock.calls.load(Ordering::SeqCst), 18);
+    assert_eq!(mock.calls.load(Ordering::SeqCst), 36);
 }
 
 #[test]

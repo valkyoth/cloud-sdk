@@ -209,7 +209,7 @@ macro_rules! dispatch {
             if let Some(lease) = lease {
                 settle(lease, phase, status)?;
             }
-            return Err(Error::DeliveryUnknown);
+            return Err(Error::transport(phase, status));
         }
         if let Some(lease) = lease {
             let status = response.with_response(|r| r.status()).ok();

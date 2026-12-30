@@ -130,7 +130,7 @@ impl Body for UploadBody {
 struct UploadSink {
     sender: Option<mpsc::Sender<Bytes>>,
     state: Arc<AtomicU8>,
-    remaining: Option<u64>,
+    remaining: u64,
     last: Option<Bytes>,
     deadline: Instant,
 }
@@ -150,20 +150,18 @@ impl AsyncStreamSink for UploadSink {
         let bytes = SanitizedBody::copy_from(input)
             .map_err(|_| RawHttpError::RequestBodyAllocationFailed)?
             .into_bytes();
-        if let Some(remaining) = &mut self.remaining {
-            *remaining = u64::try_from(bytes.len())
-                .ok()
-                .and_then(|n| remaining.checked_sub(n))
-                .ok_or(RawHttpError::RequestFailed)?;
-            // A peer may consider Content-Length bytes a complete operation.
-            // Keep the final chunk until the source has proved EOF. We hold
-            // the sole sender and have already reserved capacity for it.
-            if *remaining == 0 {
-                self.last = Some(bytes);
-                return Ok(input.len());
-            }
+        self.remaining = u64::try_from(bytes.len())
+            .ok()
+            .and_then(|n| self.remaining.checked_sub(n))
+            .ok_or(RawHttpError::RequestFailed)?;
+        // A peer may consider Content-Length bytes a complete operation.
+        // Keep the final chunk until the source has proved EOF. We hold
+        // the sole sender and have already reserved capacity for it.
+        if self.remaining == 0 {
+            self.last = Some(bytes);
+        } else {
+            permit.send(bytes);
         }
-        permit.send(bytes);
         Ok(input.len())
     }
     async fn commit(&mut self) -> Result<(), Self::Error> {
@@ -177,16 +175,14 @@ impl AsyncStreamSink for UploadSink {
         if Instant::now() >= self.deadline {
             return Err(RawHttpError::TimedOut);
         }
-        if let Some(remaining) = self.remaining {
-            if remaining != 0 {
-                return Err(RawHttpError::RequestFailed);
-            }
-            self.sender
-                .as_ref()
-                .ok_or(RawHttpError::RequestFailed)?
-                .try_send(self.last.take().ok_or(RawHttpError::RequestFailed)?)
-                .map_err(|_| RawHttpError::RequestFailed)?;
+        if self.remaining != 0 {
+            return Err(RawHttpError::RequestFailed);
         }
+        self.sender
+            .as_ref()
+            .ok_or(RawHttpError::RequestFailed)?
+            .try_send(self.last.take().ok_or(RawHttpError::RequestFailed)?)
+            .map_err(|_| RawHttpError::RequestFailed)?;
         self.state.fetch_or(PRODUCER_DONE, Ordering::Release);
         self.sender.take();
         Ok(())
@@ -198,9 +194,7 @@ impl AsyncStreamSink for UploadSink {
 }
 impl Drop for UploadSink {
     fn drop(&mut self) {
-        if self.sender.is_some()
-            || (self.remaining.is_some() && self.state.load(Ordering::Acquire) & BODY_DRAINED == 0)
-        {
+        if self.sender.is_some() || self.state.load(Ordering::Acquire) & BODY_DRAINED == 0 {
             self.state.store(ABORTED, Ordering::Release);
         }
     }
@@ -232,7 +226,7 @@ impl<'a, F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Ex
     }
 
     fn failure(&self, error: RawHttpError) -> RawTransportFailure {
-        if self.state.prepared_upload.is_some() && !self.dispatched {
+        if !self.dispatched && self.state.upload.as_ref().is_some_and(|u| u.prepared) {
             TransportFailure::not_sent(error)
         } else {
             self.state.after_dispatch(error)
@@ -249,7 +243,6 @@ impl<'a, F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Ex
     fn check_before_resume(&mut self, cx: &mut Context<'_>) -> Result<(), RawTransportFailure> {
         // Never start a request just to check for a response.
         if self.dispatched
-            && self.state.prepared_upload.is_some()
             && let Poll::Ready(result) = self.poll(cx, false)
         {
             result?;
@@ -269,7 +262,7 @@ impl<'a, F: Future<Output = Result<ResponseCompletion, RawTransportFailure>>> Ex
         let result = self.future.as_mut().poll(cx);
         let received = self.state.final_status.load(Ordering::Acquire) != 0;
         if !uploaded && (received || matches!(result, Poll::Ready(Ok(_)))) {
-            if self.state.prepared_upload.is_some() {
+            if self.state.upload.as_ref().is_some_and(|u| u.prepared) {
                 return Poll::Ready(Err(self.failure(RawHttpError::RequestFailed)));
             }
             return Poll::Ready(Err(TransportFailure::response_started(
@@ -312,7 +305,7 @@ macro_rules! execute_upload {
                             };
                             return Poll::Ready(Err(exchange.failure(error)));
                         }
-                        Poll::Pending if exchange.dispatched && state.prepared_upload.is_some() => {
+                        Poll::Pending if exchange.dispatched => {
                             return Poll::Pending;
                         }
                         Poll::Pending => {}
@@ -366,7 +359,10 @@ impl RawHyperClient {
             .headers_mut()
             .insert(http::header::CONTENT_LENGTH, HeaderValue::from(length));
         let state = Arc::new(ResponseState {
-            prepared_upload: prepared_transfer.then(|| Arc::clone(&upload_state)),
+            upload: Some(UploadProgress {
+                state: Arc::clone(&upload_state),
+                prepared: prepared_transfer,
+            }),
             ..ResponseState::new(policy.informational_limit())
         });
         let observer = Arc::clone(&state);
@@ -376,7 +372,7 @@ impl RawHyperClient {
         let sink = UploadSink {
             sender: Some(sender),
             state: upload_state,
-            remaining: prepared_transfer.then_some(length),
+            remaining: length,
             last: None,
             deadline,
         };
@@ -421,7 +417,7 @@ mod tests {
     use std::time::Duration;
 
     #[test]
-    fn prepared_final_chunk_needs_eof_and_unexpired_budget() {
+    fn final_chunk_needs_eof_and_unexpired_budget() {
         let runtime = ok(tokio::runtime::Builder::new_current_thread().build());
         runtime.block_on(async {
             for mode in ["success", "abort", "expired"] {
@@ -432,7 +428,7 @@ mod tests {
                 let mut sink = UploadSink {
                     sender: Some(sender),
                     state: Arc::new(AtomicU8::new(0)),
-                    remaining: Some(4),
+                    remaining: 4,
                     last: None,
                     deadline,
                 };
