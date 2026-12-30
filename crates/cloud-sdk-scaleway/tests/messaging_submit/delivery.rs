@@ -31,20 +31,24 @@ fn cancel_before_first_poll_or_while_staging() -> Result<(), Error> {
         let mut buffers = Buffers::new();
         let mut storage = [0; 512];
         let query = prepare(queues::receive(&queue), &mut storage);
-        drop(client.submit_async(&mock, query, 1, budget(), now, buffers.scratch()));
+        let first = next_nonce(&client)?;
+        drop(client.submit_async(&mock, query, first, budget(), now, buffers.scratch()));
         assert_eq!(mock.calls(), 0);
         buffers.cleared();
         let unpolled = client.last_submission().ok_or(Error::Response)?;
+        assert_eq!(unpolled.nonce, 1);
         assert_eq!(unpolled.completion, Completion::Cancelled);
         assert_eq!(unpolled.phase, DeliveryPhase::NotSent);
         assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
         let mut cx = Context::from_waker(Waker::noop());
         let query = prepare(queues::receive(&queue), &mut storage);
+        let staged = next_nonce(&client)?;
         if local {
-            let f = client.submit_local_async(&mock, query, 2, budget(), now, buffers.scratch());
+            let f =
+                client.submit_local_async(&mock, query, staged, budget(), now, buffers.scratch());
             assert!(pin!(f).poll(&mut cx).is_pending());
         } else {
-            let f = client.submit_async(&mock, query, 2, budget(), now, buffers.scratch());
+            let f = client.submit_async(&mock, query, staged, budget(), now, buffers.scratch());
             assert!(pin!(f).poll(&mut cx).is_pending());
         }
         buffers.cleared();
@@ -52,47 +56,38 @@ fn cancel_before_first_poll_or_while_staging() -> Result<(), Error> {
         assert_eq!(mock.calls(), 1);
         assert_eq!(owner.status().1, CredentialAttemptStatus::Rejected);
         let record = client.last_submission().ok_or(Error::Response)?;
+        assert_eq!(record.nonce, 2);
         assert_eq!(record.phase, DeliveryPhase::PossiblySent);
         assert_eq!(record.completion, Completion::Cancelled);
         assert!(record.needs_reconciliation());
+        let retry = next_nonce(&client)?;
+        let query = prepare(queues::receive(&queue), &mut storage);
         assert_eq!(
             client
-                .submit_blocking(
-                    &mock,
-                    prepare(queues::receive(&queue), &mut storage),
-                    3,
-                    budget(),
-                    now,
-                    buffers.scratch()
-                )
+                .submit_blocking(&mock, query, retry, budget(), now, buffers.scratch())
                 .err(),
             Some(Error::PendingReconciliation)
         );
         assert_eq!(
-            client.acknowledge_reconciliation(Action::PurgeQueue, 2, Resolution::Applied),
+            client.acknowledge_reconciliation(Action::PurgeQueue, staged, Resolution::Applied),
             Err(Error::Mismatch)
         );
         assert_eq!(
-            client.acknowledge_reconciliation(Action::ReceiveMessage, 1, Resolution::Applied),
+            client.acknowledge_reconciliation(Action::ReceiveMessage, first, Resolution::Applied),
             Err(Error::Mismatch)
         );
-        client.acknowledge_reconciliation(Action::ReceiveMessage, 2, Resolution::Applied)?;
+        client.acknowledge_reconciliation(Action::ReceiveMessage, staged, Resolution::Applied)?;
         assert_eq!(
             client.last_submission().ok_or(Error::Response)?.delivery,
             Delivery::Reconciled(Resolution::Applied)
         );
         assert_eq!(client.high_water_mark(), 2);
+        let query = prepare(queues::receive(&queue), &mut storage);
         assert!(matches!(
-            client.submit_blocking(
-                &mock,
-                prepare(queues::receive(&queue), &mut storage),
-                3,
-                budget(),
-                now,
-                buffers.scratch()
-            ),
+            client.submit_blocking(&mock, query, retry, budget(), now, buffers.scratch()),
             Err(Error::Credential(_))
         ));
+        assert_eq!(client.high_water_mark(), 3);
         assert_eq!(mock.calls(), 1);
     }
     Ok(())
@@ -118,9 +113,11 @@ fn first_poll_cancel_and_small_header_storage_are_not_sent() -> Result<(), Error
         }
     };
     let query = prepare(queues::receive(&queue), &mut storage);
+    let nonce = next_nonce(&client)?;
     let reply =
-        ready(client.submit_local_async(&mock, query, 1, budget(), probe, buffers.scratch()));
+        ready(client.submit_local_async(&mock, query, nonce, budget(), probe, buffers.scratch()));
     assert_eq!(reply.err(), Some(Error::Cancelled));
+    assert_eq!(client.high_water_mark(), 1);
     assert_eq!(
         client.last_submission().ok_or(Error::Response)?.phase,
         DeliveryPhase::NotSent
@@ -134,10 +131,11 @@ fn first_poll_cancel_and_small_header_storage_are_not_sent() -> Result<(), Error
     let query = prepare(queues::receive(&queue), &mut storage);
     assert_eq!(
         client
-            .submit_blocking(&mock, query, 2, budget(), now, scratch)
+            .submit_blocking(&mock, query, next_nonce(&client)?, budget(), now, scratch)
             .err(),
         Some(Error::Limit)
     );
+    assert_eq!(client.high_water_mark(), 2);
     assert_eq!(small, [0; 139]);
     assert_eq!(mock.calls(), 0);
     Ok(())
@@ -177,7 +175,10 @@ fn cooperative_stop_and_clock_regression() -> Result<(), Error> {
         let mut buffers = Buffers::new();
         let mut storage = [0; 512];
         let query = prepare(queues::receive(&queue), &mut storage);
-        let result = client.submit_blocking(&mock, query, 1, budget(), probe, buffers.scratch());
+        let nonce = next_nonce(&client)?;
+        let result =
+            client.submit_blocking(&mock, query, nonce, budget(), probe, buffers.scratch());
+        assert_eq!(client.high_water_mark(), 1);
         assert_eq!(
             result.err(),
             Some(if after == 0 {
@@ -226,7 +227,7 @@ fn pending_poll_stopped_by_cancel_or_timeout() -> Result<(), Error> {
             let mut future = pin!(client.submit_local_async(
                 &mock,
                 query,
-                1,
+                next_nonce(&client)?,
                 budget(),
                 probe,
                 buffers.scratch()
@@ -247,6 +248,7 @@ fn pending_poll_stopped_by_cancel_or_timeout() -> Result<(), Error> {
             );
         }
         assert_eq!(mock.calls(), 1);
+        assert_eq!(client.high_water_mark(), 1);
         assert_eq!(owner.status().1, CredentialAttemptStatus::Rejected);
         assert!(
             client
@@ -308,7 +310,7 @@ fn transport_classification_and_auth_rejection() -> Result<(), Error> {
             send(client.submit_async(
                 &mock,
                 query,
-                1,
+                next_nonce(&client)?,
                 budget_for(Action::PurgeQueue),
                 now,
                 buffers.scratch()
@@ -317,6 +319,7 @@ fn transport_classification_and_auth_rejection() -> Result<(), Error> {
             Some(Error::Transport)
         );
         let record = client.last_submission().ok_or(Error::Response)?;
+        assert_eq!(record.nonce, 1);
         assert_eq!(record.phase, phase);
         assert_eq!(record.status, status);
         assert_eq!(
@@ -375,13 +378,14 @@ fn committed_response_is_rechecked_before_exposing_values() -> Result<(), Error>
         let result = client.submit_blocking(
             &mock,
             query,
-            1,
+            next_nonce(&client)?,
             budget_for(Action::PurgeQueue),
             now,
             buffers.scratch(),
         );
         assert_eq!(result.err(), Some(cause));
         let record = client.last_submission().ok_or(Error::Response)?;
+        assert_eq!(record.nonce, 1);
         assert_eq!(record.phase, DeliveryPhase::ResponseStarted);
         assert_eq!(record.status, Some(status));
         assert!(record.needs_reconciliation());
@@ -465,21 +469,25 @@ fn failed_xml_after_checked_billable_inspection_still_locks_the_stream() -> Resu
     let mut storage = [0; 256];
     let mut buffers = Buffers::new();
     let query = prepare(ListQueues { prefix: None }, &mut storage);
+    let submitted = next_nonce(&client)?;
     let result =
-        ready(client.submit_local_async(&mock, query, 1, budget(), now, buffers.scratch()));
+        ready(client.submit_local_async(&mock, query, submitted, budget(), now, buffers.scratch()));
     assert!(result.is_err());
     let record = client.last_submission().ok_or(Error::Response)?;
+    assert_eq!(record.nonce, 1);
     assert_eq!(record.delivery, Delivery::Checked);
     assert_eq!(record.completion, Completion::Failed);
     assert!(record.needs_reconciliation());
     let again = prepare(ListQueues { prefix: None }, &mut storage);
+    let retry = next_nonce(&client)?;
     assert_eq!(
         client
-            .submit_blocking(&mock, again, 2, budget(), now, buffers.scratch())
+            .submit_blocking(&mock, again, retry, budget(), now, buffers.scratch())
             .err(),
         Some(Error::PendingReconciliation)
     );
-    client.acknowledge_reconciliation(Action::ListQueues, 1, Resolution::NotApplied)?;
+    client.acknowledge_reconciliation(Action::ListQueues, submitted, Resolution::NotApplied)?;
+    assert_eq!(client.high_water_mark(), 1);
     assert_eq!(mock.calls(), 1);
     buffers.cleared();
     Ok(())

@@ -10,6 +10,13 @@ pub fn ok<T, E: core::fmt::Debug>(r: Result<T, E>) -> T {
     r.unwrap_or_else(|e| unreachable!("invalid fixture {e:?}"))
 }
 
+pub(super) fn next_nonce(session: &Session<'_>) -> u64 {
+    ok(session
+        .high_water_mark()
+        .checked_add(1)
+        .ok_or("consent counter exhausted"))
+}
+
 pub fn now() -> Observation {
     Observation {
         monotonic: CredentialTimestamp::from_seconds(10),

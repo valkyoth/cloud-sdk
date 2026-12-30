@@ -51,28 +51,38 @@ fn separate_scopes_origins_and_token_grants() -> Result<(), Error> {
     let mut buffers = Buffers::new();
     let initial = prepared(deletion(), &mut storage);
     let mut mock = Mock::new(&mut host, &initial, "", "");
-    let result = read.submit_blocking(&mock, initial, 1, budget(DELETE), now, buffers.scratch());
+    let result = read.submit_blocking(
+        &mock,
+        initial,
+        next_nonce(&read),
+        budget(DELETE),
+        now,
+        buffers.scratch(),
+    );
     assert_eq!(result.err(), Some(Error::Permission));
+    assert_eq!(read.high_water_mark(), 1);
     let other = prepared(Request::Traces(Traces::Echo), &mut storage);
     let result = client.submit_blocking(
         &mock,
         other,
-        1,
+        next_nonce(&client),
         budget(Action::TraceEcho),
         now,
         buffers.scratch(),
     );
     assert_eq!(result.err(), Some(Error::Scope));
+    assert_eq!(client.high_water_mark(), 1);
     mock.switched = true;
     let result = send(client.submit_async(
         &mock,
         prepared(deletion(), &mut storage),
-        2,
+        next_nonce(&client),
         budget(DELETE),
         now,
         buffers.scratch(),
     ));
     assert_eq!(result.err(), Some(Error::Scope));
+    assert_eq!(client.high_water_mark(), 2);
     assert_eq!(mock.calls(), 0);
     assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
     buffers.cleared();
@@ -128,7 +138,7 @@ fn c13_review_delay_nonce_and_caps() -> Result<(), Error> {
             Error::Deadline,
         ),
     ] {
-        let nonce = client.high_water_mark().saturating_add(1);
+        let nonce = next_nonce(&client);
         let result = ready(client.submit_local_async(
             &mock,
             prepared(deletion(), &mut storage),
@@ -153,6 +163,7 @@ fn c13_review_delay_nonce_and_caps() -> Result<(), Error> {
         );
         buffers.cleared();
     }
+    assert_eq!(client.high_water_mark(), 7);
     let delayed = || Observation {
         utc: PermitTimestamp::from_seconds(1_700_000_006),
         ..now()
@@ -160,16 +171,17 @@ fn c13_review_delay_nonce_and_caps() -> Result<(), Error> {
     let result = client.submit_blocking(
         &mock,
         prepared(deletion(), &mut storage),
-        8,
+        next_nonce(&client),
         budget(DELETE),
         delayed,
         buffers.scratch(),
     );
     assert_eq!(result.err(), Some(Error::Deadline));
+    assert_eq!(client.high_water_mark(), 8);
     let result = client.submit_blocking(
         &mock,
         prepared(deletion(), &mut storage),
-        9,
+        next_nonce(&client),
         budget(DELETE),
         now,
         Scratch {
@@ -178,6 +190,7 @@ fn c13_review_delay_nonce_and_caps() -> Result<(), Error> {
         },
     );
     assert_eq!(result.err(), Some(Error::Limit));
+    assert_eq!(client.high_water_mark(), 9);
     assert_eq!(mock.calls(), 0);
     assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
     Ok(())
@@ -197,7 +210,14 @@ fn cancellation_on_both_sides_of_handoff() -> Result<(), Error> {
         let initial = prepared(deletion(), &mut storage);
         let mut mock = Mock::new(&mut host, &initial, "text/plain", "partial");
         mock.pending = true;
-        drop(client.submit_async(&mock, initial, 1, budget(DELETE), now, buffers.scratch()));
+        drop(client.submit_async(
+            &mock,
+            initial,
+            next_nonce(&client),
+            budget(DELETE),
+            now,
+            buffers.scratch(),
+        ));
         assert_eq!(client.high_water_mark(), 1);
         assert_eq!(
             client.last_submission().ok_or(Error::Response)?.phase,
@@ -209,16 +229,19 @@ fn cancellation_on_both_sides_of_handoff() -> Result<(), Error> {
             cancelled: true,
             ..now()
         };
+        let cancelled_nonce = next_nonce(&client);
         let result = client.submit_blocking(
             &mock,
             prepared(deletion(), &mut storage),
-            2,
+            cancelled_nonce,
             budget(DELETE),
             cancelled,
             buffers.scratch(),
         );
         assert_eq!(result.err(), Some(Error::Cancelled));
+        assert_eq!(client.high_water_mark(), 2);
         assert_eq!(mock.calls(), 0);
+        let pending_nonce = next_nonce(&client);
         {
             let stop = Cell::new(false);
             let clock = || match (mode, stop.get()) {
@@ -232,7 +255,7 @@ fn cancellation_on_both_sides_of_handoff() -> Result<(), Error> {
             let mut future = pin!(client.submit_local_async(
                 &mock,
                 prepared(deletion(), &mut storage),
-                3,
+                pending_nonce,
                 budget(DELETE),
                 clock,
                 buffers.scratch()
@@ -259,6 +282,8 @@ fn cancellation_on_both_sides_of_handoff() -> Result<(), Error> {
         assert_eq!(owner.status().1, CredentialAttemptStatus::Rejected);
         assert_eq!(mock.calls(), 1);
         let record = client.last_submission().ok_or(Error::Response)?;
+        assert_eq!(record.nonce, 3);
+        assert_eq!(client.high_water_mark(), 3);
         assert_eq!(
             record.delivery,
             Delivery::Failed(DeliveryPhase::PossiblySent)
@@ -267,17 +292,18 @@ fn cancellation_on_both_sides_of_handoff() -> Result<(), Error> {
         let next = client.submit_blocking(
             &mock,
             prepared(deletion(), &mut storage),
-            4,
+            next_nonce(&client),
             budget(DELETE),
             now,
             buffers.scratch(),
         );
         assert_eq!(next.err(), Some(Error::Pending));
+        assert_eq!(client.high_water_mark(), 3);
         assert_eq!(
-            client.reconcile(DELETE, 2, Resolution::NotApplied),
+            client.reconcile(DELETE, cancelled_nonce, Resolution::NotApplied),
             Err(Error::Intent)
         );
-        client.reconcile(DELETE, 3, Resolution::Partial)?;
+        client.reconcile(DELETE, pending_nonce, Resolution::Partial)?;
         assert_eq!(client.high_water_mark(), 3);
         assert_eq!(
             client.last_submission().ok_or(Error::Response)?.delivery,
@@ -341,9 +367,16 @@ fn transport_classification_and_late_errors() -> Result<(), Error> {
                 Error::Media
             }
         };
-        let result =
-            send(client.submit_async(&mock, initial, 1, budget(DELETE), now, buffers.scratch()));
+        let result = send(client.submit_async(
+            &mock,
+            initial,
+            next_nonce(&client),
+            budget(DELETE),
+            now,
+            buffers.scratch(),
+        ));
         assert_eq!(result.err(), Some(expected), "{mode}");
+        assert_eq!(client.high_water_mark(), 1);
         let record = client.last_submission().ok_or(Error::Response)?;
         assert_eq!(record.needs_reconciliation(), mode != 2);
         assert_eq!(

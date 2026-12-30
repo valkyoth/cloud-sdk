@@ -43,20 +43,22 @@ fn product_grant_project_region_source_and_origin_bound() -> Test {
             Err(Error::Credential(_))
         ));
         let p = Prepared::new(other, QUERIES, bounds(), &mut storage)?;
-        let nonce = client.high_water_mark().saturating_add(1);
+        let nonce = next_nonce(&client)?;
         let result = client.submit_blocking(&mock, p, nonce, budget()?, now, buffers.scratch());
         assert_eq!(result.err(), Some(Error::Scope));
     }
+    assert_eq!(client.high_water_mark(), 3);
     mock.switched = true;
     let result = send(client.submit_async(
         &mock,
         prepare(&mut storage)?,
-        4,
+        next_nonce(&client)?,
         budget()?,
         now,
         buffers.scratch(),
     ))?;
     assert_eq!(result.err(), Some(Error::Scope));
+    assert_eq!(client.high_water_mark(), 4);
     assert_eq!(mock.calls(), 0);
     assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
     buffers.cleared();
@@ -114,7 +116,7 @@ fn exact_approval_high_water_delay_and_capacity_before_handoff() -> Test {
             Error::Deadline,
         ),
     ] {
-        let nonce = client.high_water_mark().saturating_add(1);
+        let nonce = next_nonce(&client)?;
         let r = ready(client.submit_local_async(
             &mock,
             prepare(&mut storage)?,
@@ -139,6 +141,7 @@ fn exact_approval_high_water_delay_and_capacity_before_handoff() -> Test {
         );
         buffers.cleared();
     }
+    assert_eq!(client.high_water_mark(), 22);
     let late = || Observation {
         utc: PermitTimestamp::from_seconds(1_700_000_006),
         ..now()
@@ -146,12 +149,13 @@ fn exact_approval_high_water_delay_and_capacity_before_handoff() -> Test {
     let r = client.submit_blocking(
         &mock,
         prepare(&mut storage)?,
-        23,
+        next_nonce(&client)?,
         budget()?,
         late,
         buffers.scratch(),
     );
     assert_eq!(r.err(), Some(Error::Deadline));
+    assert_eq!(client.high_water_mark(), 23);
     for (body_size, header_size) in [(4096, 139), (4095, 256)] {
         let mut body = vec![111; body_size];
         let mut headers = vec![222; header_size];
@@ -159,7 +163,7 @@ fn exact_approval_high_water_delay_and_capacity_before_handoff() -> Test {
             body: &mut body,
             headers: &mut headers,
         };
-        let nonce = client.high_water_mark().saturating_add(1);
+        let nonce = next_nonce(&client)?;
         let r = client.submit_blocking(
             &mock,
             prepare(&mut storage)?,
@@ -171,6 +175,7 @@ fn exact_approval_high_water_delay_and_capacity_before_handoff() -> Test {
         assert_eq!(r.err(), Some(Error::Limit));
         assert!(body.iter().chain(&headers).all(|b| *b == 0));
     }
+    assert_eq!(client.high_water_mark(), 25);
     assert_eq!(mock.calls(), 0);
     assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
     Ok(())
@@ -227,12 +232,13 @@ fn overlong_bearer_overlay_never_reaches_executor() -> Test {
     let result = client.submit_blocking(
         &mock,
         prepare(&mut [3; 100])?,
-        1,
+        next_nonce(&client)?,
         budget()?,
         now,
         buffers.scratch(),
     );
     assert_eq!(result.err(), Some(Error::Limit));
+    assert_eq!(client.high_water_mark(), 1);
     assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
     assert_eq!(mock.calls(), 0);
     buffers.cleared();

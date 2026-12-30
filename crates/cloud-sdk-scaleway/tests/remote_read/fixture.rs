@@ -54,6 +54,13 @@ pub fn session<'a>(owner: &Credentials<'a, ProductToken>) -> Test<Session<'a>> {
     )?)
 }
 
+pub(super) fn next_nonce(session: &Session<'_>) -> Test<u64> {
+    session
+        .high_water_mark()
+        .checked_add(1)
+        .ok_or_else(|| "consent counter exhausted".into())
+}
+
 pub fn ready<F: Future>(f: F) -> Test<F::Output> {
     match pin!(f).poll(&mut Context::from_waker(Waker::noop())) {
         Poll::Ready(value) => Ok(value),

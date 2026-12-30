@@ -93,6 +93,10 @@ pub fn session<'a>(
     ok(Session::new(scope, service, ALL, owner, now().monotonic, 0))
 }
 
+pub(super) fn next_nonce(session: &Session<'_>) -> Result<u64, Error> {
+    session.high_water_mark().checked_add(1).ok_or(Error::Nonce)
+}
+
 pub fn ready<F: Future>(f: F) -> F::Output {
     match pin!(f).poll(&mut Context::from_waker(Waker::noop())) {
         Poll::Ready(value) => value,

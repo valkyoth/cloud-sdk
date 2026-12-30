@@ -25,19 +25,26 @@ fn every_concrete_operation_in_three_modes() {
         ) {
             let _: serde_json::Value = ok(serde_json::from_slice(initial.body()));
         }
-        let first =
-            client.submit_blocking(&mock, initial, 1, budget(action), now, buffers.scratch());
+        let first = client.submit_blocking(
+            &mock,
+            initial,
+            next_nonce(&client),
+            budget(action),
+            now,
+            buffers.scratch(),
+        );
         assert_eq!(
             first.as_ref().map(|reply| reply.action),
             Ok(action),
             "{action:?}"
         );
+        assert_eq!(client.high_water_mark(), 1);
         buffers.cleared();
         assert_eq!(storage, [0; 4096]);
         let second = send(client.submit_async(
             &mock,
             prepared(request, &mut storage),
-            2,
+            next_nonce(&client),
             budget(action),
             now,
             buffers.scratch(),
@@ -47,12 +54,13 @@ fn every_concrete_operation_in_three_modes() {
             Ok(action),
             "{action:?}"
         );
+        assert_eq!(client.high_water_mark(), 2);
         buffers.cleared();
         let local = alloc::rc::Rc::new(now());
         let third = ready(client.submit_local_async(
             &mock,
             prepared(request, &mut storage),
-            3,
+            next_nonce(&client),
             budget(action),
             || *local,
             buffers.scratch(),

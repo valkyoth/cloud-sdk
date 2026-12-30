@@ -33,7 +33,7 @@ fn dropped_or_interrupted_future_closes_only_after_handoff() -> Test {
         drop(client.submit_async(
             &mock,
             prepare(&mut storage)?,
-            1,
+            next_nonce(&client)?,
             budget()?,
             now,
             buffers.scratch(),
@@ -45,23 +45,26 @@ fn dropped_or_interrupted_future_closes_only_after_handoff() -> Test {
             client.last_submission().ok_or("missing")?.completion,
             Completion::Cancelled
         );
+        let cancelled_nonce = next_nonce(&client)?;
         let before = client.submit_blocking(
             &mock,
             prepare(&mut storage)?,
-            2,
+            cancelled_nonce,
             budget()?,
             cancelled,
             buffers.scratch(),
         );
         assert_eq!(before.err(), Some(Error::Cancelled));
+        assert_eq!(client.high_water_mark(), 2);
         assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
         assert_eq!(mock.calls(), 0);
+        let pending_nonce = next_nonce(&client)?;
         {
             let observation = Cell::new(now());
             let mut pending = pin!(client.submit_local_async(
                 &mock,
                 prepare(&mut storage)?,
-                3,
+                pending_nonce,
                 budget()?,
                 || observation.get(),
                 buffers.scratch()
@@ -88,6 +91,8 @@ fn dropped_or_interrupted_future_closes_only_after_handoff() -> Test {
         assert_eq!(owner.status().1, CredentialAttemptStatus::Rejected);
         assert_eq!(mock.calls(), 1);
         let record = client.last_submission().ok_or("missing")?;
+        assert_eq!(record.nonce, 3);
+        assert_eq!(client.high_water_mark(), 3);
         assert_eq!(
             record.delivery,
             Delivery::Failed(DeliveryPhase::PossiblySent)
@@ -96,23 +101,27 @@ fn dropped_or_interrupted_future_closes_only_after_handoff() -> Test {
         let next = client.submit_blocking(
             &mock,
             prepare(&mut storage)?,
-            4,
+            next_nonce(&client)?,
             budget()?,
             now,
             buffers.scratch(),
         );
         assert_eq!(next.err(), Some(Error::Pending));
+        assert_eq!(client.high_water_mark(), 3);
         assert_eq!(
-            client.reconcile(2, Resolution::NotApplied),
+            client.reconcile(cancelled_nonce, Resolution::NotApplied),
             Err(Error::Intent)
         );
-        client.reconcile(3, Resolution::Partial)?;
+        client.reconcile(pending_nonce, Resolution::Partial)?;
         assert_eq!(client.high_water_mark(), 3);
         assert_eq!(
             client.last_submission().ok_or("missing")?.delivery,
             Delivery::Reconciled(Resolution::Partial)
         );
-        assert_eq!(client.reconcile(3, Resolution::Partial), Err(Error::Intent));
+        assert_eq!(
+            client.reconcile(pending_nonce, Resolution::Partial),
+            Err(Error::Intent)
+        );
         assert_eq!(mock.calls(), 1);
     }
     Ok(())
@@ -154,12 +163,13 @@ fn observation_regression_equality_deadline_and_late_cancellation() -> Test {
         let r = client.submit_blocking(
             &mock,
             prepare(&mut [3; 100])?,
-            1,
+            next_nonce(&client)?,
             budget()?,
             clock,
             buffers.scratch(),
         );
         assert_eq!(r.err(), Some(expected));
+        assert_eq!(client.high_water_mark(), 1);
         assert_eq!(mock.calls(), usize::from(dispatched));
         assert_eq!(owner.status().1, CredentialAttemptStatus::Open);
         let record = client.last_submission().ok_or("missing")?;
@@ -257,12 +267,13 @@ fn no_redirects_retries_streams_or_unverified_data() -> Test {
         let r = send(client.submit_async(
             &mock,
             prepare(&mut [3; 100])?,
-            1,
+            next_nonce(&client)?,
             budget()?,
             now,
             buffers.scratch(),
         ))?;
         assert_eq!(r.err(), Some(expected), "{case}");
+        assert_eq!(client.high_water_mark(), 1);
         let record = client.last_submission().ok_or("missing")?;
         assert_eq!(record.completion, Completion::Failed);
         assert_eq!(record.needs_reconciliation(), case != 13);
@@ -299,7 +310,7 @@ fn native_clients_bind_total_timeout_before_any_io() -> Test {
         let mut client = session(&owner)?.blocking_rustls(29, 1)?;
         let r = client.submit_blocking(
             prepare(&mut [0; 64])?,
-            1,
+            next_nonce(client.session())?,
             budget()?,
             cancelled,
             buffers.scratch(),
@@ -317,15 +328,16 @@ fn native_clients_bind_total_timeout_before_any_io() -> Test {
         let mut client = session(&owner)?.async_rustls(29, 1)?;
         let r = send(client.submit_async(
             prepare(&mut [0; 64])?,
-            1,
+            next_nonce(client.session())?,
             budget()?,
             cancelled,
             buffers.scratch(),
         ))?;
         assert_eq!(r.err(), Some(Error::Deadline));
+        assert_eq!(client.session().high_water_mark(), 1);
         let r = ready(client.submit_local_async(
             prepare(&mut [0; 64])?,
-            2,
+            next_nonce(client.session())?,
             budget()?,
             cancelled,
             buffers.scratch(),

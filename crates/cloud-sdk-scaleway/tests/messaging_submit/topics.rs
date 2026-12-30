@@ -181,17 +181,18 @@ fn topic_signature_scope_approval_and_auth_failure() -> Result<(), Error> {
     client.submit_blocking(
         &mock,
         prepare(ListTopics, &mut storage),
-        1,
+        next_nonce(&client)?,
         budget(),
         now,
         buffers.scratch(),
     )?;
+    assert_eq!(client.high_water_mark(), 1);
     mock.signature = None;
     let topic = TopicArn::parse(scope, &arn("events"))?;
     let result = ready(client.submit_local_async(
         &mock,
         prepare(DeleteTopic { topic: &topic }, &mut storage),
-        2,
+        next_nonce(&client)?,
         budget(),
         now,
         buffers.scratch(),
@@ -200,16 +201,18 @@ fn topic_signature_scope_approval_and_auth_failure() -> Result<(), Error> {
         result.err(),
         Some(Error::Workflow(WorkflowError::WrongApproval))
     );
+    assert_eq!(client.high_water_mark(), 2);
     let wrong = Mock::new(&scope, Service::Sqs, String::new());
     let result = client.submit_blocking(
         &wrong,
         prepare(ListTopics, &mut storage),
-        3,
+        next_nonce(&client)?,
         budget(),
         now,
         buffers.scratch(),
     );
     assert_eq!(result.err(), Some(Error::Scope));
+    assert_eq!(client.high_water_mark(), 3);
     assert_eq!(wrong.calls(), 0);
     assert_eq!(mock.calls(), 1);
     let denied = StatusCode::new(401).ok_or(Error::Invalid)?;
@@ -221,8 +224,10 @@ fn topic_signature_scope_approval_and_auth_failure() -> Result<(), Error> {
         },
         &mut storage,
     );
-    let result = send(client.submit_async(&mock, query, 4, budget(), now, buffers.scratch()));
+    let nonce = next_nonce(&client)?;
+    let result = send(client.submit_async(&mock, query, nonce, budget(), now, buffers.scratch()));
     assert_eq!(result.err(), Some(Error::Transport));
+    assert_eq!(client.high_water_mark(), 4);
     assert_eq!(mock.calls(), 2);
     assert_eq!(storage, [0; 512]);
     buffers.cleared();
@@ -252,11 +257,18 @@ fn cancelled_confirmation_cannot_auto_replay() -> Result<(), Error> {
         topic: &topic,
         token: "secret-fixture",
     };
+    let submitted = next_nonce(&client)?;
     {
         let query = prepare(confirm(), &mut storage);
         assert!(!format!("{query:?}").contains("secret-fixture"));
-        let mut future =
-            pin!(client.submit_local_async(&mock, query, 1, budget(), now, buffers.scratch()));
+        let mut future = pin!(client.submit_local_async(
+            &mock,
+            query,
+            submitted,
+            budget(),
+            now,
+            buffers.scratch()
+        ));
         assert!(
             future
                 .as_mut()
@@ -265,6 +277,7 @@ fn cancelled_confirmation_cannot_auto_replay() -> Result<(), Error> {
         );
     }
     let record = client.last_submission().ok_or(Error::Response)?;
+    assert_eq!(record.nonce, 1);
     assert_eq!(record.completion, Completion::Cancelled);
     assert_eq!(
         record.delivery,
@@ -274,13 +287,17 @@ fn cancelled_confirmation_cannot_auto_replay() -> Result<(), Error> {
     let result = client.submit_blocking(
         &mock,
         prepare(confirm(), &mut storage),
-        2,
+        next_nonce(&client)?,
         budget(),
         now,
         buffers.scratch(),
     );
     assert_eq!(result.err(), Some(Error::PendingReconciliation));
-    client.acknowledge_reconciliation(Action::ConfirmSubscription, 1, Resolution::Applied)?;
+    client.acknowledge_reconciliation(
+        Action::ConfirmSubscription,
+        submitted,
+        Resolution::Applied,
+    )?;
     assert_eq!(client.high_water_mark(), 1);
     assert_eq!(mock.calls(), 1);
     assert_eq!(owner.status().1, CredentialAttemptStatus::Rejected);

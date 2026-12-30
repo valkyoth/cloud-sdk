@@ -152,13 +152,18 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
     let scope = scope();
     let mut binding = [0; 512];
     let owner = owner(&scope, Service::Sqs, &mut binding, None);
+    let fresh = session(scope, Service::Sqs, &owner);
+    let zero = fresh.high_water_mark();
+    let stale = next_nonce(&fresh)?;
     let mut session = Session::new(scope, Service::Sqs, ALL, &owner, now().monotonic, 7)?;
     let mut mock = Mock::new(&scope, Service::Sqs, envelope(Action::ListQueues, Some("")));
     // scripts/check_scaleway_signing.py request(), fixture-only, 20231114T221320Z.
     mock.signature = Some("e9315161baf46055e7a595a3fad893a07618ac9b9f47ac91711aaf91a86af8c6");
     let mut buffers = Buffers::new();
     let mut storage = [0; 512];
-    for nonce in [0, 1, 7] {
+    let invalid = [zero, stale, session.high_water_mark()];
+    assert_eq!(invalid, [0, 1, 7]);
+    for nonce in invalid {
         assert_eq!(
             session
                 .submit_blocking(
@@ -172,14 +177,16 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
                 .err(),
             Some(Error::Nonce)
         );
+        assert_eq!(session.high_water_mark(), 7);
     }
     assert!(session.last_submission().is_none());
+    let submitted = next_nonce(&session)?;
     assert!(
         session
             .submit_blocking(
                 &mock,
                 prepare(list(), &mut storage),
-                8,
+                submitted,
                 budget(),
                 now,
                 buffers.scratch()
@@ -187,13 +194,15 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
             .value
             .is_empty()
     );
+    assert_eq!(session.high_water_mark(), 8);
     assert_eq!(session.generation(), owner.status().0);
+    let record = session.last_submission().ok_or(Error::Response)?;
     assert_eq!(
         session
             .submit_blocking(
                 &mock,
                 prepare(list(), &mut storage),
-                8,
+                submitted,
                 budget(),
                 now,
                 buffers.scratch()
@@ -201,6 +210,8 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
             .err(),
         Some(Error::Nonce)
     );
+    assert_eq!(session.high_water_mark(), 8);
+    assert_eq!(session.last_submission(), Some(record));
     assert_eq!(mock.calls(), 1);
     let queue = queue();
     for (limits, expected) in [
@@ -247,7 +258,7 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
             Error::Limit,
         ),
     ] {
-        let nonce = session.high_water_mark().saturating_add(1);
+        let nonce = next_nonce(&session)?;
         assert_eq!(
             session
                 .submit_blocking(
@@ -270,7 +281,7 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
         wait_seconds: None,
         ..receive(&queue)
     };
-    let nonce = session.high_water_mark().saturating_add(1);
+    let nonce = next_nonce(&session)?;
     assert_eq!(
         session
             .submit_blocking(
@@ -294,7 +305,7 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
             ),
             ..now()
         };
-        let nonce = session.high_water_mark().saturating_add(1);
+        let nonce = next_nonce(&session)?;
         assert_eq!(
             session
                 .submit_blocking(
@@ -346,7 +357,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .submit_blocking(
                 &mock,
                 prepare(list(), &mut storage),
-                1,
+                next_nonce(&refused)?,
                 budget(),
                 now,
                 buffers.scratch()
@@ -354,6 +365,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .err(),
         Some(Error::Permission)
     );
+    assert_eq!(refused.high_water_mark(), 1);
     let mut stream = session(scope, Service::Sqs, &credentials);
     mock.origin = scope.destination(Service::Sns)?.identity();
     assert_eq!(
@@ -361,7 +373,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .submit_blocking(
                 &mock,
                 prepare(list(), &mut storage),
-                1,
+                next_nonce(&stream)?,
                 budget(),
                 now,
                 buffers.scratch()
@@ -369,6 +381,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .err(),
         Some(Error::Scope)
     );
+    assert_eq!(stream.high_water_mark(), 1);
     let mut changed = Mock::new(&scope, Service::Sqs, String::new());
     changed.switched = true;
     assert_eq!(
@@ -376,7 +389,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .submit_blocking(
                 &changed,
                 prepare(list(), &mut storage),
-                2,
+                next_nonce(&stream)?,
                 budget(),
                 now,
                 buffers.scratch()
@@ -384,6 +397,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .err(),
         Some(Error::Scope)
     );
+    assert_eq!(stream.high_water_mark(), 2);
     assert_eq!(changed.calls(), 0);
     assert_eq!(credentials.status().1, CredentialAttemptStatus::Open);
     credentials
@@ -394,13 +408,14 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
         stream.submit_blocking(
             &mock,
             prepare(list(), &mut storage),
-            3,
+            next_nonce(&stream)?,
             budget(),
             now,
             buffers.scratch()
         ),
         Err(Error::Credential(_))
     ));
+    assert_eq!(stream.high_water_mark(), 3);
     let mut short_binding = [0; 512];
     let short = owner(&scope, Service::Sqs, &mut short_binding, Some(29));
     let mut expiring = session(scope, Service::Sqs, &short);
@@ -409,7 +424,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .submit_blocking(
                 &mock,
                 prepare(list(), &mut storage),
-                1,
+                next_nonce(&expiring)?,
                 budget(),
                 now,
                 buffers.scratch()
@@ -417,6 +432,7 @@ fn account_product_origin_permissions_expiry_and_stale_generation() -> Result<()
             .err(),
         Some(Error::Deadline)
     );
+    assert_eq!(expiring.high_water_mark(), 1);
     assert_eq!(mock.calls(), 0);
     buffers.cleared();
     Ok(())

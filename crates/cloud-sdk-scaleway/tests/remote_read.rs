@@ -90,7 +90,7 @@ fn remote_read_exact_post_and_decode_all_three_modes() -> Test {
     let owner = owner(source()?, &mut host, &mut audience)?;
     let mut session = session(&owner)?;
     let mock = Mock::new(&mut target)?;
-    for nonce in 1..=3 {
+    for mode in 1..=3 {
         let mut buffers = Buffers::new();
         let mut storage = [9; 128];
         let p = prepare(&mut storage)?;
@@ -98,7 +98,9 @@ fn remote_read_exact_post_and_decode_all_three_modes() -> Test {
         assert_eq!(format!("{p:?}"), "RemoteRead([redacted])");
         let budget = budget()?;
         let scratch = buffers.scratch();
-        let result = match nonce {
+        let nonce = next_nonce(&session)?;
+        assert_eq!(nonce, mode);
+        let result = match mode {
             1 => session.submit_blocking(&mock, p, nonce, budget, now, scratch),
             2 => send(session.submit_async(&mock, p, nonce, budget, now, scratch))?,
             _ => {

@@ -160,11 +160,14 @@ fn operation_cost_approval_tenant_and_terminal_nonce_are_required() {
     let mut host = [0; 253];
     let mut audience = [0; 256];
     let owner = owner(&mut host, &mut audience);
-    let mut session = session(&owner);
+    let mut session = resume(&owner, 0);
+    let initial = session.high_water_mark();
+    let first = next_submission(&session);
+    assert_eq!((initial, first), (0, 1));
     let mut buf = [5; 512];
     let wrong = ok(QUERY.prepare(other_endpoint().source(), LIMITS, &mut buf));
     assert_eq!(
-        session.authorize(wrong, 1, budget()).err(),
+        session.authorize(wrong, first, budget()).err(),
         Some(Error::Scope)
     );
     for approval in [Approval::Destructive, Approval::Mutation] {
@@ -172,7 +175,7 @@ fn operation_cost_approval_tenant_and_terminal_nonce_are_required() {
             session
                 .authorize(
                     prepare(&mut buf),
-                    1,
+                    first,
                     Budget {
                         approval,
                         ..budget()
@@ -187,7 +190,7 @@ fn operation_cost_approval_tenant_and_terminal_nonce_are_required() {
             session
                 .authorize(
                     prepare(&mut buf),
-                    1,
+                    first,
                     Budget {
                         timeout_seconds,
                         max_delay_seconds,
@@ -200,16 +203,34 @@ fn operation_cost_approval_tenant_and_terminal_nonce_are_required() {
     }
     assert_eq!(session.high_water_mark(), 0);
     assert_eq!(
-        session.authorize(prepare(&mut buf), 0, budget()).err(),
-        Some(Error::Intent)
-    );
-    drop(ok(session.authorize(prepare(&mut buf), u64::MAX, budget())));
-    assert_eq!(
         session
-            .authorize(prepare(&mut buf), u64::MAX, budget())
+            .authorize(prepare(&mut buf), initial, budget())
             .err(),
         Some(Error::Intent)
     );
+    // Strictly increasing, not necessarily consecutive.
+    let skipped = ok(first.checked_add(1).ok_or(Error::Intent));
+    drop(ok(session.authorize(prepare(&mut buf), skipped, budget())));
+    assert_eq!(session.high_water_mark(), 2);
+
+    let mut session = resume(&owner, u64::MAX.saturating_sub(1));
+    let terminal = next_submission(&session);
+    drop(ok(session.authorize(prepare(&mut buf), terminal, budget())));
+    assert_eq!(session.high_water_mark(), u64::MAX);
+    assert_eq!(report(&session).nonce, u64::MAX);
+    assert_eq!(
+        session
+            .authorize(prepare(&mut buf), terminal, budget())
+            .err(),
+        Some(Error::Intent)
+    );
+    assert_eq!(
+        session
+            .authorize(prepare(&mut buf), initial, budget())
+            .err(),
+        Some(Error::Intent)
+    );
+    assert_eq!(session.high_water_mark(), u64::MAX);
     cleared(&buf);
 }
 
@@ -238,7 +259,7 @@ fn no_open_for_stale_generation_short_scratch_wrong_peer_or_time() {
         let mut buf = [0; 512];
         let mut session = session(&owner);
         let prepared = ok(query.prepare(logs(), LIMITS, &mut buf));
-        let auth = ok(session.authorize(prepared, 17, budget()));
+        let auth = ok(session.authorize(prepared, next_submission(&session), budget()));
         assert_eq!(run(0, auth, &mock, visit), Err(expected));
         mock.counts(0, 0, 0, 0);
     }
@@ -294,7 +315,7 @@ fn no_handoff_outside_permit_validity_or_expiring_lifetime() {
         let mut session = session(&owner);
         let auth = ok(session.authorize(
             prepare(&mut buf),
-            17,
+            next_submission(&session),
             Budget {
                 validity,
                 ..budget()

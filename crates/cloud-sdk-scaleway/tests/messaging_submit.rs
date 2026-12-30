@@ -74,11 +74,11 @@ fn exercise<T: Operation + Send + Sync>(
     let first = prepare(request(), &mut storage);
     witness::check_wire(&first);
     mock.expected = first.body().to_vec();
-    let nonce = session.high_water_mark();
+    let before = session.high_water_mark();
     let response = session.submit_blocking(
         &mock,
         first,
-        nonce.saturating_add(1),
+        next_nonce(session)?,
         budget_for(T::ACTION),
         now,
         buffers.scratch(),
@@ -90,7 +90,7 @@ fn exercise<T: Operation + Send + Sync>(
     let response = send(session.submit_async(
         &mock,
         second,
-        nonce.saturating_add(2),
+        next_nonce(session)?,
         budget_for(T::ACTION),
         now,
         buffers.scratch(),
@@ -102,7 +102,7 @@ fn exercise<T: Operation + Send + Sync>(
     let response = ready(session.submit_local_async(
         &mock,
         third,
-        nonce.saturating_add(3),
+        next_nonce(session)?,
         budget_for(T::ACTION),
         || *local,
         buffers.scratch(),
@@ -111,6 +111,7 @@ fn exercise<T: Operation + Send + Sync>(
     assert_eq!(storage, [0; 8192]);
     buffers.cleared();
     let record = session.last_submission().ok_or(Error::Response)?;
+    assert_eq!(record.nonce.checked_sub(before), Some(3));
     assert_eq!(record.phase, DeliveryPhase::ResponseStarted);
     assert_eq!(record.completion, Completion::Checked);
     assert_eq!(record.status, Some(200));

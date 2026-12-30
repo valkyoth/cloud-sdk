@@ -118,19 +118,29 @@ fn owner<'a>(host: &'a mut [u8], audience: &'a mut [u8]) -> Credentials<'a, Prod
     ))
 }
 fn session<'a>(owner: &Credentials<'a, ProductToken>) -> Session<'a> {
+    // The connector independently expects submission 17 after resuming at 16.
+    resume(owner, 16)
+}
+fn resume<'a>(owner: &Credentials<'a, ProductToken>, highest: u64) -> Session<'a> {
     ok(Session::new(
         logs(),
         Grant::ReadLogs,
         owner,
         now().monotonic,
-        0,
+        highest,
     ))
+}
+fn next_submission(session: &Session<'_>) -> u64 {
+    session
+        .high_water_mark()
+        .checked_add(1)
+        .unwrap_or_else(|| unreachable!("submission counter exhausted"))
 }
 fn prepare(storage: &mut [u8]) -> Prepared<'_> {
     ok(QUERY.prepare(logs(), LIMITS, storage))
 }
 fn permit<'p, 'a>(session: &'p mut Session<'a>, storage: &'p mut [u8]) -> Permit<'p, 'a> {
-    ok(session.authorize(prepare(storage), 17, budget()))
+    ok(session.authorize(prepare(storage), next_submission(session), budget()))
 }
 fn report(session: &Session<'_>) -> Report {
     ok(session.last_submission().ok_or(Error::Intent))
@@ -185,7 +195,7 @@ fn log_tail_exact_wss_three_modes() {
         assert_eq!(req.limits(), LIMITS);
         assert_eq!(req.target(), TARGET);
         assert_eq!(req.source(), logs());
-        let approved = ok(session.authorize(req, 17, budget()));
+        let approved = ok(session.authorize(req, next_submission(&session), budget()));
         assert_eq!(
             approved.cost(),
             ok(PlanCost::new(ok(CurrencyCode::new("EUR")), 6, 1, 2))

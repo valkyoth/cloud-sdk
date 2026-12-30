@@ -95,6 +95,7 @@ fn no_redirects_or_retry_and_precise_generation_lockout() {
                 Err(failure)
             );
             let record = report(&session);
+            assert_eq!(record.nonce, 17);
             assert_eq!(record.phase, phase);
             assert_eq!(record.status, status);
             assert_eq!(record.outcome, Err(failure));
@@ -106,19 +107,25 @@ fn no_redirects_or_retry_and_precise_generation_lockout() {
             cleared(&storage);
             if phase != NotSent {
                 assert!(record.needs_reconciliation());
+                let next = next_submission(&session);
+                assert_eq!(next, 18);
                 assert_eq!(
-                    session.authorize(prepare(&mut storage), 18, budget()).err(),
+                    session
+                        .authorize(prepare(&mut storage), next, budget())
+                        .err(),
                     Some(Error::Pending)
                 );
                 assert_eq!(
-                    session.reconcile(18, Resolution::Partial),
+                    session.reconcile(next, Resolution::Partial),
                     Err(Error::Intent)
                 );
-                ok(session.reconcile(17, Resolution::Partial));
+                ok(session.reconcile(record.nonce, Resolution::Partial));
                 assert!(!report(&session).needs_reconciliation());
             }
             assert_eq!(
-                session.authorize(prepare(&mut storage), 17, budget()).err(),
+                session
+                    .authorize(prepare(&mut storage), record.nonce, budget())
+                    .err(),
                 Some(Error::Intent)
             );
             assert_eq!(session.high_water_mark(), 17);
@@ -185,7 +192,7 @@ fn finite_stop_and_whole_event_consumer_accounting() {
                 },
                 &mut storage,
             ));
-            let auth = ok(session.authorize(req, 17, budget()));
+            let auth = ok(session.authorize(req, next_submission(&session), budget()));
             let mock = Mock::new(&[Step::Text(MESSAGE)]);
             let outcome = run(mode, auth, &mock, |_| decision).map(|r| r.outcome);
             let p = report(&session).progress;
