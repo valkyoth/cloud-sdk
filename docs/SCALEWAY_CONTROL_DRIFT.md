@@ -24,8 +24,14 @@ compares the Markdown and MDX pages in complete Git trees and reprojects
 the reviewed provider support tables. New, removed or modified pages need
 review regardless of filename. Whitespace-only changes still count.
 
-The [reviewed discovery tree](https://github.com/scaleway/docs-content/tree/87dcf1a167d811bacd52a6585a6e18d4735a3ba8)
+The [reviewed discovery tree](https://github.com/scaleway/docs-content/tree/15bd128a8379aaa4a54e604183aa4b94c824de5d)
 is independent of the immutable [compatibility references](SCALEWAY_PROTOCOL_INVENTORY.md).
+The [December 30 comparison](https://github.com/scaleway/docs-content/compare/87dcf1a167d811bacd52a6585a6e18d4735a3ba8...15bd128a8379aaa4a54e604183aa4b94c824de5d)
+covered the same 1,844 pages. Two account help pages changed their
+login and support guidance. The Elastic Metal guide updated guest network
+configuration for cloud-init. No remote API, protocol source or SDK
+permission changed, so only the discovery tree moved.
+
 The December 29 comparison covered 1,844 pages. Data Orchestrator split
 out its task documentation and clarified workflow retries. That retry
 count belongs to the submitted workflow, not the SDK transport. The other
