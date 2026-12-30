@@ -59,38 +59,59 @@ pub(super) fn signed_state_rotation_inclusive_range_and_whole_upload_digest() {
     }
 }
 
-#[test]
-fn patch_acknowledgment_preserves_the_strictest_chunk_minimum() {
+fn check_patch_minimum(hint: &str, check: impl Fn(Result<Upload<'_>, Failure>)) {
     let session = format!("{START}{ID}");
     let blob = valid(Blob::of(b"abcdef"));
     let fields = [("Content-Type", OCTETS), ("Content-Range", "0-1")];
-    for (hint, expected) in [("3", Some(3)), ("1", Some(2)), ("0", None)] {
-        let headers = [
-            ("Location", session.as_str()),
-            ("Range", "0-1"),
-            ("OCI-Chunk-Min-Length", hint),
-        ];
-        let steps = [Step::new(Method::Patch, &session, 202)
-            .input(b"ab", &fields)
-            .output(b"", &headers)];
-        for mode in MODES {
-            let adapter = Fixture::new(&steps);
-            let client = adapter.client();
-            let upload = valid(Upload::start(repository(), blob, &session, Some(2)));
-            let write = valid(client.append_chunk(upload, b"ab"));
-            let result = mode.run(write.confirm_mutation_and_cost(approval()));
-            if let Some(minimum) = expected {
-                let upload = valid(result);
-                assert_eq!(upload.minimum_chunk_bytes(), minimum);
-                let short = if minimum == 3 { &b"cd"[..] } else { &b"c"[..] };
-                assert_eq!(invalid(client.append_chunk(upload, short)), Error::Range);
-            } else {
-                let failure = invalid(result);
-                assert_eq!(*failure.error(), Error::Range);
-                assert_eq!(failure.observed_status(), Some(StatusCode::ACCEPTED));
-            }
-            adapter.complete();
-        }
+    let headers = [
+        ("Location", session.as_str()),
+        ("Range", "0-1"),
+        ("OCI-Chunk-Min-Length", hint),
+    ];
+    let steps = [Step::new(Method::Patch, &session, 202)
+        .input(b"ab", &fields)
+        .output(b"", &headers)];
+    for mode in MODES {
+        let adapter = Fixture::new(&steps);
+        let client = adapter.client();
+        let upload = valid(Upload::start(repository(), blob, &session, Some(2)));
+        let write = valid(client.append_chunk(upload, b"ab"));
+        check(mode.run(write.confirm_mutation_and_cost(approval())));
+        adapter.complete();
+    }
+}
+
+#[test]
+fn patch_acknowledgment_preserves_the_strictest_chunk_minimum() {
+    let offline = Fixture::new(&[]);
+    let client = offline.client();
+    for (hint, minimum, short) in [
+        ("3", 3, b"cd".as_slice()),
+        ("2", 2, b"c".as_slice()),
+        ("1", 2, b"c".as_slice()),
+    ] {
+        check_patch_minimum(hint, |result| {
+            let upload = valid(result);
+            assert_eq!(upload.offset(), 2);
+            assert_eq!(upload.minimum_chunk_bytes(), minimum);
+            assert_eq!(invalid(client.append_chunk(upload, short)), Error::Range);
+        });
+    }
+    offline.complete();
+}
+
+#[test]
+fn patch_acknowledgment_rejects_invalid_chunk_minimums() {
+    for (hint, reason) in [
+        ("0", Error::Range),
+        ("bad", Error::Header),
+        ("18446744073709551616", Error::Header),
+    ] {
+        check_patch_minimum(hint, |result| {
+            let failure = invalid(result);
+            assert_eq!(*failure.error(), reason);
+            assert_eq!(failure.observed_status(), Some(StatusCode::ACCEPTED));
+        });
     }
 }
 
