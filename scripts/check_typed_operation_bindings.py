@@ -104,9 +104,7 @@ def validate() -> None:
         prepared.DEFAULT_MANIFEST, prepared.DEFAULT_ENDPOINTS, prepared.DEFAULT_BODIES
     )
     admitted = active | deprecated
-    endpoint_operations = prepared.validate_registry(
-        "endpoint", endpoint_registry, admitted, prepared.ENDPOINT_ALIASES
-    )
+    endpoint_operations = prepared.validate_registry("endpoint", endpoint_registry, admitted)
     ast_body_operations = prepared.validate_registry("body", body_registry, admitted)
     if endpoint_operations != active:
         raise ValueError("prepared endpoints do not exactly cover active operations")

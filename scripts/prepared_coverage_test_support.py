@@ -5,7 +5,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from check_prepared_operation_coverage import BODY_ALIASES, validate_registry
+from check_prepared_operation_coverage import validate_registry
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKER = ROOT / "scripts" / "check_prepared_operation_coverage.py"
@@ -51,10 +51,10 @@ version = "0.0.0"
 
 def assert_body_alias_counts() -> None:
     key = "change_server_alias_ips"
-    assert validate_registry("body", [key, key], {key}, BODY_ALIASES) == {key}
+    assert validate_registry("body", [key, key], {key}) == {key}
     for count in (0, 1, 3):
         try:
-            validate_registry("body", [key] * count, {key}, BODY_ALIASES)
+            validate_registry("body", [key] * count, {key})
         except ValueError:
             continue
         raise AssertionError(f"accepted {count} change-alias body adapters")

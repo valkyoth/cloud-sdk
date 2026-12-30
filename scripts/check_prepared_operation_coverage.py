@@ -21,9 +21,11 @@ DEFAULT_BODY_LOCK = ROOT / "docs" / "PREPARED_BODY_OPERATIONS.txt"
 CHECKER_MANIFEST = ROOT / "tools" / "prepared-coverage-check" / "Cargo.toml"
 EXPECTED_ACTIVE = 219
 EXPECTED_BODIES = 93
-ENDPOINT_ALIASES = {"get_image": 2, "list_images": 2}
-# Nonempty replacement and explicit clear share one network action.
-BODY_ALIASES = {"change_server_alias_ips": 2}
+ADAPTER_COUNTS = {
+    "endpoint": {"get_image": 2, "list_images": 2},
+    # Nonempty replacement and explicit clear share one network action.
+    "body": {"change_server_alias_ips": 2},
+}
 
 
 def valid_operation(value: str) -> bool:
@@ -168,16 +170,17 @@ def validate_registry(
     name: str,
     evidence: list[str],
     admitted: set[str],
-    aliases: dict[str, int] | None = None,
 ) -> set[str]:
     """Require exact, unique adapter evidence except reviewed public aliases."""
+    if name not in ADAPTER_COUNTS:
+        raise ValueError(f"unknown adapter registry: {name}")
     counts = Counter(evidence)
     unknown = sorted(counts.keys() - admitted)
     if unknown:
         raise ValueError(f"unknown {name} adapter keys: " + ", ".join(unknown))
     expected_counts = {
         operation: count
-        for operation, count in (aliases or {}).items()
+        for operation, count in ADAPTER_COUNTS[name].items()
         if operation in admitted
     }
     ambiguous = sorted(
@@ -223,10 +226,8 @@ def main() -> int:
             args.manifest, args.endpoints, args.bodies
         )
         admitted = active | deprecated
-        endpoint_evidence = validate_registry(
-            "endpoint", endpoint_registry, admitted, ENDPOINT_ALIASES
-        )
-        body_evidence = validate_registry("body", body_registry, admitted, BODY_ALIASES)
+        endpoint_evidence = validate_registry("endpoint", endpoint_registry, admitted)
+        body_evidence = validate_registry("body", body_registry, admitted)
     except (OSError, UnicodeError, ValueError) as error:
         raise SystemExit(f"prepared operation coverage: {error}") from error
 

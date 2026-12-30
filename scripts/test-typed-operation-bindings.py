@@ -22,7 +22,29 @@ def require(condition: bool, message: str) -> None:
         raise AssertionError(message)
 
 
+def check_adapter_counts() -> None:
+    validate = checker.prepared.validate_registry
+    change = "change_server_alias_ips"
+    images = ["get_image", "list_images"]
+    require(validate("endpoint", images * 2, set(images)) == set(images), "image aliases")
+    require(validate("body", [change, change], {change}) == {change}, "alias update bodies")
+    for kind, operation, count in [
+        ("body", change, 0), ("body", change, 1), ("body", change, 3),
+        ("body", "create_server", 2), ("endpoint", "create_server", 2),
+        ("endpoint", change, 2), ("body", "get_image", 2),
+        ("endpoint", "get_image", 1), ("endpoint", "list_images", 3),
+        ("unknown", change, 1),
+    ]:
+        try:
+            validate(kind, [operation] * count, {operation})
+        except ValueError as error:
+            require(kind in str(error), f"unexpected error: {error}")
+        else:
+            raise AssertionError(f"accepted {count} {kind} adapters for {operation}")
+
+
 def main() -> int:
+    check_adapter_counts()
     rows = bindings.binding_rows()
     require(len(rows) == 219, "expected exactly 219 binding rows")
     require(
