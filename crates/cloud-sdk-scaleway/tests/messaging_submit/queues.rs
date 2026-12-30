@@ -147,21 +147,68 @@ fn list() -> ListQueues<'static> {
     ListQueues { prefix: None }
 }
 
+// Admission spends the number even when the future never reaches the queue.
+fn cancelled_list(session: &mut Session<'_>, mock: &Mock<'_>) -> Result<u64, Error> {
+    let mut buffers = Buffers::new();
+    let mut storage = [5; 512];
+    let nonce = next_nonce(session)?;
+    drop(session.submit_async(
+        mock,
+        prepare(list(), &mut storage),
+        nonce,
+        budget(),
+        now,
+        buffers.scratch(),
+    ));
+    let record = session.last_submission().ok_or(Error::Response)?;
+    assert_eq!(record.nonce, nonce);
+    assert_eq!(session.high_water_mark(), record.nonce);
+    assert_eq!(record.phase, DeliveryPhase::NotSent);
+    assert_eq!(record.completion, Completion::Cancelled);
+    assert!(!record.needs_reconciliation());
+    buffers.cleared();
+    assert_eq!(storage, [0; 512]);
+    Ok(record.nonce)
+}
+
 #[test]
 fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
     let scope = scope();
     let mut binding = [0; 512];
     let owner = owner(&scope, Service::Sqs, &mut binding, None);
-    let fresh = session(scope, Service::Sqs, &owner);
-    let zero = fresh.high_water_mark();
-    let stale = next_nonce(&fresh)?;
-    let mut session = Session::new(scope, Service::Sqs, ALL, &owner, now().monotonic, 7)?;
     let mut mock = Mock::new(&scope, Service::Sqs, envelope(Action::ListQueues, Some("")));
     // scripts/check_scaleway_signing.py request(), fixture-only, 20231114T221320Z.
     mock.signature = Some("e9315161baf46055e7a595a3fad893a07618ac9b9f47ac91711aaf91a86af8c6");
     let mut buffers = Buffers::new();
     let mut storage = [0; 512];
-    let invalid = [zero, stale, session.high_water_mark()];
+    let exhausted = Session::new(scope, Service::Sqs, ALL, &owner, now().monotonic, u64::MAX)?;
+    assert_eq!(next_nonce(&exhausted), Err(Error::Nonce));
+    let (wrapped, overflow) = exhausted.high_water_mark().overflowing_add(1);
+    assert!(overflow);
+
+    // Resume at the last spent number and replay both ends of the old history.
+    let (stale, checkpoint) = {
+        let mut previous = session(scope, Service::Sqs, &owner);
+        assert_eq!(previous.high_water_mark(), 0);
+        let first = cancelled_list(&mut previous, &mock)?;
+        let mut last = first;
+        for expected in 2..=7 {
+            last = cancelled_list(&mut previous, &mock)?;
+            assert_eq!(last, expected);
+        }
+        (first, last)
+    };
+    assert_eq!(mock.calls(), 0);
+    let mut session = Session::new(
+        scope,
+        Service::Sqs,
+        ALL,
+        &owner,
+        now().monotonic,
+        checkpoint,
+    )?;
+    assert_eq!(session.high_water_mark(), checkpoint);
+    let invalid = [wrapped, stale, checkpoint];
     assert_eq!(invalid, [0, 1, 7]);
     for nonce in invalid {
         assert_eq!(
@@ -180,6 +227,7 @@ fn independent_oracle_nonce_and_explicit_cost_window() -> Result<(), Error> {
         assert_eq!(session.high_water_mark(), 7);
     }
     assert!(session.last_submission().is_none());
+    assert_eq!(mock.calls(), 0);
     let submitted = next_nonce(&session)?;
     assert!(
         session

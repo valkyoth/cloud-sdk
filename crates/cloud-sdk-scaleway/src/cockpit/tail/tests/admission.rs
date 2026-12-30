@@ -160,11 +160,36 @@ fn operation_cost_approval_tenant_and_terminal_nonce_are_required() {
     let mut host = [0; 253];
     let mut audience = [0; 256];
     let owner = owner(&mut host, &mut audience);
-    let mut session = resume(&owner, 0);
-    let initial = session.high_water_mark();
-    let first = next_submission(&session);
-    assert_eq!((initial, first), (0, 1));
     let mut buf = [5; 512];
+    let mut exhausted = resume(&owner, u64::MAX.saturating_sub(1));
+    let terminal = next_submission(&exhausted);
+    drop(ok(exhausted.authorize(
+        prepare(&mut buf),
+        terminal,
+        budget(),
+    )));
+    assert_eq!(exhausted.high_water_mark(), u64::MAX);
+    let last = report(&exhausted);
+    assert_eq!(last.nonce, u64::MAX);
+    // A caller that wraps its counter must not open either stream.
+    let (wrapped, overflow) = last.nonce.overflowing_add(1);
+    assert!(overflow);
+    assert_eq!(wrapped, 0);
+    for rejected in [terminal, wrapped] {
+        assert_eq!(
+            exhausted
+                .authorize(prepare(&mut buf), rejected, budget())
+                .err(),
+            Some(Error::Intent)
+        );
+        assert_eq!(exhausted.high_water_mark(), u64::MAX);
+        assert_eq!(report(&exhausted), last);
+        cleared(&buf);
+    }
+
+    let mut session = resume(&owner, 0);
+    let first = next_submission(&session);
+    assert_eq!((session.high_water_mark(), first), (0, 1));
     let wrong = ok(QUERY.prepare(other_endpoint().source(), LIMITS, &mut buf));
     assert_eq!(
         session.authorize(wrong, first, budget()).err(),
@@ -204,33 +229,15 @@ fn operation_cost_approval_tenant_and_terminal_nonce_are_required() {
     assert_eq!(session.high_water_mark(), 0);
     assert_eq!(
         session
-            .authorize(prepare(&mut buf), initial, budget())
+            .authorize(prepare(&mut buf), wrapped, budget())
             .err(),
         Some(Error::Intent)
     );
+    assert!(session.last_submission().is_none());
     // Strictly increasing, not necessarily consecutive.
     let skipped = ok(first.checked_add(1).ok_or(Error::Intent));
     drop(ok(session.authorize(prepare(&mut buf), skipped, budget())));
     assert_eq!(session.high_water_mark(), 2);
-
-    let mut session = resume(&owner, u64::MAX.saturating_sub(1));
-    let terminal = next_submission(&session);
-    drop(ok(session.authorize(prepare(&mut buf), terminal, budget())));
-    assert_eq!(session.high_water_mark(), u64::MAX);
-    assert_eq!(report(&session).nonce, u64::MAX);
-    assert_eq!(
-        session
-            .authorize(prepare(&mut buf), terminal, budget())
-            .err(),
-        Some(Error::Intent)
-    );
-    assert_eq!(
-        session
-            .authorize(prepare(&mut buf), initial, budget())
-            .err(),
-        Some(Error::Intent)
-    );
-    assert_eq!(session.high_water_mark(), u64::MAX);
     cleared(&buf);
 }
 
